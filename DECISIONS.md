@@ -193,8 +193,55 @@ original numbering; this table is the current one.
     storage, so a reload or a dropped connection loses nothing, and flags for review stay on
     the device.
 
+54. **Staff are rows in `roles`, checked in the service layer on every admin call.** Three
+    staff roles: `editor` (writes, edits drafts, imports), `reviewer` (publishes, sends back,
+    corrects published questions, retires), `admin` (everything, plus staff and the audit
+    log). Nothing in a token grants a role. One helper (`Admin.staff`) guards all sixteen
+    `/v1/admin` operations, and a test walks every admin route in the contract to prove a
+    student gets 403. Admin routes take a bearer token only: a guest trial token alone is
+    refused with 401 before any role is looked at.
+55. **Only a reviewer publishes, and not their own question; an admin may** (owner's
+    choice). The audit log records the role that authorised each action: the narrowest one
+    the person holds that allows it, so an admin publishing their own work is recorded as
+    `admin`. A question must be complete (topic, explanation, source, licence, two or more
+    options, exactly one correct) to enter review, to be published, and to stay published
+    after a correction.
+56. **The first admin comes from `ADMIN_USER_IDS`** (owner's choice; the owner sets it on
+    staging). It lists auth user IDs, not emails: an email claim proves nothing where email
+    confirmation is off. A listed user gets `admin` the next time they sign in; the grant is
+    recorded once as `role.bootstrap` with the actor `system`. While an ID is listed its
+    admin role cannot be removed in the panel (it would return at the next request); take
+    it out of the variable first. A value that is not a UUID stops the API from starting.
+57. **Every admin change writes its audit entry in the same transaction**, with the actor,
+    the authorising role, before and after, and the request ID. The log has insert and list
+    queries only. A reviewer's send-back note lives in that entry and is shown on the draft
+    until the question moves on. Each question update also stores the previous full version
+    (`question_revisions`).
+58. **Options are edited in place, never deleted and recreated.** Attempts point at option
+    rows, so an option a student has chosen cannot be removed (409); it can be reworded. The
+    old correct flag is cleared before the new one is set, inside one transaction.
+59. **Imports are a preview first, then one transaction.** The file (CSV or JSON, at most
+    2 MB and 2000 questions) is parsed by a pure function, checked against the catalogue,
+    and stored as a batch of rows marked valid, error or duplicate. A bad row never rejects
+    the file; a file that cannot be read at all (wrong encoding, unknown or missing columns,
+    too many rows) is refused whole with 422. Committing creates drafts written by the
+    caller, keyed `import:<batch>:<row>` so a repeat does nothing. Only the uploader or an
+    admin commits or discards. Choices made here: `topic` and `explanation` are required
+    (review would send the row back without them); an empty `lang`/`dir` takes the
+    subject's own rather than English, so an Arabic file need not repeat `ar`/`rtl` on every
+    row; row numbers are the spreadsheet's (the first question is row 2); semicolon and tab
+    separated files are accepted; rows with the same passage text in a subject share one
+    passage. The import route alone accepts a body over 1 MB.
+60. **A duplicate is the same subject and either the same normalised text or trigram
+    similarity of 0.6 or more.** Against the bank both are checked, in every status. Within
+    one file only exact repeats are caught: comparing every pair of 2000 rows for closeness
+    is not worth its cost when the bank check catches the same row on the next upload.
+
 ### Not yet decided / deferred
 - Hosting region (proposal: Frankfurt) — decided when the first cloud resource is requested.
+- Admin follow-ups: question images and stand-alone passage editing (imports create passages; the
+  editor can only pick an existing one by ID), theory and practical questions, a streaming upload
+  for files beyond 2 MB, and whether re-running the seed should leave an edited sample question alone.
 - Mock exam follow-ups for hardening: time left in the history list, a light clock re-sync call, and exposing the sitting size in the catalogue.
 - Service worker and offline: Phase 7. Phase 1 ships the installable shell (manifest, icons) only.
 - Brotli (the API gzips today), Sentry/OpenTelemetry endpoints (wired, off until configured).

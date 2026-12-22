@@ -24,6 +24,11 @@ dashboard only), `AUTH_JWKS_URL`, `AUTH_ISSUER`, `AUTH_AUDIENCE=authenticated`,
 `ALLOWED_ORIGINS=https://edumart-os.vercel.app`, `TRUST_PROXY=true`, `PREPARE_ON_START=true`,
 `DB_MAX_CONNS=8`. There is no `REDIS_URL`: staging counts requests in memory.
 
+`ADMIN_USER_IDS` (optional, set by the owner) names the first admins: a comma-separated list
+of auth user IDs (Supabase → Authentication → Users → the user's UID), not emails. A listed
+user becomes an admin the next time they sign in and can then give roles to others in the
+admin panel.
+
 **Supabase**: Authentication → URL Configuration → Site URL `https://edumart-os.vercel.app`,
 redirect URL `https://edumart-os.vercel.app/**`.
 
