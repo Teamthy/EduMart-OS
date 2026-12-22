@@ -3,7 +3,7 @@ import { publicConfig } from "@/lib/config";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [{ userAgent: "*", allow: "/", disallow: ["/home", "/practice", "/mocks", "/progress", "/profile", "/welcome"] }],
+    rules: [{ userAgent: "*", allow: "/", disallow: ["/home", "/practice", "/mocks", "/progress", "/profile", "/welcome", "/try"] }],
     sitemap: `${publicConfig.siteUrl}/sitemap.xml`,
   };
 }
