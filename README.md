@@ -6,6 +6,8 @@ installable web app backed by a Go API.
 **Status:** Phases 1 (Foundation) and 2 (Practice mode) are built. Next is staging and design, then mock exams (the phase order is in `DECISIONS.md`). Payments, offline
 and the admin panel are later phases — see [docs/v1/PHASE_0_PLAN.md](docs/v1/PHASE_0_PLAN.md).
 
+A hosted staging copy is described in [docs/v1/STAGING.md](docs/v1/STAGING.md).
+
 ## Run everything
 
 You need Docker. Then:
