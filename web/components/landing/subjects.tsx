@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SectionHeading } from "./parts";
+import { BAND, SectionTitle, WRAP } from "./parts";
 
 export type SubjectChip = { slug: string; name: string };
 
@@ -34,23 +34,24 @@ export const FALLBACK_UTME_SUBJECTS: SubjectChip[] = [
 
 export function Subjects({ subjects }: { subjects: SubjectChip[] }) {
   return (
-    <section id="subjects" aria-labelledby="subjects-heading" className="page flex scroll-mt-4 flex-col gap-5">
-      <SectionHeading id="subjects-heading" label="Subjects" title="Every JAMB subject, in one place">
-        Maths notation, diagrams, comprehension passages, Nigerian languages with full tone marks, and Arabic from right to left.
-      </SectionHeading>
-      <ul className="flex flex-wrap gap-2">
-        {subjects.map((s) => (
-          <li key={s.slug}>
-            <Link
-              href={`/exams/utme/${s.slug}`}
-              prefetch={false}
-              className="inline-flex min-h-11 items-center rounded-full border border-border bg-white px-4 text-sm font-semibold text-ink active:bg-lavender-tint"
-            >
-              {s.name}
-            </Link>
-          </li>
-        ))}
-      </ul>
+    <section id="subjects" aria-labelledby="subjects-heading" className={`bg-white ${BAND}`}>
+      <div className={`${WRAP} flex flex-col gap-6 lg:gap-8`}>
+        <div className="flex flex-col gap-3">
+          <SectionTitle id="subjects-heading">Every JAMB subject.</SectionTitle>
+          <p className="max-w-[34rem] text-base leading-normal text-muted lg:text-lg">
+            Maths notation, diagrams, passages, Nigerian languages with full tone marks, and Arabic from right to left.
+          </p>
+        </div>
+        <ul className="flex flex-wrap gap-2 lg:gap-2.5">
+          {subjects.map((s) => (
+            <li key={s.slug}>
+              <Link href={`/exams/utme/${s.slug}`} prefetch={false} className="inline-flex min-h-11 items-center rounded-full bg-ground px-4 text-sm font-semibold text-ink no-underline active:bg-lavender-tint">
+                {s.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

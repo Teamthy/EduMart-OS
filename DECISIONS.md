@@ -265,6 +265,19 @@ original numbering; this table is the current one.
     oldest-first order. After Publish or Send back the next question in the queue opens.
 68. **Unsaved work is protected on closing or reloading the tab and on following a link.**
     The browser's Back button inside the app is not held: the router offers no way to.
+70. **The visitor home page follows the owner's design image, except where the design
+    promises what is not built.** Section order, headings, layouts and colours are the
+    design's. The copy differs in these places, on purpose: the hero line says "Works on
+    low-end phones", not "Works offline"; the Past questions and Offline cards carry
+    "Coming later" and their drawings are tagged "Example"; prices read "Price to be
+    announced" and the paid plan buttons and "Tell us about your school" are disabled
+    buttons tagged "Coming later" (there is nothing to buy and no address to write to);
+    the Free plan lists what is free today, including mock exams "free for now", and no
+    daily limit number; WAEC says "Objective questions by subject and topic" (no theory
+    yet); step 1 says "JAMB or WAEC" because setup takes one exam; the questions keep the
+    earlier honest answers. "Create account" stays in the header on phones only (the
+    design shows "Sign in" alone; wide screens follow it and reach sign-up from "Start
+    free"). Available exam cards are links to their subject lists.
 
 ### Not yet decided / deferred
 - Hosting region (proposal: Frankfurt) — decided when the first cloud resource is requested.

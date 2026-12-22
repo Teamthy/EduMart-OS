@@ -44,10 +44,11 @@ function PracticeBuilder() {
 
   // Default to the first subject once the list arrives.
   useEffect(() => {
-    if (subjects.status === "ready" && !subjects.data.some((s) => s.slug === subject)) {
-      setSubject(subjects.data[0]?.slug ?? "");
-    }
-  }, [subjects, subject]);
+    // Reads the latest choice, so a subject picked in the same instant is never overwritten.
+    if (subjects.status !== "ready") return;
+    const list = subjects.data;
+    setSubject((current) => (list.some((s) => s.slug === current) ? current : (list[0]?.slug ?? "")));
+  }, [subjects]);
 
   useEffect(() => {
     if (!examCode || !subject) return;

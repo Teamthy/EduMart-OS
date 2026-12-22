@@ -4,7 +4,7 @@ test("a new student can sign up, finish setup and see the seeded subjects", asyn
   const email = `e2e-${testInfo.project.name}-${Date.now()}@example.com`;
 
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Pass JAMB and WAEC");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Practise today. Walk in ready.");
   await page.getByRole("navigation", { name: "Account" }).getByRole("link", { name: "Create account" }).click();
 
   await page.getByLabel("First name").fill("Ngozi");
