@@ -41,6 +41,7 @@ type handlers struct {
 	profiles  ProfileService
 	practice  PracticeService
 	mock      MockService
+	admin     AdminService
 	media     MediaService
 	checks    []ReadinessCheck
 }

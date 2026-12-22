@@ -14,6 +14,8 @@ tags:
   - name: profile
   - name: practice
   - name: mock
+  - name: content
+  - name: admin
 paths:
   /healthz:
     get:
@@ -424,6 +426,294 @@ paths:
             image/png: { schema: { type: string, format: binary } }
             image/webp: { schema: { type: string, format: binary } }
         default: { $ref: "#/components/responses/Error" }
+  /v1/admin/overview:
+    get:
+      tags: [admin]
+      operationId: getAdminOverview
+      summary: Staff only. Question counts by status, the review queue, and how full each subject's bank is.
+      responses:
+        "200":
+          description: The overview.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AdminOverview" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/admin/questions:
+    get:
+      tags: [admin]
+      operationId: listAdminQuestions
+      summary: Staff only. Questions in any status, most recently changed first.
+      parameters:
+        - { name: status, in: query, required: false, schema: { $ref: "#/components/schemas/QuestionStatus" } }
+        - { name: subjectSlug, in: query, required: false, schema: { type: string, pattern: "^[a-z0-9]+(-[a-z0-9]+)*$", maxLength: 80 } }
+        - { name: topicId, in: query, required: false, schema: { type: string, format: uuid } }
+        - { name: examCode, in: query, required: false, schema: { type: string, pattern: "^[a-z0-9-]+$", maxLength: 40 } }
+        - { name: year, in: query, required: false, schema: { type: integer, minimum: 1970, maximum: 2100 } }
+        - { name: mine, in: query, required: false, schema: { type: boolean, default: false }, description: Only questions the caller created. }
+        - { name: q, in: query, required: false, schema: { type: string, minLength: 2, maxLength: 200 }, description: Words to look for in the question text. }
+        - { name: limit, in: query, required: false, schema: { type: integer, minimum: 1, maximum: 50, default: 20 } }
+        - { name: cursor, in: query, required: false, schema: { type: string, maxLength: 200 } }
+      responses:
+        "200":
+          description: One page of questions.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AdminQuestionList" }
+        default: { $ref: "#/components/responses/Error" }
+    post:
+      tags: [admin]
+      operationId: createAdminQuestion
+      summary: Editors and admins. Create a draft question.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AdminQuestionInput" }
+      responses:
+        "201":
+          description: The new draft.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AdminQuestion" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/admin/questions/bulk-transition:
+    post:
+      tags: [admin]
+      operationId: bulkTransitionAdminQuestions
+      summary: Staff only. Move several questions to another status; each is judged on its own.
+      description: The reply is 200 even when some questions could not be moved. Each result says what happened.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/BulkQuestionTransition" }
+      responses:
+        "200":
+          description: One result per question, in the order sent.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/BulkQuestionTransitionResult" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/admin/questions/{questionId}:
+    parameters:
+      - $ref: "#/components/parameters/QuestionId"
+    get:
+      tags: [admin]
+      operationId: getAdminQuestion
+      summary: Staff only. One question in full, answer key included, with its recent revisions.
+      responses:
+        "200":
+          description: The question.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AdminQuestion" }
+        default: { $ref: "#/components/responses/Error" }
+    put:
+      tags: [admin]
+      operationId: updateAdminQuestion
+      summary: Replace a question's content. The previous version is kept as a revision.
+      description: >
+        A draft or a question in review can be changed by an editor or an admin. A published
+        question can be corrected by a reviewer or an admin and stays published. A retired
+        question cannot be changed. Options are matched by label and updated in place; an option
+        left out is removed unless a student has already answered with it (409).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AdminQuestionInput" }
+      responses:
+        "200":
+          description: The question after the change.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AdminQuestion" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/admin/questions/{questionId}/transition:
+    parameters:
+      - $ref: "#/components/parameters/QuestionId"
+    post:
+      tags: [admin]
+      operationId: transitionAdminQuestion
+      summary: Move a question through the review workflow.
+      description: >
+        draft → in_review (editor or admin; the question must be complete, otherwise 422 lists
+        what is missing). in_review → published (a reviewer who did not write it, or an admin).
+        in_review → draft (reviewer or admin; a note is required). published → retired and
+        retired → draft (reviewer or admin). Any other move is refused with 409.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/QuestionTransition" }
+      responses:
+        "200":
+          description: The question in its new status.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AdminQuestion" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/admin/questions/{questionId}/duplicates:
+    parameters:
+      - $ref: "#/components/parameters/QuestionId"
+    get:
+      tags: [admin]
+      operationId: listAdminQuestionDuplicates
+      summary: Staff only. Other questions in the same subject with the same or very similar text.
+      responses:
+        "200":
+          description: Up to ten likely duplicates, most similar first.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/QuestionDuplicateList" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/admin/imports:
+    get:
+      tags: [admin]
+      operationId: listAdminImports
+      summary: Editors and admins. Import batches, newest first.
+      parameters:
+        - { name: limit, in: query, required: false, schema: { type: integer, minimum: 1, maximum: 50, default: 20 } }
+        - { name: cursor, in: query, required: false, schema: { type: string, maxLength: 200 } }
+      responses:
+        "200":
+          description: One page of batches.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ImportBatchList" }
+        default: { $ref: "#/components/responses/Error" }
+    post:
+      tags: [admin]
+      operationId: createAdminImport
+      summary: Editors and admins. Check a CSV or JSON file of questions and keep the result as a preview.
+      description: >
+        Nothing is added to the question bank by this call. Every row is checked and compared
+        with the bank and with the rest of the file; problems are stored on the row and never
+        fail the request. A file that cannot be read at all, or has more than 2000 questions,
+        is refused with 422. The format is described in docs/v1/import/README.md.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ImportCreate" }
+      responses:
+        "201":
+          description: The batch, ready to preview.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ImportBatch" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/admin/imports/{importId}:
+    parameters:
+      - $ref: "#/components/parameters/ImportId"
+    get:
+      tags: [admin]
+      operationId: getAdminImport
+      summary: Editors and admins. A batch and one page of its rows.
+      parameters:
+        - name: rows
+          in: query
+          required: false
+          schema: { type: string, enum: [all, errors, duplicates, valid], default: all }
+        - { name: limit, in: query, required: false, schema: { type: integer, minimum: 1, maximum: 100, default: 50 } }
+        - { name: cursor, in: query, required: false, schema: { type: string, maxLength: 200 } }
+      responses:
+        "200":
+          description: The batch and a page of rows in file order.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ImportBatchDetail" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/admin/imports/{importId}/commit:
+    parameters:
+      - $ref: "#/components/parameters/ImportId"
+    post:
+      tags: [admin]
+      operationId: commitAdminImport
+      summary: Turn a previewed batch into draft questions. Only its creator or an admin may.
+      description: >
+        Every row without errors becomes a draft, in one transaction. Rows marked as duplicates
+        are skipped unless includeDuplicates is true. Calling it again on a committed batch
+        changes nothing and returns the same batch. A batch with nothing to import is refused
+        with 409.
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ImportCommit" }
+      responses:
+        "200":
+          description: The committed batch.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ImportBatch" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/admin/imports/{importId}/discard:
+    parameters:
+      - $ref: "#/components/parameters/ImportId"
+    post:
+      tags: [admin]
+      operationId: discardAdminImport
+      summary: Throw a previewed batch away. Only its creator or an admin may; refused once committed.
+      responses:
+        "200":
+          description: The discarded batch.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ImportBatch" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/admin/staff:
+    get:
+      tags: [admin]
+      operationId: listAdminStaff
+      summary: Admins only. Everyone who holds a staff role.
+      responses:
+        "200":
+          description: Staff, by first name.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/StaffList" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/admin/staff/{profileId}:
+    parameters:
+      - { name: profileId, in: path, required: true, schema: { type: string, format: uuid }, description: The person's account ID. }
+    put:
+      tags: [admin]
+      operationId: setAdminStaffRoles
+      summary: Admins only. Set exactly which staff roles a person holds. An empty list removes them all.
+      description: >
+        People are identified by their account ID; no email address is stored. An admin cannot
+        remove their own admin role, and the last admin cannot be removed (409).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/StaffRolesUpdate" }
+      responses:
+        "200":
+          description: The person and the roles they now hold.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/StaffMember" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/admin/audit-log:
+    get:
+      tags: [admin]
+      operationId: listAdminAuditLog
+      summary: Admins only. Who changed what, newest first. The log can only be added to.
+      parameters:
+        - { name: entityType, in: query, required: false, schema: { type: string, maxLength: 40 } }
+        - { name: entityId, in: query, required: false, schema: { type: string, maxLength: 80 } }
+        - { name: actorId, in: query, required: false, schema: { type: string, format: uuid } }
+        - { name: limit, in: query, required: false, schema: { type: integer, minimum: 1, maximum: 50, default: 20 } }
+        - { name: cursor, in: query, required: false, schema: { type: string, maxLength: 200 } }
+      responses:
+        "200":
+          description: One page of entries.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AuditEntryList" }
+        default: { $ref: "#/components/responses/Error" }
 security:
   - bearerAuth: []
 components:
@@ -451,6 +741,16 @@ components:
       schema: { type: string, format: uuid }
     MockId:
       name: mockId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    QuestionId:
+      name: questionId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    ImportId:
+      name: importId
       in: path
       required: true
       schema: { type: string, format: uuid }
@@ -1022,3 +1322,411 @@ components:
         answeredCount: { type: integer }
         correctCount: { type: integer }
         questionCount: { type: integer }
+    StaffRole:
+      type: string
+      enum: [editor, reviewer, admin]
+    QuestionStatus:
+      type: string
+      enum: [draft, in_review, published, retired]
+    QuestionType:
+      type: string
+      enum: [objective, theory, practical]
+      description: Only objective questions can be created for now.
+    OptionLabel:
+      type: string
+      enum: [A, B, C, D, E]
+    PersonRef:
+      type: object
+      required: [id, firstName]
+      additionalProperties: false
+      properties:
+        id: { type: string, format: uuid }
+        firstName: { type: string }
+    AdminOptionInput:
+      type: object
+      required: [label, body, isCorrect]
+      additionalProperties: false
+      properties:
+        label: { $ref: "#/components/schemas/OptionLabel" }
+        body: { type: string, minLength: 1, maxLength: 4000 }
+        lang: { type: string, pattern: "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$", description: Only when it differs from the question's. }
+        dir: { $ref: "#/components/schemas/Direction" }
+        isCorrect: { type: boolean }
+    AdminOption:
+      type: object
+      required: [id, label, body, isCorrect]
+      additionalProperties: false
+      properties:
+        id: { type: string, format: uuid }
+        label: { $ref: "#/components/schemas/OptionLabel" }
+        body: { type: string }
+        lang: { type: string }
+        dir: { $ref: "#/components/schemas/Direction" }
+        isCorrect: { type: boolean }
+    AdminQuestionInput:
+      type: object
+      required: [subjectSlug, type, stem, lang, dir, difficulty, explanation, source, licence, options]
+      additionalProperties: false
+      properties:
+        subjectSlug: { type: string, pattern: "^[a-z0-9]+(-[a-z0-9]+)*$", maxLength: 80 }
+        topicId: { type: string, format: uuid, description: Needed before the question can be sent for review. }
+        examCode: { type: string, pattern: "^[a-z0-9-]+$", maxLength: 40, description: Set when the question comes from one exam's past paper. }
+        year: { type: integer, minimum: 1970, maximum: 2100 }
+        type: { $ref: "#/components/schemas/QuestionType" }
+        stem: { type: string, minLength: 1, maxLength: 20000 }
+        lang: { type: string, pattern: "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$" }
+        dir: { $ref: "#/components/schemas/Direction" }
+        passageId: { type: string, format: uuid }
+        difficulty: { type: integer, minimum: 1, maximum: 3 }
+        explanation: { type: string, maxLength: 20000, description: May be empty in a draft. }
+        source: { type: string, minLength: 1, maxLength: 500 }
+        licence: { type: string, minLength: 1, maxLength: 500 }
+        options:
+          type: array
+          maxItems: 5
+          items: { $ref: "#/components/schemas/AdminOptionInput" }
+    QuestionRevision:
+      type: object
+      required: [id, createdAt]
+      additionalProperties: false
+      properties:
+        id: { type: integer, format: int64 }
+        changedByName: { type: string }
+        createdAt: { type: string, format: date-time }
+    ReviewNote:
+      type: object
+      required: [note, at]
+      additionalProperties: false
+      description: Why a reviewer last sent this draft back.
+      properties:
+        note: { type: string }
+        byName: { type: string }
+        at: { type: string, format: date-time }
+    AdminQuestion:
+      type: object
+      required: [id, status, type, subjectSlug, subjectName, stem, lang, dir, difficulty, explanation, source, licence, isSample, options, createdAt, updatedAt, revisions]
+      additionalProperties: false
+      description: The staff view of a question. It includes the answer key and is never sent to students.
+      properties:
+        id: { type: string, format: uuid }
+        status: { $ref: "#/components/schemas/QuestionStatus" }
+        type: { $ref: "#/components/schemas/QuestionType" }
+        subjectSlug: { type: string }
+        subjectName: { type: string }
+        topicId: { type: string, format: uuid }
+        topicName: { type: string }
+        examCode: { type: string }
+        year: { type: integer }
+        stem: { type: string }
+        lang: { type: string }
+        dir: { $ref: "#/components/schemas/Direction" }
+        passage: { $ref: "#/components/schemas/Passage" }
+        difficulty: { type: integer }
+        explanation: { type: string }
+        source: { type: string }
+        licence: { type: string }
+        isSample: { type: boolean }
+        options:
+          type: array
+          items: { $ref: "#/components/schemas/AdminOption" }
+        createdBy: { $ref: "#/components/schemas/PersonRef" }
+        reviewedBy: { $ref: "#/components/schemas/PersonRef" }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+        publishedAt: { type: string, format: date-time }
+        reviewNote: { $ref: "#/components/schemas/ReviewNote" }
+        revisions:
+          type: array
+          description: The twenty most recent earlier versions, newest first.
+          items: { $ref: "#/components/schemas/QuestionRevision" }
+    AdminQuestionSummary:
+      type: object
+      required: [id, status, type, subjectSlug, subjectName, stemExcerpt, isSample, updatedAt]
+      additionalProperties: false
+      properties:
+        id: { type: string, format: uuid }
+        status: { $ref: "#/components/schemas/QuestionStatus" }
+        type: { $ref: "#/components/schemas/QuestionType" }
+        subjectSlug: { type: string }
+        subjectName: { type: string }
+        topicId: { type: string, format: uuid }
+        topicName: { type: string }
+        examCode: { type: string }
+        year: { type: integer }
+        stemExcerpt: { type: string }
+        isSample: { type: boolean }
+        createdByName: { type: string }
+        updatedAt: { type: string, format: date-time }
+    AdminQuestionList:
+      type: object
+      required: [data]
+      additionalProperties: false
+      properties:
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/AdminQuestionSummary" }
+        nextCursor: { type: string }
+    QuestionTransition:
+      type: object
+      required: [to]
+      additionalProperties: false
+      properties:
+        to: { $ref: "#/components/schemas/QuestionStatus" }
+        note: { type: string, maxLength: 1000, description: Required when sending a question back from review. }
+    BulkQuestionTransition:
+      type: object
+      required: [ids, to]
+      additionalProperties: false
+      properties:
+        ids:
+          type: array
+          minItems: 1
+          maxItems: 200
+          uniqueItems: true
+          items: { type: string, format: uuid }
+        to: { $ref: "#/components/schemas/QuestionStatus" }
+        note: { type: string, maxLength: 1000 }
+    BulkQuestionTransitionResult:
+      type: object
+      required: [results]
+      additionalProperties: false
+      properties:
+        results:
+          type: array
+          items: { $ref: "#/components/schemas/QuestionTransitionOutcome" }
+    QuestionTransitionOutcome:
+      type: object
+      required: [id, ok]
+      additionalProperties: false
+      properties:
+        id: { type: string, format: uuid }
+        ok: { type: boolean }
+        status: { $ref: "#/components/schemas/QuestionStatus" }
+        error: { $ref: "#/components/schemas/Problem" }
+    Problem:
+      type: object
+      required: [code, message]
+      additionalProperties: false
+      description: Why one item of a bulk request was refused. The code is one of the error codes.
+      properties:
+        code: { type: string }
+        message: { type: string }
+    FieldProblem:
+      type: object
+      required: [field, message]
+      additionalProperties: false
+      properties:
+        field: { type: string }
+        message: { type: string }
+    QuestionDuplicate:
+      type: object
+      required: [id, status, stemExcerpt, similarity]
+      additionalProperties: false
+      properties:
+        id: { type: string, format: uuid }
+        status: { $ref: "#/components/schemas/QuestionStatus" }
+        stemExcerpt: { type: string }
+        similarity: { type: number, minimum: 0, maximum: 1, description: "1 means the same text once case, spacing and punctuation are ignored." }
+    QuestionDuplicateList:
+      type: object
+      required: [data]
+      additionalProperties: false
+      properties:
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/QuestionDuplicate" }
+    ImportCreate:
+      type: object
+      required: [filename, format, content]
+      additionalProperties: false
+      properties:
+        filename: { type: string, minLength: 1, maxLength: 200 }
+        format: { type: string, enum: [csv, json] }
+        content: { type: string, minLength: 1, maxLength: 2097152, description: "The text of the file, UTF-8. At most 2 MB and 2000 questions." }
+    ImportCommit:
+      type: object
+      additionalProperties: false
+      properties:
+        includeDuplicates: { type: boolean, default: false }
+    ImportBatch:
+      type: object
+      required: [id, filename, format, status, counts, importedRows, createdAt, updatedAt]
+      additionalProperties: false
+      properties:
+        id: { type: string, format: uuid }
+        filename: { type: string }
+        format: { type: string, enum: [csv, json, text] }
+        status: { type: string, enum: [uploaded, parsing, preview, committing, committed, failed, discarded] }
+        counts: { $ref: "#/components/schemas/ImportCounts" }
+        importedRows: { type: integer, description: Rows that have become questions. }
+        createdBy: { $ref: "#/components/schemas/PersonRef" }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    ImportCounts:
+      type: object
+      required: [total, valid, error, duplicate]
+      additionalProperties: false
+      description: Every row is counted once. A row with errors is never counted as a duplicate.
+      properties:
+        total: { type: integer }
+        valid: { type: integer }
+        error: { type: integer }
+        duplicate: { type: integer }
+    ImportBatchList:
+      type: object
+      required: [data]
+      additionalProperties: false
+      properties:
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/ImportBatch" }
+        nextCursor: { type: string }
+    ImportRowQuestion:
+      type: object
+      required: [options]
+      additionalProperties: false
+      description: What was read from the row, the answer included. Fields the row left out are absent.
+      properties:
+        subject: { type: string }
+        topic: { type: string }
+        exam: { type: string }
+        year: { type: integer }
+        stem: { type: string }
+        options:
+          type: array
+          items: { $ref: "#/components/schemas/ImportRowOption" }
+        answer: { type: string }
+        explanation: { type: string }
+        difficulty: { type: integer }
+        source: { type: string }
+        licence: { type: string }
+        lang: { type: string }
+        dir: { type: string }
+        passageTitle: { type: string }
+        passage: { type: string }
+    ImportRowOption:
+      type: object
+      required: [label, body]
+      additionalProperties: false
+      properties:
+        label: { type: string }
+        body: { type: string }
+    ImportRowDuplicate:
+      type: object
+      required: [id, similarity]
+      additionalProperties: false
+      description: The closest question already in the bank.
+      properties:
+        id: { type: string, format: uuid }
+        similarity: { type: number }
+        stemExcerpt: { type: string }
+        status: { $ref: "#/components/schemas/QuestionStatus" }
+    ImportRow:
+      type: object
+      required: [rowNumber, status, question, errors]
+      additionalProperties: false
+      properties:
+        rowNumber: { type: integer, description: "The row as a spreadsheet shows it (the header is row 1); for JSON, the position in the array from 1." }
+        status: { type: string, enum: [valid, error, duplicate] }
+        question: { $ref: "#/components/schemas/ImportRowQuestion" }
+        errors:
+          type: array
+          items: { $ref: "#/components/schemas/FieldProblem" }
+        duplicateOf: { $ref: "#/components/schemas/ImportRowDuplicate" }
+        duplicateOfRow: { type: integer, description: An earlier row of the same file with the same question text. }
+        questionId: { type: string, format: uuid, description: "The draft this row became, once the batch is committed." }
+    ImportBatchDetail:
+      type: object
+      required: [batch, rows]
+      additionalProperties: false
+      properties:
+        batch: { $ref: "#/components/schemas/ImportBatch" }
+        rows:
+          type: array
+          items: { $ref: "#/components/schemas/ImportRow" }
+        nextCursor: { type: string }
+    StaffMember:
+      type: object
+      required: [profileId, firstName, roles]
+      additionalProperties: false
+      properties:
+        profileId: { type: string, format: uuid }
+        firstName: { type: string }
+        roles:
+          type: array
+          items: { $ref: "#/components/schemas/StaffRole" }
+        grantedAt: { type: string, format: date-time, description: When the most recent of these roles was given. }
+    StaffList:
+      type: object
+      required: [data]
+      additionalProperties: false
+      properties:
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/StaffMember" }
+    StaffRolesUpdate:
+      type: object
+      required: [roles]
+      additionalProperties: false
+      properties:
+        roles:
+          type: array
+          maxItems: 3
+          uniqueItems: true
+          items: { $ref: "#/components/schemas/StaffRole" }
+    AuditEntry:
+      type: object
+      required: [id, actorRole, action, entityType, entityId, requestId, createdAt]
+      additionalProperties: false
+      properties:
+        id: { type: integer, format: int64 }
+        actorId: { type: string, format: uuid }
+        actorName: { type: string }
+        actorRole: { type: string, description: The role that allowed the action. }
+        action: { type: string }
+        entityType: { type: string }
+        entityId: { type: string }
+        before: { type: object, additionalProperties: true }
+        after: { type: object, additionalProperties: true }
+        requestId: { type: string }
+        createdAt: { type: string, format: date-time }
+    AuditEntryList:
+      type: object
+      required: [data]
+      additionalProperties: false
+      properties:
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/AuditEntry" }
+        nextCursor: { type: string }
+    AdminOverview:
+      type: object
+      required: [questions, reviewableByMe, coverage]
+      additionalProperties: false
+      properties:
+        questions: { $ref: "#/components/schemas/QuestionCounts" }
+        reviewableByMe: { type: integer, description: Questions in review that the caller may publish. }
+        coverage:
+          type: array
+          description: For each subject of each exam, the published questions a mock can draw on against the number its format asks for.
+          items: { $ref: "#/components/schemas/SubjectCoverage" }
+    QuestionCounts:
+      type: object
+      required: [draft, inReview, published, retired]
+      additionalProperties: false
+      properties:
+        draft: { type: integer }
+        inReview: { type: integer, description: Waiting for a reviewer. }
+        published: { type: integer }
+        retired: { type: integer }
+    SubjectCoverage:
+      type: object
+      required: [examCode, subjectSlug, subjectName, publishedQuestions, formatQuestionCount, shortened]
+      additionalProperties: false
+      properties:
+        examCode: { type: string }
+        subjectSlug: { type: string }
+        subjectName: { type: string }
+        publishedQuestions: { type: integer }
+        formatQuestionCount: { type: integer, description: 0 when the exam has no format for the subject. }
+        shortened: { type: boolean, description: True when a mock in this subject would be shorter than the real paper. }

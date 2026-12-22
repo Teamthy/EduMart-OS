@@ -90,8 +90,13 @@ func newEnv(t *testing.T, rateLimit int) *env {
 	return e
 }
 
+// bootstrapAdminID is the one account the test configuration names as an admin, the way
+// ADMIN_USER_IDS does in a deployment.
+var bootstrapAdminID = uuid.MustParse("0b0b0b0b-0000-4000-8000-0000000000ad")
+
 func (e *env) handler(v edhttp.TokenVerifier, rateLimit int) http.Handler {
-	profiles := service.NewProfiles(e.st)
+	admins := []uuid.UUID{bootstrapAdminID}
+	profiles := service.NewProfiles(e.st, service.WithBootstrapAdmins(admins))
 	h, err := edhttp.NewRouter(edhttp.Deps{
 		Log:             slog.New(slog.NewTextHandler(io.Discard, nil)),
 		Version:         "test",
@@ -99,6 +104,7 @@ func (e *env) handler(v edhttp.TokenVerifier, rateLimit int) http.Handler {
 		Profiles:        profiles,
 		Practice:        service.NewPractice(e.st, profiles),
 		Mock:            service.NewMock(e.st, profiles),
+		Admin:           service.NewAdmin(e.st, profiles, admins),
 		Media:           service.NewMedia(e.st, seeddata.FS),
 		Verifier:        v,
 		Limiter:         edhttp.NewRedisLimiter(e.rdb),
@@ -397,7 +403,7 @@ func TestAPI(t *testing.T) {
 		if r.status != 200 || p.Id != user || p.FirstName != "Chidi" || p.Onboarded || p.Plan.Code != "free" {
 			t.Fatalf("new profile: %d %s", r.status, r.body)
 		}
-		if len(p.Roles) != 1 || p.Roles[0] != api.Student {
+		if len(p.Roles) != 1 || p.Roles[0] != api.RoleStudent {
 			t.Fatalf("a new account must be a student and nothing else: %v", p.Roles)
 		}
 
@@ -472,7 +478,7 @@ func TestAPI(t *testing.T) {
 			t.Fatal(err)
 		}
 		e.call("GET", "/v1/me", nil, auth).decode(t, &p)
-		if len(p.Roles) != 2 || p.Roles[1] != api.Editor {
+		if len(p.Roles) != 2 || p.Roles[1] != api.RoleEditor {
 			t.Fatalf("roles: %v", p.Roles)
 		}
 		claimsAdmin := bearer(token(t, other, func(c jwt.MapClaims) {
