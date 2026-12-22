@@ -13,6 +13,9 @@ const PATHS = {
   book: "M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11",
   bookmark: "M6 4h12v17l-6-4-6 4z",
   warning: "M12 4l9 16H3zM12 10v4M12 17v.5",
+  flag: "M5 21V4h11l-2 4 2 4H5",
+  grid: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
+  offline: "M3 9c5-5 13-5 18 0M6.5 12.5c3-3 8-3 11 0M10 16c1-1 3-1 4 0M4 4l16 16",
 } as const;
 
 export type IconName = keyof typeof PATHS;

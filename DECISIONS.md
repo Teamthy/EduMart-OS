@@ -186,9 +186,16 @@ original numbering; this table is the current one.
     say it is shortened. Marks are scaled to the format's maximum (UTME: each subject out of
     100), which is an assumption until JAMB's method is known. Unanswered questions score
     nothing and are not added to the missed bank.
+53. **The exam screen never ends an exam on the device's say-so.** The countdown is drawn from
+    the server's clock (re-synced on every save). At zero the screen locks, sends what is
+    unsent and re-reads the exam until the server has closed it; only if the server still
+    shows time left does it unlock. Answers and the unsent queue are kept in the browser's
+    storage, so a reload or a dropped connection loses nothing, and flags for review stay on
+    the device.
 
 ### Not yet decided / deferred
 - Hosting region (proposal: Frankfurt) — decided when the first cloud resource is requested.
+- Mock exam follow-ups for hardening: time left in the history list, a light clock re-sync call, and exposing the sitting size in the catalogue.
 - Service worker and offline: Phase 7. Phase 1 ships the installable shell (manifest, icons) only.
 - Brotli (the API gzips today), Sentry/OpenTelemetry endpoints (wired, off until configured).
 - The wider roadmap in the "Full Project Conversation Record" (native Expo app, NECO, Post-UTME,

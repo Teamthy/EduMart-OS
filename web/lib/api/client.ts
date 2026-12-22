@@ -15,6 +15,15 @@ export type QuestionResult = components["schemas"]["QuestionResult"];
 export type Passage = components["schemas"]["Passage"];
 export type StudyBank = components["schemas"]["StudyBank"];
 export type PracticeSource = components["schemas"]["PracticeSource"];
+export type ExamFormat = components["schemas"]["ExamFormat"];
+export type TopicScore = components["schemas"]["TopicScore"];
+export type MockMode = components["schemas"]["MockMode"];
+export type MockPlan = components["schemas"]["MockPlan"];
+export type MockExam = components["schemas"]["MockExam"];
+export type MockExamSummary = components["schemas"]["MockExamSummary"];
+export type MockQuestion = components["schemas"]["MockQuestion"];
+export type MockSubject = components["schemas"]["MockSubject"];
+export type MockSaveResult = components["schemas"]["MockSaveResult"];
 export type ErrorBody = components["schemas"]["ErrorResponse"];
 export type ErrorCode = ErrorBody["error"]["code"];
 

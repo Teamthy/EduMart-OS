@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SectionHeading, StatusTag, Ticks } from "./parts";
+import { SectionHeading, Ticks } from "./parts";
 
 const OPTIONS = [
   { letter: "A", text: "40 m" },
@@ -59,7 +59,6 @@ export function MockBand() {
     <section id="mock-exams" aria-labelledby="mock-heading" className="bg-ink py-10 text-white lg:py-14">
       <div className="page flex flex-col gap-7 lg:flex-row lg:items-center lg:gap-12">
         <div className="flex flex-col gap-4 lg:flex-1">
-          <StatusTag tone="onInk">Coming soon</StatusTag>
           <SectionHeading id="mock-heading" label="Mock exams" title="Meet the exam before exam day" tone="onInk">
             The mock runs like the real computer-based test, so nothing about the screen surprises you on the day.
           </SectionHeading>

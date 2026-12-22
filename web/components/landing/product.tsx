@@ -35,7 +35,7 @@ export function Exams() {
 const FEATURES: { title: string; text: string; icon: IconName; colour: string; status?: string }[] = [
   { title: "Practise by topic", text: "Choose a subject, a topic and how many questions. Answer at your own pace.", icon: "practice", colour: "bg-lavender" },
   { title: "Worked answers", text: "Every question explains why the right answer is right, step by step.", icon: "check", colour: "bg-mint" },
-  { title: "Timed mock exams", text: "Subject tabs, a question grid, a countdown and automatic submit when time runs out.", icon: "clock", colour: "bg-orange", status: "Coming soon" },
+  { title: "Timed mock exams", text: "Subject tabs, a question grid, a countdown and automatic submit when time runs out.", icon: "clock", colour: "bg-orange" },
   { title: "Past questions by year", text: "Sit a full year's paper, or practise it with explanations switched on.", icon: "book", colour: "bg-sky", status: "Coming later" },
   { title: "Know your weak topics", text: "Every question you miss is kept in a review list, so you can see where marks were lost and try again.", icon: "progress", colour: "bg-pink" },
   { title: "Works without data", text: "Download a subject on Wi-Fi and keep practising when your data runs out.", icon: "download", colour: "bg-orange", status: "Coming later" },
@@ -66,7 +66,7 @@ export function Features() {
 const STEPS: { title: string; text: string; status?: string }[] = [
   { title: "Pick your exam and subjects", text: "Tell Edumart what you are writing. Your home screen is built around it." },
   { title: "Practise a little every day", text: "Short sets with instant feedback. The questions you miss wait for you to try again." },
-  { title: "Sit a mock, then fix what it shows", text: "A full timed mock gives you a score and a list of topics to work on.", status: "Coming soon" },
+  { title: "Sit a mock, then fix what it shows", text: "A full timed mock gives you a score and a list of topics to work on." },
 ];
 
 export function HowItWorks() {

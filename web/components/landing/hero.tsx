@@ -21,7 +21,7 @@ export function Hero({ tryHref }: { tryHref: string }) {
           </a>
         </div>
         <p className="text-13 leading-normal text-ink-soft">
-          No sign-up needed for your first set. Ready today: practice by topic with worked answers. Mock exams, past papers and offline practice are on the way.
+          No sign-up needed for your first set. Ready today: practice by topic with worked answers, and timed mock exams. Past papers and offline practice are on the way.
         </p>
       </div>
 
