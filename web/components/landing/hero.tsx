@@ -1,77 +1,65 @@
-import Link from "next/link";
 import { Icon } from "@/components/icons";
-import { StatusTag } from "./parts";
+import { StartButton, WRAP } from "./parts";
+
+// Question tiles of the drawing: the colour of each answered one, in order. Tile 8 is the open question.
+const DONE: Record<number, string> = {
+  1: "bg-lavender",
+  2: "bg-orange",
+  3: "bg-mint",
+  4: "bg-sky",
+  6: "bg-notice-tint",
+  7: "bg-lavender",
+  9: "bg-mint",
+  11: "bg-pink",
+  12: "bg-notice-tint",
+};
+const CURRENT = 8;
+
+const TILE = "grid aspect-square place-items-center rounded-[28%] text-sm font-semibold lg:text-base";
+
+/** A drawing of a question grid. Nothing in it can be pressed. */
+function QuestionGrid() {
+  return (
+    <div
+      role="img"
+      aria-label="Drawing of a question grid numbered 1 to 20: nine questions are answered and question 8 is open."
+      className="grid w-full max-w-[30rem] grid-cols-5 gap-2 rounded-[2rem] bg-white p-4 sm:gap-3 sm:p-6 lg:p-7"
+    >
+      {Array.from({ length: 20 }, (_, i) => i + 1).map((n) =>
+        n === CURRENT ? (
+          <span key={n} className={`${TILE} bg-ink font-bold text-white`}>
+            {n}
+          </span>
+        ) : DONE[n] ? (
+          <span key={n} className={`${TILE} ${DONE[n]} text-ink`}>
+            <Icon name="check" size={18} strokeWidth={3} />
+          </span>
+        ) : (
+          <span key={n} className={`${TILE} border border-line text-muted`}>
+            {n}
+          </span>
+        ),
+      )}
+    </div>
+  );
+}
 
 export function Hero({ tryHref }: { tryHref: string }) {
   return (
-    <section aria-labelledby="hero-heading" className="page flex flex-col gap-3 lg:flex-row lg:gap-4">
-      <div className="flex flex-col gap-3 rounded-[1.75rem] bg-lavender p-5 lg:flex-[2] lg:justify-center lg:gap-4 lg:rounded-[2rem] lg:p-10">
-        <h1 id="hero-heading" className="font-display text-3xl leading-[1.15] font-bold lg:text-[2.75rem]">
-          Pass JAMB and WAEC with practice that fits your phone
-        </h1>
-        <p className="text-15 leading-normal text-ink-soft lg:max-w-[32.5rem] lg:text-17">
-          Past questions, timed mock exams and worked answers. Built to load fast on slow data and to work without it.
-        </p>
-        <div className="mt-1 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-2.5">
-          <Link href={tryHref} prefetch={false} className="btn-primary">
-            Try a free practice set
-          </Link>
-          <a href="#how-it-works" className="btn-secondary">
-            See how it works
-          </a>
-        </div>
-        <p className="text-13 leading-normal text-ink-soft">
-          No sign-up needed for your first set. Ready today: practice by topic with worked answers, and timed mock exams. Past papers and offline practice are on the way.
-        </p>
-      </div>
-
-      <div className="flex flex-col gap-3 lg:flex-1">
-        <div className="flex items-center justify-between gap-3 rounded-hero bg-orange p-5">
-          <div className="flex flex-col gap-1.5">
-            <StatusTag tone="onColour">Example</StatusTag>
-            <p className="text-13 font-semibold text-ink-soft">JAMB mock score</p>
-            <p className="font-display text-[2.5rem] leading-none font-bold">
-              248 <span className="font-sans text-base font-semibold text-ink-soft">/ 400</span>
-            </p>
+    <section aria-labelledby="hero-heading" className="bg-lavender">
+      <div className={`${WRAP} flex flex-col gap-10 pt-8 pb-12 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:pt-14 lg:pb-24`}>
+        <div className="flex flex-col gap-5 lg:gap-7">
+          <h1 id="hero-heading" className="max-w-[9.5em] font-display text-[2.75rem] leading-[1] font-bold tracking-[-0.03em] sm:text-6xl lg:text-[6rem]">
+            Practise today. Walk in ready.
+          </h1>
+          <p className="max-w-[30rem] text-17 leading-normal text-ink-soft lg:text-xl">Past questions, mock exams and worked answers for JAMB and WAEC.</p>
+          <div className="flex flex-col gap-2.5 sm:w-fit">
+            <StartButton href={tryHref} />
+            <p className="text-center text-13 font-medium text-ink">Free to start · Built for slow data · Works on low-end phones</p>
           </div>
-          <Icon name="clock" size={36} />
         </div>
-
-        <div className="flex flex-col gap-2.5 rounded-hero bg-white p-5">
-          <span className="badge self-start">Sample question</span>
-          <p className="text-17 font-medium">
-            Simplify 2<sup>3</sup> × 2<sup>4</sup>
-          </p>
-          <ul className="flex flex-col gap-2">
-            <li className="flex min-h-12 items-center gap-3 rounded-row border-2 border-correct bg-correct-tint px-4 py-1.5">
-              <span className="w-4 font-bold text-correct">A</span>
-              <span className="flex-1">
-                2<sup>7</sup>
-              </span>
-              <span className="flex items-center gap-1 text-13 font-semibold text-correct">
-                <Icon name="check" size={18} strokeWidth={2.5} />
-                Correct
-              </span>
-            </li>
-            <li className="flex min-h-12 items-center gap-3 rounded-row border border-border px-4 py-1.5">
-              <span className="w-4 font-bold">B</span>
-              <span className="flex-1">
-                2<sup>12</sup>
-              </span>
-            </li>
-          </ul>
-        </div>
-
-        <div className="grid grid-cols-2 gap-3">
-          <div className="flex flex-col gap-2 rounded-hero bg-sky p-4">
-            <Icon name="download" />
-            <p className="text-sm font-semibold">Offline sets</p>
-            <StatusTag tone="onColour">Coming later</StatusTag>
-          </div>
-          <div className="flex flex-col gap-2 rounded-hero bg-pink p-4">
-            <Icon name="progress" />
-            <p className="text-sm font-semibold">Weak topics</p>
-          </div>
+        <div className="flex justify-center lg:w-[30rem] lg:shrink-0">
+          <QuestionGrid />
         </div>
       </div>
     </section>
