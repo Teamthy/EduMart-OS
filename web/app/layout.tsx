@@ -1,0 +1,34 @@
+import type { Metadata, Viewport } from "next";
+import type { ReactNode } from "react";
+import { publicConfig } from "@/lib/config";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(publicConfig.siteUrl),
+  title: { default: "Edumart — JAMB and WAEC practice", template: "%s · Edumart" },
+  description:
+    "Practise for JAMB UTME and WAEC WASSCE with explained answers, timed mock exams and a plan for your weak topics. Built for slow connections.",
+  applicationName: "Edumart",
+  appleWebApp: { capable: true, title: "Edumart", statusBarStyle: "default" },
+  formatDetection: { telephone: false },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#f5f4fa",
+  width: "device-width",
+  initialScale: 1,
+  // Zooming stays enabled: disabling it is an accessibility failure.
+};
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en-NG">
+      <body>
+        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3">
+          Skip to content
+        </a>
+        {children}
+      </body>
+    </html>
+  );
+}
