@@ -4,7 +4,7 @@ A hosted copy for trying the app on a real phone. Everything is on free plans.
 
 | Part | Where | Notes |
 |---|---|---|
-| Web app | Vercel project `edumart-os` → https://edumart-os.vercel.app | Root directory `web`, framework Next.js. Deploys on every push to `main`; pull requests get a preview. |
+| Web app | Vercel project `edumart-os` → https://edumart-os.vercel.app | Root directory `web`. `web/vercel.json` fixes the install and build commands, so overrides left in the project's settings are ignored. Deploys on every push to `main`; pull requests get a preview. |
 | API | Render web service `edumart-api-staging` (Frankfurt) → https://edumart-api-staging.onrender.com | Built from `api/Dockerfile`. Deploys when `api/` changes on `main`. Sleeps after about 15 minutes idle; the first request then takes up to a minute. |
 | Database and sign-in | Supabase project `edumart-staging` (London) | The API connects as its own role, `edumart_api`, through the session pooler. |
 
