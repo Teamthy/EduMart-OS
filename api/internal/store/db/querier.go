@@ -6,6 +6,7 @@ package db
 
 import (
 	"context"
+	"encoding/json"
 
 	"github.com/google/uuid"
 )
@@ -17,18 +18,38 @@ type Querier interface {
 	AddDailyUsageForProfile(ctx context.Context, arg AddDailyUsageForProfileParams) error
 	AddProfileSubjects(ctx context.Context, arg AddProfileSubjectsParams) error
 	AddTopicStat(ctx context.Context, arg AddTopicStatParams) error
+	// For every listed subject of every active exam: how many published objective questions a mock
+	// can draw on, against the number the exam's format asks for.
+	AdminCoverage(ctx context.Context) ([]AdminCoverageRow, error)
+	// The staff view: everything, the answer key included. Never used to answer a student.
+	AdminGetQuestion(ctx context.Context, id uuid.UUID) (AdminGetQuestionRow, error)
+	AdminListQuestions(ctx context.Context, arg AdminListQuestionsParams) ([]AdminListQuestionsRow, error)
+	AdminQuestionCounts(ctx context.Context) ([]AdminQuestionCountsRow, error)
 	// Run before re-seeding a question's options so the one-correct-option index never sees two.
 	ClearCorrectOption(ctx context.Context, questionID uuid.UUID) error
 	CountAttemptsForGuest(ctx context.Context, guestSessionID *uuid.UUID) (int32, error)
 	CountListedExamSubjects(ctx context.Context, ids []uuid.UUID) (int32, error)
+	// Questions in review that this person may publish: not their own, unless they are an admin.
+	CountReviewQueue(ctx context.Context, arg CountReviewQueueParams) (int32, error)
 	CountSampleQuestions(ctx context.Context) (int32, error)
 	CountStudyBank(ctx context.Context, arg CountStudyBankParams) (CountStudyBankRow, error)
 	CreateGuestSession(ctx context.Context, arg CreateGuestSessionParams) (uuid.UUID, error)
 	// A right answer to a question in the missed bank; the second in a row clears it.
 	CreditMissedQuestion(ctx context.Context, arg CreditMissedQuestionParams) error
 	DeleteBookmark(ctx context.Context, arg DeleteBookmarkParams) error
+	// Fails with a foreign key violation if a student's answer points at one of them.
+	DeleteOptionsNotIn(ctx context.Context, arg DeleteOptionsNotInParams) error
 	DeleteProfileSubjects(ctx context.Context, profileID uuid.UUID) error
+	// The same passage text in the same subject is stored once, however many imports carry it.
+	// The no-op update is there so the existing row's id is returned.
+	EnsureImportedPassage(ctx context.Context, arg EnsureImportedPassageParams) (uuid.UUID, error)
 	EnsureProfile(ctx context.Context, arg EnsureProfileParams) error
+	// Same normalised stem, or one at least as similar as the threshold, in the same subject. The
+	// % operator lets the trigram index narrow the search before similarity() is compared.
+	FindDuplicateQuestions(ctx context.Context, arg FindDuplicateQuestionsParams) ([]FindDuplicateQuestionsRow, error)
+	// The closest existing question for each row of an import, in one query. `rows` is a JSON
+	// array of {n, subject_id, norm, hash (hex)}.
+	FindImportDuplicates(ctx context.Context, arg FindImportDuplicatesParams) ([]FindImportDuplicatesRow, error)
 	FinishAttempt(ctx context.Context, id uuid.UUID) error
 	GetActiveExamByCode(ctx context.Context, code string) (GetActiveExamByCodeRow, error)
 	// The subject's own format if it has one, otherwise the exam-wide default.
@@ -37,42 +58,82 @@ type Querier interface {
 	GetAttemptByClientID(ctx context.Context, arg GetAttemptByClientIDParams) (uuid.UUID, error)
 	GetExamSubjectBySlug(ctx context.Context, arg GetExamSubjectBySlugParams) (GetExamSubjectBySlugRow, error)
 	GetGuestSessionByTokenHash(ctx context.Context, tokenHash []byte) (GetGuestSessionByTokenHashRow, error)
+	GetImportBatch(ctx context.Context, id uuid.UUID) (GetImportBatchRow, error)
+	// Why a draft was sent back from review, for the person who has to fix it. Only when being
+	// sent back is the last thing that happened to it: a retired question brought back to draft
+	// does not show a note from an earlier life.
+	GetLatestSendBack(ctx context.Context, questionID string) (GetLatestSendBackRow, error)
 	GetMediaAsset(ctx context.Context, id uuid.UUID) (GetMediaAssetRow, error)
 	GetMockAttempt(ctx context.Context, id uuid.UUID) (GetMockAttemptRow, error)
 	GetOpenMockForProfile(ctx context.Context, profileID *uuid.UUID) (GetOpenMockForProfileRow, error)
 	GetOptionsWithKeys(ctx context.Context, ids []uuid.UUID) ([]GetOptionsWithKeysRow, error)
+	GetPassageSubject(ctx context.Context, id uuid.UUID) (uuid.UUID, error)
 	GetPassagesByIDs(ctx context.Context, ids []uuid.UUID) ([]GetPassagesByIDsRow, error)
 	GetProfile(ctx context.Context, id uuid.UUID) (GetProfileRow, error)
+	GetProfileName(ctx context.Context, id uuid.UUID) (string, error)
 	// The full record, answer key and explanation included. Only the attempt snapshot is built
 	// from this; nothing reads it to answer a client directly.
 	GetQuestionsWithKeys(ctx context.Context, ids []uuid.UUID) ([]GetQuestionsWithKeysRow, error)
-	GrantRole(ctx context.Context, arg GrantRoleParams) error
+	// Reports whether the role was newly granted, so the caller audits a grant exactly once.
+	GrantRole(ctx context.Context, arg GrantRoleParams) (int64, error)
 	InsertAttemptAnswers(ctx context.Context, arg InsertAttemptAnswersParams) error
 	InsertAttemptSubject(ctx context.Context, arg InsertAttemptSubjectParams) error
+	// Staff tooling. Every query here is reached only through service.Admin, which checks the
+	// caller's role first.
+	// The audit log is append-only: this insert and the list below are the only queries for it.
+	InsertAuditEntry(ctx context.Context, arg InsertAuditEntryParams) error
+	InsertImportBatch(ctx context.Context, arg InsertImportBatchParams) (uuid.UUID, error)
+	// All the rows of a batch in one statement. `rows` is a JSON array of
+	// {row_number, raw, parsed, errors, duplicate_of, duplicate_similarity}.
+	InsertImportRows(ctx context.Context, arg InsertImportRowsParams) error
+	InsertImportedOptions(ctx context.Context, rows json.RawMessage) error
+	// Drafts for a whole import in one statement. `rows` is a JSON array; ids are chosen by the
+	// service so the options can point at them. external_key makes a repeat impossible.
+	InsertImportedQuestions(ctx context.Context, arg InsertImportedQuestionsParams) (int64, error)
 	// The deadline is fixed here, from the database clock, and never moved.
 	InsertMockAttempt(ctx context.Context, arg InsertMockAttemptParams) (uuid.UUID, error)
 	InsertMockAttemptAnswers(ctx context.Context, arg InsertMockAttemptAnswersParams) error
 	InsertMockAttemptSubject(ctx context.Context, arg InsertMockAttemptSubjectParams) error
 	InsertPracticeAttempt(ctx context.Context, arg InsertPracticeAttemptParams) (InsertPracticeAttemptRow, error)
+	InsertQuestion(ctx context.Context, arg InsertQuestionParams) (uuid.UUID, error)
+	InsertQuestionRevision(ctx context.Context, arg InsertQuestionRevisionParams) error
+	LinkImportRows(ctx context.Context, arg LinkImportRowsParams) error
 	// Until the syllabuses are confirmed, a seeded topic counts for every exam its subject is in.
 	LinkTopicToExamSubjects(ctx context.Context, arg LinkTopicToExamSubjectsParams) error
 	ListActiveExams(ctx context.Context) ([]ListActiveExamsRow, error)
 	ListAttemptAnswers(ctx context.Context, attemptID uuid.UUID) ([]ListAttemptAnswersRow, error)
+	ListAuditLog(ctx context.Context, arg ListAuditLogParams) ([]ListAuditLogRow, error)
 	ListBookmarkedAmong(ctx context.Context, arg ListBookmarkedAmongParams) ([]uuid.UUID, error)
 	ListCompulsorySubjectSlugs(ctx context.Context, examID uuid.UUID) ([]string, error)
+	// Which exams offer which subjects, for checking a question's exam against its subject.
+	ListExamSubjectPairs(ctx context.Context, subjectIds []uuid.UUID) ([]ListExamSubjectPairsRow, error)
 	ListExamSubjects(ctx context.Context, examID uuid.UUID) ([]ListExamSubjectsRow, error)
 	ListGuestAttemptIDs(ctx context.Context, guestSessionID *uuid.UUID) ([]uuid.UUID, error)
+	ListImportBatches(ctx context.Context, arg ListImportBatchesParams) ([]ListImportBatchesRow, error)
+	// kind is all, errors, duplicates or valid. A row with errors is never counted as a duplicate.
+	ListImportRows(ctx context.Context, arg ListImportRowsParams) ([]ListImportRowsRow, error)
+	// The rows a commit turns into questions: no errors, and no duplicates unless asked for.
+	ListImportableRows(ctx context.Context, arg ListImportableRowsParams) ([]ListImportableRowsRow, error)
 	ListMockAnswers(ctx context.Context, attemptID uuid.UUID) ([]ListMockAnswersRow, error)
 	ListMockExams(ctx context.Context, arg ListMockExamsParams) ([]ListMockExamsRow, error)
 	ListOverdueMockIDs(ctx context.Context, arg ListOverdueMockIDsParams) ([]uuid.UUID, error)
 	ListPracticeSets(ctx context.Context, arg ListPracticeSetsParams) ([]ListPracticeSetsRow, error)
 	ListProfileSubjectIDs(ctx context.Context, profileID uuid.UUID) ([]uuid.UUID, error)
+	ListQuestionRevisions(ctx context.Context, arg ListQuestionRevisionsParams) ([]ListQuestionRevisionsRow, error)
 	ListRoles(ctx context.Context, profileID uuid.UUID) ([]string, error)
+	ListStaff(ctx context.Context) ([]ListStaffRow, error)
+	ListSubjectsBySlugs(ctx context.Context, slugs []string) ([]ListSubjectsBySlugsRow, error)
 	ListTopicsForExamSubject(ctx context.Context, examSubjectID uuid.UUID) ([]ListTopicsForExamSubjectRow, error)
+	ListTopicsForSubjects(ctx context.Context, subjectIds []uuid.UUID) ([]ListTopicsForSubjectsRow, error)
+	// Taken before any change to roles, so two admins cannot remove each other at the same time.
+	LockAdminIDs(ctx context.Context) ([]uuid.UUID, error)
 	LockAttempt(ctx context.Context, id uuid.UUID) (LockAttemptRow, error)
 	LockGuestSessionByID(ctx context.Context, id uuid.UUID) (uuid.UUID, error)
 	LockGuestSessionByTokenHash(ctx context.Context, tokenHash []byte) (LockGuestSessionByTokenHashRow, error)
+	LockImportBatch(ctx context.Context, id uuid.UUID) (LockImportBatchRow, error)
 	LockMockAttempt(ctx context.Context, id uuid.UUID) (LockMockAttemptRow, error)
+	// Every change to a question starts here, so two edits or transitions cannot interleave.
+	LockQuestion(ctx context.Context, id uuid.UUID) (LockQuestionRow, error)
 	MarkGuestSessionClaimed(ctx context.Context, arg MarkGuestSessionClaimedParams) error
 	MarkMockAnswers(ctx context.Context, arg MarkMockAnswersParams) error
 	MarkQuestionMissed(ctx context.Context, arg MarkQuestionMissedParams) error
@@ -85,15 +146,19 @@ type Querier interface {
 	ReassignGuestAttempts(ctx context.Context, arg ReassignGuestAttemptsParams) error
 	// A practice answer is final once given, because the key is shown straight after it.
 	RecordPracticeAnswer(ctx context.Context, arg RecordPracticeAnswerParams) (int64, error)
+	RevokeRole(ctx context.Context, arg RevokeRoleParams) (int64, error)
 	// A save carrying a version no newer than the stored one changes nothing, so retried and
 	// reordered requests are harmless.
 	SaveMockAnswer(ctx context.Context, arg SaveMockAnswerParams) (int64, error)
 	// Inserts version 1 only. A format an admin has since changed is never overwritten by the seed.
 	SeedExamConfig(ctx context.Context, arg SeedExamConfigParams) error
 	SetAttemptSubjectScore(ctx context.Context, attemptID uuid.UUID) error
+	SetImportBatchStatus(ctx context.Context, arg SetImportBatchStatusParams) error
 	SetMockSubjectScore(ctx context.Context, arg SetMockSubjectScoreParams) error
+	SetQuestionStatus(ctx context.Context, arg SetQuestionStatusParams) error
 	SubmitMockAttempt(ctx context.Context, arg SubmitMockAttemptParams) (int64, error)
 	UpdateProfile(ctx context.Context, arg UpdateProfileParams) error
+	UpdateQuestion(ctx context.Context, arg UpdateQuestionParams) error
 	UpsertExam(ctx context.Context, arg UpsertExamParams) (uuid.UUID, error)
 	UpsertExamSubject(ctx context.Context, arg UpsertExamSubjectParams) (uuid.UUID, error)
 	UpsertMediaAsset(ctx context.Context, arg UpsertMediaAssetParams) (uuid.UUID, error)

@@ -32,7 +32,8 @@ WHERE id = sqlc.arg('id');
 -- name: ListRoles :many
 SELECT role FROM roles WHERE profile_id = $1 ORDER BY role;
 
--- name: GrantRole :exec
+-- name: GrantRole :execrows
+-- Reports whether the role was newly granted, so the caller audits a grant exactly once.
 INSERT INTO roles (profile_id, role, granted_by)
 VALUES ($1, $2, $3)
 ON CONFLICT DO NOTHING;

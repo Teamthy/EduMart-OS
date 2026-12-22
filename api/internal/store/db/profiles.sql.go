@@ -92,7 +92,7 @@ func (q *Queries) GetProfile(ctx context.Context, id uuid.UUID) (GetProfileRow, 
 	return i, err
 }
 
-const grantRole = `-- name: GrantRole :exec
+const grantRole = `-- name: GrantRole :execrows
 INSERT INTO roles (profile_id, role, granted_by)
 VALUES ($1, $2, $3)
 ON CONFLICT DO NOTHING
@@ -104,9 +104,13 @@ type GrantRoleParams struct {
 	GrantedBy *uuid.UUID
 }
 
-func (q *Queries) GrantRole(ctx context.Context, arg GrantRoleParams) error {
-	_, err := q.db.Exec(ctx, grantRole, arg.ProfileID, arg.Role, arg.GrantedBy)
-	return err
+// Reports whether the role was newly granted, so the caller audits a grant exactly once.
+func (q *Queries) GrantRole(ctx context.Context, arg GrantRoleParams) (int64, error) {
+	result, err := q.db.Exec(ctx, grantRole, arg.ProfileID, arg.Role, arg.GrantedBy)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
 }
 
 const listProfileSubjectIDs = `-- name: ListProfileSubjectIDs :many
