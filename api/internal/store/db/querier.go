@@ -38,6 +38,8 @@ type Querier interface {
 	GetExamSubjectBySlug(ctx context.Context, arg GetExamSubjectBySlugParams) (GetExamSubjectBySlugRow, error)
 	GetGuestSessionByTokenHash(ctx context.Context, tokenHash []byte) (GetGuestSessionByTokenHashRow, error)
 	GetMediaAsset(ctx context.Context, id uuid.UUID) (GetMediaAssetRow, error)
+	GetMockAttempt(ctx context.Context, id uuid.UUID) (GetMockAttemptRow, error)
+	GetOpenMockForProfile(ctx context.Context, profileID *uuid.UUID) (GetOpenMockForProfileRow, error)
 	GetOptionsWithKeys(ctx context.Context, ids []uuid.UUID) ([]GetOptionsWithKeysRow, error)
 	GetPassagesByIDs(ctx context.Context, ids []uuid.UUID) ([]GetPassagesByIDsRow, error)
 	GetProfile(ctx context.Context, id uuid.UUID) (GetProfileRow, error)
@@ -47,14 +49,22 @@ type Querier interface {
 	GrantRole(ctx context.Context, arg GrantRoleParams) error
 	InsertAttemptAnswers(ctx context.Context, arg InsertAttemptAnswersParams) error
 	InsertAttemptSubject(ctx context.Context, arg InsertAttemptSubjectParams) error
+	// The deadline is fixed here, from the database clock, and never moved.
+	InsertMockAttempt(ctx context.Context, arg InsertMockAttemptParams) (uuid.UUID, error)
+	InsertMockAttemptAnswers(ctx context.Context, arg InsertMockAttemptAnswersParams) error
+	InsertMockAttemptSubject(ctx context.Context, arg InsertMockAttemptSubjectParams) error
 	InsertPracticeAttempt(ctx context.Context, arg InsertPracticeAttemptParams) (InsertPracticeAttemptRow, error)
 	// Until the syllabuses are confirmed, a seeded topic counts for every exam its subject is in.
 	LinkTopicToExamSubjects(ctx context.Context, arg LinkTopicToExamSubjectsParams) error
 	ListActiveExams(ctx context.Context) ([]ListActiveExamsRow, error)
 	ListAttemptAnswers(ctx context.Context, attemptID uuid.UUID) ([]ListAttemptAnswersRow, error)
 	ListBookmarkedAmong(ctx context.Context, arg ListBookmarkedAmongParams) ([]uuid.UUID, error)
+	ListCompulsorySubjectSlugs(ctx context.Context, examID uuid.UUID) ([]string, error)
 	ListExamSubjects(ctx context.Context, examID uuid.UUID) ([]ListExamSubjectsRow, error)
 	ListGuestAttemptIDs(ctx context.Context, guestSessionID *uuid.UUID) ([]uuid.UUID, error)
+	ListMockAnswers(ctx context.Context, attemptID uuid.UUID) ([]ListMockAnswersRow, error)
+	ListMockExams(ctx context.Context, arg ListMockExamsParams) ([]ListMockExamsRow, error)
+	ListOverdueMockIDs(ctx context.Context, arg ListOverdueMockIDsParams) ([]uuid.UUID, error)
 	ListPracticeSets(ctx context.Context, arg ListPracticeSetsParams) ([]ListPracticeSetsRow, error)
 	ListProfileSubjectIDs(ctx context.Context, profileID uuid.UUID) ([]uuid.UUID, error)
 	ListRoles(ctx context.Context, profileID uuid.UUID) ([]string, error)
@@ -62,7 +72,9 @@ type Querier interface {
 	LockAttempt(ctx context.Context, id uuid.UUID) (LockAttemptRow, error)
 	LockGuestSessionByID(ctx context.Context, id uuid.UUID) (uuid.UUID, error)
 	LockGuestSessionByTokenHash(ctx context.Context, tokenHash []byte) (LockGuestSessionByTokenHashRow, error)
+	LockMockAttempt(ctx context.Context, id uuid.UUID) (LockMockAttemptRow, error)
 	MarkGuestSessionClaimed(ctx context.Context, arg MarkGuestSessionClaimedParams) error
+	MarkMockAnswers(ctx context.Context, arg MarkMockAnswersParams) error
 	MarkQuestionMissed(ctx context.Context, arg MarkQuestionMissedParams) error
 	// Published objective questions for a subject, least-seen by this student first, then random.
 	PickBankQuestionIDs(ctx context.Context, arg PickBankQuestionIDsParams) ([]uuid.UUID, error)
@@ -73,9 +85,14 @@ type Querier interface {
 	ReassignGuestAttempts(ctx context.Context, arg ReassignGuestAttemptsParams) error
 	// A practice answer is final once given, because the key is shown straight after it.
 	RecordPracticeAnswer(ctx context.Context, arg RecordPracticeAnswerParams) (int64, error)
+	// A save carrying a version no newer than the stored one changes nothing, so retried and
+	// reordered requests are harmless.
+	SaveMockAnswer(ctx context.Context, arg SaveMockAnswerParams) (int64, error)
 	// Inserts version 1 only. A format an admin has since changed is never overwritten by the seed.
 	SeedExamConfig(ctx context.Context, arg SeedExamConfigParams) error
 	SetAttemptSubjectScore(ctx context.Context, attemptID uuid.UUID) error
+	SetMockSubjectScore(ctx context.Context, arg SetMockSubjectScoreParams) error
+	SubmitMockAttempt(ctx context.Context, arg SubmitMockAttemptParams) (int64, error)
 	UpdateProfile(ctx context.Context, arg UpdateProfileParams) error
 	UpsertExam(ctx context.Context, arg UpsertExamParams) (uuid.UUID, error)
 	UpsertExamSubject(ctx context.Context, arg UpsertExamSubjectParams) (uuid.UUID, error)

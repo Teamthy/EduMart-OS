@@ -36,6 +36,32 @@ func (w *purgeGuestSessionsWorker) Work(ctx context.Context, _ *river.Job[PurgeG
 	return nil
 }
 
+// SubmitOverdueMocksArgs closes mock exams whose time ran out without the student returning.
+type SubmitOverdueMocksArgs struct{}
+
+// Kind names the job in the queue.
+func (SubmitOverdueMocksArgs) Kind() string { return "submit_overdue_mocks" }
+
+// OverdueSubmitter scores and closes overdue mock exams, returning how many it closed.
+type OverdueSubmitter func(ctx context.Context, limit int) (int, error)
+
+type submitOverdueMocksWorker struct {
+	river.WorkerDefaults[SubmitOverdueMocksArgs]
+	submit OverdueSubmitter
+	log    *slog.Logger
+}
+
+func (w *submitOverdueMocksWorker) Work(ctx context.Context, _ *river.Job[SubmitOverdueMocksArgs]) error {
+	n, err := w.submit(ctx, 500)
+	if err != nil {
+		return fmt.Errorf("submit overdue mock exams: %w", err)
+	}
+	if n > 0 {
+		w.log.InfoContext(ctx, "submitted overdue mock exams", "closed", n)
+	}
+	return nil
+}
+
 // MigrateQueue creates or upgrades River's own tables.
 func MigrateQueue(ctx context.Context, pool *pgxpool.Pool) error {
 	m, err := rivermigrate.New(riverpgxv5.New(pool), nil)
@@ -49,9 +75,12 @@ func MigrateQueue(ctx context.Context, pool *pgxpool.Pool) error {
 }
 
 // NewClient builds the River client with every worker and schedule registered.
-func NewClient(pool *pgxpool.Pool, log *slog.Logger) (*river.Client[pgx.Tx], error) {
+func NewClient(pool *pgxpool.Pool, submitOverdue OverdueSubmitter, log *slog.Logger) (*river.Client[pgx.Tx], error) {
 	workers := river.NewWorkers()
 	if err := river.AddWorkerSafely(workers, &purgeGuestSessionsWorker{pool: pool, log: log}); err != nil {
+		return nil, fmt.Errorf("register worker: %w", err)
+	}
+	if err := river.AddWorkerSafely(workers, &submitOverdueMocksWorker{submit: submitOverdue, log: log}); err != nil {
 		return nil, fmt.Errorf("register worker: %w", err)
 	}
 	client, err := river.NewClient(riverpgxv5.New(pool), &river.Config{
@@ -62,6 +91,11 @@ func NewClient(pool *pgxpool.Pool, log *slog.Logger) (*river.Client[pgx.Tx], err
 			river.NewPeriodicJob(
 				river.PeriodicInterval(time.Hour),
 				func() (river.JobArgs, *river.InsertOpts) { return PurgeGuestSessionsArgs{}, nil },
+				&river.PeriodicJobOpts{RunOnStart: true},
+			),
+			river.NewPeriodicJob(
+				river.PeriodicInterval(time.Minute),
+				func() (river.JobArgs, *river.InsertOpts) { return SubmitOverdueMocksArgs{}, nil },
 				&river.PeriodicJobOpts{RunOnStart: true},
 			),
 		},

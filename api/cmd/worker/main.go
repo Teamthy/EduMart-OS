@@ -11,6 +11,7 @@ import (
 	"github.com/teamthy/edumart/api/internal/config"
 	"github.com/teamthy/edumart/api/internal/jobs"
 	"github.com/teamthy/edumart/api/internal/platform"
+	"github.com/teamthy/edumart/api/internal/service"
 	"github.com/teamthy/edumart/api/internal/store"
 )
 
@@ -43,7 +44,9 @@ func run() error {
 	}
 	defer st.Close()
 
-	client, err := jobs.NewClient(st.Pool(), log)
+	client, err := jobs.NewClient(st.Pool(), func(ctx context.Context, limit int) (int, error) {
+		return service.SubmitOverdue(ctx, st, limit)
+	}, log)
 	if err != nil {
 		return err
 	}

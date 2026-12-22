@@ -4,6 +4,7 @@ import (
 	"context"
 	"io"
 	"log/slog"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -35,7 +36,8 @@ func TestWorkerPurgesExpiredGuestSessions(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	client, err := jobs.NewClient(st.Pool(), slog.New(slog.NewTextHandler(io.Discard, nil)))
+	var swept atomic.Int32
+	client, err := jobs.NewClient(st.Pool(), func(context.Context, int) (int, error) { swept.Add(1); return 0, nil }, slog.New(slog.NewTextHandler(io.Discard, nil)))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -58,14 +60,14 @@ func TestWorkerPurgesExpiredGuestSessions(t *testing.T) {
 			FROM guest_sessions`).Scan(&expired, &live); err != nil {
 			t.Fatal(err)
 		}
-		if expired == 0 {
+		if expired == 0 && swept.Load() > 0 {
 			if live != 1 {
 				t.Fatalf("the job removed a session that had not expired (live=%d)", live)
 			}
 			return
 		}
 		if time.Now().After(deadline) {
-			t.Fatal("the expired guest session was not purged within 30 seconds")
+			t.Fatalf("within 30 seconds: expired guest sessions left %d, overdue-mock sweeps run %d", expired, swept.Load())
 		}
 		time.Sleep(200 * time.Millisecond)
 	}

@@ -98,6 +98,7 @@ func (e *env) handler(v edhttp.TokenVerifier, rateLimit int) http.Handler {
 		Catalogue:       service.NewCatalogue(e.st),
 		Profiles:        profiles,
 		Practice:        service.NewPractice(e.st, profiles),
+		Mock:            service.NewMock(e.st, profiles),
 		Media:           service.NewMedia(e.st, seeddata.FS),
 		Verifier:        v,
 		Limiter:         edhttp.NewRedisLimiter(e.rdb),
@@ -308,7 +309,7 @@ func TestAPI(t *testing.T) {
 		if eng.Subject.Name != "Use of English" || len(eng.Topics) < 4 || eng.Format == nil {
 			t.Fatalf("english detail: %s", r.body)
 		}
-		if eng.Format.QuestionCount != 60 || eng.Format.DurationSeconds != 7200 || eng.Format.DurationScope != api.Sitting || eng.Format.Verified {
+		if eng.Format.QuestionCount != 60 || eng.Format.DurationSeconds != 7200 || eng.Format.DurationScope != api.ExamFormatDurationScopeSitting || eng.Format.Verified {
 			t.Fatalf("UTME English format: %+v", eng.Format)
 		}
 		total := 0
@@ -322,7 +323,7 @@ func TestAPI(t *testing.T) {
 		r = e.call("GET", "/v1/exams/wassce/subjects/mathematics", nil, nil)
 		var maths api.ExamSubjectDetail
 		r.decode(t, &maths)
-		if maths.Subject.Name != "General Mathematics" || maths.Format == nil || maths.Format.DurationSeconds != 5400 || maths.Format.DurationScope != api.Paper {
+		if maths.Subject.Name != "General Mathematics" || maths.Format == nil || maths.Format.DurationSeconds != 5400 || maths.Format.DurationScope != api.ExamFormatDurationScopePaper {
 			t.Fatalf("WASSCE maths: %s", r.body)
 		}
 		// A subject with no format of its own falls back to the exam-wide default.

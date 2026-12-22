@@ -166,6 +166,27 @@ original numbering; this table is the current one.
     in later phases (search, streaks, plans, downloads, classes, and more). They are not drawn
     with placeholder data; each arrives with its phase.
 
+49. **Mock exams run on the database's clock.** The deadline is set from it when the exam
+    starts and never moved; every save and submit is compared with it. A save arriving more
+    than 5 seconds after the deadline is refused and the exam is submitted with what was
+    already saved, stamped at the deadline. The device's clock is only used to draw the
+    countdown. An overdue exam is closed by whichever comes first: the student's next request
+    or the worker's sweep (every minute).
+50. **Mock exams are scored in Go from the keys frozen at the start.** No key, explanation or
+    mark leaves the API while an exam is running; saves reply with a count and the time left.
+    Answers can be changed or cleared until submission. Each save carries a version the device
+    counts up and older versions are ignored, so retries and reordered requests are harmless;
+    starting accepts a `clientRequestId` and submitting twice returns the same result.
+51. **Two kinds of mock** (owner's choice): a full sitting where the exam's format is one
+    sitting (UTME: the compulsory subject plus three, one clock, 400 marks), or one subject.
+    A subject of a sitting-format exam gets its share of the sitting's time (40 of 180
+    questions of 2 hours = 26 min 40 s). WASSCE is one subject per mock.
+52. **A short bank gives a shortened mock** (owner's choice): the questions available are
+    used and the clock shrinks in proportion, rounded up to the minute; the plan and result
+    say it is shortened. Marks are scaled to the format's maximum (UTME: each subject out of
+    100), which is an assumption until JAMB's method is known. Unanswered questions score
+    nothing and are not added to the missed bank.
+
 ### Not yet decided / deferred
 - Hosting region (proposal: Frankfurt) — decided when the first cloud resource is requested.
 - Service worker and offline: Phase 7. Phase 1 ships the installable shell (manifest, icons) only.

@@ -118,6 +118,7 @@ func run() error {
 		Catalogue:       service.NewCatalogue(st),
 		Profiles:        profiles,
 		Practice:        service.NewPractice(st, profiles),
+		Mock:            service.NewMock(st, profiles),
 		Media:           service.NewMedia(st, seeddata.FS),
 		Verifier:        verifier,
 		Limiter:         limiter,

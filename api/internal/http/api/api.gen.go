@@ -82,16 +82,16 @@ func (e ErrorResponseErrorCode) Valid() bool {
 
 // Defines values for ExamFormatDurationScope.
 const (
-	Paper   ExamFormatDurationScope = "paper"
-	Sitting ExamFormatDurationScope = "sitting"
+	ExamFormatDurationScopePaper   ExamFormatDurationScope = "paper"
+	ExamFormatDurationScopeSitting ExamFormatDurationScope = "sitting"
 )
 
 // Valid indicates whether the value is a known member of the ExamFormatDurationScope enum.
 func (e ExamFormatDurationScope) Valid() bool {
 	switch e {
-	case Paper:
+	case ExamFormatDurationScopePaper:
 		return true
-	case Sitting:
+	case ExamFormatDurationScopeSitting:
 		return true
 	default:
 		return false
@@ -107,6 +107,45 @@ const (
 func (e HealthStatus) Valid() bool {
 	switch e {
 	case HealthStatusOk:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MockMode.
+const (
+	MockModeSitting MockMode = "sitting"
+	MockModeSubject MockMode = "subject"
+)
+
+// Valid indicates whether the value is a known member of the MockMode enum.
+func (e MockMode) Valid() bool {
+	switch e {
+	case MockModeSitting:
+		return true
+	case MockModeSubject:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MockStatus.
+const (
+	MockStatusAutoSubmitted MockStatus = "auto_submitted"
+	MockStatusInProgress    MockStatus = "in_progress"
+	MockStatusSubmitted     MockStatus = "submitted"
+)
+
+// Valid indicates whether the value is a known member of the MockStatus enum.
+func (e MockStatus) Valid() bool {
+	switch e {
+	case MockStatusAutoSubmitted:
+		return true
+	case MockStatusInProgress:
+		return true
+	case MockStatusSubmitted:
 		return true
 	default:
 		return false
@@ -325,6 +364,179 @@ type Health struct {
 
 // HealthStatus defines model for Health.Status.
 type HealthStatus string
+
+// MockAnswer defines model for MockAnswer.
+type MockAnswer struct {
+	// OptionId Leave out to clear the answer.
+	OptionId    *openapi_types.UUID `json:"optionId,omitempty"`
+	QuestionId  openapi_types.UUID  `json:"questionId"`
+	TimeSpentMs *int                `json:"timeSpentMs,omitempty"`
+	Version     int                 `json:"version"`
+}
+
+// MockAnswerSave defines model for MockAnswerSave.
+type MockAnswerSave struct {
+	Answers []MockAnswer `json:"answers"`
+}
+
+// MockExam defines model for MockExam.
+type MockExam struct {
+	AnsweredCount int `json:"answeredCount"`
+
+	// CorrectCount Present once the exam is submitted.
+	CorrectCount        *int               `json:"correctCount,omitempty"`
+	DeadlineAt          time.Time          `json:"deadlineAt"`
+	DurationSeconds     int                `json:"durationSeconds"`
+	ExamCode            string             `json:"examCode"`
+	FullDurationSeconds int                `json:"fullDurationSeconds"`
+	Id                  openapi_types.UUID `json:"id"`
+	MaxScore            float32            `json:"maxScore"`
+
+	// Mode A full sitting of several subjects on one clock, or one subject's paper.
+	Mode             MockMode       `json:"mode"`
+	Passages         []Passage      `json:"passages"`
+	QuestionCount    int            `json:"questionCount"`
+	Questions        []MockQuestion `json:"questions"`
+	RemainingSeconds int            `json:"remainingSeconds"`
+
+	// Score Present once the exam is submitted.
+	Score *float32 `json:"score,omitempty"`
+
+	// ServerTime The server's clock when this was read. The device counts down from it.
+	ServerTime      time.Time     `json:"serverTime"`
+	Shortened       bool          `json:"shortened"`
+	StartedAt       time.Time     `json:"startedAt"`
+	Status          MockStatus    `json:"status"`
+	Subjects        []MockSubject `json:"subjects"`
+	SubmittedAt     *time.Time    `json:"submittedAt,omitempty"`
+	TimeUsedSeconds *int          `json:"timeUsedSeconds,omitempty"`
+
+	// Topics Score by topic. Empty until the exam is submitted.
+	Topics []TopicScore `json:"topics"`
+}
+
+// MockExamCreate defines model for MockExamCreate.
+type MockExamCreate struct {
+	// ClientRequestId Chosen by the device so a retried start does not start a second exam.
+	ClientRequestId *openapi_types.UUID `json:"clientRequestId,omitempty"`
+	ExamCode        string              `json:"examCode"`
+	SubjectSlugs    []string            `json:"subjectSlugs"`
+}
+
+// MockExamList defines model for MockExamList.
+type MockExamList struct {
+	Data       []MockExamSummary `json:"data"`
+	NextCursor *string           `json:"nextCursor,omitempty"`
+}
+
+// MockExamSummary defines model for MockExamSummary.
+type MockExamSummary struct {
+	CorrectCount *int               `json:"correctCount,omitempty"`
+	DeadlineAt   time.Time          `json:"deadlineAt"`
+	ExamCode     string             `json:"examCode"`
+	Id           openapi_types.UUID `json:"id"`
+	MaxScore     *float32           `json:"maxScore,omitempty"`
+
+	// Mode A full sitting of several subjects on one clock, or one subject's paper.
+	Mode          MockMode   `json:"mode"`
+	QuestionCount int        `json:"questionCount"`
+	Score         *float32   `json:"score,omitempty"`
+	StartedAt     time.Time  `json:"startedAt"`
+	Status        MockStatus `json:"status"`
+	SubjectNames  []string   `json:"subjectNames"`
+	SubmittedAt   *time.Time `json:"submittedAt,omitempty"`
+}
+
+// MockKey Present only once the exam is submitted.
+type MockKey struct {
+	CorrectOptionId openapi_types.UUID `json:"correctOptionId"`
+
+	// Explanation Markdown with LaTeX.
+	Explanation string `json:"explanation"`
+	IsCorrect   bool   `json:"isCorrect"`
+}
+
+// MockMode A full sitting of several subjects on one clock, or one subject's paper.
+type MockMode string
+
+// MockPlan defines model for MockPlan.
+type MockPlan struct {
+	DurationSeconds     int     `json:"durationSeconds"`
+	ExamCode            string  `json:"examCode"`
+	FullDurationSeconds int     `json:"fullDurationSeconds"`
+	FullQuestionCount   int     `json:"fullQuestionCount"`
+	MaxScore            float32 `json:"maxScore"`
+
+	// Mode A full sitting of several subjects on one clock, or one subject's paper.
+	Mode          MockMode `json:"mode"`
+	QuestionCount int      `json:"questionCount"`
+
+	// Shortened True when the bank holds fewer questions than the real format; the clock is scaled to match.
+	Shortened bool              `json:"shortened"`
+	Subjects  []MockPlanSubject `json:"subjects"`
+}
+
+// MockPlanSubject defines model for MockPlanSubject.
+type MockPlanSubject struct {
+	// FullQuestionCount What the real format asks for.
+	FullQuestionCount int     `json:"fullQuestionCount"`
+	MaxScore          float32 `json:"maxScore"`
+	Name              string  `json:"name"`
+	QuestionCount     int     `json:"questionCount"`
+	Slug              string  `json:"slug"`
+}
+
+// MockQuestion defines model for MockQuestion.
+type MockQuestion struct {
+	Dir      Direction          `json:"dir"`
+	Id       openapi_types.UUID `json:"id"`
+	Image    *QuestionImage     `json:"image,omitempty"`
+	IsSample bool               `json:"isSample"`
+
+	// Key Present only once the exam is submitted.
+	Key              *MockKey            `json:"key,omitempty"`
+	Lang             string              `json:"lang"`
+	Options          []PracticeOption    `json:"options"`
+	PassageId        *openapi_types.UUID `json:"passageId,omitempty"`
+	Position         int                 `json:"position"`
+	SelectedOptionId *openapi_types.UUID `json:"selectedOptionId,omitempty"`
+
+	// Stem Markdown with LaTeX.
+	Stem        string             `json:"stem"`
+	SubjectSlug string             `json:"subjectSlug"`
+	TopicId     openapi_types.UUID `json:"topicId"`
+	TopicName   string             `json:"topicName"`
+
+	// Version The version of the stored answer.
+	Version int `json:"version"`
+}
+
+// MockSaveResult defines model for MockSaveResult.
+type MockSaveResult struct {
+	AnsweredCount    int       `json:"answeredCount"`
+	RemainingSeconds int       `json:"remainingSeconds"`
+	ServerTime       time.Time `json:"serverTime"`
+}
+
+// MockStatus defines model for MockStatus.
+type MockStatus string
+
+// MockSubject defines model for MockSubject.
+type MockSubject struct {
+	AnsweredCount int `json:"answeredCount"`
+
+	// CorrectCount Present once the exam is submitted.
+	CorrectCount      *int    `json:"correctCount,omitempty"`
+	FirstPosition     int     `json:"firstPosition"`
+	FullQuestionCount int     `json:"fullQuestionCount"`
+	MaxScore          float32 `json:"maxScore"`
+	Name              string  `json:"name"`
+	QuestionCount     int     `json:"questionCount"`
+
+	// Score Present once the exam is submitted.
+	Score *float32 `json:"score,omitempty"`
+	Slug  string   `json:"slug"`
+}
 
 // Passage defines model for Passage.
 type Passage struct {
@@ -565,6 +777,9 @@ type ExamCode = string
 // IfNoneMatch defines model for IfNoneMatch.
 type IfNoneMatch = string
 
+// MockId defines model for MockId.
+type MockId = openapi_types.UUID
+
 // SetId defines model for SetId.
 type SetId = openapi_types.UUID
 
@@ -597,6 +812,12 @@ type GetStudyBankParams struct {
 	SubjectSlug string `form:"subjectSlug" json:"subjectSlug"`
 }
 
+// ListMockExamsParams defines parameters for ListMockExams.
+type ListMockExamsParams struct {
+	Limit  *int    `form:"limit,omitempty" json:"limit,omitempty"`
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+}
+
 // ListPracticeSetsParams defines parameters for ListPracticeSets.
 type ListPracticeSetsParams struct {
 	Status *ListPracticeSetsParamsStatus `form:"status,omitempty" json:"status,omitempty"`
@@ -612,6 +833,15 @@ type UpdateMeJSONRequestBody = ProfileUpdate
 
 // ClaimGuestSessionJSONRequestBody defines body for ClaimGuestSession for application/json ContentType.
 type ClaimGuestSessionJSONRequestBody ClaimGuestSessionJSONBody
+
+// StartMockExamJSONRequestBody defines body for StartMockExam for application/json ContentType.
+type StartMockExamJSONRequestBody = MockExamCreate
+
+// PlanMockExamJSONRequestBody defines body for PlanMockExam for application/json ContentType.
+type PlanMockExamJSONRequestBody = MockExamCreate
+
+// SaveMockAnswersJSONRequestBody defines body for SaveMockAnswers for application/json ContentType.
+type SaveMockAnswersJSONRequestBody = MockAnswerSave
 
 // CreatePracticeSetJSONRequestBody defines body for CreatePracticeSet for application/json ContentType.
 type CreatePracticeSetJSONRequestBody = PracticeSetCreate
@@ -660,6 +890,24 @@ type ServerInterface interface {
 	// GetMedia An image used by a question.
 	// (GET /v1/media/{mediaId})
 	GetMedia(w http.ResponseWriter, r *http.Request, mediaId openapi_types.UUID)
+	// ListMockExams The student's mock exams, newest first.
+	// (GET /v1/mock-exams)
+	ListMockExams(w http.ResponseWriter, r *http.Request, params ListMockExamsParams)
+	// StartMockExam Set the paper and start the clock. A student has one mock exam running at a time.
+	// (POST /v1/mock-exams)
+	StartMockExam(w http.ResponseWriter, r *http.Request)
+	// PlanMockExam What a mock exam with these subjects would contain. Starts nothing.
+	// (POST /v1/mock-exams/plan)
+	PlanMockExam(w http.ResponseWriter, r *http.Request)
+	// GetMockExam A mock exam. Answer keys and explanations are included only once it is submitted.
+	// (GET /v1/mock-exams/{mockId})
+	GetMockExam(w http.ResponseWriter, r *http.Request, mockId MockId)
+	// SaveMockAnswers Save one or more answers while the clock is running.
+	// (PUT /v1/mock-exams/{mockId}/answers)
+	SaveMockAnswers(w http.ResponseWriter, r *http.Request, mockId MockId)
+	// SubmitMockExam Score the exam on the server and return the result. Calling it again returns the same result.
+	// (POST /v1/mock-exams/{mockId}/submit)
+	SubmitMockExam(w http.ResponseWriter, r *http.Request, mockId MockId)
 	// ListPracticeSets The student's practice sets, newest first.
 	// (GET /v1/practice-sets)
 	ListPracticeSets(w http.ResponseWriter, r *http.Request, params ListPracticeSetsParams)
@@ -755,6 +1003,42 @@ func (_ Unimplemented) GetStudyBank(w http.ResponseWriter, r *http.Request, para
 // GetMedia An image used by a question.
 // (GET /v1/media/{mediaId})
 func (_ Unimplemented) GetMedia(w http.ResponseWriter, r *http.Request, mediaId openapi_types.UUID) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ListMockExams The student's mock exams, newest first.
+// (GET /v1/mock-exams)
+func (_ Unimplemented) ListMockExams(w http.ResponseWriter, r *http.Request, params ListMockExamsParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// StartMockExam Set the paper and start the clock. A student has one mock exam running at a time.
+// (POST /v1/mock-exams)
+func (_ Unimplemented) StartMockExam(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// PlanMockExam What a mock exam with these subjects would contain. Starts nothing.
+// (POST /v1/mock-exams/plan)
+func (_ Unimplemented) PlanMockExam(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetMockExam A mock exam. Answer keys and explanations are included only once it is submitted.
+// (GET /v1/mock-exams/{mockId})
+func (_ Unimplemented) GetMockExam(w http.ResponseWriter, r *http.Request, mockId MockId) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// SaveMockAnswers Save one or more answers while the clock is running.
+// (PUT /v1/mock-exams/{mockId}/answers)
+func (_ Unimplemented) SaveMockAnswers(w http.ResponseWriter, r *http.Request, mockId MockId) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// SubmitMockExam Score the exam on the server and return the result. Calling it again returns the same result.
+// (POST /v1/mock-exams/{mockId}/submit)
+func (_ Unimplemented) SubmitMockExam(w http.ResponseWriter, r *http.Request, mockId MockId) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -1155,6 +1439,158 @@ func (siw *ServerInterfaceWrapper) GetMedia(w http.ResponseWriter, r *http.Reque
 	handler.ServeHTTP(w, r)
 }
 
+// ListMockExams operation middleware
+func (siw *ServerInterfaceWrapper) ListMockExams(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListMockExamsParams
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "cursor" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "cursor"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cursor", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListMockExams(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// StartMockExam operation middleware
+func (siw *ServerInterfaceWrapper) StartMockExam(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.StartMockExam(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PlanMockExam operation middleware
+func (siw *ServerInterfaceWrapper) PlanMockExam(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PlanMockExam(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetMockExam operation middleware
+func (siw *ServerInterfaceWrapper) GetMockExam(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "mockId" -------------
+	var mockId MockId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "mockId", chi.URLParam(r, "mockId"), &mockId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "mockId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetMockExam(w, r, mockId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// SaveMockAnswers operation middleware
+func (siw *ServerInterfaceWrapper) SaveMockAnswers(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "mockId" -------------
+	var mockId MockId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "mockId", chi.URLParam(r, "mockId"), &mockId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "mockId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.SaveMockAnswers(w, r, mockId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// SubmitMockExam operation middleware
+func (siw *ServerInterfaceWrapper) SubmitMockExam(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "mockId" -------------
+	var mockId MockId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "mockId", chi.URLParam(r, "mockId"), &mockId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "mockId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.SubmitMockExam(w, r, mockId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // ListPracticeSets operation middleware
 func (siw *ServerInterfaceWrapper) ListPracticeSets(w http.ResponseWriter, r *http.Request) {
 
@@ -1464,6 +1900,24 @@ func HandlerWithOptions(si ServerInterface, options ChiServerOptions) http.Handl
 	})
 	r.Group(func(r chi.Router) {
 		r.Post(options.BaseURL+"/v1/practice-sets/{setId}/finish", wrapper.FinishPracticeSet)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/v1/mock-exams/plan", wrapper.PlanMockExam)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/mock-exams", wrapper.ListMockExams)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/v1/mock-exams", wrapper.StartMockExam)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/mock-exams/{mockId}", wrapper.GetMockExam)
+	})
+	r.Group(func(r chi.Router) {
+		r.Put(options.BaseURL+"/v1/mock-exams/{mockId}/answers", wrapper.SaveMockAnswers)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/v1/mock-exams/{mockId}/submit", wrapper.SubmitMockExam)
 	})
 	r.Group(func(r chi.Router) {
 		r.Delete(options.BaseURL+"/v1/bookmarks/{questionId}", wrapper.DeleteBookmark)
@@ -2136,6 +2590,241 @@ func (response GetMediadefaultJSONResponse) VisitGetMediaResponse(w http.Respons
 	return err
 }
 
+type ListMockExamsRequestObject struct {
+	Params ListMockExamsParams
+}
+
+type ListMockExamsResponseObject interface {
+	VisitListMockExamsResponse(w http.ResponseWriter) error
+}
+
+type ListMockExams200JSONResponse MockExamList
+
+func (response ListMockExams200JSONResponse) VisitListMockExamsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListMockExamsdefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response ListMockExamsdefaultJSONResponse) VisitListMockExamsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type StartMockExamRequestObject struct {
+	Body *StartMockExamJSONRequestBody
+}
+
+type StartMockExamResponseObject interface {
+	VisitStartMockExamResponse(w http.ResponseWriter) error
+}
+
+type StartMockExam201JSONResponse MockExam
+
+func (response StartMockExam201JSONResponse) VisitStartMockExamResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type StartMockExamdefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response StartMockExamdefaultJSONResponse) VisitStartMockExamResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PlanMockExamRequestObject struct {
+	Body *PlanMockExamJSONRequestBody
+}
+
+type PlanMockExamResponseObject interface {
+	VisitPlanMockExamResponse(w http.ResponseWriter) error
+}
+
+type PlanMockExam200JSONResponse MockPlan
+
+func (response PlanMockExam200JSONResponse) VisitPlanMockExamResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PlanMockExamdefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response PlanMockExamdefaultJSONResponse) VisitPlanMockExamResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetMockExamRequestObject struct {
+	MockId MockId `json:"mockId"`
+}
+
+type GetMockExamResponseObject interface {
+	VisitGetMockExamResponse(w http.ResponseWriter) error
+}
+
+type GetMockExam200JSONResponse MockExam
+
+func (response GetMockExam200JSONResponse) VisitGetMockExamResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetMockExamdefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response GetMockExamdefaultJSONResponse) VisitGetMockExamResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SaveMockAnswersRequestObject struct {
+	MockId MockId `json:"mockId"`
+	Body   *SaveMockAnswersJSONRequestBody
+}
+
+type SaveMockAnswersResponseObject interface {
+	VisitSaveMockAnswersResponse(w http.ResponseWriter) error
+}
+
+type SaveMockAnswers200JSONResponse MockSaveResult
+
+func (response SaveMockAnswers200JSONResponse) VisitSaveMockAnswersResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SaveMockAnswersdefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response SaveMockAnswersdefaultJSONResponse) VisitSaveMockAnswersResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SubmitMockExamRequestObject struct {
+	MockId MockId `json:"mockId"`
+}
+
+type SubmitMockExamResponseObject interface {
+	VisitSubmitMockExamResponse(w http.ResponseWriter) error
+}
+
+type SubmitMockExam200JSONResponse MockExam
+
+func (response SubmitMockExam200JSONResponse) VisitSubmitMockExamResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SubmitMockExamdefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response SubmitMockExamdefaultJSONResponse) VisitSubmitMockExamResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type ListPracticeSetsRequestObject struct {
 	Params ListPracticeSetsParams
 }
@@ -2373,6 +3062,24 @@ type StrictServerInterface interface {
 	// GetMedia An image used by a question.
 	// (GET /v1/media/{mediaId})
 	GetMedia(ctx context.Context, request GetMediaRequestObject) (GetMediaResponseObject, error)
+	// ListMockExams The student's mock exams, newest first.
+	// (GET /v1/mock-exams)
+	ListMockExams(ctx context.Context, request ListMockExamsRequestObject) (ListMockExamsResponseObject, error)
+	// StartMockExam Set the paper and start the clock. A student has one mock exam running at a time.
+	// (POST /v1/mock-exams)
+	StartMockExam(ctx context.Context, request StartMockExamRequestObject) (StartMockExamResponseObject, error)
+	// PlanMockExam What a mock exam with these subjects would contain. Starts nothing.
+	// (POST /v1/mock-exams/plan)
+	PlanMockExam(ctx context.Context, request PlanMockExamRequestObject) (PlanMockExamResponseObject, error)
+	// GetMockExam A mock exam. Answer keys and explanations are included only once it is submitted.
+	// (GET /v1/mock-exams/{mockId})
+	GetMockExam(ctx context.Context, request GetMockExamRequestObject) (GetMockExamResponseObject, error)
+	// SaveMockAnswers Save one or more answers while the clock is running.
+	// (PUT /v1/mock-exams/{mockId}/answers)
+	SaveMockAnswers(ctx context.Context, request SaveMockAnswersRequestObject) (SaveMockAnswersResponseObject, error)
+	// SubmitMockExam Score the exam on the server and return the result. Calling it again returns the same result.
+	// (POST /v1/mock-exams/{mockId}/submit)
+	SubmitMockExam(ctx context.Context, request SubmitMockExamRequestObject) (SubmitMockExamResponseObject, error)
 	// ListPracticeSets The student's practice sets, newest first.
 	// (GET /v1/practice-sets)
 	ListPracticeSets(ctx context.Context, request ListPracticeSetsRequestObject) (ListPracticeSetsResponseObject, error)
@@ -2775,6 +3482,179 @@ func (sh *strictHandler) GetMedia(w http.ResponseWriter, r *http.Request, mediaI
 	}
 }
 
+// ListMockExams operation middleware
+func (sh *strictHandler) ListMockExams(w http.ResponseWriter, r *http.Request, params ListMockExamsParams) {
+	var request ListMockExamsRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.ListMockExams(ctx, request.(ListMockExamsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListMockExams")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListMockExamsResponseObject); ok {
+		if err := validResponse.VisitListMockExamsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// StartMockExam operation middleware
+func (sh *strictHandler) StartMockExam(w http.ResponseWriter, r *http.Request) {
+	var request StartMockExamRequestObject
+
+	var body StartMockExamJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.StartMockExam(ctx, request.(StartMockExamRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "StartMockExam")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(StartMockExamResponseObject); ok {
+		if err := validResponse.VisitStartMockExamResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// PlanMockExam operation middleware
+func (sh *strictHandler) PlanMockExam(w http.ResponseWriter, r *http.Request) {
+	var request PlanMockExamRequestObject
+
+	var body PlanMockExamJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.PlanMockExam(ctx, request.(PlanMockExamRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "PlanMockExam")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(PlanMockExamResponseObject); ok {
+		if err := validResponse.VisitPlanMockExamResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetMockExam operation middleware
+func (sh *strictHandler) GetMockExam(w http.ResponseWriter, r *http.Request, mockId MockId) {
+	var request GetMockExamRequestObject
+
+	request.MockId = mockId
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.GetMockExam(ctx, request.(GetMockExamRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetMockExam")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetMockExamResponseObject); ok {
+		if err := validResponse.VisitGetMockExamResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// SaveMockAnswers operation middleware
+func (sh *strictHandler) SaveMockAnswers(w http.ResponseWriter, r *http.Request, mockId MockId) {
+	var request SaveMockAnswersRequestObject
+
+	request.MockId = mockId
+
+	var body SaveMockAnswersJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.SaveMockAnswers(ctx, request.(SaveMockAnswersRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "SaveMockAnswers")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(SaveMockAnswersResponseObject); ok {
+		if err := validResponse.VisitSaveMockAnswersResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// SubmitMockExam operation middleware
+func (sh *strictHandler) SubmitMockExam(w http.ResponseWriter, r *http.Request, mockId MockId) {
+	var request SubmitMockExamRequestObject
+
+	request.MockId = mockId
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.SubmitMockExam(ctx, request.(SubmitMockExamRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "SubmitMockExam")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(SubmitMockExamResponseObject); ok {
+		if err := validResponse.VisitSubmitMockExamResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // ListPracticeSets operation middleware
 func (sh *strictHandler) ListPracticeSets(w http.ResponseWriter, r *http.Request, params ListPracticeSetsParams) {
 	var request ListPracticeSetsRequestObject
@@ -2922,79 +3802,100 @@ func (sh *strictHandler) FinishPracticeSet(w http.ResponseWriter, r *http.Reques
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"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",
+	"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",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,
