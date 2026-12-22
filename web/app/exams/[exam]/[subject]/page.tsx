@@ -79,9 +79,10 @@ export default async function SubjectPage({ params }: Props) {
         </section>
 
         <div className="mt-6">
-          <Link href="/sign-up" className="btn-primary w-full sm:w-auto">
-            Create a free account to practise
+          <Link href={`/try/${data.exam.code}/${data.subject.slug}`} prefetch={false} className="btn-primary w-full sm:w-auto">
+            Try 10 questions free
           </Link>
+          <p className="mt-2 text-sm text-muted">No account needed for your first set.</p>
         </div>
       </main>
       <SiteFooter />

@@ -91,11 +91,14 @@ func newEnv(t *testing.T, rateLimit int) *env {
 }
 
 func (e *env) handler(v edhttp.TokenVerifier, rateLimit int) http.Handler {
+	profiles := service.NewProfiles(e.st)
 	h, err := edhttp.NewRouter(edhttp.Deps{
 		Log:             slog.New(slog.NewTextHandler(io.Discard, nil)),
 		Version:         "test",
 		Catalogue:       service.NewCatalogue(e.st),
-		Profiles:        service.NewProfiles(e.st),
+		Profiles:        profiles,
+		Practice:        service.NewPractice(e.st, profiles),
+		Media:           service.NewMedia(e.st, seeddata.FS),
 		Verifier:        v,
 		Limiter:         edhttp.NewRedisLimiter(e.rdb),
 		AllowedOrigins:  []string{webOrigin},

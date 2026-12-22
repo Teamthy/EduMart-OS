@@ -8,11 +8,14 @@ import (
 	"compress/flate"
 	"context"
 	"encoding/base64"
+	"errors"
 	"fmt"
+	"io"
 	"net/http"
 	"net/url"
 	"path"
 	"strings"
+	"time"
 
 	"github.com/getkin/kin-openapi/openapi3"
 	"github.com/go-chi/chi/v5"
@@ -110,6 +113,48 @@ func (e HealthStatus) Valid() bool {
 	}
 }
 
+// Defines values for PracticeSetStatus.
+const (
+	PracticeSetStatusAbandoned  PracticeSetStatus = "abandoned"
+	PracticeSetStatusInProgress PracticeSetStatus = "in_progress"
+	PracticeSetStatusSubmitted  PracticeSetStatus = "submitted"
+)
+
+// Valid indicates whether the value is a known member of the PracticeSetStatus enum.
+func (e PracticeSetStatus) Valid() bool {
+	switch e {
+	case PracticeSetStatusAbandoned:
+		return true
+	case PracticeSetStatusInProgress:
+		return true
+	case PracticeSetStatusSubmitted:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PracticeSource.
+const (
+	Bank      PracticeSource = "bank"
+	Bookmarks PracticeSource = "bookmarks"
+	Missed    PracticeSource = "missed"
+)
+
+// Valid indicates whether the value is a known member of the PracticeSource enum.
+func (e PracticeSource) Valid() bool {
+	switch e {
+	case Bank:
+		return true
+	case Bookmarks:
+		return true
+	case Missed:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ReadinessChecksStatus.
 const (
 	ReadinessChecksStatusFailed ReadinessChecksStatus = "failed"
@@ -164,6 +209,24 @@ func (e Role) Valid() bool {
 	case Reviewer:
 		return true
 	case Student:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListPracticeSetsParamsStatus.
+const (
+	ListPracticeSetsParamsStatusInProgress ListPracticeSetsParamsStatus = "in_progress"
+	ListPracticeSetsParamsStatusSubmitted  ListPracticeSetsParamsStatus = "submitted"
+)
+
+// Valid indicates whether the value is a known member of the ListPracticeSetsParamsStatus enum.
+func (e ListPracticeSetsParamsStatus) Valid() bool {
+	switch e {
+	case ListPracticeSetsParamsStatusInProgress:
+		return true
+	case ListPracticeSetsParamsStatusSubmitted:
 		return true
 	default:
 		return false
@@ -248,6 +311,12 @@ type ExamSubjectList struct {
 	Data []ExamSubject `json:"data"`
 }
 
+// GuestSession defines model for GuestSession.
+type GuestSession struct {
+	ExpiresAt time.Time `json:"expiresAt"`
+	Token     string    `json:"token"`
+}
+
 // Health defines model for Health.
 type Health struct {
 	Status  HealthStatus `json:"status"`
@@ -257,11 +326,136 @@ type Health struct {
 // HealthStatus defines model for Health.Status.
 type HealthStatus string
 
+// Passage defines model for Passage.
+type Passage struct {
+	// Body Markdown with LaTeX.
+	Body  string             `json:"body"`
+	Dir   Direction          `json:"dir"`
+	Id    openapi_types.UUID `json:"id"`
+	Lang  string             `json:"lang"`
+	Title string             `json:"title"`
+}
+
 // Plan defines model for Plan.
 type Plan struct {
 	Code string `json:"code"`
 	Name string `json:"name"`
 }
+
+// PracticeAnswer defines model for PracticeAnswer.
+type PracticeAnswer struct {
+	OptionId    openapi_types.UUID `json:"optionId"`
+	QuestionId  openapi_types.UUID `json:"questionId"`
+	TimeSpentMs *int               `json:"timeSpentMs,omitempty"`
+}
+
+// PracticeAnswerResult defines model for PracticeAnswerResult.
+type PracticeAnswerResult struct {
+	AnsweredCount int                `json:"answeredCount"`
+	CorrectCount  int                `json:"correctCount"`
+	QuestionCount int                `json:"questionCount"`
+	QuestionId    openapi_types.UUID `json:"questionId"`
+
+	// Result Present only once the question has been answered.
+	Result QuestionResult `json:"result"`
+}
+
+// PracticeOption An answer option. It never says whether it is correct.
+type PracticeOption struct {
+	// Body Markdown with LaTeX.
+	Body  string             `json:"body"`
+	Dir   *Direction         `json:"dir,omitempty"`
+	Id    openapi_types.UUID `json:"id"`
+	Label string             `json:"label"`
+	Lang  *string            `json:"lang,omitempty"`
+}
+
+// PracticeQuestion defines model for PracticeQuestion.
+type PracticeQuestion struct {
+	Bookmarked bool               `json:"bookmarked"`
+	Dir        Direction          `json:"dir"`
+	Id         openapi_types.UUID `json:"id"`
+	Image      *QuestionImage     `json:"image,omitempty"`
+
+	// IsSample True for an original sample question that is not from a past paper.
+	IsSample  bool                `json:"isSample"`
+	Lang      string              `json:"lang"`
+	Options   []PracticeOption    `json:"options"`
+	PassageId *openapi_types.UUID `json:"passageId,omitempty"`
+	Position  int                 `json:"position"`
+
+	// Result Present only once the question has been answered.
+	Result *QuestionResult `json:"result,omitempty"`
+
+	// Stem Markdown with LaTeX.
+	Stem      string             `json:"stem"`
+	TopicId   openapi_types.UUID `json:"topicId"`
+	TopicName string             `json:"topicName"`
+	Year      *int               `json:"year,omitempty"`
+}
+
+// PracticeSet defines model for PracticeSet.
+type PracticeSet struct {
+	AnsweredCount int                `json:"answeredCount"`
+	CorrectCount  int                `json:"correctCount"`
+	ExamCode      string             `json:"examCode"`
+	FinishedAt    *time.Time         `json:"finishedAt,omitempty"`
+	Id            openapi_types.UUID `json:"id"`
+	Passages      []Passage          `json:"passages"`
+	QuestionCount int                `json:"questionCount"`
+	Questions     []PracticeQuestion `json:"questions"`
+	StartedAt     time.Time          `json:"startedAt"`
+	Status        PracticeSetStatus  `json:"status"`
+	SubjectName   string             `json:"subjectName"`
+	SubjectSlug   string             `json:"subjectSlug"`
+
+	// Topics Score by topic, counting answered questions only.
+	Topics []TopicScore `json:"topics"`
+}
+
+// PracticeSetCreate defines model for PracticeSetCreate.
+type PracticeSetCreate struct {
+	// ClientRequestId Chosen by the client. Repeating it returns the set already created instead of a new one.
+	ClientRequestId *openapi_types.UUID `json:"clientRequestId,omitempty"`
+	Count           int                 `json:"count"`
+	ExamCode        string              `json:"examCode"`
+
+	// Source Where the questions come from. Guests may only use bank.
+	Source      *PracticeSource `json:"source,omitempty"`
+	SubjectSlug string          `json:"subjectSlug"`
+
+	// TopicIds Empty or omitted means every topic.
+	TopicIds *[]openapi_types.UUID `json:"topicIds,omitempty"`
+	Year     *int                  `json:"year,omitempty"`
+}
+
+// PracticeSetList defines model for PracticeSetList.
+type PracticeSetList struct {
+	Data []PracticeSetSummary `json:"data"`
+
+	// NextCursor Present when there are more results.
+	NextCursor *string `json:"nextCursor,omitempty"`
+}
+
+// PracticeSetStatus defines model for PracticeSetStatus.
+type PracticeSetStatus string
+
+// PracticeSetSummary defines model for PracticeSetSummary.
+type PracticeSetSummary struct {
+	AnsweredCount int                `json:"answeredCount"`
+	CorrectCount  int                `json:"correctCount"`
+	ExamCode      string             `json:"examCode"`
+	FinishedAt    *time.Time         `json:"finishedAt,omitempty"`
+	Id            openapi_types.UUID `json:"id"`
+	QuestionCount int                `json:"questionCount"`
+	StartedAt     time.Time          `json:"startedAt"`
+	Status        PracticeSetStatus  `json:"status"`
+	SubjectName   string             `json:"subjectName"`
+	SubjectSlug   string             `json:"subjectSlug"`
+}
+
+// PracticeSource Where the questions come from. Guests may only use bank.
+type PracticeSource string
 
 // Profile defines model for Profile.
 type Profile struct {
@@ -301,6 +495,26 @@ type ProfileUpdate struct {
 	TermsAccepted   *bool                 `json:"termsAccepted,omitempty"`
 }
 
+// QuestionImage defines model for QuestionImage.
+type QuestionImage struct {
+	Alt    string `json:"alt"`
+	Height *int   `json:"height,omitempty"`
+
+	// Url Path on this API.
+	Url   string `json:"url"`
+	Width *int   `json:"width,omitempty"`
+}
+
+// QuestionResult Present only once the question has been answered.
+type QuestionResult struct {
+	CorrectOptionId openapi_types.UUID `json:"correctOptionId"`
+
+	// Explanation Markdown with LaTeX.
+	Explanation      string             `json:"explanation"`
+	IsCorrect        bool               `json:"isCorrect"`
+	SelectedOptionId openapi_types.UUID `json:"selectedOptionId"`
+}
+
 // Readiness defines model for Readiness.
 type Readiness struct {
 	Checks []struct {
@@ -320,6 +534,14 @@ type ReadinessStatus string
 // Role defines model for Role.
 type Role string
 
+// StudyBank defines model for StudyBank.
+type StudyBank struct {
+	Bookmarked int `json:"bookmarked"`
+
+	// Missed Questions answered wrongly and not yet answered correctly twice in a row.
+	Missed int `json:"missed"`
+}
+
 // Topic defines model for Topic.
 type Topic struct {
 	Id                 openapi_types.UUID `json:"id"`
@@ -328,11 +550,23 @@ type Topic struct {
 	Slug               string             `json:"slug"`
 }
 
+// TopicScore defines model for TopicScore.
+type TopicScore struct {
+	Answered int                `json:"answered"`
+	Correct  int                `json:"correct"`
+	Name     string             `json:"name"`
+	TopicId  openapi_types.UUID `json:"topicId"`
+	Total    int                `json:"total"`
+}
+
 // ExamCode defines model for ExamCode.
 type ExamCode = string
 
 // IfNoneMatch defines model for IfNoneMatch.
 type IfNoneMatch = string
+
+// SetId defines model for SetId.
+type SetId = openapi_types.UUID
 
 // Error defines model for Error.
 type Error = ErrorResponse
@@ -352,8 +586,38 @@ type GetExamSubjectParams struct {
 	IfNoneMatch *IfNoneMatch `json:"If-None-Match,omitempty"`
 }
 
+// ClaimGuestSessionJSONBody defines body for ClaimGuestSession for application/json ContentType.
+type ClaimGuestSessionJSONBody struct {
+	Token string `json:"token"`
+}
+
+// GetStudyBankParams defines parameters for GetStudyBank.
+type GetStudyBankParams struct {
+	ExamCode    string `form:"examCode" json:"examCode"`
+	SubjectSlug string `form:"subjectSlug" json:"subjectSlug"`
+}
+
+// ListPracticeSetsParams defines parameters for ListPracticeSets.
+type ListPracticeSetsParams struct {
+	Status *ListPracticeSetsParamsStatus `form:"status,omitempty" json:"status,omitempty"`
+	Limit  *int                          `form:"limit,omitempty" json:"limit,omitempty"`
+	Cursor *string                       `form:"cursor,omitempty" json:"cursor,omitempty"`
+}
+
+// ListPracticeSetsParamsStatus defines parameters for ListPracticeSets.
+type ListPracticeSetsParamsStatus string
+
 // UpdateMeJSONRequestBody defines body for UpdateMe for application/json ContentType.
 type UpdateMeJSONRequestBody = ProfileUpdate
+
+// ClaimGuestSessionJSONRequestBody defines body for ClaimGuestSession for application/json ContentType.
+type ClaimGuestSessionJSONRequestBody ClaimGuestSessionJSONBody
+
+// CreatePracticeSetJSONRequestBody defines body for CreatePracticeSet for application/json ContentType.
+type CreatePracticeSetJSONRequestBody = PracticeSetCreate
+
+// AnswerPracticeQuestionJSONRequestBody defines body for AnswerPracticeQuestion for application/json ContentType.
+type AnswerPracticeQuestionJSONRequestBody = PracticeAnswer
 
 // ServerInterface represents all server handlers.
 type ServerInterface interface {
@@ -363,6 +627,12 @@ type ServerInterface interface {
 	// GetReady Readiness. Checks the database, its schema version and Redis.
 	// (GET /readyz)
 	GetReady(w http.ResponseWriter, r *http.Request)
+	// DeleteBookmark Remove a saved question.
+	// (DELETE /v1/bookmarks/{questionId})
+	DeleteBookmark(w http.ResponseWriter, r *http.Request, questionId openapi_types.UUID)
+	// PutBookmark Save a question.
+	// (PUT /v1/bookmarks/{questionId})
+	PutBookmark(w http.ResponseWriter, r *http.Request, questionId openapi_types.UUID)
 	// ListExams The exams Edumart covers.
 	// (GET /v1/exams)
 	ListExams(w http.ResponseWriter, r *http.Request, params ListExamsParams)
@@ -372,12 +642,39 @@ type ServerInterface interface {
 	// GetExamSubject One subject in an exam, with its syllabus topics and format.
 	// (GET /v1/exams/{examCode}/subjects/{subjectSlug})
 	GetExamSubject(w http.ResponseWriter, r *http.Request, examCode ExamCode, subjectSlug string, params GetExamSubjectParams)
+	// CreateGuestSession Start a guest trial. The token returned allows one practice set without an account.
+	// (POST /v1/guest-sessions)
+	CreateGuestSession(w http.ResponseWriter, r *http.Request)
 	// GetMe The signed-in student's profile. Created on first call.
 	// (GET /v1/me)
 	GetMe(w http.ResponseWriter, r *http.Request)
 	// UpdateMe Change profile fields. Omitted fields are left as they are.
 	// (PATCH /v1/me)
 	UpdateMe(w http.ResponseWriter, r *http.Request)
+	// ClaimGuestSession Move a guest trial's practice set into the signed-in student's account.
+	// (POST /v1/me/claim-guest)
+	ClaimGuestSession(w http.ResponseWriter, r *http.Request)
+	// GetStudyBank How many missed and saved questions the student has in one subject.
+	// (GET /v1/me/study-bank)
+	GetStudyBank(w http.ResponseWriter, r *http.Request, params GetStudyBankParams)
+	// GetMedia An image used by a question.
+	// (GET /v1/media/{mediaId})
+	GetMedia(w http.ResponseWriter, r *http.Request, mediaId openapi_types.UUID)
+	// ListPracticeSets The student's practice sets, newest first.
+	// (GET /v1/practice-sets)
+	ListPracticeSets(w http.ResponseWriter, r *http.Request, params ListPracticeSetsParams)
+	// CreatePracticeSet Build a practice set. The questions are fixed when the set is created.
+	// (POST /v1/practice-sets)
+	CreatePracticeSet(w http.ResponseWriter, r *http.Request)
+	// GetPracticeSet A practice set. Answers and explanations are included only for questions already answered.
+	// (GET /v1/practice-sets/{setId})
+	GetPracticeSet(w http.ResponseWriter, r *http.Request, setId SetId)
+	// AnswerPracticeQuestion Answer one question and receive the correct option and explanation.
+	// (POST /v1/practice-sets/{setId}/answers)
+	AnswerPracticeQuestion(w http.ResponseWriter, r *http.Request, setId SetId)
+	// FinishPracticeSet Close the set and get the summary. Calling it again returns the same result.
+	// (POST /v1/practice-sets/{setId}/finish)
+	FinishPracticeSet(w http.ResponseWriter, r *http.Request, setId SetId)
 }
 
 // Unimplemented server implementation that returns http.StatusNotImplemented for each endpoint.
@@ -392,6 +689,18 @@ func (_ Unimplemented) GetHealth(w http.ResponseWriter, r *http.Request) {
 // GetReady Readiness. Checks the database, its schema version and Redis.
 // (GET /readyz)
 func (_ Unimplemented) GetReady(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// DeleteBookmark Remove a saved question.
+// (DELETE /v1/bookmarks/{questionId})
+func (_ Unimplemented) DeleteBookmark(w http.ResponseWriter, r *http.Request, questionId openapi_types.UUID) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// PutBookmark Save a question.
+// (PUT /v1/bookmarks/{questionId})
+func (_ Unimplemented) PutBookmark(w http.ResponseWriter, r *http.Request, questionId openapi_types.UUID) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -413,6 +722,12 @@ func (_ Unimplemented) GetExamSubject(w http.ResponseWriter, r *http.Request, ex
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
+// CreateGuestSession Start a guest trial. The token returned allows one practice set without an account.
+// (POST /v1/guest-sessions)
+func (_ Unimplemented) CreateGuestSession(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
 // GetMe The signed-in student's profile. Created on first call.
 // (GET /v1/me)
 func (_ Unimplemented) GetMe(w http.ResponseWriter, r *http.Request) {
@@ -422,6 +737,54 @@ func (_ Unimplemented) GetMe(w http.ResponseWriter, r *http.Request) {
 // UpdateMe Change profile fields. Omitted fields are left as they are.
 // (PATCH /v1/me)
 func (_ Unimplemented) UpdateMe(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ClaimGuestSession Move a guest trial's practice set into the signed-in student's account.
+// (POST /v1/me/claim-guest)
+func (_ Unimplemented) ClaimGuestSession(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetStudyBank How many missed and saved questions the student has in one subject.
+// (GET /v1/me/study-bank)
+func (_ Unimplemented) GetStudyBank(w http.ResponseWriter, r *http.Request, params GetStudyBankParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetMedia An image used by a question.
+// (GET /v1/media/{mediaId})
+func (_ Unimplemented) GetMedia(w http.ResponseWriter, r *http.Request, mediaId openapi_types.UUID) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ListPracticeSets The student's practice sets, newest first.
+// (GET /v1/practice-sets)
+func (_ Unimplemented) ListPracticeSets(w http.ResponseWriter, r *http.Request, params ListPracticeSetsParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// CreatePracticeSet Build a practice set. The questions are fixed when the set is created.
+// (POST /v1/practice-sets)
+func (_ Unimplemented) CreatePracticeSet(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetPracticeSet A practice set. Answers and explanations are included only for questions already answered.
+// (GET /v1/practice-sets/{setId})
+func (_ Unimplemented) GetPracticeSet(w http.ResponseWriter, r *http.Request, setId SetId) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// AnswerPracticeQuestion Answer one question and receive the correct option and explanation.
+// (POST /v1/practice-sets/{setId}/answers)
+func (_ Unimplemented) AnswerPracticeQuestion(w http.ResponseWriter, r *http.Request, setId SetId) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// FinishPracticeSet Close the set and get the summary. Calling it again returns the same result.
+// (POST /v1/practice-sets/{setId}/finish)
+func (_ Unimplemented) FinishPracticeSet(w http.ResponseWriter, r *http.Request, setId SetId) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -453,6 +816,58 @@ func (siw *ServerInterfaceWrapper) GetReady(w http.ResponseWriter, r *http.Reque
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.GetReady(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeleteBookmark operation middleware
+func (siw *ServerInterfaceWrapper) DeleteBookmark(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "questionId" -------------
+	var questionId openapi_types.UUID
+
+	err = runtime.BindStyledParameterWithOptions("simple", "questionId", chi.URLParam(r, "questionId"), &questionId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "questionId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteBookmark(w, r, questionId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PutBookmark operation middleware
+func (siw *ServerInterfaceWrapper) PutBookmark(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "questionId" -------------
+	var questionId openapi_types.UUID
+
+	err = runtime.BindStyledParameterWithOptions("simple", "questionId", chi.URLParam(r, "questionId"), &questionId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "questionId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PutBookmark(w, r, questionId)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -612,6 +1027,20 @@ func (siw *ServerInterfaceWrapper) GetExamSubject(w http.ResponseWriter, r *http
 	handler.ServeHTTP(w, r)
 }
 
+// CreateGuestSession operation middleware
+func (siw *ServerInterfaceWrapper) CreateGuestSession(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateGuestSession(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // GetMe operation middleware
 func (siw *ServerInterfaceWrapper) GetMe(w http.ResponseWriter, r *http.Request) {
 
@@ -631,6 +1060,243 @@ func (siw *ServerInterfaceWrapper) UpdateMe(w http.ResponseWriter, r *http.Reque
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.UpdateMe(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ClaimGuestSession operation middleware
+func (siw *ServerInterfaceWrapper) ClaimGuestSession(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ClaimGuestSession(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetStudyBank operation middleware
+func (siw *ServerInterfaceWrapper) GetStudyBank(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetStudyBankParams
+
+	// ------------- Required query parameter "examCode" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "examCode", r.URL.Query(), &params.ExamCode, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "examCode"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "examCode", Err: err})
+		}
+		return
+	}
+
+	// ------------- Required query parameter "subjectSlug" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "subjectSlug", r.URL.Query(), &params.SubjectSlug, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "subjectSlug"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "subjectSlug", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetStudyBank(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetMedia operation middleware
+func (siw *ServerInterfaceWrapper) GetMedia(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "mediaId" -------------
+	var mediaId openapi_types.UUID
+
+	err = runtime.BindStyledParameterWithOptions("simple", "mediaId", chi.URLParam(r, "mediaId"), &mediaId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "mediaId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetMedia(w, r, mediaId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListPracticeSets operation middleware
+func (siw *ServerInterfaceWrapper) ListPracticeSets(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListPracticeSetsParams
+
+	// ------------- Optional query parameter "status" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "status", r.URL.Query(), &params.Status, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "status"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "status", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "cursor" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "cursor"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cursor", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListPracticeSets(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreatePracticeSet operation middleware
+func (siw *ServerInterfaceWrapper) CreatePracticeSet(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreatePracticeSet(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetPracticeSet operation middleware
+func (siw *ServerInterfaceWrapper) GetPracticeSet(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "setId" -------------
+	var setId SetId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "setId", chi.URLParam(r, "setId"), &setId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "setId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetPracticeSet(w, r, setId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// AnswerPracticeQuestion operation middleware
+func (siw *ServerInterfaceWrapper) AnswerPracticeQuestion(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "setId" -------------
+	var setId SetId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "setId", chi.URLParam(r, "setId"), &setId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "setId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.AnswerPracticeQuestion(w, r, setId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// FinishPracticeSet operation middleware
+func (siw *ServerInterfaceWrapper) FinishPracticeSet(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "setId" -------------
+	var setId SetId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "setId", chi.URLParam(r, "setId"), &setId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "setId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.FinishPracticeSet(w, r, setId)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -775,6 +1441,39 @@ func HandlerWithOptions(si ServerInterface, options ChiServerOptions) http.Handl
 	r.Group(func(r chi.Router) {
 		r.Patch(options.BaseURL+"/v1/me", wrapper.UpdateMe)
 	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/v1/guest-sessions", wrapper.CreateGuestSession)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/v1/me/claim-guest", wrapper.ClaimGuestSession)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/me/study-bank", wrapper.GetStudyBank)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/practice-sets", wrapper.ListPracticeSets)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/v1/practice-sets", wrapper.CreatePracticeSet)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/practice-sets/{setId}", wrapper.GetPracticeSet)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/v1/practice-sets/{setId}/answers", wrapper.AnswerPracticeQuestion)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/v1/practice-sets/{setId}/finish", wrapper.FinishPracticeSet)
+	})
+	r.Group(func(r chi.Router) {
+		r.Delete(options.BaseURL+"/v1/bookmarks/{questionId}", wrapper.DeleteBookmark)
+	})
+	r.Group(func(r chi.Router) {
+		r.Put(options.BaseURL+"/v1/bookmarks/{questionId}", wrapper.PutBookmark)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/media/{mediaId}", wrapper.GetMedia)
+	})
 
 	return r
 }
@@ -836,6 +1535,72 @@ func (response GetReady503JSONResponse) VisitGetReadyResponse(w http.ResponseWri
 	}
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteBookmarkRequestObject struct {
+	QuestionId openapi_types.UUID `json:"questionId"`
+}
+
+type DeleteBookmarkResponseObject interface {
+	VisitDeleteBookmarkResponse(w http.ResponseWriter) error
+}
+
+type DeleteBookmark204Response struct {
+}
+
+func (response DeleteBookmark204Response) VisitDeleteBookmarkResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type DeleteBookmarkdefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response DeleteBookmarkdefaultJSONResponse) VisitDeleteBookmarkResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PutBookmarkRequestObject struct {
+	QuestionId openapi_types.UUID `json:"questionId"`
+}
+
+type PutBookmarkResponseObject interface {
+	VisitPutBookmarkResponse(w http.ResponseWriter) error
+}
+
+type PutBookmark204Response struct {
+}
+
+func (response PutBookmark204Response) VisitPutBookmarkResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type PutBookmarkdefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response PutBookmarkdefaultJSONResponse) VisitPutBookmarkResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -1029,6 +1794,44 @@ func (response GetExamSubjectdefaultJSONResponse) VisitGetExamSubjectResponse(w 
 	return err
 }
 
+type CreateGuestSessionRequestObject struct {
+}
+
+type CreateGuestSessionResponseObject interface {
+	VisitCreateGuestSessionResponse(w http.ResponseWriter) error
+}
+
+type CreateGuestSession201JSONResponse GuestSession
+
+func (response CreateGuestSession201JSONResponse) VisitCreateGuestSessionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateGuestSessiondefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response CreateGuestSessiondefaultJSONResponse) VisitCreateGuestSessionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type GetMeRequestObject struct {
 }
 
@@ -1106,6 +1909,429 @@ func (response UpdateMedefaultJSONResponse) VisitUpdateMeResponse(w http.Respons
 	return err
 }
 
+type ClaimGuestSessionRequestObject struct {
+	Body *ClaimGuestSessionJSONRequestBody
+}
+
+type ClaimGuestSessionResponseObject interface {
+	VisitClaimGuestSessionResponse(w http.ResponseWriter) error
+}
+
+type ClaimGuestSession200JSONResponse struct {
+	ClaimedSets int `json:"claimedSets"`
+}
+
+func (response ClaimGuestSession200JSONResponse) VisitClaimGuestSessionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ClaimGuestSessiondefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response ClaimGuestSessiondefaultJSONResponse) VisitClaimGuestSessionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetStudyBankRequestObject struct {
+	Params GetStudyBankParams
+}
+
+type GetStudyBankResponseObject interface {
+	VisitGetStudyBankResponse(w http.ResponseWriter) error
+}
+
+type GetStudyBank200JSONResponse StudyBank
+
+func (response GetStudyBank200JSONResponse) VisitGetStudyBankResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetStudyBankdefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response GetStudyBankdefaultJSONResponse) VisitGetStudyBankResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetMediaRequestObject struct {
+	MediaId openapi_types.UUID `json:"mediaId"`
+}
+
+type GetMediaResponseObject interface {
+	VisitGetMediaResponse(w http.ResponseWriter) error
+}
+
+type GetMedia200ResponseHeaders struct {
+	CacheControl              *string
+	CrossOriginResourcePolicy *string
+}
+
+type GetMedia200ImagepngResponse struct {
+	Body          io.Reader
+	Headers       GetMedia200ResponseHeaders
+	ContentLength int64
+}
+
+func (response GetMedia200ImagepngResponse) VisitGetMediaResponse(w http.ResponseWriter) error {
+
+	w.Header().Set("Content-Type", "image/png")
+	if response.ContentLength != 0 {
+		w.Header().Set("Content-Length", fmt.Sprint(response.ContentLength))
+	}
+	if response.Headers.CacheControl != nil {
+		{
+			v, err := runtime.StyleParamWithOptions("simple", false, "Cache-Control", *response.Headers.CacheControl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return fmt.Errorf("error styling response header Cache-Control: %w", err)
+			}
+			w.Header().Set("Cache-Control", v)
+		}
+	}
+	if response.Headers.CrossOriginResourcePolicy != nil {
+		{
+			v, err := runtime.StyleParamWithOptions("simple", false, "Cross-Origin-Resource-Policy", *response.Headers.CrossOriginResourcePolicy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return fmt.Errorf("error styling response header Cross-Origin-Resource-Policy: %w", err)
+			}
+			w.Header().Set("Cross-Origin-Resource-Policy", v)
+		}
+	}
+	w.WriteHeader(200)
+
+	if closer, ok := response.Body.(io.ReadCloser); ok {
+		defer closer.Close()
+	}
+	_, err := io.Copy(w, response.Body)
+	return err
+}
+
+type GetMedia200ImagesvgXmlResponse struct {
+	Body          io.Reader
+	Headers       GetMedia200ResponseHeaders
+	ContentLength int64
+}
+
+func (response GetMedia200ImagesvgXmlResponse) VisitGetMediaResponse(w http.ResponseWriter) error {
+
+	w.Header().Set("Content-Type", "image/svg+xml")
+	if response.ContentLength != 0 {
+		w.Header().Set("Content-Length", fmt.Sprint(response.ContentLength))
+	}
+	if response.Headers.CacheControl != nil {
+		{
+			v, err := runtime.StyleParamWithOptions("simple", false, "Cache-Control", *response.Headers.CacheControl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return fmt.Errorf("error styling response header Cache-Control: %w", err)
+			}
+			w.Header().Set("Cache-Control", v)
+		}
+	}
+	if response.Headers.CrossOriginResourcePolicy != nil {
+		{
+			v, err := runtime.StyleParamWithOptions("simple", false, "Cross-Origin-Resource-Policy", *response.Headers.CrossOriginResourcePolicy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return fmt.Errorf("error styling response header Cross-Origin-Resource-Policy: %w", err)
+			}
+			w.Header().Set("Cross-Origin-Resource-Policy", v)
+		}
+	}
+	w.WriteHeader(200)
+
+	if closer, ok := response.Body.(io.ReadCloser); ok {
+		defer closer.Close()
+	}
+	_, err := io.Copy(w, response.Body)
+	return err
+}
+
+type GetMedia200ImagewebpResponse struct {
+	Body          io.Reader
+	Headers       GetMedia200ResponseHeaders
+	ContentLength int64
+}
+
+func (response GetMedia200ImagewebpResponse) VisitGetMediaResponse(w http.ResponseWriter) error {
+
+	w.Header().Set("Content-Type", "image/webp")
+	if response.ContentLength != 0 {
+		w.Header().Set("Content-Length", fmt.Sprint(response.ContentLength))
+	}
+	if response.Headers.CacheControl != nil {
+		{
+			v, err := runtime.StyleParamWithOptions("simple", false, "Cache-Control", *response.Headers.CacheControl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return fmt.Errorf("error styling response header Cache-Control: %w", err)
+			}
+			w.Header().Set("Cache-Control", v)
+		}
+	}
+	if response.Headers.CrossOriginResourcePolicy != nil {
+		{
+			v, err := runtime.StyleParamWithOptions("simple", false, "Cross-Origin-Resource-Policy", *response.Headers.CrossOriginResourcePolicy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return fmt.Errorf("error styling response header Cross-Origin-Resource-Policy: %w", err)
+			}
+			w.Header().Set("Cross-Origin-Resource-Policy", v)
+		}
+	}
+	w.WriteHeader(200)
+
+	if closer, ok := response.Body.(io.ReadCloser); ok {
+		defer closer.Close()
+	}
+	_, err := io.Copy(w, response.Body)
+	return err
+}
+
+type GetMediadefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response GetMediadefaultJSONResponse) VisitGetMediaResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListPracticeSetsRequestObject struct {
+	Params ListPracticeSetsParams
+}
+
+type ListPracticeSetsResponseObject interface {
+	VisitListPracticeSetsResponse(w http.ResponseWriter) error
+}
+
+type ListPracticeSets200JSONResponse PracticeSetList
+
+func (response ListPracticeSets200JSONResponse) VisitListPracticeSetsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListPracticeSetsdefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response ListPracticeSetsdefaultJSONResponse) VisitListPracticeSetsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreatePracticeSetRequestObject struct {
+	Body *CreatePracticeSetJSONRequestBody
+}
+
+type CreatePracticeSetResponseObject interface {
+	VisitCreatePracticeSetResponse(w http.ResponseWriter) error
+}
+
+type CreatePracticeSet201JSONResponse PracticeSet
+
+func (response CreatePracticeSet201JSONResponse) VisitCreatePracticeSetResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreatePracticeSetdefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response CreatePracticeSetdefaultJSONResponse) VisitCreatePracticeSetResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetPracticeSetRequestObject struct {
+	SetId SetId `json:"setId"`
+}
+
+type GetPracticeSetResponseObject interface {
+	VisitGetPracticeSetResponse(w http.ResponseWriter) error
+}
+
+type GetPracticeSet200JSONResponse PracticeSet
+
+func (response GetPracticeSet200JSONResponse) VisitGetPracticeSetResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetPracticeSetdefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response GetPracticeSetdefaultJSONResponse) VisitGetPracticeSetResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AnswerPracticeQuestionRequestObject struct {
+	SetId SetId `json:"setId"`
+	Body  *AnswerPracticeQuestionJSONRequestBody
+}
+
+type AnswerPracticeQuestionResponseObject interface {
+	VisitAnswerPracticeQuestionResponse(w http.ResponseWriter) error
+}
+
+type AnswerPracticeQuestion200JSONResponse PracticeAnswerResult
+
+func (response AnswerPracticeQuestion200JSONResponse) VisitAnswerPracticeQuestionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AnswerPracticeQuestiondefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response AnswerPracticeQuestiondefaultJSONResponse) VisitAnswerPracticeQuestionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type FinishPracticeSetRequestObject struct {
+	SetId SetId `json:"setId"`
+}
+
+type FinishPracticeSetResponseObject interface {
+	VisitFinishPracticeSetResponse(w http.ResponseWriter) error
+}
+
+type FinishPracticeSet200JSONResponse PracticeSet
+
+func (response FinishPracticeSet200JSONResponse) VisitFinishPracticeSetResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type FinishPracticeSetdefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response FinishPracticeSetdefaultJSONResponse) VisitFinishPracticeSetResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 // StrictServerInterface represents all server handlers.
 type StrictServerInterface interface {
 	// GetHealth Liveness. Checks nothing outside the process.
@@ -1114,6 +2340,12 @@ type StrictServerInterface interface {
 	// GetReady Readiness. Checks the database, its schema version and Redis.
 	// (GET /readyz)
 	GetReady(ctx context.Context, request GetReadyRequestObject) (GetReadyResponseObject, error)
+	// DeleteBookmark Remove a saved question.
+	// (DELETE /v1/bookmarks/{questionId})
+	DeleteBookmark(ctx context.Context, request DeleteBookmarkRequestObject) (DeleteBookmarkResponseObject, error)
+	// PutBookmark Save a question.
+	// (PUT /v1/bookmarks/{questionId})
+	PutBookmark(ctx context.Context, request PutBookmarkRequestObject) (PutBookmarkResponseObject, error)
 	// ListExams The exams Edumart covers.
 	// (GET /v1/exams)
 	ListExams(ctx context.Context, request ListExamsRequestObject) (ListExamsResponseObject, error)
@@ -1123,12 +2355,39 @@ type StrictServerInterface interface {
 	// GetExamSubject One subject in an exam, with its syllabus topics and format.
 	// (GET /v1/exams/{examCode}/subjects/{subjectSlug})
 	GetExamSubject(ctx context.Context, request GetExamSubjectRequestObject) (GetExamSubjectResponseObject, error)
+	// CreateGuestSession Start a guest trial. The token returned allows one practice set without an account.
+	// (POST /v1/guest-sessions)
+	CreateGuestSession(ctx context.Context, request CreateGuestSessionRequestObject) (CreateGuestSessionResponseObject, error)
 	// GetMe The signed-in student's profile. Created on first call.
 	// (GET /v1/me)
 	GetMe(ctx context.Context, request GetMeRequestObject) (GetMeResponseObject, error)
 	// UpdateMe Change profile fields. Omitted fields are left as they are.
 	// (PATCH /v1/me)
 	UpdateMe(ctx context.Context, request UpdateMeRequestObject) (UpdateMeResponseObject, error)
+	// ClaimGuestSession Move a guest trial's practice set into the signed-in student's account.
+	// (POST /v1/me/claim-guest)
+	ClaimGuestSession(ctx context.Context, request ClaimGuestSessionRequestObject) (ClaimGuestSessionResponseObject, error)
+	// GetStudyBank How many missed and saved questions the student has in one subject.
+	// (GET /v1/me/study-bank)
+	GetStudyBank(ctx context.Context, request GetStudyBankRequestObject) (GetStudyBankResponseObject, error)
+	// GetMedia An image used by a question.
+	// (GET /v1/media/{mediaId})
+	GetMedia(ctx context.Context, request GetMediaRequestObject) (GetMediaResponseObject, error)
+	// ListPracticeSets The student's practice sets, newest first.
+	// (GET /v1/practice-sets)
+	ListPracticeSets(ctx context.Context, request ListPracticeSetsRequestObject) (ListPracticeSetsResponseObject, error)
+	// CreatePracticeSet Build a practice set. The questions are fixed when the set is created.
+	// (POST /v1/practice-sets)
+	CreatePracticeSet(ctx context.Context, request CreatePracticeSetRequestObject) (CreatePracticeSetResponseObject, error)
+	// GetPracticeSet A practice set. Answers and explanations are included only for questions already answered.
+	// (GET /v1/practice-sets/{setId})
+	GetPracticeSet(ctx context.Context, request GetPracticeSetRequestObject) (GetPracticeSetResponseObject, error)
+	// AnswerPracticeQuestion Answer one question and receive the correct option and explanation.
+	// (POST /v1/practice-sets/{setId}/answers)
+	AnswerPracticeQuestion(ctx context.Context, request AnswerPracticeQuestionRequestObject) (AnswerPracticeQuestionResponseObject, error)
+	// FinishPracticeSet Close the set and get the summary. Calling it again returns the same result.
+	// (POST /v1/practice-sets/{setId}/finish)
+	FinishPracticeSet(ctx context.Context, request FinishPracticeSetRequestObject) (FinishPracticeSetResponseObject, error)
 }
 
 // StrictHandlerFunc and StrictMiddlewareFunc are type aliases rather than
@@ -1221,6 +2480,58 @@ func (sh *strictHandler) GetReady(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+// DeleteBookmark operation middleware
+func (sh *strictHandler) DeleteBookmark(w http.ResponseWriter, r *http.Request, questionId openapi_types.UUID) {
+	var request DeleteBookmarkRequestObject
+
+	request.QuestionId = questionId
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.DeleteBookmark(ctx, request.(DeleteBookmarkRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DeleteBookmark")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DeleteBookmarkResponseObject); ok {
+		if err := validResponse.VisitDeleteBookmarkResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// PutBookmark operation middleware
+func (sh *strictHandler) PutBookmark(w http.ResponseWriter, r *http.Request, questionId openapi_types.UUID) {
+	var request PutBookmarkRequestObject
+
+	request.QuestionId = questionId
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.PutBookmark(ctx, request.(PutBookmarkRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "PutBookmark")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(PutBookmarkResponseObject); ok {
+		if err := validResponse.VisitPutBookmarkResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // ListExams operation middleware
 func (sh *strictHandler) ListExams(w http.ResponseWriter, r *http.Request, params ListExamsParams) {
 	var request ListExamsRequestObject
@@ -1302,6 +2613,30 @@ func (sh *strictHandler) GetExamSubject(w http.ResponseWriter, r *http.Request, 
 	}
 }
 
+// CreateGuestSession operation middleware
+func (sh *strictHandler) CreateGuestSession(w http.ResponseWriter, r *http.Request) {
+	var request CreateGuestSessionRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.CreateGuestSession(ctx, request.(CreateGuestSessionRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateGuestSession")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateGuestSessionResponseObject); ok {
+		if err := validResponse.VisitCreateGuestSessionResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // GetMe operation middleware
 func (sh *strictHandler) GetMe(w http.ResponseWriter, r *http.Request) {
 	var request GetMeRequestObject
@@ -1357,50 +2692,309 @@ func (sh *strictHandler) UpdateMe(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+// ClaimGuestSession operation middleware
+func (sh *strictHandler) ClaimGuestSession(w http.ResponseWriter, r *http.Request) {
+	var request ClaimGuestSessionRequestObject
+
+	var body ClaimGuestSessionJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.ClaimGuestSession(ctx, request.(ClaimGuestSessionRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ClaimGuestSession")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ClaimGuestSessionResponseObject); ok {
+		if err := validResponse.VisitClaimGuestSessionResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetStudyBank operation middleware
+func (sh *strictHandler) GetStudyBank(w http.ResponseWriter, r *http.Request, params GetStudyBankParams) {
+	var request GetStudyBankRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.GetStudyBank(ctx, request.(GetStudyBankRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetStudyBank")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetStudyBankResponseObject); ok {
+		if err := validResponse.VisitGetStudyBankResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetMedia operation middleware
+func (sh *strictHandler) GetMedia(w http.ResponseWriter, r *http.Request, mediaId openapi_types.UUID) {
+	var request GetMediaRequestObject
+
+	request.MediaId = mediaId
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.GetMedia(ctx, request.(GetMediaRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetMedia")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetMediaResponseObject); ok {
+		if err := validResponse.VisitGetMediaResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListPracticeSets operation middleware
+func (sh *strictHandler) ListPracticeSets(w http.ResponseWriter, r *http.Request, params ListPracticeSetsParams) {
+	var request ListPracticeSetsRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.ListPracticeSets(ctx, request.(ListPracticeSetsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListPracticeSets")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListPracticeSetsResponseObject); ok {
+		if err := validResponse.VisitListPracticeSetsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreatePracticeSet operation middleware
+func (sh *strictHandler) CreatePracticeSet(w http.ResponseWriter, r *http.Request) {
+	var request CreatePracticeSetRequestObject
+
+	var body CreatePracticeSetJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.CreatePracticeSet(ctx, request.(CreatePracticeSetRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreatePracticeSet")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreatePracticeSetResponseObject); ok {
+		if err := validResponse.VisitCreatePracticeSetResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetPracticeSet operation middleware
+func (sh *strictHandler) GetPracticeSet(w http.ResponseWriter, r *http.Request, setId SetId) {
+	var request GetPracticeSetRequestObject
+
+	request.SetId = setId
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.GetPracticeSet(ctx, request.(GetPracticeSetRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetPracticeSet")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetPracticeSetResponseObject); ok {
+		if err := validResponse.VisitGetPracticeSetResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// AnswerPracticeQuestion operation middleware
+func (sh *strictHandler) AnswerPracticeQuestion(w http.ResponseWriter, r *http.Request, setId SetId) {
+	var request AnswerPracticeQuestionRequestObject
+
+	request.SetId = setId
+
+	var body AnswerPracticeQuestionJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.AnswerPracticeQuestion(ctx, request.(AnswerPracticeQuestionRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "AnswerPracticeQuestion")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(AnswerPracticeQuestionResponseObject); ok {
+		if err := validResponse.VisitAnswerPracticeQuestionResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// FinishPracticeSet operation middleware
+func (sh *strictHandler) FinishPracticeSet(w http.ResponseWriter, r *http.Request, setId SetId) {
+	var request FinishPracticeSetRequestObject
+
+	request.SetId = setId
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.FinishPracticeSet(ctx, request.(FinishPracticeSetRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "FinishPracticeSet")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(FinishPracticeSetResponseObject); ok {
+		if err := validResponse.VisitFinishPracticeSetResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // Base64 encoded, compressed with deflate, json marshaled OpenAPI spec.
 // Stored as a slice of fixed-width chunks rather than one concatenated
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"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",
+	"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",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,
