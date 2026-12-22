@@ -1,0 +1,241 @@
+// Package http is the transport: routing, middleware and thin handlers. It holds no rules.
+package http
+
+import (
+	"context"
+	"crypto/rand"
+	"encoding/hex"
+	"errors"
+	"log/slog"
+	"net"
+	"net/http"
+	"runtime/debug"
+	"strings"
+	"time"
+
+	"github.com/getsentry/sentry-go"
+	"github.com/go-chi/chi/v5"
+
+	"github.com/teamthy/edumart/api/internal/auth"
+	"github.com/teamthy/edumart/api/internal/service"
+)
+
+type requestIDKey struct{}
+
+// RequestID returns the id assigned to this request.
+func RequestID(ctx context.Context) string {
+	id, _ := ctx.Value(requestIDKey{}).(string)
+	return id
+}
+
+// requestID assigns every request an id, reusing a sane one supplied by a proxy.
+func requestID(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		id := r.Header.Get("X-Request-Id")
+		if !validRequestID(id) {
+			var b [12]byte
+			_, _ = rand.Read(b[:])
+			id = hex.EncodeToString(b[:])
+		}
+		w.Header().Set("X-Request-Id", id)
+		next.ServeHTTP(w, r.WithContext(context.WithValue(r.Context(), requestIDKey{}, id)))
+	})
+}
+
+func validRequestID(id string) bool {
+	if len(id) < 8 || len(id) > 64 {
+		return false
+	}
+	for _, c := range id {
+		ok := c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '-' || c == '_'
+		if !ok {
+			return false
+		}
+	}
+	return true
+}
+
+type statusWriter struct {
+	http.ResponseWriter
+	status int
+	bytes  int
+}
+
+func (w *statusWriter) WriteHeader(code int) {
+	if w.status == 0 {
+		w.status = code
+	}
+	w.ResponseWriter.WriteHeader(code)
+}
+
+func (w *statusWriter) Write(b []byte) (int, error) {
+	if w.status == 0 {
+		w.status = http.StatusOK
+	}
+	n, err := w.ResponseWriter.Write(b)
+	w.bytes += n
+	return n, err
+}
+
+func (w *statusWriter) Unwrap() http.ResponseWriter { return w.ResponseWriter }
+
+// accessLog writes one structured line per request. It never logs headers, bodies or tokens.
+func accessLog(log *slog.Logger) func(http.Handler) http.Handler {
+	return func(next http.Handler) http.Handler {
+		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			start := time.Now()
+			sw := &statusWriter{ResponseWriter: w}
+			next.ServeHTTP(sw, r)
+			route := chi.RouteContext(r.Context()).RoutePattern()
+			if route == "" {
+				route = "unmatched"
+			}
+			level := slog.LevelInfo
+			if sw.status >= 500 {
+				level = slog.LevelError
+			}
+			attrs := []any{
+				"request_id", RequestID(r.Context()), "method", r.Method, "route", route,
+				"status", sw.status, "bytes", sw.bytes, "duration_ms", time.Since(start).Milliseconds(),
+			}
+			if id, ok := auth.FromContext(r.Context()); ok {
+				attrs = append(attrs, "user_id", id.UserID.String())
+			}
+			log.Log(r.Context(), level, "request", attrs...)
+		})
+	}
+}
+
+// recoverer turns a panic into a 500 with the standard envelope and reports it.
+func recoverer(log *slog.Logger) func(http.Handler) http.Handler {
+	return func(next http.Handler) http.Handler {
+		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			defer func() {
+				rec := recover()
+				if rec == nil {
+					return
+				}
+				if err, ok := rec.(error); ok && errors.Is(err, http.ErrAbortHandler) {
+					return
+				}
+				log.ErrorContext(r.Context(), "panic", "request_id", RequestID(r.Context()),
+					"panic", rec, "stack", string(debug.Stack()))
+				if hub := sentry.CurrentHub(); hub.Client() != nil {
+					hub.RecoverWithContext(r.Context(), rec)
+				}
+				writeError(w, r, &service.Error{Code: service.CodeInternal, Message: "Something went wrong on our side."})
+			}()
+			next.ServeHTTP(w, r)
+		})
+	}
+}
+
+// secureHeaders sets the headers that apply to a JSON API.
+func secureHeaders(hsts bool) func(http.Handler) http.Handler {
+	return func(next http.Handler) http.Handler {
+		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			h := w.Header()
+			h.Set("X-Content-Type-Options", "nosniff")
+			h.Set("X-Frame-Options", "DENY")
+			h.Set("Referrer-Policy", "no-referrer")
+			h.Set("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'")
+			h.Set("Cross-Origin-Resource-Policy", "same-site")
+			if hsts {
+				h.Set("Strict-Transport-Security", "max-age=63072000; includeSubDomains")
+			}
+			next.ServeHTTP(w, r)
+		})
+	}
+}
+
+// clientIP is the address rate limits are keyed on. X-Forwarded-For is believed only when the
+// service is configured as running behind a proxy, and then only its last entry, which is the
+// one the proxy itself appended.
+func clientIP(r *http.Request, trustProxy bool) string {
+	if trustProxy {
+		if xff := r.Header.Get("X-Forwarded-For"); xff != "" {
+			parts := strings.Split(xff, ",")
+			if ip := net.ParseIP(strings.TrimSpace(parts[len(parts)-1])); ip != nil {
+				return ip.String()
+			}
+		}
+	}
+	host, _, err := net.SplitHostPort(r.RemoteAddr)
+	if err != nil {
+		return r.RemoteAddr
+	}
+	return host
+}
+
+// Limiter decides whether a caller may make another request in the current window.
+type Limiter interface {
+	Allow(ctx context.Context, key string, limit int, window time.Duration) (allowed bool, retryAfter time.Duration, err error)
+}
+
+// rateLimit caps requests per client address. If the limiter itself fails the request is let
+// through: an outage of Redis must not take the API down with it.
+func rateLimit(l Limiter, log *slog.Logger, perMinute int, trustProxy bool) func(http.Handler) http.Handler {
+	return func(next http.Handler) http.Handler {
+		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			ok, retry, err := l.Allow(r.Context(), "ip:"+clientIP(r, trustProxy), perMinute, time.Minute)
+			if err != nil {
+				log.WarnContext(r.Context(), "rate limiter unavailable; allowing request", "error", err)
+				next.ServeHTTP(w, r)
+				return
+			}
+			if !ok {
+				secs := int(retry.Seconds()) + 1
+				w.Header().Set("Retry-After", itoa(secs))
+				writeError(w, r, &service.Error{Code: service.CodeRateLimited, Message: "Too many requests. Wait a moment and try again."})
+				return
+			}
+			next.ServeHTTP(w, r)
+		})
+	}
+}
+
+func itoa(n int) string {
+	if n <= 0 {
+		return "1"
+	}
+	var b [20]byte
+	i := len(b)
+	for n > 0 {
+		i--
+		b[i] = byte('0' + n%10)
+		n /= 10
+	}
+	return string(b[i:])
+}
+
+// TokenVerifier checks an access token.
+type TokenVerifier interface {
+	Verify(token string) (auth.Identity, error)
+}
+
+// authenticate enforces the spec's security requirement: an operation that declares bearer
+// auth is refused without a valid token; a public one never looks at the header.
+func authenticate(v TokenVerifier, secured map[string]bool, log *slog.Logger) func(http.Handler) http.Handler {
+	return func(next http.Handler) http.Handler {
+		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			if !secured[r.Method+" "+chi.RouteContext(r.Context()).RoutePattern()] {
+				next.ServeHTTP(w, r)
+				return
+			}
+			token, ok := auth.BearerToken(r.Header.Get("Authorization"))
+			if !ok {
+				w.Header().Set("WWW-Authenticate", "Bearer")
+				writeError(w, r, &service.Error{Code: service.CodeUnauthenticated, Message: "Sign in to continue."})
+				return
+			}
+			id, err := v.Verify(token)
+			if err != nil {
+				log.DebugContext(r.Context(), "token refused", "request_id", RequestID(r.Context()), "reason", err.Error())
+				w.Header().Set("WWW-Authenticate", `Bearer error="invalid_token"`)
+				writeError(w, r, &service.Error{Code: service.CodeUnauthenticated, Message: "Your session has expired. Sign in again."})
+				return
+			}
+			next.ServeHTTP(w, r.WithContext(auth.WithIdentity(r.Context(), id)))
+		})
+	}
+}

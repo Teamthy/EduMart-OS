@@ -1,0 +1,309 @@
+{
+  "subject": "dyeing-and-bleaching",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "fibres-and-fabrics",
+      "name": "Fibres and fabrics"
+    },
+    {
+      "slug": "dyes-and-chemicals",
+      "name": "Dyes and chemicals"
+    },
+    {
+      "slug": "resist-dyeing-techniques",
+      "name": "Resist dyeing techniques"
+    },
+    {
+      "slug": "bleaching",
+      "name": "Bleaching"
+    },
+    {
+      "slug": "safety-and-workshop-practice",
+      "name": "Safety and workshop practice"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "resist-dyeing-techniques",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "*Adire*, the indigo resist-dyed cloth of the Yoruba people, is most closely associated with which of these towns?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Abeokuta"
+        },
+        {
+          "label": "B",
+          "body": "Maiduguri"
+        },
+        {
+          "label": "C",
+          "body": "Calabar"
+        },
+        {
+          "label": "D",
+          "body": "Yola"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Adire is a Yoruba craft of south-western Nigeria, and Abeokuta in Ogun State is one of its best-known centres, together with towns such as Ibadan and Osogbo. Maiduguri, Calabar and Yola lie outside Yorubaland and are not known as adire centres."
+    },
+    {
+      "topic": "resist-dyeing-techniques",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In batik, which substance is applied to the fabric to stop dye from reaching the areas that are to remain undyed?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Common salt"
+        },
+        {
+          "label": "B",
+          "body": "Caustic soda"
+        },
+        {
+          "label": "C",
+          "body": "Molten wax"
+        },
+        {
+          "label": "D",
+          "body": "Washing soda"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Batik is a resist technique in which molten wax is painted or stamped on the cloth. The wax blocks the dye, so the waxed areas keep their original colour, and it is removed after dyeing. Salt, caustic soda and washing soda are dyeing assistants, not resists."
+    },
+    {
+      "topic": "dyes-and-chemicals",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Vat dyes are insoluble in water. Which pair of chemicals is commonly used to bring a vat dye into solution before cotton is dyed?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Common salt and vinegar"
+        },
+        {
+          "label": "B",
+          "body": "Caustic soda and sodium hydrosulphite"
+        },
+        {
+          "label": "C",
+          "body": "Alum and starch"
+        },
+        {
+          "label": "D",
+          "body": "Hydrogen peroxide and soap"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Sodium hydrosulphite reduces the vat dye and caustic soda ($\\mathrm{NaOH}$) dissolves the reduced form, so the dye can enter the fibre. When the cloth is lifted into the air the dye oxidises back to its insoluble, coloured form inside the fibre, which is why vat dyes are very fast. The other pairs cannot reduce and dissolve a vat dye."
+    },
+    {
+      "topic": "dyes-and-chemicals",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Traditional indigo dye is obtained mainly from the",
+      "options": [
+        {
+          "label": "A",
+          "body": "bark of the mango tree"
+        },
+        {
+          "label": "B",
+          "body": "shell of the kola nut"
+        },
+        {
+          "label": "C",
+          "body": "root of the cassava plant"
+        },
+        {
+          "label": "D",
+          "body": "leaves of the indigo plant"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Natural indigo is extracted by fermenting the leaves of indigo-bearing plants, which local dyers pound, ball and dry before use in the dye pot. The other plant parts listed do not yield indigo blue."
+    },
+    {
+      "topic": "bleaching",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which chemical is the active ingredient in most household liquid bleach used to whiten cotton?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Sodium hypochlorite, $\\mathrm{NaOCl}$"
+        },
+        {
+          "label": "B",
+          "body": "Sodium chloride, $\\mathrm{NaCl}$"
+        },
+        {
+          "label": "C",
+          "body": "Sodium carbonate, $\\mathrm{Na_2CO_3}$"
+        },
+        {
+          "label": "D",
+          "body": "Sodium sulphate, $\\mathrm{Na_2SO_4}$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Household liquid bleach is a dilute solution of sodium hypochlorite, an oxidising agent that destroys coloured matter in the fabric. Sodium chloride is common salt, sodium carbonate is washing soda and sodium sulphate is Glauber's salt; these are used as dyeing or washing assistants but they do not bleach."
+    },
+    {
+      "topic": "bleaching",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Why is chlorine bleach unsuitable for wool and silk?",
+      "options": [
+        {
+          "label": "A",
+          "body": "It makes them waterproof"
+        },
+        {
+          "label": "B",
+          "body": "It has no effect at all on them"
+        },
+        {
+          "label": "C",
+          "body": "It damages and yellows protein fibres"
+        },
+        {
+          "label": "D",
+          "body": "It turns them into cellulose"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Wool and silk are protein fibres, and chlorine bleach attacks protein, weakening the fabric and turning it yellow. These fibres are bleached with milder agents such as hydrogen peroxide. Cotton and linen, being cellulosic, withstand dilute chlorine bleach much better."
+    },
+    {
+      "topic": "fibres-and-fabrics",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A beginner wants to make tie-dye with cold-water reactive dyes. Which fabric will take the dye best?",
+      "options": [
+        {
+          "label": "A",
+          "body": "100% polyester"
+        },
+        {
+          "label": "B",
+          "body": "100% cotton"
+        },
+        {
+          "label": "C",
+          "body": "Nylon raincoat fabric"
+        },
+        {
+          "label": "D",
+          "body": "Acrylic knit"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Reactive dyes bond chemically with cellulose, so they give bright, fast colours on cotton. Polyester, nylon and acrylic are synthetic fibres that absorb little water and need other dye classes, such as disperse dyes applied hot, so cold reactive dyes mostly wash out of them."
+    },
+    {
+      "topic": "resist-dyeing-techniques",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In *adire eleko*, the resist is produced by",
+      "options": [
+        {
+          "label": "A",
+          "body": "tying the cloth tightly with raffia"
+        },
+        {
+          "label": "B",
+          "body": "stitching folds of the cloth with thread"
+        },
+        {
+          "label": "C",
+          "body": "clamping the cloth between wooden blocks"
+        },
+        {
+          "label": "D",
+          "body": "painting or stencilling cassava starch paste on the cloth"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Adire eleko uses a starch paste, traditionally made from cassava, which is painted by hand or applied through a stencil; the paste keeps the indigo out of the covered areas. Tying with raffia gives adire oniko and stitching gives adire alabere, which are different resist methods."
+    },
+    {
+      "topic": "safety-and-workshop-practice",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which protective items are most important when measuring out caustic soda in the dye workshop?",
+      "options": [
+        {
+          "label": "A",
+          "body": "A woollen scarf and sandals"
+        },
+        {
+          "label": "B",
+          "body": "A wristwatch and a cap"
+        },
+        {
+          "label": "C",
+          "body": "Rubber gloves and safety goggles"
+        },
+        {
+          "label": "D",
+          "body": "A raincoat and an umbrella"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Caustic soda is strongly corrosive and burns skin and eyes on contact. Rubber gloves protect the hands and goggles protect the eyes from splashes; an apron and covered shoes are also advisable. The other items give no protection to the hands and eyes."
+    },
+    {
+      "topic": "dyes-and-chemicals",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A recipe calls for dye equal to 2% of the weight of the fabric. How much dye is needed for 1.5 kg of cotton?",
+      "options": [
+        {
+          "label": "A",
+          "body": "30 g"
+        },
+        {
+          "label": "B",
+          "body": "3 g"
+        },
+        {
+          "label": "C",
+          "body": "75 g"
+        },
+        {
+          "label": "D",
+          "body": "300 g"
+        }
+      ],
+      "answer": "A",
+      "explanation": "1.5 kg $= 1500$ g. Dye required $= \\dfrac{2}{100} \\times 1500 = 30$ g. 3 g would be only 0.2% of the fabric weight and 300 g would be 20%."
+    }
+  ]
+}

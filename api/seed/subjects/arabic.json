@@ -1,0 +1,337 @@
+{
+  "subject": "arabic",
+  "placeholder": true,
+  "topics": [
+    {
+      "slug": "alphabet-and-script",
+      "name": "Alphabet and Script"
+    },
+    {
+      "slug": "vocabulary",
+      "name": "Basic Vocabulary"
+    },
+    {
+      "slug": "grammar",
+      "name": "Grammar Terms"
+    },
+    {
+      "slug": "literature",
+      "name": "Literature and Culture"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "alphabet-and-script",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In which direction is Arabic normally written and read?",
+      "options": [
+        {
+          "label": "A",
+          "body": "From right to left"
+        },
+        {
+          "label": "B",
+          "body": "From left to right"
+        },
+        {
+          "label": "C",
+          "body": "From top to bottom"
+        },
+        {
+          "label": "D",
+          "body": "From bottom to top"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Arabic script runs horizontally from right to left, so an Arabic book opens from what an English reader would call the back. English and other languages written in the Latin alphabet run from left to right."
+    },
+    {
+      "topic": "alphabet-and-script",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "How many letters are there in the standard Arabic alphabet?",
+      "options": [
+        {
+          "label": "A",
+          "body": "24"
+        },
+        {
+          "label": "B",
+          "body": "26"
+        },
+        {
+          "label": "C",
+          "body": "28"
+        },
+        {
+          "label": "D",
+          "body": "32"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The Arabic alphabet has 28 letters, from alif to yā'. The figure 26 is the number of letters in the English alphabet, which makes it a tempting but wrong choice."
+    },
+    {
+      "topic": "alphabet-and-script",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following is the first letter of the Arabic alphabet (alif)?",
+      "options": [
+        {
+          "label": "A",
+          "body": "ب",
+          "lang": "ar",
+          "dir": "rtl"
+        },
+        {
+          "label": "B",
+          "body": "ا",
+          "lang": "ar",
+          "dir": "rtl"
+        },
+        {
+          "label": "C",
+          "body": "ت",
+          "lang": "ar",
+          "dir": "rtl"
+        },
+        {
+          "label": "D",
+          "body": "ي",
+          "lang": "ar",
+          "dir": "rtl"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The Arabic alphabet begins with alif (ا), written as a simple vertical stroke. ب is bā' and ت is tā', the second and third letters, while ي is yā', the last letter."
+    },
+    {
+      "topic": "vocabulary",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of these Arabic words means \"book\"?",
+      "options": [
+        {
+          "label": "A",
+          "body": "قلم",
+          "lang": "ar",
+          "dir": "rtl"
+        },
+        {
+          "label": "B",
+          "body": "بيت",
+          "lang": "ar",
+          "dir": "rtl"
+        },
+        {
+          "label": "C",
+          "body": "مدرسة",
+          "lang": "ar",
+          "dir": "rtl"
+        },
+        {
+          "label": "D",
+          "body": "كتاب",
+          "lang": "ar",
+          "dir": "rtl"
+        }
+      ],
+      "answer": "D",
+      "explanation": "كتاب (kitāb) means book. قلم (qalam) means pen, بيت (bayt) means house and مدرسة (madrasah) means school."
+    },
+    {
+      "topic": "vocabulary",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "What is the meaning of the Arabic word مدرسة ?",
+      "options": [
+        {
+          "label": "A",
+          "body": "House"
+        },
+        {
+          "label": "B",
+          "body": "Pen"
+        },
+        {
+          "label": "C",
+          "body": "School"
+        },
+        {
+          "label": "D",
+          "body": "Book"
+        }
+      ],
+      "answer": "C",
+      "explanation": "مدرسة (madrasah) means school, a place of study. House is بيت, pen is قلم and book is كتاب, so the other options are meanings of different common words."
+    },
+    {
+      "topic": "vocabulary",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of these Arabic words means \"pen\"?",
+      "options": [
+        {
+          "label": "A",
+          "body": "قلم",
+          "lang": "ar",
+          "dir": "rtl"
+        },
+        {
+          "label": "B",
+          "body": "باب",
+          "lang": "ar",
+          "dir": "rtl"
+        },
+        {
+          "label": "C",
+          "body": "بيت",
+          "lang": "ar",
+          "dir": "rtl"
+        },
+        {
+          "label": "D",
+          "body": "كتاب",
+          "lang": "ar",
+          "dir": "rtl"
+        }
+      ],
+      "answer": "A",
+      "explanation": "قلم (qalam) means pen. باب (bāb) means door, بيت (bayt) means house and كتاب (kitāb) means book."
+    },
+    {
+      "topic": "grammar",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Arabic grammarians divide words into three classes: noun, verb and particle. Which of the following is the Arabic term for a verb?",
+      "options": [
+        {
+          "label": "A",
+          "body": "اسم",
+          "lang": "ar",
+          "dir": "rtl"
+        },
+        {
+          "label": "B",
+          "body": "فعل",
+          "lang": "ar",
+          "dir": "rtl"
+        },
+        {
+          "label": "C",
+          "body": "حرف",
+          "lang": "ar",
+          "dir": "rtl"
+        },
+        {
+          "label": "D",
+          "body": "جملة",
+          "lang": "ar",
+          "dir": "rtl"
+        }
+      ],
+      "answer": "B",
+      "explanation": "فعل (fi'l) is the term for a verb, a word showing an action tied to time. اسم (ism) is a noun and حرف (ḥarf) is a particle, the other two word classes. جملة (jumlah) means a sentence, which is not a word class."
+    },
+    {
+      "topic": "grammar",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Arabic nouns are marked for number. Which form is used when referring to exactly two persons or things?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Singular"
+        },
+        {
+          "label": "B",
+          "body": "Dual"
+        },
+        {
+          "label": "C",
+          "body": "Plural"
+        },
+        {
+          "label": "D",
+          "body": "Collective"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Besides singular and plural, Arabic has a dual number (muthannā) used for exactly two. The plural is used for three or more, which is why choosing \"plural\", as one would in English, is wrong here."
+    },
+    {
+      "topic": "alphabet-and-script",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which short-vowel mark is written as a small stroke above a letter and gives the sound of a short \"a\"?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Kasrah"
+        },
+        {
+          "label": "B",
+          "body": "Ḍammah"
+        },
+        {
+          "label": "C",
+          "body": "Sukūn"
+        },
+        {
+          "label": "D",
+          "body": "Fatḥah"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Fatḥah is a small diagonal stroke above the letter and represents short \"a\". Kasrah is a similar stroke below the letter for short \"i\", and ḍammah is a small loop above for short \"u\". Sukūn shows that a consonant carries no vowel."
+    },
+    {
+      "topic": "literature",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In the history of Arabic literature, the *Mu'allaqāt* are",
+      "options": [
+        {
+          "label": "A",
+          "body": "a collection of celebrated pre-Islamic odes"
+        },
+        {
+          "label": "B",
+          "body": "a set of modern short stories"
+        },
+        {
+          "label": "C",
+          "body": "a dictionary of grammatical terms"
+        },
+        {
+          "label": "D",
+          "body": "a book of travel writing"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The Mu'allaqāt are a group of long poems (odes) by poets of the pre-Islamic period, such as Imru' al-Qays, and are regarded as masterpieces of early Arabic poetry. They are verse, not prose stories, a dictionary or travel writing."
+    }
+  ]
+}

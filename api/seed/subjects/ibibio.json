@@ -1,0 +1,309 @@
+{
+  "subject": "ibibio",
+  "placeholder": true,
+  "topics": [
+    {
+      "slug": "language-background",
+      "name": "Language Background"
+    },
+    {
+      "slug": "orthography",
+      "name": "Alphabet and Orthography"
+    },
+    {
+      "slug": "sound-system",
+      "name": "Sound System"
+    },
+    {
+      "slug": "grammar-terms",
+      "name": "General Grammar Terms"
+    },
+    {
+      "slug": "culture",
+      "name": "Culture and Society"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "language-background",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Ibibio is spoken mainly in which Nigerian state?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Edo"
+        },
+        {
+          "label": "B",
+          "body": "Akwa Ibom"
+        },
+        {
+          "label": "C",
+          "body": "Kwara"
+        },
+        {
+          "label": "D",
+          "body": "Taraba"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Ibibio is the most widely spoken language of Akwa Ibom State in the south-south of Nigeria. Edo State is the home of the Edo language, while Kwara and Taraba lie far from the Ibibio-speaking area."
+    },
+    {
+      "topic": "language-background",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Ibibio belongs to which group of languages within the Niger-Congo family?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Lower Cross"
+        },
+        {
+          "label": "B",
+          "body": "Chadic"
+        },
+        {
+          "label": "C",
+          "body": "Edoid"
+        },
+        {
+          "label": "D",
+          "body": "Semitic"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Ibibio is a Lower Cross language, part of the Cross River group of Niger-Congo. Edoid is another Niger-Congo group, centred on Edo State. Chadic and Semitic are branches of the Afroasiatic family, to which Hausa and Arabic belong."
+    },
+    {
+      "topic": "language-background",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following languages is so closely related to Ibibio that speakers of the two understand each other to a large extent?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Fulfulde"
+        },
+        {
+          "label": "B",
+          "body": "Kanuri"
+        },
+        {
+          "label": "C",
+          "body": "Efik"
+        },
+        {
+          "label": "D",
+          "body": "Idoma"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Efik, spoken around Calabar, belongs to the same Lower Cross group as Ibibio, and the two are largely mutually intelligible; Anaang is another close relative. Fulfulde, Kanuri and Idoma belong to quite different groups."
+    },
+    {
+      "topic": "orthography",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following letters is used in Ibibio and Efik writing for the velar nasal (the sound of \"ng\" in \"sing\")?",
+      "options": [
+        {
+          "label": "A",
+          "body": "ẹ"
+        },
+        {
+          "label": "B",
+          "body": "ọ"
+        },
+        {
+          "label": "C",
+          "body": "ṣ"
+        },
+        {
+          "label": "D",
+          "body": "ñ"
+        }
+      ],
+      "answer": "D",
+      "explanation": "The letter ñ represents the velar nasal in Ibibio and Efik orthography. The subdotted letters ẹ and ọ are vowel letters in Nigerian orthographies, and ṣ is the Yoruba letter for the \"sh\" sound, so none of them can stand for a nasal consonant."
+    },
+    {
+      "topic": "sound-system",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "How is a velar nasal consonant produced?",
+      "options": [
+        {
+          "label": "A",
+          "body": "The back of the tongue touches the soft palate while air passes through the nose"
+        },
+        {
+          "label": "B",
+          "body": "The two lips close while air passes through the nose"
+        },
+        {
+          "label": "C",
+          "body": "The tongue tip touches the teeth while air passes through the mouth"
+        },
+        {
+          "label": "D",
+          "body": "The vocal cords close completely and no air escapes"
+        }
+      ],
+      "answer": "A",
+      "explanation": "\"Velar\" refers to the velum (soft palate), where the back of the tongue makes the closure, and \"nasal\" means the air escapes through the nose. Closing the lips with nasal airflow gives a bilabial nasal (m), not a velar one. The other options do not describe nasal sounds."
+    },
+    {
+      "topic": "sound-system",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In a tone language such as Ibibio, two words with exactly the same consonants and vowels can differ in meaning because of a difference in",
+      "options": [
+        {
+          "label": "A",
+          "body": "spelling"
+        },
+        {
+          "label": "B",
+          "body": "loudness"
+        },
+        {
+          "label": "C",
+          "body": "pitch"
+        },
+        {
+          "label": "D",
+          "body": "speed"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Tone is the use of pitch (for example high versus low) on a syllable to distinguish words. Loudness and speed of speech do not distinguish word meanings in a tone language, and spelling is a matter of writing, not of speech."
+    },
+    {
+      "topic": "grammar-terms",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In word formation, an affix that is attached before the root of a word is called a",
+      "options": [
+        {
+          "label": "A",
+          "body": "suffix"
+        },
+        {
+          "label": "B",
+          "body": "prefix"
+        },
+        {
+          "label": "C",
+          "body": "conjunction"
+        },
+        {
+          "label": "D",
+          "body": "pronoun"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A prefix is added at the beginning of a root, as \"un-\" is in the English word \"unkind\". A suffix is added at the end. Conjunctions and pronouns are word classes, not affixes."
+    },
+    {
+      "topic": "grammar-terms",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A word that is used in place of a noun, so that the noun need not be repeated, is called",
+      "options": [
+        {
+          "label": "A",
+          "body": "an adjective"
+        },
+        {
+          "label": "B",
+          "body": "an adverb"
+        },
+        {
+          "label": "C",
+          "body": "a preposition"
+        },
+        {
+          "label": "D",
+          "body": "a pronoun"
+        }
+      ],
+      "answer": "D",
+      "explanation": "A pronoun stands in place of a noun, as \"she\" can replace \"Mfon\" in a second sentence. An adjective describes a noun, an adverb modifies a verb, and a preposition shows the relationship between a noun and another word."
+    },
+    {
+      "topic": "culture",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which city, the capital of Akwa Ibom State, lies in the heart of the Ibibio-speaking area?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Uyo"
+        },
+        {
+          "label": "B",
+          "body": "Calabar"
+        },
+        {
+          "label": "C",
+          "body": "Umuahia"
+        },
+        {
+          "label": "D",
+          "body": "Yenagoa"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Uyo is the capital of Akwa Ibom State and a major Ibibio city. Calabar is the capital of Cross River State, Umuahia of Abia State and Yenagoa of Bayelsa State."
+    },
+    {
+      "topic": "culture",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Among the Ibibio, *Ekpo* is best described as",
+      "options": [
+        {
+          "label": "A",
+          "body": "a harvest of palm fruit"
+        },
+        {
+          "label": "B",
+          "body": "a traditional masquerade institution associated with the spirits of the ancestors"
+        },
+        {
+          "label": "C",
+          "body": "a style of cloth weaving"
+        },
+        {
+          "label": "D",
+          "body": "a naming ceremony for twins"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Ekpo is a traditional Ibibio masquerade society whose masked performers represent ancestral spirits, and it historically helped to maintain social order. It is not a harvest, a weaving style or a naming ceremony."
+    }
+  ]
+}

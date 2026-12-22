@@ -1,0 +1,317 @@
+{
+  "subject": "french",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "comprehension-ecrite",
+      "name": "Compréhension écrite"
+    },
+    {
+      "slug": "grammaire",
+      "name": "Grammaire"
+    },
+    {
+      "slug": "conjugaison",
+      "name": "Conjugaison"
+    },
+    {
+      "slug": "vocabulaire",
+      "name": "Vocabulaire"
+    },
+    {
+      "slug": "culture-et-civilisation",
+      "name": "Culture et civilisation francophones"
+    }
+  ],
+  "passages": [
+    {
+      "key": "p1",
+      "title": "La vie d'Aminata",
+      "body": "Aminata habite à Ibadan avec ses parents et son petit frère. Chaque matin, elle se lève à six heures, prend son petit déjeuner et va à l'école à pied, car le lycée n'est pas loin de la maison. Elle adore le français et les mathématiques, mais elle trouve la chimie difficile. Le samedi, elle aide sa mère au marché où elles vendent des tomates, des oignons et du piment. L'après-midi, elle joue au basket avec ses amies. Aminata rêve de devenir interprète. Elle voudrait voyager un jour au Sénégal et en Côte d'Ivoire pour parler français avec les gens de ces pays. Son professeur lui dit souvent : « Avec du courage, tu réussiras. »",
+      "lang": "fr",
+      "dir": "ltr"
+    }
+  ],
+  "questions": [
+    {
+      "topic": "comprehension-ecrite",
+      "difficulty": 1,
+      "passage": "p1",
+      "lang": "fr",
+      "dir": "ltr",
+      "stem": "D'après le texte, comment Aminata va-t-elle à l'école ?",
+      "options": [
+        {
+          "label": "A",
+          "body": "En autobus"
+        },
+        {
+          "label": "B",
+          "body": "À pied"
+        },
+        {
+          "label": "C",
+          "body": "À vélo"
+        },
+        {
+          "label": "D",
+          "body": "En taxi"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The passage says « elle … va à l'école à pied, car le lycée n'est pas loin de la maison ». *À pied* means on foot. No bus, bicycle or taxi is mentioned."
+    },
+    {
+      "topic": "comprehension-ecrite",
+      "difficulty": 2,
+      "passage": "p1",
+      "lang": "fr",
+      "dir": "ltr",
+      "stem": "Quelle matière Aminata trouve-t-elle difficile ?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Le français"
+        },
+        {
+          "label": "B",
+          "body": "Les mathématiques"
+        },
+        {
+          "label": "C",
+          "body": "L'anglais"
+        },
+        {
+          "label": "D",
+          "body": "La chimie"
+        }
+      ],
+      "answer": "D",
+      "explanation": "The text states « Elle adore le français et les mathématiques, mais elle trouve la chimie difficile ». French and mathematics are the subjects she loves, and English is not mentioned at all, so the answer is *la chimie*."
+    },
+    {
+      "topic": "comprehension-ecrite",
+      "difficulty": 3,
+      "passage": "p1",
+      "lang": "fr",
+      "dir": "ltr",
+      "stem": "Pourquoi Aminata voudrait-elle voyager au Sénégal et en Côte d'Ivoire ?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Pour parler français avec les habitants"
+        },
+        {
+          "label": "B",
+          "body": "Pour vendre des légumes au marché"
+        },
+        {
+          "label": "C",
+          "body": "Pour jouer au basket avec ses amies"
+        },
+        {
+          "label": "D",
+          "body": "Pour rendre visite à ses parents"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The passage says she would like to travel there « pour parler français avec les gens de ces pays ». *Les habitants* restates *les gens de ces pays*. Selling vegetables and playing basketball are things she does in Ibadan, and her parents live with her."
+    },
+    {
+      "topic": "grammaire",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "fr",
+      "dir": "ltr",
+      "stem": "Choisissez l'article qui convient : « Je bois ___ eau tous les matins. »",
+      "options": [
+        {
+          "label": "A",
+          "body": "du"
+        },
+        {
+          "label": "B",
+          "body": "de la"
+        },
+        {
+          "label": "C",
+          "body": "de l'"
+        },
+        {
+          "label": "D",
+          "body": "des"
+        }
+      ],
+      "answer": "C",
+      "explanation": "*Eau* is a feminine singular noun beginning with a vowel, so the partitive article *de la* is elided to *de l'*. *Du* is used before masculine singular nouns beginning with a consonant, and *des* before plural nouns."
+    },
+    {
+      "topic": "conjugaison",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "fr",
+      "dir": "ltr",
+      "stem": "Complétez la phrase : « Hier, nous ___ au cinéma. »",
+      "options": [
+        {
+          "label": "A",
+          "body": "avons allé"
+        },
+        {
+          "label": "B",
+          "body": "sommes allés"
+        },
+        {
+          "label": "C",
+          "body": "allons"
+        },
+        {
+          "label": "D",
+          "body": "irons"
+        }
+      ],
+      "answer": "B",
+      "explanation": "*Hier* (yesterday) requires a past tense, here the passé composé. The verb *aller* takes the auxiliary *être*, and the past participle agrees with the subject *nous*: *nous sommes allés*. *Avons allé* uses the wrong auxiliary, *allons* is present and *irons* is future."
+    },
+    {
+      "topic": "conjugaison",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "fr",
+      "dir": "ltr",
+      "stem": "Complétez la phrase : « Si j'avais de l'argent, j'___ une voiture. »",
+      "options": [
+        {
+          "label": "A",
+          "body": "achèterai"
+        },
+        {
+          "label": "B",
+          "body": "achetais"
+        },
+        {
+          "label": "C",
+          "body": "achèterais"
+        },
+        {
+          "label": "D",
+          "body": "ai acheté"
+        }
+      ],
+      "answer": "C",
+      "explanation": "When the *si* clause is in the imparfait (*si j'avais*), the main clause takes the conditionnel présent: *j'achèterais*. *J'achèterai*, without the final *s*, is the futur simple, which follows *si* + present tense. *Achetais* is imparfait and *ai acheté* is passé composé."
+    },
+    {
+      "topic": "grammaire",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "fr",
+      "dir": "ltr",
+      "stem": "Choisissez le pronom qui convient : « Tu parles à tes parents ? — Oui, je ___ parle tous les jours. »",
+      "options": [
+        {
+          "label": "A",
+          "body": "les"
+        },
+        {
+          "label": "B",
+          "body": "lui"
+        },
+        {
+          "label": "C",
+          "body": "eux"
+        },
+        {
+          "label": "D",
+          "body": "leur"
+        }
+      ],
+      "answer": "D",
+      "explanation": "*Parler à quelqu'un* takes an indirect object. *À tes parents* is plural, so it is replaced by the indirect object pronoun *leur*. *Lui* is singular, *les* is a direct object pronoun, and *eux* is a stressed pronoun that cannot stand before the verb."
+    },
+    {
+      "topic": "vocabulaire",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "fr",
+      "dir": "ltr",
+      "stem": "Quel est le contraire de l'adjectif « grand » ?",
+      "options": [
+        {
+          "label": "A",
+          "body": "petit"
+        },
+        {
+          "label": "B",
+          "body": "gros"
+        },
+        {
+          "label": "C",
+          "body": "long"
+        },
+        {
+          "label": "D",
+          "body": "haut"
+        }
+      ],
+      "answer": "A",
+      "explanation": "*Grand* means big or tall, and its opposite is *petit* (small or short). *Gros* (fat), *long* (long) and *haut* (high) all describe large size in some way, so none of them is an opposite."
+    },
+    {
+      "topic": "vocabulaire",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "fr",
+      "dir": "ltr",
+      "stem": "La personne qui soigne les malades à l'hôpital est",
+      "options": [
+        {
+          "label": "A",
+          "body": "un boulanger"
+        },
+        {
+          "label": "B",
+          "body": "un maçon"
+        },
+        {
+          "label": "C",
+          "body": "un médecin"
+        },
+        {
+          "label": "D",
+          "body": "un avocat"
+        }
+      ],
+      "answer": "C",
+      "explanation": "*Soigner les malades* means to treat sick people, which is the work of *un médecin* (a doctor). *Un boulanger* is a baker, *un maçon* is a bricklayer and *un avocat* is a lawyer."
+    },
+    {
+      "topic": "culture-et-civilisation",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "fr",
+      "dir": "ltr",
+      "stem": "Quelle est la capitale du Sénégal ?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Dakar"
+        },
+        {
+          "label": "B",
+          "body": "Abidjan"
+        },
+        {
+          "label": "C",
+          "body": "Lomé"
+        },
+        {
+          "label": "D",
+          "body": "Yaoundé"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Dakar is the capital of Senegal. Abidjan is the largest city of Côte d'Ivoire, Lomé is the capital of Togo and Yaoundé is the capital of Cameroon; all are in French-speaking African countries, which is why they are tempting."
+    }
+  ]
+}

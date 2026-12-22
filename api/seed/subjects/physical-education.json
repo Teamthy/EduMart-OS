@@ -1,0 +1,309 @@
+{
+  "subject": "physical-education",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "track-and-field",
+      "name": "Track and Field Athletics"
+    },
+    {
+      "slug": "ball-and-racket-games",
+      "name": "Ball and Racket Games"
+    },
+    {
+      "slug": "history-of-sport",
+      "name": "History and Development of Physical Education and Sport"
+    },
+    {
+      "slug": "physical-fitness",
+      "name": "Physical Fitness and Conditioning"
+    },
+    {
+      "slug": "human-movement",
+      "name": "Anatomy and Human Movement"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "track-and-field",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "One complete lap in the innermost lane of a standard outdoor athletics track measures",
+      "options": [
+        {
+          "label": "A",
+          "body": "200 m"
+        },
+        {
+          "label": "B",
+          "body": "400 m"
+        },
+        {
+          "label": "C",
+          "body": "800 m"
+        },
+        {
+          "label": "D",
+          "body": "1 000 m"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A standard outdoor track is built so that one lap of the inside lane is exactly 400 m. This is why the 800 m race is two laps and the 1 500 m race is three and three-quarter laps. A 200 m lap is the standard for indoor tracks, not outdoor ones."
+    },
+    {
+      "topic": "ball-and-racket-games",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "At the start of an association football match, how many players does each team have on the field?",
+      "options": [
+        {
+          "label": "A",
+          "body": "7"
+        },
+        {
+          "label": "B",
+          "body": "9"
+        },
+        {
+          "label": "C",
+          "body": "11"
+        },
+        {
+          "label": "D",
+          "body": "15"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Each football team starts a match with eleven players on the field, one of whom is the goalkeeper. Seven is the minimum number a team needs for a match to go on and is also the size of a netball team, while fifteen is the size of a rugby union team."
+    },
+    {
+      "topic": "history-of-sport",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The first modern Olympic Games were held in",
+      "options": [
+        {
+          "label": "A",
+          "body": "Athens in 1896"
+        },
+        {
+          "label": "B",
+          "body": "Paris in 1900"
+        },
+        {
+          "label": "C",
+          "body": "London in 1908"
+        },
+        {
+          "label": "D",
+          "body": "Rome in 1960"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The modern Olympic Games were revived largely through the efforts of Baron Pierre de Coubertin, and the first edition took place in Athens, Greece, in 1896. Greece was chosen because the ancient Games were held at Olympia. Paris hosted the second Games in 1900, so that option is a later edition, not the first."
+    },
+    {
+      "topic": "track-and-field",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following is a field event?",
+      "options": [
+        {
+          "label": "A",
+          "body": "110 m hurdles"
+        },
+        {
+          "label": "B",
+          "body": "4 × 400 m relay"
+        },
+        {
+          "label": "C",
+          "body": "3 000 m steeplechase"
+        },
+        {
+          "label": "D",
+          "body": "Javelin"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Field events are the jumps and throws, and the javelin is a throwing event. Hurdles, relays and the steeplechase are all races run on the track, so they are track events even though the runners have to clear barriers or pass a baton."
+    },
+    {
+      "topic": "physical-fitness",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The ability of the heart, blood vessels and lungs to supply oxygen to the working muscles during long periods of activity is called",
+      "options": [
+        {
+          "label": "A",
+          "body": "muscular strength"
+        },
+        {
+          "label": "B",
+          "body": "cardiorespiratory endurance"
+        },
+        {
+          "label": "C",
+          "body": "flexibility"
+        },
+        {
+          "label": "D",
+          "body": "agility"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Cardiorespiratory (cardiovascular) endurance is the capacity of the heart and lungs to keep delivering oxygen during prolonged exercise such as distance running. Muscular strength is the greatest force a muscle can exert in one effort, flexibility is the range of movement at a joint, and agility is the ability to change direction quickly."
+    },
+    {
+      "topic": "ball-and-racket-games",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In volleyball, what is the greatest number of times a team may play the ball, not counting a block, before it must cross the net?",
+      "options": [
+        {
+          "label": "A",
+          "body": "One"
+        },
+        {
+          "label": "B",
+          "body": "Two"
+        },
+        {
+          "label": "C",
+          "body": "Three"
+        },
+        {
+          "label": "D",
+          "body": "Four"
+        }
+      ],
+      "answer": "C",
+      "explanation": "A volleyball team is allowed a maximum of three hits to return the ball to the opponents' court, and contact made in blocking is not counted as one of them. The usual pattern is a dig or pass, a set and then a spike. A fourth hit is a fault and the opponents win the rally."
+    },
+    {
+      "topic": "human-movement",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which muscle contracts to bend (flex) the arm at the elbow?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Biceps"
+        },
+        {
+          "label": "B",
+          "body": "Triceps"
+        },
+        {
+          "label": "C",
+          "body": "Deltoid"
+        },
+        {
+          "label": "D",
+          "body": "Quadriceps"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The biceps at the front of the upper arm contracts to flex the elbow, while the triceps at the back relaxes. The two form an antagonistic pair, so the triceps contracts to straighten the arm. The deltoid moves the arm at the shoulder and the quadriceps straightens the leg at the knee."
+    },
+    {
+      "topic": "ball-and-racket-games",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Under the current rules of table tennis, a game is won by the player who first scores",
+      "options": [
+        {
+          "label": "A",
+          "body": "15 points with a lead of at least one point"
+        },
+        {
+          "label": "B",
+          "body": "21 points with a lead of at least two points"
+        },
+        {
+          "label": "C",
+          "body": "25 points with a lead of at least two points"
+        },
+        {
+          "label": "D",
+          "body": "11 points with a lead of at least two points"
+        }
+      ],
+      "answer": "D",
+      "explanation": "A game of table tennis is won by the first player to reach 11 points, provided the lead is at least two points. If the score reaches 10–10, play continues until one player is two points ahead. The 21-point game was the old rule and is no longer used, and 25 points belongs to a set of volleyball."
+    },
+    {
+      "topic": "history-of-sport",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Chioma Ajunwa won Nigeria's first individual Olympic gold medal at the 1996 Atlanta Games. In which event did she win it?",
+      "options": [
+        {
+          "label": "A",
+          "body": "100 m sprint"
+        },
+        {
+          "label": "B",
+          "body": "Long jump"
+        },
+        {
+          "label": "C",
+          "body": "High jump"
+        },
+        {
+          "label": "D",
+          "body": "Shot put"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Chioma Ajunwa won the women's long jump at the 1996 Olympic Games in Atlanta, becoming the first Nigerian to win an individual Olympic gold medal. Although she was also a sprinter, her gold medal came in the long jump. Nigeria's men's football team also won gold at the same Games."
+    },
+    {
+      "topic": "physical-fitness",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A coach estimates maximum heart rate with the formula 220 minus age in years. She wants a 20-year-old athlete to train at 70% of maximum heart rate. What heart rate should the athlete aim for?",
+      "options": [
+        {
+          "label": "A",
+          "body": "126 beats per minute"
+        },
+        {
+          "label": "B",
+          "body": "154 beats per minute"
+        },
+        {
+          "label": "C",
+          "body": "140 beats per minute"
+        },
+        {
+          "label": "D",
+          "body": "200 beats per minute"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Estimated maximum heart rate $= 220 - 20 = 200$ beats per minute. Seventy per cent of this is $0.70 \\times 200 = 140$ beats per minute. The value 200 is the estimated maximum itself, not the training target, and 154 comes from wrongly taking 70% of 220."
+    }
+  ]
+}

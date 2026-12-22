@@ -1,0 +1,309 @@
+{
+  "subject": "economics",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "basic-concepts",
+      "name": "Basic Economic Concepts"
+    },
+    {
+      "slug": "demand-and-supply",
+      "name": "Theory of Demand and Supply"
+    },
+    {
+      "slug": "production-and-cost",
+      "name": "Theory of Production and Cost"
+    },
+    {
+      "slug": "national-income",
+      "name": "National Income"
+    },
+    {
+      "slug": "money-and-inflation",
+      "name": "Money, Banking and Inflation"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "basic-concepts",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Amina has only ₦500. She can buy either a textbook or a pair of sandals, each costing ₦500, and she chooses the textbook. The opportunity cost of her choice is the",
+      "options": [
+        {
+          "label": "A",
+          "body": "pair of sandals"
+        },
+        {
+          "label": "B",
+          "body": "textbook"
+        },
+        {
+          "label": "C",
+          "body": "₦500 she spent"
+        },
+        {
+          "label": "D",
+          "body": "satisfaction from the textbook"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Opportunity cost is the next best alternative given up when a choice is made. By choosing the textbook Amina gives up the sandals, so the sandals are her opportunity cost. The ₦500 is the money cost, not the real (opportunity) cost of the decision."
+    },
+    {
+      "topic": "demand-and-supply",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "When the price of a loaf of bread rises from ₦40 to ₦50, the quantity demanded falls from 200 to 150 loaves. Using the original price and quantity as the base, the coefficient of price elasticity of demand, $E_d = \\dfrac{\\%\\Delta Q_d}{\\%\\Delta P}$ (ignoring the sign), is",
+      "options": [
+        {
+          "label": "A",
+          "body": "0.5"
+        },
+        {
+          "label": "B",
+          "body": "0.8"
+        },
+        {
+          "label": "C",
+          "body": "1.0"
+        },
+        {
+          "label": "D",
+          "body": "2.0"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Percentage change in quantity demanded $= \\dfrac{150 - 200}{200} \\times 100 = -25\\%$. Percentage change in price $= \\dfrac{50 - 40}{40} \\times 100 = 25\\%$. Therefore $E_d = \\dfrac{25}{25} = 1.0$ in absolute terms, so demand is unit elastic over this range."
+    },
+    {
+      "topic": "demand-and-supply",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The demand and supply functions for a commodity are $Q_d = 60 - 2P$ and $Q_s = 4P - 30$, where $P$ is the price in naira. The equilibrium price and quantity are",
+      "options": [
+        {
+          "label": "A",
+          "body": "₦10 and 40 units"
+        },
+        {
+          "label": "B",
+          "body": "₦15 and 30 units"
+        },
+        {
+          "label": "C",
+          "body": "₦15 and 90 units"
+        },
+        {
+          "label": "D",
+          "body": "₦45 and 30 units"
+        }
+      ],
+      "answer": "B",
+      "explanation": "At equilibrium $Q_d = Q_s$, so $60 - 2P = 4P - 30$. This gives $6P = 90$ and $P = 15$. Substituting, $Q_d = 60 - 2(15) = 30$, and as a check $Q_s = 4(15) - 30 = 30$. The equilibrium price is therefore ₦15 and the equilibrium quantity is 30 units."
+    },
+    {
+      "topic": "production-and-cost",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The table shows the total product (TP) of a cassava farm in Ogun State as more workers are employed on a fixed piece of land.\n\n| Number of workers | 1 | 2 | 3 | 4 | 5 |\n|---|---|---|---|---|---|\n| Total product (bags) | 10 | 24 | 36 | 44 | 48 |\n\nWhat is the marginal product of the fourth worker, $MP_4$?",
+      "options": [
+        {
+          "label": "A",
+          "body": "8 bags"
+        },
+        {
+          "label": "B",
+          "body": "11 bags"
+        },
+        {
+          "label": "C",
+          "body": "12 bags"
+        },
+        {
+          "label": "D",
+          "body": "44 bags"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Marginal product is the addition to total product from employing one more worker: $MP_4 = TP_4 - TP_3 = 44 - 36 = 8$ bags. The value 11 bags is the average product of four workers ($44 \\div 4$), and 12 bags is the marginal product of the third worker. The falling marginal product after the second worker illustrates the law of diminishing returns."
+    },
+    {
+      "topic": "national-income",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "If the marginal propensity to consume ($MPC$) in an economy is 0.8, the value of the investment multiplier $k = \\dfrac{1}{1 - MPC}$ is",
+      "options": [
+        {
+          "label": "A",
+          "body": "0.2"
+        },
+        {
+          "label": "B",
+          "body": "1.25"
+        },
+        {
+          "label": "C",
+          "body": "4"
+        },
+        {
+          "label": "D",
+          "body": "5"
+        }
+      ],
+      "answer": "D",
+      "explanation": "$k = \\dfrac{1}{1 - 0.8} = \\dfrac{1}{0.2} = 5$. This means that an increase in investment of ₦1 million raises national income by ₦5 million. The value 0.2 is the marginal propensity to save, and 1.25 results from wrongly using $\\dfrac{1}{MPC}$."
+    },
+    {
+      "topic": "production-and-cost",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A bakery in Aba incurs a total cost of ₦12,000 in producing 400 loaves, of which ₦4,000 is fixed cost. Its average variable cost, $AVC = \\dfrac{TVC}{Q}$, is",
+      "options": [
+        {
+          "label": "A",
+          "body": "₦10"
+        },
+        {
+          "label": "B",
+          "body": "₦20"
+        },
+        {
+          "label": "C",
+          "body": "₦30"
+        },
+        {
+          "label": "D",
+          "body": "₦40"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Total variable cost $= TC - TFC = 12\\,000 - 4\\,000 = 8\\,000$ naira. So $AVC = \\dfrac{8\\,000}{400} = 20$ naira per loaf. The value ₦10 is the average fixed cost ($4\\,000 \\div 400$) and ₦30 is the average total cost ($12\\,000 \\div 400$)."
+    },
+    {
+      "topic": "money-and-inflation",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following is **not** a function of a commercial bank?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Accepting deposits from customers"
+        },
+        {
+          "label": "B",
+          "body": "Granting loans and overdrafts"
+        },
+        {
+          "label": "C",
+          "body": "Issuing the country's currency notes and coins"
+        },
+        {
+          "label": "D",
+          "body": "Transferring money on behalf of customers"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The issue of currency is the sole responsibility of the central bank, which in Nigeria is the Central Bank of Nigeria. Commercial banks accept deposits, lend money through loans and overdrafts, and help customers make payments and transfers. They deal with the public, whereas the central bank is banker to the government and to other banks."
+    },
+    {
+      "topic": "money-and-inflation",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A persistent rise in the general price level caused by aggregate demand exceeding the available supply of goods and services is known as",
+      "options": [
+        {
+          "label": "A",
+          "body": "cost-push inflation"
+        },
+        {
+          "label": "B",
+          "body": "deflation"
+        },
+        {
+          "label": "C",
+          "body": "imported inflation"
+        },
+        {
+          "label": "D",
+          "body": "demand-pull inflation"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Demand-pull inflation occurs when total spending in the economy grows faster than output, often described as too much money chasing too few goods. Cost-push inflation arises from rising costs of production such as wages and raw materials. Deflation is the opposite of inflation: a persistent fall in the general price level."
+    },
+    {
+      "topic": "demand-and-supply",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Beef and fish are substitutes. Other things being equal, a rise in the price of beef will cause the demand curve for fish to",
+      "options": [
+        {
+          "label": "A",
+          "body": "shift to the right"
+        },
+        {
+          "label": "B",
+          "body": "shift to the left"
+        },
+        {
+          "label": "C",
+          "body": "remain unchanged"
+        },
+        {
+          "label": "D",
+          "body": "become vertical"
+        }
+      ],
+      "answer": "A",
+      "explanation": "When beef becomes dearer, some consumers switch to fish, so more fish is demanded at every price. This is an increase in demand, shown by a rightward shift of the whole demand curve for fish. It is not a movement along the curve, because the price of fish itself has not changed."
+    },
+    {
+      "topic": "national-income",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In a certain year a country's gross domestic product (GDP) is ₦500 billion, net factor income from abroad is −₦20 billion and depreciation is ₦30 billion. Given that $NNP = GDP + \\text{net factor income from abroad} - \\text{depreciation}$, its net national product is",
+      "options": [
+        {
+          "label": "A",
+          "body": "₦510 billion"
+        },
+        {
+          "label": "B",
+          "body": "₦480 billion"
+        },
+        {
+          "label": "C",
+          "body": "₦450 billion"
+        },
+        {
+          "label": "D",
+          "body": "₦470 billion"
+        }
+      ],
+      "answer": "C",
+      "explanation": "First, $GNP = GDP + \\text{net factor income from abroad} = 500 + (-20) = 480$, that is ₦480 billion. Then $NNP = GNP - \\text{depreciation} = 480 - 30 = 450$, that is ₦450 billion. The figure ₦480 billion is the GNP, before depreciation is deducted, and ₦470 billion ignores net factor income from abroad."
+    }
+  ]
+}

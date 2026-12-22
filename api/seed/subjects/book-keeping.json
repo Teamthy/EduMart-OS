@@ -1,0 +1,313 @@
+{
+  "subject": "book-keeping",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "double-entry-principles",
+      "name": "The accounting equation and double entry"
+    },
+    {
+      "slug": "books-of-original-entry",
+      "name": "Books of original entry"
+    },
+    {
+      "slug": "bank-reconciliation",
+      "name": "Cash book and bank reconciliation"
+    },
+    {
+      "slug": "trial-balance-and-errors",
+      "name": "Trial balance and correction of errors"
+    },
+    {
+      "slug": "final-accounts",
+      "name": "Final accounts of a sole trader"
+    },
+    {
+      "slug": "depreciation",
+      "name": "Depreciation of fixed assets"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "double-entry-principles",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The assets of Amina's business total ₦850,000 and its liabilities total ₦320,000. What is her capital?",
+      "options": [
+        {
+          "label": "A",
+          "body": "₦320,000"
+        },
+        {
+          "label": "B",
+          "body": "₦530,000"
+        },
+        {
+          "label": "C",
+          "body": "₦850,000"
+        },
+        {
+          "label": "D",
+          "body": "₦1,170,000"
+        }
+      ],
+      "answer": "B",
+      "explanation": "From the accounting equation, $\\text{Capital} = \\text{Assets} - \\text{Liabilities}$. So capital $= 850{,}000 - 320{,}000 = 530{,}000$, that is ₦530,000. Adding the two figures instead of subtracting gives the wrong answer of ₦1,170,000."
+    },
+    {
+      "topic": "double-entry-principles",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Emeka buys goods for resale on credit from Chukwu. Which double entry records this transaction in Emeka's books?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Debit Purchases account; credit Chukwu's account"
+        },
+        {
+          "label": "B",
+          "body": "Debit Chukwu's account; credit Purchases account"
+        },
+        {
+          "label": "C",
+          "body": "Debit Purchases account; credit Cash account"
+        },
+        {
+          "label": "D",
+          "body": "Debit Sales account; credit Chukwu's account"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Goods bought for resale are an expense, so the Purchases account is debited. Because no money has been paid, the supplier Chukwu becomes a creditor and his account is credited. Cash would be credited only if the goods had been paid for immediately."
+    },
+    {
+      "topic": "books-of-original-entry",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In which book of original entry are credit sales of goods first recorded?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Cash book"
+        },
+        {
+          "label": "B",
+          "body": "Purchases journal"
+        },
+        {
+          "label": "C",
+          "body": "Returns outwards journal"
+        },
+        {
+          "label": "D",
+          "body": "Sales journal"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Credit sales of goods are first entered in the sales journal (sales day book) from copies of the sales invoices, before being posted to the ledger. The cash book records cash and bank transactions, and the purchases journal records credit purchases."
+    },
+    {
+      "topic": "books-of-original-entry",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Goods with a list price of ₦200,000 are sold subject to a trade discount of 10%, and a cash discount of 5% is allowed for payment within 14 days. If the customer pays within the period, how much does he pay?",
+      "options": [
+        {
+          "label": "A",
+          "body": "₦170,000"
+        },
+        {
+          "label": "B",
+          "body": "₦180,000"
+        },
+        {
+          "label": "C",
+          "body": "₦171,000"
+        },
+        {
+          "label": "D",
+          "body": "₦190,000"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Trade discount is deducted first: $200{,}000 \\times 0.90 = 180{,}000$, which is the invoice price. Cash discount is then taken on the invoice price: $180{,}000 \\times 0.95 = 171{,}000$, so he pays ₦171,000. Simply deducting 15% of the list price gives ₦170,000, which is wrong because the cash discount applies to the net amount."
+    },
+    {
+      "topic": "bank-reconciliation",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The cash book of Bisi Stores shows a debit bank balance of ₦45,000. Cheques drawn but not yet presented for payment amount to ₦12,000, and lodgements not yet credited by the bank amount to ₦7,000. What balance appears on the bank statement?",
+      "options": [
+        {
+          "label": "A",
+          "body": "₦26,000"
+        },
+        {
+          "label": "B",
+          "body": "₦40,000"
+        },
+        {
+          "label": "C",
+          "body": "₦64,000"
+        },
+        {
+          "label": "D",
+          "body": "₦50,000"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Unpresented cheques have not yet been deducted by the bank, so they are added back; uncredited lodgements have not yet been added by the bank, so they are deducted. Bank statement balance $= 45{,}000 + 12{,}000 - 7{,}000 = 50{,}000$, that is ₦50,000. Reversing the two adjustments gives ₦40,000, which is incorrect."
+    },
+    {
+      "topic": "trial-balance-and-errors",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The following balances were extracted from the books of Garba Enterprises:\n\n| Account | ₦ |\n|---|---|\n| Cash | 30,000 |\n| Stock | 50,000 |\n| Purchases | 120,000 |\n| Debtors | 40,000 |\n| Sales | 150,000 |\n| Creditors | 25,000 |\n| Capital | ? |\n\nWhat capital figure makes the trial balance agree?",
+      "options": [
+        {
+          "label": "A",
+          "body": "₦65,000"
+        },
+        {
+          "label": "B",
+          "body": "₦90,000"
+        },
+        {
+          "label": "C",
+          "body": "₦175,000"
+        },
+        {
+          "label": "D",
+          "body": "₦240,000"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Debit balances are cash, stock, purchases and debtors: $30{,}000 + 50{,}000 + 120{,}000 + 40{,}000 = 240{,}000$. Credit balances apart from capital are sales and creditors: $150{,}000 + 25{,}000 = 175{,}000$. Capital is a credit balance, so capital $= 240{,}000 - 175{,}000 = 65{,}000$, that is ₦65,000."
+    },
+    {
+      "topic": "trial-balance-and-errors",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A credit sale of ₦18,000 to Bello was correctly entered in the Sales account but debited to Bala's account instead of Bello's. This is an error of",
+      "options": [
+        {
+          "label": "A",
+          "body": "omission."
+        },
+        {
+          "label": "B",
+          "body": "principle."
+        },
+        {
+          "label": "C",
+          "body": "commission."
+        },
+        {
+          "label": "D",
+          "body": "original entry."
+        }
+      ],
+      "answer": "C",
+      "explanation": "An error of commission occurs when the correct amount is posted to the correct class of account but to the wrong person's account. Here both are debtors' accounts, so the trial balance still agrees. An error of principle would involve the wrong class of account, such as treating an asset as an expense."
+    },
+    {
+      "topic": "final-accounts",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A trader's records for the year show: sales ₦500,000, opening stock ₦60,000, purchases ₦300,000 and closing stock ₦80,000. What is the gross profit?",
+      "options": [
+        {
+          "label": "A",
+          "body": "₦200,000"
+        },
+        {
+          "label": "B",
+          "body": "₦220,000"
+        },
+        {
+          "label": "C",
+          "body": "₦280,000"
+        },
+        {
+          "label": "D",
+          "body": "₦140,000"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Cost of goods sold $= \\text{opening stock} + \\text{purchases} - \\text{closing stock} = 60{,}000 + 300{,}000 - 80{,}000 = 280{,}000$. Gross profit $= \\text{sales} - \\text{cost of goods sold} = 500{,}000 - 280{,}000 = 220{,}000$, that is ₦220,000. The option ₦280,000 is the cost of goods sold, not the profit."
+    },
+    {
+      "topic": "depreciation",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A delivery van costs ₦600,000 and is expected to last 5 years, after which it can be sold for ₦100,000. Using the straight-line method, what is the annual depreciation charge?",
+      "options": [
+        {
+          "label": "A",
+          "body": "₦100,000"
+        },
+        {
+          "label": "B",
+          "body": "₦120,000"
+        },
+        {
+          "label": "C",
+          "body": "₦140,000"
+        },
+        {
+          "label": "D",
+          "body": "₦500,000"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Annual depreciation $= \\frac{\\text{cost} - \\text{residual value}}{\\text{useful life}} = \\frac{600{,}000 - 100{,}000}{5} = 100{,}000$, that is ₦100,000 a year. Dividing the full cost by 5 gives ₦120,000, which ignores the residual value."
+    },
+    {
+      "topic": "depreciation",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A machine bought for ₦400,000 is depreciated at 20% per annum using the reducing balance method. What is its net book value at the end of the second year?",
+      "options": [
+        {
+          "label": "A",
+          "body": "₦240,000"
+        },
+        {
+          "label": "B",
+          "body": "₦320,000"
+        },
+        {
+          "label": "C",
+          "body": "₦144,000"
+        },
+        {
+          "label": "D",
+          "body": "₦256,000"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Year 1 depreciation $= 0.20 \\times 400{,}000 = 80{,}000$, leaving $320{,}000$. Year 2 depreciation $= 0.20 \\times 320{,}000 = 64{,}000$, leaving $320{,}000 - 64{,}000 = 256{,}000$, that is ₦256,000. The figure ₦240,000 would result from the straight-line method, where ₦80,000 is charged every year."
+    }
+  ]
+}

@@ -1,0 +1,305 @@
+{
+  "subject": "block-laying-brick-laying-and-concrete-work",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "tools-and-materials",
+      "name": "Tools and Building Materials"
+    },
+    {
+      "slug": "bonding-and-walling",
+      "name": "Bonding and Walling"
+    },
+    {
+      "slug": "concrete-work",
+      "name": "Concrete Work"
+    },
+    {
+      "slug": "setting-out-and-foundations",
+      "name": "Setting Out, Foundations and Damp Prevention"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "tools-and-materials",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of these is used by a bricklayer to check that a wall is truly vertical?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Plumb bob and line"
+        },
+        {
+          "label": "B",
+          "body": "Brick trowel"
+        },
+        {
+          "label": "C",
+          "body": "Bolster chisel"
+        },
+        {
+          "label": "D",
+          "body": "Pointing trowel"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A plumb bob hangs vertically under gravity, so the line gives a true vertical against which the face of the wall is checked. A spirit level with a plumb vial can do the same job. The trowels are for spreading and finishing mortar and the bolster is for cutting bricks or blocks."
+    },
+    {
+      "topic": "tools-and-materials",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The sandcrete blocks commonly used for walling in Nigeria are made from a mixture of",
+      "options": [
+        {
+          "label": "A",
+          "body": "clay and water, burnt in a kiln"
+        },
+        {
+          "label": "B",
+          "body": "lime, gravel and bitumen"
+        },
+        {
+          "label": "C",
+          "body": "cement, sand and water"
+        },
+        {
+          "label": "D",
+          "body": "cement, granite chippings and steel"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Sandcrete blocks are moulded from a mixture of cement, sharp sand and water, then cured to gain strength. Clay burnt in a kiln gives burnt clay bricks, not sandcrete blocks. Coarse aggregate such as granite chippings is used in concrete, and steel is added only for reinforced concrete."
+    },
+    {
+      "topic": "bonding-and-walling",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The main purpose of bonding in brickwork and blockwork is to",
+      "options": [
+        {
+          "label": "A",
+          "body": "reduce the amount of mortar needed"
+        },
+        {
+          "label": "B",
+          "body": "spread the load through the wall and avoid continuous vertical joints"
+        },
+        {
+          "label": "C",
+          "body": "make the wall dry more quickly"
+        },
+        {
+          "label": "D",
+          "body": "allow bricks of different sizes to be used together"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Bonding is the arrangement of bricks or blocks so that the vertical joints in one course do not fall directly over those in the course below. This ties the wall together and distributes loads over a wide area. A wall with continuous (straight) vertical joints is weak and liable to crack along them."
+    },
+    {
+      "topic": "bonding-and-walling",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which statement correctly describes stretcher bond?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Every course consists of headers only"
+        },
+        {
+          "label": "B",
+          "body": "Courses of headers alternate with courses of stretchers"
+        },
+        {
+          "label": "C",
+          "body": "Headers and stretchers alternate within the same course"
+        },
+        {
+          "label": "D",
+          "body": "Every course consists of stretchers, each overlapping those below by half its length"
+        }
+      ],
+      "answer": "D",
+      "explanation": "In stretcher bond every unit is laid lengthwise along the wall, and each course is moved along by half a unit so that the vertical joints are staggered. It is the usual bond for half-brick walls and for blockwork. Alternating courses of headers and stretchers is English bond, and alternating them within one course is Flemish bond."
+    },
+    {
+      "topic": "concrete-work",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A concrete mix is specified as 1:2:4. The figures refer, in order, to the proportions of",
+      "options": [
+        {
+          "label": "A",
+          "body": "cement, fine aggregate and coarse aggregate"
+        },
+        {
+          "label": "B",
+          "body": "cement, water and sand"
+        },
+        {
+          "label": "C",
+          "body": "water, cement and coarse aggregate"
+        },
+        {
+          "label": "D",
+          "body": "sand, cement and gravel"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A nominal mix is always stated in the order cement : fine aggregate (sand) : coarse aggregate (gravel or granite chippings). A 1:2:4 mix therefore has 1 part cement, 2 parts sand and 4 parts coarse aggregate. Water is not included in the ratio; it is controlled separately through the water-cement ratio."
+    },
+    {
+      "topic": "concrete-work",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The dry materials for a 1:2:4 concrete mix are batched by volume and total $2.1\\ \\mathrm{m^3}$. What volume of cement is required?",
+      "options": [
+        {
+          "label": "A",
+          "body": "$0.6\\ \\mathrm{m^3}$"
+        },
+        {
+          "label": "B",
+          "body": "$1.2\\ \\mathrm{m^3}$"
+        },
+        {
+          "label": "C",
+          "body": "$0.3\\ \\mathrm{m^3}$"
+        },
+        {
+          "label": "D",
+          "body": "$0.525\\ \\mathrm{m^3}$"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The total number of parts is $1 + 2 + 4 = 7$. Cement is 1 part, so its volume is $\\frac{1}{7} \\times 2.1 = 0.3\\ \\mathrm{m^3}$. $0.6\\ \\mathrm{m^3}$ is the volume of sand and $1.2\\ \\mathrm{m^3}$ is the volume of coarse aggregate."
+    },
+    {
+      "topic": "concrete-work",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Curing of freshly placed concrete means",
+      "options": [
+        {
+          "label": "A",
+          "body": "vibrating the concrete to remove trapped air"
+        },
+        {
+          "label": "B",
+          "body": "adding extra cement to the surface to harden it"
+        },
+        {
+          "label": "C",
+          "body": "removing the formwork as early as possible"
+        },
+        {
+          "label": "D",
+          "body": "keeping the concrete moist so that the cement continues to hydrate and gain strength"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Cement gains strength by reacting chemically with water (hydration), and this continues for many days. Curing keeps the concrete damp, for example by wetting it or covering it with wet sacks or polythene, so the reaction is not stopped by drying out. Vibrating the concrete is compaction, which is a different operation."
+    },
+    {
+      "topic": "concrete-work",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "On a building site in Enugu, the slump test is carried out on fresh concrete. What property does this test measure?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Compressive strength"
+        },
+        {
+          "label": "B",
+          "body": "Workability"
+        },
+        {
+          "label": "C",
+          "body": "Setting time"
+        },
+        {
+          "label": "D",
+          "body": "Density"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The slump test measures the workability (consistency) of fresh concrete by filling a cone, lifting it off and measuring how far the concrete subsides. Compressive strength is found by crushing hardened cubes, usually at 7 and 28 days. The slump test does not measure setting time or density."
+    },
+    {
+      "topic": "setting-out-and-foundations",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "When setting out the corner of a building, a mason uses the 3:4:5 method to obtain a right angle. If the two lines from the corner peg are measured as $6\\ \\mathrm{m}$ and $8\\ \\mathrm{m}$, the distance between their ends must be",
+      "options": [
+        {
+          "label": "A",
+          "body": "$7\\ \\mathrm{m}$"
+        },
+        {
+          "label": "B",
+          "body": "$9\\ \\mathrm{m}$"
+        },
+        {
+          "label": "C",
+          "body": "$10\\ \\mathrm{m}$"
+        },
+        {
+          "label": "D",
+          "body": "$14\\ \\mathrm{m}$"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The method relies on Pythagoras' theorem: the angle is a right angle when the diagonal $d$ satisfies $d^2 = 6^2 + 8^2 = 36 + 64 = 100$, so $d = 10\\ \\mathrm{m}$. The sides 6, 8 and 10 are simply the 3:4:5 triangle doubled. $14\\ \\mathrm{m}$ is only the sum of the two sides."
+    },
+    {
+      "topic": "setting-out-and-foundations",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A damp-proof course (DPC) is built into a wall just above ground level in order to",
+      "options": [
+        {
+          "label": "A",
+          "body": "prevent moisture rising from the ground into the wall"
+        },
+        {
+          "label": "B",
+          "body": "increase the load the wall can carry"
+        },
+        {
+          "label": "C",
+          "body": "keep termites from entering the building"
+        },
+        {
+          "label": "D",
+          "body": "hold the blocks together in place of mortar"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Walls are porous, so ground moisture can rise through them by capillary action. A DPC is a continuous layer of impervious material, such as polythene or bituminous felt, that blocks this rising damp. It is not a structural member and it does not replace the mortar."
+    }
+  ]
+}

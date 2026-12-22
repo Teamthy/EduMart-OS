@@ -1,0 +1,309 @@
+{
+  "subject": "agricultural-science",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "soil-science",
+      "name": "Soil Science"
+    },
+    {
+      "slug": "crop-production",
+      "name": "Crop Production"
+    },
+    {
+      "slug": "animal-production",
+      "name": "Animal Production"
+    },
+    {
+      "slug": "agricultural-economics-and-extension",
+      "name": "Agricultural Economics and Extension"
+    },
+    {
+      "slug": "farm-mechanisation",
+      "name": "Farm Mechanisation"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "soil-science",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which type of soil contains a balanced mixture of sand, silt and clay and is generally the most suitable for growing crops?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Sandy soil"
+        },
+        {
+          "label": "B",
+          "body": "Loamy soil"
+        },
+        {
+          "label": "C",
+          "body": "Clayey soil"
+        },
+        {
+          "label": "D",
+          "body": "Gravelly soil"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Loamy soil combines sand, silt and clay with humus, so it drains well yet still holds enough water and nutrients for crops. Sandy soil drains too quickly and is poor in nutrients, while clayey soil holds water but becomes waterlogged and is hard to work."
+    },
+    {
+      "topic": "soil-science",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A soil test on a farm in Abia State shows a pH of 4.5. Which material should the farmer apply to correct this condition?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Ammonium sulphate"
+        },
+        {
+          "label": "B",
+          "body": "Sulphur"
+        },
+        {
+          "label": "C",
+          "body": "Urea"
+        },
+        {
+          "label": "D",
+          "body": "Agricultural lime"
+        }
+      ],
+      "answer": "D",
+      "explanation": "A pH of 4.5 means the soil is strongly acidic. Liming with agricultural lime (calcium carbonate) neutralises the acidity and raises the pH. Sulphur and ammonium sulphate would make the soil even more acidic, and urea is a nitrogen fertiliser, not a liming material."
+    },
+    {
+      "topic": "crop-production",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following crops is a legume that helps to add nitrogen to the soil?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Cowpea"
+        },
+        {
+          "label": "B",
+          "body": "Maize"
+        },
+        {
+          "label": "C",
+          "body": "Cassava"
+        },
+        {
+          "label": "D",
+          "body": "Yam"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Cowpea is a legume. Its root nodules contain nitrogen-fixing bacteria (*Rhizobium*) that convert nitrogen from the air into compounds plants can use. Maize is a cereal, while cassava and yam are root and tuber crops; none of these fixes nitrogen."
+    },
+    {
+      "topic": "crop-production",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Maize is planted at a spacing of $75\\ \\mathrm{cm}\\times 25\\ \\mathrm{cm}$ with one plant per stand. What is the plant population per hectare, to the nearest whole number?",
+      "options": [
+        {
+          "label": "A",
+          "body": "13,333"
+        },
+        {
+          "label": "B",
+          "body": "26,667"
+        },
+        {
+          "label": "C",
+          "body": "53,333"
+        },
+        {
+          "label": "D",
+          "body": "106,667"
+        }
+      ],
+      "answer": "C",
+      "explanation": "One hectare is $10\\,000\\ \\mathrm{m^2}$. Each stand occupies $0.75\\ \\mathrm{m}\\times 0.25\\ \\mathrm{m}=0.1875\\ \\mathrm{m^2}$. Plant population $=\\frac{10\\,000}{0.1875}\\approx 53\\,333$ plants. The figure 106,667 would be correct only if there were two plants per stand."
+    },
+    {
+      "topic": "crop-production",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Cassava mosaic disease, which causes mottled and distorted leaves, is caused by a",
+      "options": [
+        {
+          "label": "A",
+          "body": "virus"
+        },
+        {
+          "label": "B",
+          "body": "bacterium"
+        },
+        {
+          "label": "C",
+          "body": "fungus"
+        },
+        {
+          "label": "D",
+          "body": "nematode"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Cassava mosaic disease is a viral disease. It is spread by whiteflies and by planting infected stem cuttings. Because it is not caused by a fungus, spraying fungicides does not control it; farmers are advised to use resistant varieties and disease-free cuttings."
+    },
+    {
+      "topic": "animal-production",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following farm animals is a ruminant?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Pig"
+        },
+        {
+          "label": "B",
+          "body": "Rabbit"
+        },
+        {
+          "label": "C",
+          "body": "Goat"
+        },
+        {
+          "label": "D",
+          "body": "Chicken"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Ruminants have a four-chambered stomach (rumen, reticulum, omasum and abomasum) and chew the cud; goats, sheep and cattle belong to this group. Pigs and chickens are non-ruminants with simple stomachs. The rabbit eats grass but has a simple stomach and does not chew the cud."
+    },
+    {
+      "topic": "animal-production",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The gestation period of a cow is approximately",
+      "options": [
+        {
+          "label": "A",
+          "body": "114 days"
+        },
+        {
+          "label": "B",
+          "body": "150 days"
+        },
+        {
+          "label": "C",
+          "body": "31 days"
+        },
+        {
+          "label": "D",
+          "body": "283 days"
+        }
+      ],
+      "answer": "D",
+      "explanation": "A cow carries its calf for about 283 days, roughly nine months. About 114 days is the gestation period of a sow, about 150 days is that of a ewe or doe (goat), and about 31 days is that of a rabbit."
+    },
+    {
+      "topic": "animal-production",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which disease of cattle is transmitted by the tsetse fly?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Anthrax"
+        },
+        {
+          "label": "B",
+          "body": "Trypanosomiasis"
+        },
+        {
+          "label": "C",
+          "body": "Rinderpest"
+        },
+        {
+          "label": "D",
+          "body": "Foot-and-mouth disease"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Trypanosomiasis (nagana) is caused by a protozoan, *Trypanosoma*, which is carried from animal to animal by the tsetse fly. Anthrax is a bacterial disease, while rinderpest and foot-and-mouth disease are viral diseases that are not spread by tsetse flies."
+    },
+    {
+      "topic": "agricultural-economics-and-extension",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A farmers' cooperative in Kano buys a tractor for ₦6,000,000. Its useful life is 10 years, after which it can be sold for ₦1,000,000. Using the straight-line method, what is the annual depreciation of the tractor?",
+      "options": [
+        {
+          "label": "A",
+          "body": "₦600,000"
+        },
+        {
+          "label": "B",
+          "body": "₦100,000"
+        },
+        {
+          "label": "C",
+          "body": "₦500,000"
+        },
+        {
+          "label": "D",
+          "body": "₦700,000"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Annual depreciation $=\\frac{\\text{cost}-\\text{salvage value}}{\\text{useful life}}=\\frac{6\\,000\\,000-1\\,000\\,000}{10}=500\\,000$, that is ₦500,000 per year. ₦600,000 ignores the salvage value, which must be subtracted from the cost first."
+    },
+    {
+      "topic": "farm-mechanisation",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following tractor-drawn implements is used for primary tillage?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Disc plough"
+        },
+        {
+          "label": "B",
+          "body": "Disc harrow"
+        },
+        {
+          "label": "C",
+          "body": "Ridger"
+        },
+        {
+          "label": "D",
+          "body": "Planter"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Primary tillage is the first breaking and turning of the soil, which is done with a plough such as the disc plough or mouldboard plough. The harrow is used afterwards for secondary tillage, to break the clods into a fine tilth. Ridgers make ridges and planters sow seeds."
+    }
+  ]
+}

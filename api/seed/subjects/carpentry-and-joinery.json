@@ -1,0 +1,309 @@
+{
+  "subject": "carpentry-and-joinery",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "timber-technology",
+      "name": "Timber Technology"
+    },
+    {
+      "slug": "hand-tools",
+      "name": "Hand Tools"
+    },
+    {
+      "slug": "woodwork-joints",
+      "name": "Woodwork Joints"
+    },
+    {
+      "slug": "roof-construction",
+      "name": "Roof Construction"
+    },
+    {
+      "slug": "doors-windows-and-stairs",
+      "name": "Doors, Windows and Stairs"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "timber-technology",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The seasoning of timber is the process of",
+      "options": [
+        {
+          "label": "A",
+          "body": "treating timber with chemicals against termites"
+        },
+        {
+          "label": "B",
+          "body": "reducing the moisture content of timber to a suitable level"
+        },
+        {
+          "label": "C",
+          "body": "sawing logs into planks"
+        },
+        {
+          "label": "D",
+          "body": "staining timber to improve its colour"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Freshly felled timber contains a large amount of water. Seasoning removes most of it, by air drying or kiln drying, so that the timber becomes stronger, lighter and more stable in use. Treating with chemicals is preservation and sawing logs into planks is conversion."
+    },
+    {
+      "topic": "timber-technology",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of these timbers is a hardwood that grows in Nigeria?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Pine"
+        },
+        {
+          "label": "B",
+          "body": "Spruce"
+        },
+        {
+          "label": "C",
+          "body": "Fir"
+        },
+        {
+          "label": "D",
+          "body": "Iroko"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Hardwoods come from broad-leaved trees, and iroko is a well-known durable Nigerian hardwood used for doors, frames and furniture. Pine, spruce and fir are softwoods, which come from cone-bearing trees with needle-like leaves."
+    },
+    {
+      "topic": "timber-technology",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A sample of timber weighs $600\\ \\mathrm{g}$ when cut. After drying in an oven until its mass stops falling, it weighs $500\\ \\mathrm{g}$. What was its moisture content?",
+      "options": [
+        {
+          "label": "A",
+          "body": "20%"
+        },
+        {
+          "label": "B",
+          "body": "16.7%"
+        },
+        {
+          "label": "C",
+          "body": "83.3%"
+        },
+        {
+          "label": "D",
+          "body": "120%"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Moisture content is expressed as a percentage of the oven-dry mass: $\\frac{\\text{wet mass} - \\text{dry mass}}{\\text{dry mass}} \\times 100 = \\frac{600 - 500}{500} \\times 100 = 20\\%$. Dividing by the wet mass instead gives $16.7\\%$, which is the common mistake."
+    },
+    {
+      "topic": "hand-tools",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which tool is used to mark a line at right angles to the planed edge of a piece of timber and to test that edge for squareness?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Marking gauge"
+        },
+        {
+          "label": "B",
+          "body": "Sliding bevel"
+        },
+        {
+          "label": "C",
+          "body": "Try square"
+        },
+        {
+          "label": "D",
+          "body": "Spirit level"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The try square has a blade fixed at 90° to its stock; with the stock held against the edge, a line drawn along the blade is square to that edge. A marking gauge marks lines parallel to an edge, a sliding bevel is set to angles other than 90°, and a spirit level checks horizontal and vertical surfaces."
+    },
+    {
+      "topic": "hand-tools",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A carpenter wants to scribe a line parallel to the face edge of a board, $12\\ \\mathrm{mm}$ in from that edge and along the grain. The correct tool to use is the",
+      "options": [
+        {
+          "label": "A",
+          "body": "marking gauge"
+        },
+        {
+          "label": "B",
+          "body": "try square"
+        },
+        {
+          "label": "C",
+          "body": "pair of dividers"
+        },
+        {
+          "label": "D",
+          "body": "mortise chisel"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A marking gauge has a stock that slides along the edge of the timber and a single steel spur set at the required distance. As the gauge is pushed along, the spur scribes a line parallel to the edge. A try square marks lines at right angles to an edge, not parallel to it."
+    },
+    {
+      "topic": "woodwork-joints",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which joint is traditionally used at the front corners of a good-quality drawer because it resists being pulled apart when the drawer is opened?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Butt joint"
+        },
+        {
+          "label": "B",
+          "body": "Dovetail joint"
+        },
+        {
+          "label": "C",
+          "body": "Halving joint"
+        },
+        {
+          "label": "D",
+          "body": "Bridle joint"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The wedge-shaped tails and pins of a dovetail joint interlock so that the joint cannot be pulled apart in the direction in which the drawer is opened. A lapped dovetail is used at drawer fronts so that the joint does not show on the face. A butt joint relies only on glue or nails and is much weaker."
+    },
+    {
+      "topic": "woodwork-joints",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The rails of a panelled door are normally joined to the stiles by means of",
+      "options": [
+        {
+          "label": "A",
+          "body": "tongue and groove joints"
+        },
+        {
+          "label": "B",
+          "body": "dovetail joints"
+        },
+        {
+          "label": "C",
+          "body": "finger joints"
+        },
+        {
+          "label": "D",
+          "body": "mortise and tenon joints"
+        }
+      ],
+      "answer": "D",
+      "explanation": "In framed work such as panelled doors, a tenon cut on the end of each rail fits into a mortise chopped in the stile, giving a strong right-angled joint that is glued and wedged. Tongue and groove joints are used for joining boards edge to edge, and dovetails for box and drawer corners."
+    },
+    {
+      "topic": "roof-construction",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In a pitched roof, the horizontal member at the apex against which the upper ends of the common rafters are fixed is the",
+      "options": [
+        {
+          "label": "A",
+          "body": "wall plate"
+        },
+        {
+          "label": "B",
+          "body": "purlin"
+        },
+        {
+          "label": "C",
+          "body": "ridge board"
+        },
+        {
+          "label": "D",
+          "body": "fascia board"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The ridge board runs along the highest point of the roof and the tops of the rafters on both slopes are nailed to it. The wall plate lies on top of the wall and carries the feet of the rafters, purlins support the rafters part of the way up the slope, and the fascia board is fixed to the rafter ends at the eaves."
+    },
+    {
+      "topic": "roof-construction",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A gable roof has a span of $6\\ \\mathrm{m}$ and a rise of $4\\ \\mathrm{m}$. Ignoring any overhang at the eaves, what is the length of a common rafter?",
+      "options": [
+        {
+          "label": "A",
+          "body": "$5\\ \\mathrm{m}$"
+        },
+        {
+          "label": "B",
+          "body": "$7\\ \\mathrm{m}$"
+        },
+        {
+          "label": "C",
+          "body": "$7.2\\ \\mathrm{m}$"
+        },
+        {
+          "label": "D",
+          "body": "$10\\ \\mathrm{m}$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The run of the rafter is half the span: $\\frac{6}{2} = 3\\ \\mathrm{m}$. By Pythagoras' theorem, rafter length $= \\sqrt{3^2 + 4^2} = \\sqrt{25} = 5\\ \\mathrm{m}$. Using the full span in place of the run gives $\\sqrt{6^2 + 4^2} \\approx 7.2\\ \\mathrm{m}$, which is wrong."
+    },
+    {
+      "topic": "doors-windows-and-stairs",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In a timber staircase, the horizontal board on which the foot is placed is called the",
+      "options": [
+        {
+          "label": "A",
+          "body": "riser"
+        },
+        {
+          "label": "B",
+          "body": "string"
+        },
+        {
+          "label": "C",
+          "body": "tread"
+        },
+        {
+          "label": "D",
+          "body": "newel post"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The tread is the horizontal part of a step on which a person walks. The riser is the vertical board between one tread and the next, the strings are the inclined side members that carry the treads and risers, and the newel post is the main upright that supports the handrail."
+    }
+  ]
+}

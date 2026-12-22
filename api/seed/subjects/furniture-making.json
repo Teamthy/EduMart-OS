@@ -1,0 +1,305 @@
+{
+  "subject": "furniture-making",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "timber-and-manufactured-boards",
+      "name": "Timber and Manufactured Boards"
+    },
+    {
+      "slug": "joints-adhesives-and-fittings",
+      "name": "Joints, Adhesives and Fittings"
+    },
+    {
+      "slug": "furniture-design",
+      "name": "Furniture Design and Cutting Lists"
+    },
+    {
+      "slug": "wood-finishing",
+      "name": "Wood Finishing"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "timber-and-manufactured-boards",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Plywood is manufactured by",
+      "options": [
+        {
+          "label": "A",
+          "body": "pressing sawdust and cement into a mould"
+        },
+        {
+          "label": "B",
+          "body": "gluing narrow strips of solid wood edge to edge"
+        },
+        {
+          "label": "C",
+          "body": "gluing thin veneers together with the grain of each layer at right angles to the next"
+        },
+        {
+          "label": "D",
+          "body": "compressing wood chips with resin into a single thick layer"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Plywood is built up from an odd number of thin veneers (plies) bonded together, with the grain of each ply running at right angles to its neighbours. Wood chips bonded with resin give chipboard (particle board), and strips of solid wood between face veneers give blockboard."
+    },
+    {
+      "topic": "timber-and-manufactured-boards",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Compared with a wide board of solid timber, plywood has the advantage that it",
+      "options": [
+        {
+          "label": "A",
+          "body": "is more stable and less likely to shrink, swell or warp"
+        },
+        {
+          "label": "B",
+          "body": "is always cheaper than any solid timber"
+        },
+        {
+          "label": "C",
+          "body": "cannot be damaged by water under any conditions"
+        },
+        {
+          "label": "D",
+          "body": "needs no finishing of any kind"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Because the grain of alternate plies is crossed, movement in one layer is restrained by the layers next to it. Plywood therefore stays flat and changes very little in size when the humidity changes, and it is available in large sheets. It is not always cheaper, and ordinary interior grades are damaged by prolonged wetting."
+    },
+    {
+      "topic": "joints-adhesives-and-fittings",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which adhesive is a white, water-based liquid widely used for interior woodwork and dries to a clear glue line?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Contact adhesive"
+        },
+        {
+          "label": "B",
+          "body": "Epoxy resin"
+        },
+        {
+          "label": "C",
+          "body": "Animal (Scotch) glue"
+        },
+        {
+          "label": "D",
+          "body": "Polyvinyl acetate (PVA)"
+        }
+      ],
+      "answer": "D",
+      "explanation": "PVA is supplied ready to use as a white liquid, is applied cold and dries almost clear, which makes it the usual adhesive for interior furniture joints. Contact adhesive is used mainly for fixing plastic laminates, epoxy resin comes in two parts that must be mixed, and animal glue has to be heated before use."
+    },
+    {
+      "topic": "joints-adhesives-and-fittings",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A dowelled joint between two pieces of wood is strengthened by",
+      "options": [
+        {
+          "label": "A",
+          "body": "metal plates screwed across the joint"
+        },
+        {
+          "label": "B",
+          "body": "round wooden pins glued into matching holes in both pieces"
+        },
+        {
+          "label": "C",
+          "body": "a tongue on one piece fitting into a groove in the other"
+        },
+        {
+          "label": "D",
+          "body": "wedge-shaped tails interlocking with pins"
+        }
+      ],
+      "answer": "B",
+      "explanation": "In a dowelled joint, holes are bored in line in both pieces and short cylindrical wooden pegs (dowels) are glued into them. The dowels locate the parts and reinforce what would otherwise be a simple butt joint. A tongue and groove and interlocking tails describe other joints, namely the tongue and groove joint and the dovetail joint."
+    },
+    {
+      "topic": "joints-adhesives-and-fittings",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which fitting is most commonly used to hang a wardrobe door so that it can swing open and closed?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Butt hinge"
+        },
+        {
+          "label": "B",
+          "body": "Tower bolt"
+        },
+        {
+          "label": "C",
+          "body": "Castor"
+        },
+        {
+          "label": "D",
+          "body": "Drawer runner"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A butt hinge has two leaves joined by a pin; one leaf is screwed to the edge of the door and the other to the carcase, allowing the door to swing. A tower bolt only secures a door when it is shut, castors are small wheels fitted under furniture, and drawer runners guide drawers."
+    },
+    {
+      "topic": "furniture-design",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "When deciding the height of a chair seat or a table top, a designer uses data on the measurements of the human body. The study of such measurements is called",
+      "options": [
+        {
+          "label": "A",
+          "body": "aesthetics"
+        },
+        {
+          "label": "B",
+          "body": "orthographics"
+        },
+        {
+          "label": "C",
+          "body": "anthropometrics"
+        },
+        {
+          "label": "D",
+          "body": "geometry"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Anthropometrics is the study of human body sizes, such as lower-leg length and sitting elbow height. Designers use these data so that furniture fits the people who will use it, which is part of ergonomics. Aesthetics is concerned with how the furniture looks, not with body measurements."
+    },
+    {
+      "topic": "furniture-design",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Shelves measuring $600\\ \\mathrm{mm} \\times 400\\ \\mathrm{mm}$ are to be cut from one sheet of plywood measuring $2440\\ \\mathrm{mm} \\times 1220\\ \\mathrm{mm}$. Ignoring the width of the saw cuts, what is the greatest number of shelves that can be obtained?",
+      "options": [
+        {
+          "label": "A",
+          "body": "8"
+        },
+        {
+          "label": "B",
+          "body": "10"
+        },
+        {
+          "label": "C",
+          "body": "14"
+        },
+        {
+          "label": "D",
+          "body": "12"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Along the $2440\\ \\mathrm{mm}$ side, four lengths of $600\\ \\mathrm{mm}$ fit ($4 \\times 600 = 2400$), and across the $1220\\ \\mathrm{mm}$ side, three widths of $400\\ \\mathrm{mm}$ fit ($3 \\times 400 = 1200$), giving $4 \\times 3 = 12$ shelves. As a check, the sheet area divided by the shelf area is $\\frac{2440 \\times 1220}{600 \\times 400} \\approx 12.4$, so more than 12 is impossible."
+    },
+    {
+      "topic": "wood-finishing",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "When glass-papering a table top by hand before finishing, the paper should be worked",
+      "options": [
+        {
+          "label": "A",
+          "body": "across the grain"
+        },
+        {
+          "label": "B",
+          "body": "along the grain"
+        },
+        {
+          "label": "C",
+          "body": "in small circles"
+        },
+        {
+          "label": "D",
+          "body": "diagonally from corner to corner"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Sanding along the grain makes the fine scratches left by the abrasive lie in the same direction as the wood fibres, so they are hidden. Sanding across the grain or in circles tears the fibres and leaves scratches that show up badly, especially after staining or polishing."
+    },
+    {
+      "topic": "wood-finishing",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which is the correct order of operations for giving a mahogany cabinet a stained and lacquered finish?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Glass-paper, stain, apply sanding sealer, apply lacquer"
+        },
+        {
+          "label": "B",
+          "body": "Stain, apply lacquer, glass-paper, apply sanding sealer"
+        },
+        {
+          "label": "C",
+          "body": "Apply lacquer, stain, apply sanding sealer, glass-paper"
+        },
+        {
+          "label": "D",
+          "body": "Apply sanding sealer, glass-paper, apply lacquer, stain"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The surface is first prepared by glass-papering so that it is smooth and clean. Stain is applied next, while the bare wood can still absorb it; a sanding sealer then seals the pores, and finally the lacquer coats are built up. Stain applied over sealer or lacquer cannot soak into the wood and will not colour it evenly."
+    },
+    {
+      "topic": "timber-and-manufactured-boards",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A thin sheet of attractive, expensive wood glued to the surface of a cheaper board to improve its appearance is called a",
+      "options": [
+        {
+          "label": "A",
+          "body": "laminate of plastic"
+        },
+        {
+          "label": "B",
+          "body": "batten"
+        },
+        {
+          "label": "C",
+          "body": "veneer"
+        },
+        {
+          "label": "D",
+          "body": "lipping"
+        }
+      ],
+      "answer": "C",
+      "explanation": "A veneer is a very thin slice of wood, often of a decorative species, bonded onto a core such as plywood, chipboard or MDF. It gives the look of costly timber while using very little of it. Lipping is a strip of solid wood fixed to the edge of a board to hide and protect the core."
+    }
+  ]
+}

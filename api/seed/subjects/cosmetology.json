@@ -1,0 +1,313 @@
+{
+  "subject": "cosmetology",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "hair-and-skin-science",
+      "name": "Hair and skin science"
+    },
+    {
+      "slug": "hair-care-and-styling",
+      "name": "Hair care and styling"
+    },
+    {
+      "slug": "nail-care",
+      "name": "Nail care"
+    },
+    {
+      "slug": "skin-care",
+      "name": "Skin care"
+    },
+    {
+      "slug": "salon-hygiene-and-safety",
+      "name": "Salon hygiene and safety"
+    },
+    {
+      "slug": "salon-management",
+      "name": "Salon management"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "hair-and-skin-science",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The outermost layer of the skin is the",
+      "options": [
+        {
+          "label": "A",
+          "body": "dermis"
+        },
+        {
+          "label": "B",
+          "body": "epidermis"
+        },
+        {
+          "label": "C",
+          "body": "subcutaneous layer"
+        },
+        {
+          "label": "D",
+          "body": "hair follicle"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The epidermis is the thin outer layer of the skin that forms the protective surface. Beneath it lies the dermis, which contains blood vessels, nerves and glands, and below that is the subcutaneous fatty layer."
+    },
+    {
+      "topic": "hair-and-skin-science",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Hair and nails are composed mainly of which protein?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Keratin"
+        },
+        {
+          "label": "B",
+          "body": "Melanin"
+        },
+        {
+          "label": "C",
+          "body": "Haemoglobin"
+        },
+        {
+          "label": "D",
+          "body": "Insulin"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Keratin is the tough, fibrous protein that makes up hair, nails and the outer layer of the skin. Melanin is a pigment that gives hair and skin their colour, not the structural protein. Haemoglobin carries oxygen in the blood and insulin is a hormone."
+    },
+    {
+      "topic": "hair-care-and-styling",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "After a chemical relaxer has been rinsed out of the hair, a neutralising shampoo is applied mainly to",
+      "options": [
+        {
+          "label": "A",
+          "body": "make the hair grow faster"
+        },
+        {
+          "label": "B",
+          "body": "change the natural colour of the hair"
+        },
+        {
+          "label": "C",
+          "body": "stop the chemical action and return the hair towards its normal pH"
+        },
+        {
+          "label": "D",
+          "body": "open the cuticle so that more relaxer can enter"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Relaxers are strongly alkaline. The neutralising shampoo is acidic, so it halts any remaining relaxer action and lowers the pH of the hair and scalp back towards normal, which closes the cuticle. Leaving the hair alkaline would let the damage continue and cause breakage."
+    },
+    {
+      "topic": "hair-and-skin-science",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The natural pH of healthy hair and skin is approximately",
+      "options": [
+        {
+          "label": "A",
+          "body": "1.0 to 2.0"
+        },
+        {
+          "label": "B",
+          "body": "7.0 exactly"
+        },
+        {
+          "label": "C",
+          "body": "9.0 to 10.0"
+        },
+        {
+          "label": "D",
+          "body": "4.5 to 5.5"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Healthy hair and skin are slightly acidic, at about pH 4.5 to 5.5, because of the acid mantle formed by sebum and sweat. A pH of 1 to 2 is strongly acidic, 7 is neutral and 9 to 10 is alkaline; products at those extremes can irritate skin or damage hair."
+    },
+    {
+      "topic": "nail-care",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "During a manicure, which implement is used to push back the softened cuticle gently?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Emery board"
+        },
+        {
+          "label": "B",
+          "body": "Nail buffer"
+        },
+        {
+          "label": "C",
+          "body": "Orange stick"
+        },
+        {
+          "label": "D",
+          "body": "Nail clipper"
+        }
+      ],
+      "answer": "C",
+      "explanation": "An orange stick (or a cuticle pusher) is used to ease back the cuticle after it has been softened by soaking. An emery board shapes the free edge, a buffer polishes the nail surface and a clipper shortens the nail."
+    },
+    {
+      "topic": "nail-care",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which product is applied first to a clean nail to help the coloured polish adhere and to prevent staining of the nail plate?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Top coat"
+        },
+        {
+          "label": "B",
+          "body": "Base coat"
+        },
+        {
+          "label": "C",
+          "body": "Cuticle oil"
+        },
+        {
+          "label": "D",
+          "body": "Polish remover"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A base coat goes on before the coloured polish; it grips the nail, gives a smooth surface and stops pigments from staining the nail plate. The top coat is applied last to seal and add shine, and cuticle oil is used at the end to condition the cuticle."
+    },
+    {
+      "topic": "salon-hygiene-and-safety",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which practice does most to prevent infections passing from one client to another in a salon?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Using the same towel for several clients"
+        },
+        {
+          "label": "B",
+          "body": "Wiping combs on an apron between clients"
+        },
+        {
+          "label": "C",
+          "body": "Spraying air freshener in the salon"
+        },
+        {
+          "label": "D",
+          "body": "Cleaning and disinfecting combs and scissors after each client"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Tools pick up hair, skin cells and micro-organisms from each client, so they must be washed and then disinfected before reuse. Shared towels and tools wiped on an apron spread infections such as ringworm and head lice. Air freshener only masks odours and kills nothing on the tools."
+    },
+    {
+      "topic": "hair-care-and-styling",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A skin (patch) test is carried out 24 to 48 hours before applying a permanent hair tint in order to",
+      "options": [
+        {
+          "label": "A",
+          "body": "find out whether the client is allergic to the product"
+        },
+        {
+          "label": "B",
+          "body": "see what the final colour will be"
+        },
+        {
+          "label": "C",
+          "body": "measure how long the hair is"
+        },
+        {
+          "label": "D",
+          "body": "check the strength of the hair shaft"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A small amount of the tint is applied to the skin, usually behind the ear or in the bend of the elbow, to see whether redness, itching or swelling develops. A positive reaction means the client is allergic and the tint must not be used. Colour result and hair strength are checked with strand tests on the hair, not with a skin test."
+    },
+    {
+      "topic": "skin-care",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "What is the correct order of a basic daily skin-care routine?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Tone, moisturise, cleanse"
+        },
+        {
+          "label": "B",
+          "body": "Cleanse, tone, moisturise"
+        },
+        {
+          "label": "C",
+          "body": "Moisturise, cleanse, tone"
+        },
+        {
+          "label": "D",
+          "body": "Tone, cleanse, moisturise"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The skin is first cleansed to remove dirt, oil and make-up, then toned to remove traces of cleanser and refresh the skin, and finally moisturised to keep it soft and protected. Moisturising before cleansing would simply be washed away."
+    },
+    {
+      "topic": "salon-management",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A stylist in Enugu charges ₦4,500 for each braiding client and attends to 5 clients a day for 6 days a week. If her running costs are ₦60,000 for the week, what is her profit for the week?",
+      "options": [
+        {
+          "label": "A",
+          "body": "₦135,000"
+        },
+        {
+          "label": "B",
+          "body": "₦195,000"
+        },
+        {
+          "label": "C",
+          "body": "₦60,000"
+        },
+        {
+          "label": "D",
+          "body": "₦75,000"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Weekly income $= 4500 \\times 5 \\times 6 = 135\\,000$. Profit $=$ income $-$ costs $= 135\\,000 - 60\\,000 = 75\\,000$, that is ₦75,000. ₦135,000 is the income before costs are deducted."
+    }
+  ]
+}

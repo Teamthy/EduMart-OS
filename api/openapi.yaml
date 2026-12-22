@@ -1,0 +1,354 @@
+openapi: 3.0.3
+info:
+  title: Edumart API
+  version: 0.1.0
+  description: |
+    The only path to Edumart data. Every route is under /v1 except the two probes.
+    This file is the source of truth: the Go server interface and the TypeScript client
+    are both generated from it, and CI fails if either is stale.
+servers:
+  - url: http://localhost:8080
+tags:
+  - name: system
+  - name: catalogue
+  - name: profile
+paths:
+  /healthz:
+    get:
+      tags: [system]
+      operationId: getHealth
+      summary: Liveness. Checks nothing outside the process.
+      security: []
+      responses:
+        "200":
+          description: The process is running.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Health" }
+  /readyz:
+    get:
+      tags: [system]
+      operationId: getReady
+      summary: Readiness. Checks the database, its schema version and Redis.
+      security: []
+      responses:
+        "200":
+          description: Ready to serve.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Readiness" }
+        "503":
+          description: A dependency is unavailable.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Readiness" }
+  /v1/exams:
+    get:
+      tags: [catalogue]
+      operationId: listExams
+      summary: The exams Edumart covers.
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/IfNoneMatch"
+      responses:
+        "200":
+          description: Active exams in display order.
+          headers:
+            ETag: { $ref: "#/components/headers/ETag" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ExamList" }
+        "304": { $ref: "#/components/responses/NotModified" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/exams/{examCode}/subjects:
+    get:
+      tags: [catalogue]
+      operationId: listExamSubjects
+      summary: The subjects listed for an exam.
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/ExamCode"
+        - $ref: "#/components/parameters/IfNoneMatch"
+      responses:
+        "200":
+          description: Listed subjects in display order.
+          headers:
+            ETag: { $ref: "#/components/headers/ETag" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ExamSubjectList" }
+        "304": { $ref: "#/components/responses/NotModified" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/exams/{examCode}/subjects/{subjectSlug}:
+    get:
+      tags: [catalogue]
+      operationId: getExamSubject
+      summary: One subject in an exam, with its syllabus topics and format.
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/ExamCode"
+        - name: subjectSlug
+          in: path
+          required: true
+          schema: { type: string, pattern: "^[a-z0-9]+(-[a-z0-9]+)*$", maxLength: 80 }
+        - $ref: "#/components/parameters/IfNoneMatch"
+      responses:
+        "200":
+          description: The subject.
+          headers:
+            ETag: { $ref: "#/components/headers/ETag" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ExamSubjectDetail" }
+        "304": { $ref: "#/components/responses/NotModified" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/me:
+    get:
+      tags: [profile]
+      operationId: getMe
+      summary: The signed-in student's profile. Created on first call.
+      responses:
+        "200":
+          description: The profile.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Profile" }
+        default: { $ref: "#/components/responses/Error" }
+    patch:
+      tags: [profile]
+      operationId: updateMe
+      summary: Change profile fields. Omitted fields are left as they are.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ProfileUpdate" }
+      responses:
+        "200":
+          description: The updated profile.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Profile" }
+        default: { $ref: "#/components/responses/Error" }
+security:
+  - bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: The access token issued by Supabase Auth.
+  parameters:
+    ExamCode:
+      name: examCode
+      in: path
+      required: true
+      schema: { type: string, pattern: "^[a-z0-9-]+$", maxLength: 40 }
+    IfNoneMatch:
+      name: If-None-Match
+      in: header
+      required: false
+      schema: { type: string }
+  headers:
+    ETag:
+      schema: { type: string }
+      description: Validator for conditional requests.
+  responses:
+    NotModified:
+      description: The cached copy is still current.
+    Error:
+      description: Any failure. `error.code` is stable and safe to branch on.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorResponse" }
+  schemas:
+    ErrorResponse:
+      type: object
+      required: [error]
+      additionalProperties: false
+      properties:
+        error:
+          type: object
+          required: [code, message, requestId]
+          additionalProperties: false
+          properties:
+            code:
+              type: string
+              enum:
+                - bad_request
+                - validation_failed
+                - unauthenticated
+                - forbidden
+                - account_suspended
+                - not_found
+                - conflict
+                - rate_limited
+                - internal
+            message: { type: string }
+            requestId: { type: string }
+            fields:
+              type: array
+              items:
+                type: object
+                required: [field, message]
+                additionalProperties: false
+                properties:
+                  field: { type: string }
+                  message: { type: string }
+    Health:
+      type: object
+      required: [status, version]
+      additionalProperties: false
+      properties:
+        status: { type: string, enum: [ok] }
+        version: { type: string }
+    Readiness:
+      type: object
+      required: [status, checks]
+      additionalProperties: false
+      properties:
+        status: { type: string, enum: [ok, unavailable] }
+        checks:
+          type: array
+          items:
+            type: object
+            required: [name, status]
+            additionalProperties: false
+            properties:
+              name: { type: string }
+              status: { type: string, enum: [ok, failed] }
+              detail: { type: string }
+    Exam:
+      type: object
+      required: [code, name, body]
+      additionalProperties: false
+      properties:
+        code: { type: string, example: utme }
+        name: { type: string, example: JAMB UTME }
+        body: { type: string }
+    ExamList:
+      type: object
+      required: [data]
+      additionalProperties: false
+      properties:
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/Exam" }
+    Direction:
+      type: string
+      enum: [ltr, rtl]
+    ExamSubject:
+      type: object
+      required: [id, slug, name, group, isCompulsory, lang, dir, publishedQuestions]
+      additionalProperties: false
+      properties:
+        id: { type: string, format: uuid }
+        slug: { type: string }
+        name:
+          type: string
+          description: The subject's name in this exam, e.g. "Use of English" for UTME.
+        group: { type: string }
+        isCompulsory: { type: boolean }
+        lang: { type: string, description: BCP 47 language tag of the subject's content. }
+        dir: { $ref: "#/components/schemas/Direction" }
+        publishedQuestions: { type: integer, minimum: 0 }
+    ExamSubjectList:
+      type: object
+      required: [data]
+      additionalProperties: false
+      properties:
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/ExamSubject" }
+    Topic:
+      type: object
+      required: [id, slug, name, publishedQuestions]
+      additionalProperties: false
+      properties:
+        id: { type: string, format: uuid }
+        slug: { type: string }
+        name: { type: string }
+        publishedQuestions: { type: integer, minimum: 0 }
+    ExamFormat:
+      type: object
+      required: [questionCount, durationSeconds, durationScope, verified]
+      additionalProperties: false
+      properties:
+        questionCount: { type: integer, minimum: 1 }
+        durationSeconds: { type: integer, minimum: 1 }
+        durationScope:
+          type: string
+          enum: [sitting, paper]
+          description: Whether the duration covers the whole sitting or this paper alone.
+        verified:
+          type: boolean
+          description: False until the format has been confirmed against the exam body's own documents.
+    ExamSubjectDetail:
+      type: object
+      required: [exam, subject, topics]
+      additionalProperties: false
+      properties:
+        exam: { $ref: "#/components/schemas/Exam" }
+        subject: { $ref: "#/components/schemas/ExamSubject" }
+        topics:
+          type: array
+          items: { $ref: "#/components/schemas/Topic" }
+        format: { $ref: "#/components/schemas/ExamFormat" }
+    Role:
+      type: string
+      enum: [student, editor, reviewer, admin]
+    Plan:
+      type: object
+      required: [code, name]
+      additionalProperties: false
+      properties:
+        code: { type: string }
+        name: { type: string }
+    ProfileSettings:
+      type: object
+      required: [fontScale, dataSaver]
+      additionalProperties: false
+      properties:
+        fontScale: { type: number, minimum: 0.85, maximum: 1.6 }
+        dataSaver: { type: boolean }
+    Profile:
+      type: object
+      required: [id, firstName, roles, plan, subjectIds, settings, onboarded, guardianConsent, termsAccepted]
+      additionalProperties: false
+      properties:
+        id: { type: string, format: uuid }
+        firstName: { type: string }
+        targetExam: { type: string, description: Exam code. }
+        examYear: { type: integer }
+        isUnder18: { type: boolean }
+        guardianConsent: { type: boolean }
+        termsAccepted: { type: boolean }
+        subjectIds:
+          type: array
+          items: { type: string, format: uuid }
+        roles:
+          type: array
+          items: { $ref: "#/components/schemas/Role" }
+        plan: { $ref: "#/components/schemas/Plan" }
+        settings: { $ref: "#/components/schemas/ProfileSettings" }
+        onboarded: { type: boolean }
+    ProfileUpdate:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        firstName: { type: string, minLength: 1, maxLength: 60 }
+        targetExam: { type: string, pattern: "^[a-z0-9-]+$", maxLength: 40 }
+        examYear: { type: integer, minimum: 2020, maximum: 2100 }
+        isUnder18: { type: boolean }
+        guardianConsent:
+          type: boolean
+          description: True records that a parent or guardian has agreed. Required when isUnder18 is true.
+        termsAccepted: { type: boolean }
+        subjectIds:
+          type: array
+          maxItems: 12
+          uniqueItems: true
+          items: { type: string, format: uuid }
+        settings: { $ref: "#/components/schemas/ProfileSettings" }

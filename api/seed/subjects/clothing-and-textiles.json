@@ -1,0 +1,309 @@
+{
+  "subject": "clothing-and-textiles",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "fibres-and-fabrics",
+      "name": "Fibres and Fabrics"
+    },
+    {
+      "slug": "sewing-tools-and-equipment",
+      "name": "Sewing Tools and Equipment"
+    },
+    {
+      "slug": "garment-construction-processes",
+      "name": "Garment Construction Processes"
+    },
+    {
+      "slug": "textile-design-and-dyeing",
+      "name": "Textile Design and Dyeing"
+    },
+    {
+      "slug": "laundry-and-care-of-clothing",
+      "name": "Laundry and Care of Clothing"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "fibres-and-fabrics",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following is a regenerated man-made fibre produced from cellulose?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Polyester"
+        },
+        {
+          "label": "B",
+          "body": "Nylon"
+        },
+        {
+          "label": "C",
+          "body": "Viscose rayon"
+        },
+        {
+          "label": "D",
+          "body": "Acrylic"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Viscose rayon is made by dissolving natural cellulose (from wood pulp or cotton linters) and re-forming it into filaments, so it is called a regenerated fibre. Polyester, nylon and acrylic are synthetic fibres made entirely from chemicals derived from petroleum."
+    },
+    {
+      "topic": "fibres-and-fabrics",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "During a burning test, a fibre burns slowly, goes out when removed from the flame, and gives off a smell like burning hair. The fibre is most likely",
+      "options": [
+        {
+          "label": "A",
+          "body": "wool"
+        },
+        {
+          "label": "B",
+          "body": "cotton"
+        },
+        {
+          "label": "C",
+          "body": "linen"
+        },
+        {
+          "label": "D",
+          "body": "viscose rayon"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Wool is a protein fibre like hair, so it smells of burning hair, burns slowly and tends to go out on its own, leaving a crushable black bead. Cotton, linen and viscose are cellulose fibres; they burn quickly with a smell of burning paper and leave a light grey ash."
+    },
+    {
+      "topic": "fibres-and-fabrics",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In which type of weave does each weft yarn pass alternately over one warp yarn and under the next?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Twill weave"
+        },
+        {
+          "label": "B",
+          "body": "Plain weave"
+        },
+        {
+          "label": "C",
+          "body": "Satin weave"
+        },
+        {
+          "label": "D",
+          "body": "Pile weave"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Plain weave is the simplest weave: the weft goes over one warp and under the next, and the order is reversed on the following row. Twill weave produces diagonal lines because the weft passes over two or more warps, and satin weave has long floats that give a smooth, shiny surface."
+    },
+    {
+      "topic": "sewing-tools-and-equipment",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which tool is used together with dressmaker's carbon paper to transfer pattern markings onto fabric?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Seam ripper"
+        },
+        {
+          "label": "B",
+          "body": "Thimble"
+        },
+        {
+          "label": "C",
+          "body": "Pinking shears"
+        },
+        {
+          "label": "D",
+          "body": "Tracing wheel"
+        }
+      ],
+      "answer": "D",
+      "explanation": "The tracing wheel is rolled along the pattern lines over dressmaker's carbon paper, leaving a line of dots on the fabric. A seam ripper unpicks stitches, a thimble protects the finger when hand sewing, and pinking shears cut a zigzag edge to reduce fraying."
+    },
+    {
+      "topic": "sewing-tools-and-equipment",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The part of a sewing machine that moves the fabric along under the needle as each stitch is made is the",
+      "options": [
+        {
+          "label": "A",
+          "body": "presser foot"
+        },
+        {
+          "label": "B",
+          "body": "bobbin case"
+        },
+        {
+          "label": "C",
+          "body": "feed dog"
+        },
+        {
+          "label": "D",
+          "body": "balance wheel"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The feed dog is the set of small metal teeth below the needle plate that rises, grips the fabric and carries it backward by one stitch length. The presser foot only holds the fabric down against the feed dog, the bobbin case holds the lower thread, and the balance wheel raises and lowers the needle."
+    },
+    {
+      "topic": "garment-construction-processes",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which seam is most suitable for a blouse made from a sheer fabric such as chiffon, because it completely encloses the raw edges?",
+      "options": [
+        {
+          "label": "A",
+          "body": "French seam"
+        },
+        {
+          "label": "B",
+          "body": "Open (plain) seam"
+        },
+        {
+          "label": "C",
+          "body": "Lapped seam"
+        },
+        {
+          "label": "D",
+          "body": "Overlaid seam"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A French seam is stitched twice, first with wrong sides together and then with right sides together, so the raw edges are hidden inside the seam. This gives a neat finish on transparent fabrics where seam allowances would show through. An open seam leaves the raw edges exposed and visible."
+    },
+    {
+      "topic": "garment-construction-processes",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The main purpose of making darts in a garment is to",
+      "options": [
+        {
+          "label": "A",
+          "body": "decorate the garment"
+        },
+        {
+          "label": "B",
+          "body": "strengthen the seams"
+        },
+        {
+          "label": "C",
+          "body": "make the garment longer"
+        },
+        {
+          "label": "D",
+          "body": "shape the fabric to fit the curves of the body"
+        }
+      ],
+      "answer": "D",
+      "explanation": "A dart is a stitched fold that tapers to a point, taking in fabric so that a flat piece fits body curves such as the bust, waist and hips. Darts are a method of controlling fullness, not a decoration or a way of strengthening seams."
+    },
+    {
+      "topic": "garment-construction-processes",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Aisha needs 1.8 m of fabric to make one wrapper. If the fabric costs ₦2,500 per metre, how much will she spend on fabric for 4 wrappers?",
+      "options": [
+        {
+          "label": "A",
+          "body": "₦10,000"
+        },
+        {
+          "label": "B",
+          "body": "₦18,000"
+        },
+        {
+          "label": "C",
+          "body": "₦4,500"
+        },
+        {
+          "label": "D",
+          "body": "₦20,000"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Total length = 4 × 1.8 m = 7.2 m. Cost = 7.2 × ₦2,500 = ₦18,000. ₦4,500 is the cost of fabric for only one wrapper (1.8 × 2,500)."
+    },
+    {
+      "topic": "textile-design-and-dyeing",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Adire, the traditional indigo-patterned cloth associated with Abeokuta and other Yoruba towns, is produced by",
+      "options": [
+        {
+          "label": "A",
+          "body": "weaving coloured yarns on a narrow loom"
+        },
+        {
+          "label": "B",
+          "body": "printing with carved wooden rollers"
+        },
+        {
+          "label": "C",
+          "body": "resist dyeing, such as tying or applying starch paste before dyeing"
+        },
+        {
+          "label": "D",
+          "body": "embroidering patterns on plain cloth"
+        }
+      ],
+      "answer": "C",
+      "explanation": "In adire, parts of the cloth are tied, stitched or coated with cassava starch paste so that the dye cannot reach them; this is called resist dyeing. When the resist is removed, the protected areas show as a pattern against the indigo background. Cloth woven on a narrow loom describes aso-oke, not adire."
+    },
+    {
+      "topic": "laundry-and-care-of-clothing",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following is the correct way to wash a woollen cardigan?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Squeeze gently in lukewarm water with mild soap"
+        },
+        {
+          "label": "B",
+          "body": "Boil with detergent and rub vigorously"
+        },
+        {
+          "label": "C",
+          "body": "Soak overnight in bleach"
+        },
+        {
+          "label": "D",
+          "body": "Scrub with a hard brush in hot water"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Wool fibres have scales that lock together when subjected to heat, rubbing or strong alkali, causing felting and shrinkage. Wool should therefore be washed quickly in lukewarm water with mild soap, using a gentle squeezing action. Chlorine bleach damages and yellows wool."
+    }
+  ]
+}

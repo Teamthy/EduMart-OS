@@ -1,0 +1,309 @@
+{
+  "subject": "radio-tv-and-electronics-work",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "electronic-components",
+      "name": "Electronic Components"
+    },
+    {
+      "slug": "semiconductor-devices",
+      "name": "Semiconductor Devices"
+    },
+    {
+      "slug": "power-supplies",
+      "name": "Power Supply Units"
+    },
+    {
+      "slug": "radio-communication",
+      "name": "Radio Transmission and Reception"
+    },
+    {
+      "slug": "television-systems",
+      "name": "Television Systems"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "electronic-components",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A four-band resistor has the colour bands yellow, violet, red and gold, in that order. What is its value?",
+      "options": [
+        {
+          "label": "A",
+          "body": "$4.7\\ \\mathrm{k\\Omega} \\pm 5\\%$"
+        },
+        {
+          "label": "B",
+          "body": "$47\\ \\mathrm{k\\Omega} \\pm 5\\%$"
+        },
+        {
+          "label": "C",
+          "body": "$470\\ \\Omega \\pm 10\\%$"
+        },
+        {
+          "label": "D",
+          "body": "$2.7\\ \\mathrm{k\\Omega} \\pm 5\\%$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Yellow is 4, violet is 7 and red as the third band is a multiplier of $10^2$, giving $47 \\times 100 = 4700\\ \\Omega = 4.7\\ \\mathrm{k\\Omega}$. A gold fourth band means a tolerance of $\\pm 5\\%$. $47\\ \\mathrm{k\\Omega}$ would need an orange multiplier band."
+    },
+    {
+      "topic": "electronic-components",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Capacitors of $6\\ \\mathrm{\\mu F}$ and $3\\ \\mathrm{\\mu F}$ are connected in series. What is the total capacitance?",
+      "options": [
+        {
+          "label": "A",
+          "body": "$9\\ \\mathrm{\\mu F}$"
+        },
+        {
+          "label": "B",
+          "body": "$4.5\\ \\mathrm{\\mu F}$"
+        },
+        {
+          "label": "C",
+          "body": "$2\\ \\mathrm{\\mu F}$"
+        },
+        {
+          "label": "D",
+          "body": "$0.5\\ \\mathrm{\\mu F}$"
+        }
+      ],
+      "answer": "C",
+      "explanation": "For two capacitors in series, $C = \\frac{C_1 C_2}{C_1 + C_2} = \\frac{6 \\times 3}{6 + 3} = \\frac{18}{9} = 2\\ \\mathrm{\\mu F}$. Capacitors in series combine like resistors in parallel, so the total is smaller than the smallest capacitor. $9\\ \\mathrm{\\mu F}$ is the value for a parallel connection."
+    },
+    {
+      "topic": "semiconductor-devices",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A silicon p-n junction diode conducts readily when",
+      "options": [
+        {
+          "label": "A",
+          "body": "its cathode is made positive with respect to its anode"
+        },
+        {
+          "label": "B",
+          "body": "its anode is made positive with respect to its cathode"
+        },
+        {
+          "label": "C",
+          "body": "both of its terminals are at the same potential"
+        },
+        {
+          "label": "D",
+          "body": "it is connected to an a.c. supply only"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A diode is forward biased when the anode (p-side) is positive relative to the cathode (n-side). The applied voltage then overcomes the barrier potential of about $0.7\\ \\mathrm{V}$ for silicon and current flows easily. With the cathode positive the diode is reverse biased and only a tiny leakage current flows."
+    },
+    {
+      "topic": "semiconductor-devices",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A transistor in a common-emitter amplifier has a current gain $\\beta = 100$. If the base current is $40\\ \\mathrm{\\mu A}$, what is the collector current?",
+      "options": [
+        {
+          "label": "A",
+          "body": "$0.4\\ \\mathrm{\\mu A}$"
+        },
+        {
+          "label": "B",
+          "body": "$2.5\\ \\mathrm{mA}$"
+        },
+        {
+          "label": "C",
+          "body": "$40\\ \\mathrm{mA}$"
+        },
+        {
+          "label": "D",
+          "body": "$4\\ \\mathrm{mA}$"
+        }
+      ],
+      "answer": "D",
+      "explanation": "The collector current is $I_C = \\beta I_B = 100 \\times 40\\ \\mathrm{\\mu A} = 4000\\ \\mathrm{\\mu A} = 4\\ \\mathrm{mA}$. Dividing instead of multiplying gives the wrong value of $0.4\\ \\mathrm{\\mu A}$."
+    },
+    {
+      "topic": "power-supplies",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A bridge rectifier is fed from a $50\\ \\mathrm{Hz}$ mains transformer. What is the frequency of the ripple in its unfiltered output?",
+      "options": [
+        {
+          "label": "A",
+          "body": "$25\\ \\mathrm{Hz}$"
+        },
+        {
+          "label": "B",
+          "body": "$50\\ \\mathrm{Hz}$"
+        },
+        {
+          "label": "C",
+          "body": "$100\\ \\mathrm{Hz}$"
+        },
+        {
+          "label": "D",
+          "body": "$200\\ \\mathrm{Hz}$"
+        }
+      ],
+      "answer": "C",
+      "explanation": "A bridge rectifier is a full-wave rectifier, so both half-cycles of the input produce an output pulse. There are therefore two pulses for every cycle of the supply, and the ripple frequency is $2 \\times 50 = 100\\ \\mathrm{Hz}$. A half-wave rectifier would give a ripple of $50\\ \\mathrm{Hz}$."
+    },
+    {
+      "topic": "power-supplies",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In a simple regulated power supply, a Zener diode keeps the output voltage steady. For this purpose the Zener diode is operated in its",
+      "options": [
+        {
+          "label": "A",
+          "body": "reverse breakdown region"
+        },
+        {
+          "label": "B",
+          "body": "forward-biased region"
+        },
+        {
+          "label": "C",
+          "body": "cut-off region with no current flowing"
+        },
+        {
+          "label": "D",
+          "body": "saturation region"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A Zener diode is connected in reverse bias and operated in its breakdown region, where the voltage across it stays almost constant over a wide range of current. This constant voltage is used as the regulated output. When forward biased it behaves like an ordinary diode with only about $0.7\\ \\mathrm{V}$ across it."
+    },
+    {
+      "topic": "radio-communication",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In amplitude modulation (AM), the audio signal varies which property of the carrier wave?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Its frequency"
+        },
+        {
+          "label": "B",
+          "body": "Its amplitude"
+        },
+        {
+          "label": "C",
+          "body": "Its phase"
+        },
+        {
+          "label": "D",
+          "body": "Its speed"
+        }
+      ],
+      "answer": "B",
+      "explanation": "In amplitude modulation the amplitude of the carrier is made to rise and fall in step with the audio (modulating) signal, while the carrier frequency stays constant. In frequency modulation (FM) it is the frequency of the carrier that is varied. The speed of a radio wave is not changed by modulation."
+    },
+    {
+      "topic": "radio-communication",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "An FM station in Ibadan broadcasts on $100\\ \\mathrm{MHz}$. Taking the speed of radio waves as $3 \\times 10^8\\ \\mathrm{m/s}$, what is the wavelength of its signal?",
+      "options": [
+        {
+          "label": "A",
+          "body": "$0.3\\ \\mathrm{m}$"
+        },
+        {
+          "label": "B",
+          "body": "$30\\ \\mathrm{m}$"
+        },
+        {
+          "label": "C",
+          "body": "$300\\ \\mathrm{m}$"
+        },
+        {
+          "label": "D",
+          "body": "$3\\ \\mathrm{m}$"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Wavelength $\\lambda = \\frac{v}{f} = \\frac{3 \\times 10^8}{100 \\times 10^6} = \\frac{3 \\times 10^8}{10^8} = 3\\ \\mathrm{m}$. A common mistake is to forget that $100\\ \\mathrm{MHz}$ is $10^8\\ \\mathrm{Hz}$, which gives answers wrong by powers of ten."
+    },
+    {
+      "topic": "radio-communication",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A superheterodyne AM receiver has an intermediate frequency of $455\\ \\mathrm{kHz}$ and its local oscillator works above the signal frequency. When the receiver is tuned to a station on $1000\\ \\mathrm{kHz}$, the local oscillator frequency is",
+      "options": [
+        {
+          "label": "A",
+          "body": "$1455\\ \\mathrm{kHz}$"
+        },
+        {
+          "label": "B",
+          "body": "$1000\\ \\mathrm{kHz}$"
+        },
+        {
+          "label": "C",
+          "body": "$545\\ \\mathrm{kHz}$"
+        },
+        {
+          "label": "D",
+          "body": "$455\\ \\mathrm{kHz}$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The mixer produces the difference between the local oscillator and signal frequencies, and this difference must equal the intermediate frequency. With the oscillator above the signal, $f_o = f_s + f_{IF} = 1000 + 455 = 1455\\ \\mathrm{kHz}$. $545\\ \\mathrm{kHz}$ would apply only if the oscillator worked below the signal frequency."
+    },
+    {
+      "topic": "television-systems",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The picture on a colour television screen is built up by mixing light of three primary colours. These are",
+      "options": [
+        {
+          "label": "A",
+          "body": "red, yellow and blue"
+        },
+        {
+          "label": "B",
+          "body": "cyan, magenta and yellow"
+        },
+        {
+          "label": "C",
+          "body": "red, green and blue"
+        },
+        {
+          "label": "D",
+          "body": "black, white and grey"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Colour television uses additive mixing of light, for which the primary colours are red, green and blue (RGB). Different proportions of these three produce all the other colours, and all three together at full strength give white. Red, yellow and blue are the painter's pigment primaries, and cyan, magenta and yellow are used in printing."
+    }
+  ]
+}

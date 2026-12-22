@@ -1,0 +1,309 @@
+{
+  "subject": "plumbing-and-pipe-fitting",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "tools-and-materials",
+      "name": "Plumbing Tools and Materials"
+    },
+    {
+      "slug": "cold-water-supply",
+      "name": "Cold Water Supply"
+    },
+    {
+      "slug": "hot-water-supply",
+      "name": "Hot Water Supply"
+    },
+    {
+      "slug": "sanitation-and-drainage",
+      "name": "Sanitary Appliances and Drainage"
+    },
+    {
+      "slug": "pipe-jointing",
+      "name": "Pipe Jointing"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "tools-and-materials",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which tool is used to cut external threads on the end of a galvanised steel pipe?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Pipe wrench"
+        },
+        {
+          "label": "B",
+          "body": "Hacksaw"
+        },
+        {
+          "label": "C",
+          "body": "Stock and die"
+        },
+        {
+          "label": "D",
+          "body": "Pipe vice"
+        }
+      ],
+      "answer": "C",
+      "explanation": "External threads are cut on steel pipe with a stock and die: the dies are held in the stock and turned around the pipe end. The pipe vice only holds the pipe firmly while it is cut or threaded, the hacksaw cuts the pipe to length and the pipe wrench is for gripping and turning pipes and fittings."
+    },
+    {
+      "topic": "pipe-jointing",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "uPVC pressure pipes and fittings are most commonly joined by",
+      "options": [
+        {
+          "label": "A",
+          "body": "solvent cement"
+        },
+        {
+          "label": "B",
+          "body": "soft soldering"
+        },
+        {
+          "label": "C",
+          "body": "threading with a stock and die"
+        },
+        {
+          "label": "D",
+          "body": "brazing"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Solvent cement softens the surfaces of the uPVC pipe and socket so that they fuse together into a permanent, watertight joint as the solvent evaporates. Soldering and brazing need heat that would melt or burn plastic, and they are used for metals such as copper. uPVC pipe walls are generally too thin and brittle to be threaded on site."
+    },
+    {
+      "topic": "cold-water-supply",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The float-operated valve (ball valve) fitted to a cold water storage cistern",
+      "options": [
+        {
+          "label": "A",
+          "body": "filters dirt out of the incoming water"
+        },
+        {
+          "label": "B",
+          "body": "increases the pressure of the water leaving the cistern"
+        },
+        {
+          "label": "C",
+          "body": "prevents hot water from entering the cistern"
+        },
+        {
+          "label": "D",
+          "body": "shuts off the incoming supply automatically when the water reaches the set level"
+        }
+      ],
+      "answer": "D",
+      "explanation": "As the water level rises, the float rises with it and, through a lever, closes the valve on the inlet. When water is drawn off, the float drops and the valve opens again to refill the cistern. It controls the water level only; it does not filter the water or raise its pressure."
+    },
+    {
+      "topic": "cold-water-supply",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A tap is fixed $5\\ \\mathrm{m}$ below the water surface in an overhead tank. What is the pressure of the water at the tap due to this head? (Density of water $= 1000\\ \\mathrm{kg/m^3}$, $g = 10\\ \\mathrm{m/s^2}$)",
+      "options": [
+        {
+          "label": "A",
+          "body": "$5\\ \\mathrm{kPa}$"
+        },
+        {
+          "label": "B",
+          "body": "$50\\ \\mathrm{kPa}$"
+        },
+        {
+          "label": "C",
+          "body": "$500\\ \\mathrm{kPa}$"
+        },
+        {
+          "label": "D",
+          "body": "$5000\\ \\mathrm{kPa}$"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Pressure due to a head of water is $p = \\rho g h = 1000 \\times 10 \\times 5 = 50\\,000\\ \\mathrm{Pa} = 50\\ \\mathrm{kPa}$. A useful rule is that each metre of head gives about $10\\ \\mathrm{kPa}$. The pressure depends on the vertical height of water above the tap, not on the size of the tank."
+    },
+    {
+      "topic": "cold-water-supply",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A rectangular storage tank measures $2\\ \\mathrm{m}$ by $1.5\\ \\mathrm{m}$ by $1\\ \\mathrm{m}$ internally. How many litres of water does it hold when full?",
+      "options": [
+        {
+          "label": "A",
+          "body": "3000 litres"
+        },
+        {
+          "label": "B",
+          "body": "300 litres"
+        },
+        {
+          "label": "C",
+          "body": "450 litres"
+        },
+        {
+          "label": "D",
+          "body": "4500 litres"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Volume $= 2 \\times 1.5 \\times 1 = 3\\ \\mathrm{m^3}$. Since $1\\ \\mathrm{m^3} = 1000$ litres, the capacity is $3 \\times 1000 = 3000$ litres."
+    },
+    {
+      "topic": "hot-water-supply",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In a gravity hot water system, water circulates between the boiler and the storage cylinder without a pump. This circulation takes place because",
+      "options": [
+        {
+          "label": "A",
+          "body": "cold water is lighter than hot water and floats above it"
+        },
+        {
+          "label": "B",
+          "body": "the mains pressure pushes the water round the circuit"
+        },
+        {
+          "label": "C",
+          "body": "heated water becomes less dense and rises while cooler, denser water sinks to replace it"
+        },
+        {
+          "label": "D",
+          "body": "steam from the boiler forces the water upwards"
+        }
+      ],
+      "answer": "C",
+      "explanation": "When water is heated it expands and becomes less dense, so it rises up the flow pipe to the cylinder. Cooler, denser water sinks down the return pipe to the boiler to be heated in turn, setting up a convection current. Cold water is denser than hot water, not lighter, and the system does not depend on steam."
+    },
+    {
+      "topic": "sanitation-and-drainage",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The water seal in the trap beneath a wash-hand basin is there to",
+      "options": [
+        {
+          "label": "A",
+          "body": "increase the speed of the waste water"
+        },
+        {
+          "label": "B",
+          "body": "prevent foul air from the drain entering the building"
+        },
+        {
+          "label": "C",
+          "body": "stop the basin from overflowing"
+        },
+        {
+          "label": "D",
+          "body": "keep the waste pipe from rusting"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A trap is a bend in the waste pipe that always holds some water. This water seal forms a barrier that stops foul gases and smells from the drain or sewer passing back through the appliance into the room. Overflowing is prevented by the overflow outlet on the basin, not by the trap."
+    },
+    {
+      "topic": "sanitation-and-drainage",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In a house that is not connected to a public sewer, the sewage is discharged into a septic tank. Inside the tank",
+      "options": [
+        {
+          "label": "A",
+          "body": "the sewage is boiled to kill germs"
+        },
+        {
+          "label": "B",
+          "body": "chlorine is added automatically to purify the sewage"
+        },
+        {
+          "label": "C",
+          "body": "the sewage is pumped straight into a nearby stream"
+        },
+        {
+          "label": "D",
+          "body": "solids settle and are broken down by anaerobic bacteria"
+        }
+      ],
+      "answer": "D",
+      "explanation": "A septic tank holds the sewage long enough for the solids to settle as sludge. Anaerobic bacteria, which live without air, digest much of this sludge, and the partly treated liquid flows out to a soakaway pit or drain field. There is no boiling or automatic chlorination, and discharging raw sewage into a stream is not allowed."
+    },
+    {
+      "topic": "pipe-jointing",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "When a capillary joint is made on copper tube, the molten solder is drawn into the narrow gap between the tube and the fitting by",
+      "options": [
+        {
+          "label": "A",
+          "body": "capillary action"
+        },
+        {
+          "label": "B",
+          "body": "gravity only"
+        },
+        {
+          "label": "C",
+          "body": "the pressure of the blowlamp flame"
+        },
+        {
+          "label": "D",
+          "body": "the pressure of the water in the pipe"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The gap between the tube and the socket of a capillary fitting is very small. When the joint is heated and solder is applied, the molten solder is pulled into and around this gap by capillary action, even upwards against gravity. The joint must be clean and fluxed, and the pipe must be empty of water, for this to work."
+    },
+    {
+      "topic": "pipe-jointing",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A plumber wraps PTFE tape round the male thread of a steel pipe before screwing it into a fitting. The purpose of the tape is to",
+      "options": [
+        {
+          "label": "A",
+          "body": "make the pipe stronger at the joint"
+        },
+        {
+          "label": "B",
+          "body": "stop the pipe from conducting electricity"
+        },
+        {
+          "label": "C",
+          "body": "seal the threads so that the joint is watertight"
+        },
+        {
+          "label": "D",
+          "body": "show which pipe carries cold water"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Screwed threads never fit together perfectly, so water could leak along the spiral gap. PTFE tape fills the small spaces between the male and female threads and so makes the joint watertight; it also makes the joint easier to tighten. It adds no strength to the pipe and is not used as a means of identification."
+    }
+  ]
+}

@@ -1,0 +1,309 @@
+{
+  "subject": "upholstery",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "tools-and-equipment",
+      "name": "Upholstery Tools and Equipment"
+    },
+    {
+      "slug": "upholstery-materials",
+      "name": "Upholstery Materials"
+    },
+    {
+      "slug": "webbing-and-springing",
+      "name": "Webbing and Springing"
+    },
+    {
+      "slug": "covering-and-finishing",
+      "name": "Covering and Finishing"
+    },
+    {
+      "slug": "estimating-and-costing",
+      "name": "Estimating and Costing"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "tools-and-equipment",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The web stretcher is used by an upholsterer to",
+      "options": [
+        {
+          "label": "A",
+          "body": "cut webbing to the required length"
+        },
+        {
+          "label": "B",
+          "body": "pull webbing tight across the frame before it is tacked down"
+        },
+        {
+          "label": "C",
+          "body": "remove old tacks from a frame"
+        },
+        {
+          "label": "D",
+          "body": "sew the cover to the webbing"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Webbing must be fixed under tension if it is to support a seat properly. The web stretcher grips the webbing and levers against the frame so that the strip is pulled taut while it is tacked or stapled. Old tacks are removed with a ripping chisel or tack lifter."
+    },
+    {
+      "topic": "tools-and-equipment",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "When stripping an old chair for re-upholstery, which pair of tools is used to knock out the old tacks?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Regulator and skewers"
+        },
+        {
+          "label": "B",
+          "body": "Curved needle and twine"
+        },
+        {
+          "label": "C",
+          "body": "Shears and tape measure"
+        },
+        {
+          "label": "D",
+          "body": "Ripping chisel and mallet"
+        }
+      ],
+      "answer": "D",
+      "explanation": "The blade of the ripping chisel is placed against the head of the tack and struck with a mallet so that the tack is driven out of the frame. A regulator is used to even out the stuffing, skewers hold the cover temporarily in place, and needles and twine are for stitching."
+    },
+    {
+      "topic": "upholstery-materials",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following is used as a filling (stuffing) material in upholstery?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Polyurethane foam"
+        },
+        {
+          "label": "B",
+          "body": "Jute webbing"
+        },
+        {
+          "label": "C",
+          "body": "Gimp pins"
+        },
+        {
+          "label": "D",
+          "body": "Laid cord"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Fillings give the padding and comfort in upholstered furniture; polyurethane foam is the most common modern filling, with coconut fibre, hair and cotton felt being traditional ones. Jute webbing forms the base of the seat, gimp pins are small coloured tacks, and laid cord is used for lashing springs."
+    },
+    {
+      "topic": "upholstery-materials",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In a traditionally sprung seat, a layer of hessian is fixed over the springs. Its purpose is to",
+      "options": [
+        {
+          "label": "A",
+          "body": "act as the decorative outer cover"
+        },
+        {
+          "label": "B",
+          "body": "make the springs rust-proof"
+        },
+        {
+          "label": "C",
+          "body": "support the filling and stop it falling down between the springs"
+        },
+        {
+          "label": "D",
+          "body": "tie the springs to the webbing"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Hessian is a strong, coarse jute cloth. Stretched over the springs or the webbing, it forms a platform that carries the filling and keeps it from working down into the springs. It is hidden inside the seat and is not the outer cover."
+    },
+    {
+      "topic": "webbing-and-springing",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Why are the strips of webbing on a seat frame interlaced (woven over and under one another)?",
+      "options": [
+        {
+          "label": "A",
+          "body": "So that the strips support one another and share the load evenly"
+        },
+        {
+          "label": "B",
+          "body": "So that less webbing is used"
+        },
+        {
+          "label": "C",
+          "body": "So that the seat can be folded for storage"
+        },
+        {
+          "label": "D",
+          "body": "So that no tacks are needed to hold them"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Interlacing the front-to-back and side-to-side strips makes them act together as one firm platform, so a load placed at any point is shared among many strips. Webbing laid in one direction only, or not interwoven, would let individual strips sag. Interlacing does not reduce the amount of webbing, and the strips are still tacked or stapled."
+    },
+    {
+      "topic": "webbing-and-springing",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "After coil springs have been sewn to the webbing, they are lashed to one another and to the frame with laid cord. The main reason for lashing is to",
+      "options": [
+        {
+          "label": "A",
+          "body": "make the springs softer"
+        },
+        {
+          "label": "B",
+          "body": "keep the springs upright and make them move together as a unit"
+        },
+        {
+          "label": "C",
+          "body": "protect the springs from rust"
+        },
+        {
+          "label": "D",
+          "body": "raise the height of the seat"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Without lashing, each spring could lean over, twist or rub against its neighbours under load. Lashing holds the springs upright in their correct positions and at the desired height, and ties them together so that the whole seat compresses evenly. It does not soften the springs; if anything it slightly compresses and firms them."
+    },
+    {
+      "topic": "covering-and-finishing",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Piping on an upholstered cushion consists of",
+      "options": [
+        {
+          "label": "A",
+          "body": "metal studs driven in along the edge"
+        },
+        {
+          "label": "B",
+          "body": "a strip of webbing fixed under the seat"
+        },
+        {
+          "label": "C",
+          "body": "buttons pulled deep into the filling"
+        },
+        {
+          "label": "D",
+          "body": "a cord wrapped in a strip of fabric and sewn into the seam"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Piping (welting) is made by folding a strip of fabric, usually cut on the bias, around a cord and sewing it into the seam between two panels. It strengthens the seam and gives a neat, decorative edge. Pulling buttons deep into the filling is buttoning, a different technique."
+    },
+    {
+      "topic": "covering-and-finishing",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In good-quality work, a calico lining is fitted over the filling before the top cover is put on. This is done mainly to",
+      "options": [
+        {
+          "label": "A",
+          "body": "make the chair waterproof"
+        },
+        {
+          "label": "B",
+          "body": "add colour that shows through the top cover"
+        },
+        {
+          "label": "C",
+          "body": "hold the filling in shape and take the strain off the top cover"
+        },
+        {
+          "label": "D",
+          "body": "stop the frame from squeaking"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The calico is pulled tight over the filling to set the final shape of the seat or back. The top cover can then be fitted smoothly without having to compress the filling, so it suffers less strain and lasts longer. Calico is a plain cotton cloth and is not waterproof."
+    },
+    {
+      "topic": "estimating-and-costing",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "An upholsterer in Kano is re-covering the seats of 6 dining chairs. Each seat needs $0.6\\ \\mathrm{m}$ of fabric, and 10% extra is allowed for wastage. If the fabric costs ₦4,500 per metre, what is the total cost of the fabric?",
+      "options": [
+        {
+          "label": "A",
+          "body": "₦17,820"
+        },
+        {
+          "label": "B",
+          "body": "₦16,200"
+        },
+        {
+          "label": "C",
+          "body": "₦29,700"
+        },
+        {
+          "label": "D",
+          "body": "₦19,800"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Fabric for the seats $= 6 \\times 0.6 = 3.6\\ \\mathrm{m}$. Adding 10% wastage gives $3.6 \\times 1.1 = 3.96\\ \\mathrm{m}$. Cost $= 3.96 \\times 4500 = $ ₦17,820. ₦16,200 is the cost with no allowance for wastage."
+    },
+    {
+      "topic": "upholstery-materials",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which covering material is a natural product obtained from the hides of animals?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Vinyl (leatherette)"
+        },
+        {
+          "label": "B",
+          "body": "Nylon velvet"
+        },
+        {
+          "label": "C",
+          "body": "Leather"
+        },
+        {
+          "label": "D",
+          "body": "Polyester fabric"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Leather is made by tanning animal hides, most commonly cattle hide, and is valued as a durable upholstery cover. Vinyl or leatherette is a plastic-coated fabric made to imitate leather, and nylon and polyester are synthetic fibres."
+    }
+  ]
+}

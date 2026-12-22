@@ -1,0 +1,313 @@
+{
+  "subject": "technical-drawing",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "drawing-instruments-and-lines",
+      "name": "Drawing Instruments and Types of Lines"
+    },
+    {
+      "slug": "plane-geometry",
+      "name": "Plane Geometry"
+    },
+    {
+      "slug": "scales",
+      "name": "Scales"
+    },
+    {
+      "slug": "orthographic-projection",
+      "name": "Orthographic Projection"
+    },
+    {
+      "slug": "pictorial-drawing",
+      "name": "Pictorial Drawing"
+    },
+    {
+      "slug": "surface-development",
+      "name": "Development of Surfaces"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "drawing-instruments-and-lines",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "On a drawing board, the T-square is used mainly for drawing",
+      "options": [
+        {
+          "label": "A",
+          "body": "circles and arcs"
+        },
+        {
+          "label": "B",
+          "body": "horizontal lines"
+        },
+        {
+          "label": "C",
+          "body": "irregular curves"
+        },
+        {
+          "label": "D",
+          "body": "angles of any size"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The stock of the T-square slides along the edge of the board, so its blade guides parallel horizontal lines. It also supports set squares for drawing vertical and inclined lines. Circles are drawn with compasses and irregular curves with French curves."
+    },
+    {
+      "topic": "drawing-instruments-and-lines",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which type of line is used to represent hidden edges on an engineering drawing?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Continuous thick line"
+        },
+        {
+          "label": "B",
+          "body": "Thin chain line"
+        },
+        {
+          "label": "C",
+          "body": "Continuous thin wavy line"
+        },
+        {
+          "label": "D",
+          "body": "Thin line of short dashes"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Hidden details are shown with thin dashed lines. A continuous thick line shows visible outlines, a thin chain line shows centre lines, and a continuous thin wavy line shows the limit of a partial view or break."
+    },
+    {
+      "topic": "plane-geometry",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "What is the size of each interior angle of a regular hexagon?",
+      "options": [
+        {
+          "label": "A",
+          "body": "$120^\\circ$"
+        },
+        {
+          "label": "B",
+          "body": "$108^\\circ$"
+        },
+        {
+          "label": "C",
+          "body": "$135^\\circ$"
+        },
+        {
+          "label": "D",
+          "body": "$60^\\circ$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The sum of the interior angles of a polygon with $n$ sides is $(n-2) \\times 180^\\circ$. For a hexagon this is $4 \\times 180^\\circ = 720^\\circ$, so each angle of a regular hexagon is $720^\\circ \\div 6 = 120^\\circ$. $108^\\circ$ belongs to a regular pentagon and $135^\\circ$ to a regular octagon, while $60^\\circ$ is the exterior angle of the hexagon."
+    },
+    {
+      "topic": "scales",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A wall of a classroom is 4 m long. What length represents it on a drawing made to a scale of $1:50$?",
+      "options": [
+        {
+          "label": "A",
+          "body": "8 mm"
+        },
+        {
+          "label": "B",
+          "body": "20 mm"
+        },
+        {
+          "label": "C",
+          "body": "80 mm"
+        },
+        {
+          "label": "D",
+          "body": "200 mm"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The actual length is $4\\ \\text{m} = 4000\\ \\text{mm}$. Drawing length = $4000 \\div 50 = 80\\ \\text{mm}$. Option D would be the length at a scale of $1:20$."
+    },
+    {
+      "topic": "orthographic-projection",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In first-angle orthographic projection, the plan is positioned",
+      "options": [
+        {
+          "label": "A",
+          "body": "above the front elevation"
+        },
+        {
+          "label": "B",
+          "body": "below the front elevation"
+        },
+        {
+          "label": "C",
+          "body": "to the left of the front elevation"
+        },
+        {
+          "label": "D",
+          "body": "to the right of the end elevation"
+        }
+      ],
+      "answer": "B",
+      "explanation": "In first-angle projection the object lies between the observer and the plane of projection, so each view is drawn on the far side of the object. The view from above (the plan) is therefore placed below the front elevation. Placing the plan above the front elevation is the third-angle arrangement."
+    },
+    {
+      "topic": "pictorial-drawing",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In an isometric drawing, the two receding axes are drawn at what angle to the horizontal?",
+      "options": [
+        {
+          "label": "A",
+          "body": "$30^\\circ$"
+        },
+        {
+          "label": "B",
+          "body": "$45^\\circ$"
+        },
+        {
+          "label": "C",
+          "body": "$60^\\circ$"
+        },
+        {
+          "label": "D",
+          "body": "$90^\\circ$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Isometric drawings use three axes: one vertical and two inclined at $30^\\circ$ to the horizontal on either side, which can be drawn with the $30^\\circ$–$60^\\circ$ set square. An angle of $45^\\circ$ is commonly used for the receding lines of oblique drawings, not isometric ones."
+    },
+    {
+      "topic": "plane-geometry",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The locus of a point which moves so that the sum of its distances from two fixed points is constant is",
+      "options": [
+        {
+          "label": "A",
+          "body": "a parabola"
+        },
+        {
+          "label": "B",
+          "body": "a hyperbola"
+        },
+        {
+          "label": "C",
+          "body": "an involute"
+        },
+        {
+          "label": "D",
+          "body": "an ellipse"
+        }
+      ],
+      "answer": "D",
+      "explanation": "An ellipse is the path of a point whose distances from two fixed points, the foci, always add up to the same value, equal to the length of the major axis. For a hyperbola it is the difference of the distances that is constant. A parabola is the locus of a point equidistant from a fixed point and a fixed straight line."
+    },
+    {
+      "topic": "plane-geometry",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A tangent to a circle meets the radius drawn to the point of contact at an angle of",
+      "options": [
+        {
+          "label": "A",
+          "body": "$45^\\circ$"
+        },
+        {
+          "label": "B",
+          "body": "$60^\\circ$"
+        },
+        {
+          "label": "C",
+          "body": "$90^\\circ$"
+        },
+        {
+          "label": "D",
+          "body": "$180^\\circ$"
+        }
+      ],
+      "answer": "C",
+      "explanation": "A tangent touches a circle at one point only and is always perpendicular to the radius at that point. This fact is used in constructions: to draw a tangent at a point on a circle, draw the radius to the point and construct a line at $90^\\circ$ to it."
+    },
+    {
+      "topic": "surface-development",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A right cylinder open at both ends has a diameter of 70 mm and a height of 100 mm. Its surface development is a rectangle measuring (take $\\pi = \\frac{22}{7}$)",
+      "options": [
+        {
+          "label": "A",
+          "body": "70 mm by 100 mm"
+        },
+        {
+          "label": "B",
+          "body": "220 mm by 100 mm"
+        },
+        {
+          "label": "C",
+          "body": "110 mm by 100 mm"
+        },
+        {
+          "label": "D",
+          "body": "440 mm by 100 mm"
+        }
+      ],
+      "answer": "B",
+      "explanation": "When the curved surface of a cylinder is unrolled it forms a rectangle whose length equals the circumference and whose width equals the height. Circumference = $\\pi d = \\frac{22}{7} \\times 70 = 220\\ \\text{mm}$, so the rectangle is 220 mm by 100 mm. Option A wrongly uses the diameter as the length."
+    },
+    {
+      "topic": "pictorial-drawing",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In a cabinet oblique drawing, the receding lines are usually drawn at",
+      "options": [
+        {
+          "label": "A",
+          "body": "$30^\\circ$ and to full size"
+        },
+        {
+          "label": "B",
+          "body": "$45^\\circ$ and to full size"
+        },
+        {
+          "label": "C",
+          "body": "$45^\\circ$ and to half full size"
+        },
+        {
+          "label": "D",
+          "body": "$90^\\circ$ and to half full size"
+        }
+      ],
+      "answer": "C",
+      "explanation": "In oblique drawing the front face is drawn to its true shape and the receding lines are usually drawn at $45^\\circ$. In cabinet oblique the receding lengths are halved to reduce the distorted appearance. Drawing the receding lines to full size at $45^\\circ$ gives cavalier oblique."
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+// Package config reads the service's settings from environment variables and nothing else.
+package config
+
+import (
+	"errors"
+	"fmt"
+	"os"
+	"strconv"
+	"strings"
+	"time"
+)
+
+// Config is everything the API and worker need to start.
+type Config struct {
+	Env         string // "development", "staging" or "production"
+	Version     string
+	HTTPAddr    string
+	DatabaseURL string
+	// WorkerDatabaseURL must be a direct or session-mode connection: River uses LISTEN/NOTIFY
+	// and advisory locks, which a transaction-mode pooler breaks. Defaults to DatabaseURL.
+	WorkerDatabaseURL string
+	DBMaxConns        int32
+	RedisURL          string
+
+	// Token verification. Set JWKSURL for asymmetric signing keys (hosted Supabase), and/or
+	// JWTSecret for HS256 (the local auth container). At least one is required.
+	AuthJWKSURL   string
+	AuthJWTSecret string
+	AuthIssuer    string
+	AuthAudience  string
+
+	AllowedOrigins []string
+	// TrustProxy makes rate limiting key on X-Forwarded-For. Only correct behind a proxy that
+	// sets it; otherwise the caller chooses their own key.
+	TrustProxy      bool
+	RateLimitPerMin int
+
+	SentryDSN       string
+	OTLPEndpoint    string
+	ShutdownTimeout time.Duration
+}
+
+// Load reads and validates the environment.
+func Load() (Config, error) {
+	c := Config{
+		Env:               get("EDUMART_ENV", "development"),
+		Version:           get("EDUMART_VERSION", "dev"),
+		HTTPAddr:          get("EDUMART_HTTP_ADDR", ":"+get("PORT", "8080")),
+		DatabaseURL:       os.Getenv("DATABASE_URL"),
+		WorkerDatabaseURL: os.Getenv("WORKER_DATABASE_URL"),
+		RedisURL:          os.Getenv("REDIS_URL"),
+		AuthJWKSURL:       os.Getenv("AUTH_JWKS_URL"),
+		AuthJWTSecret:     os.Getenv("AUTH_JWT_SECRET"),
+		AuthIssuer:        os.Getenv("AUTH_ISSUER"),
+		AuthAudience:      get("AUTH_AUDIENCE", "authenticated"),
+		SentryDSN:         os.Getenv("SENTRY_DSN"),
+		OTLPEndpoint:      os.Getenv("OTEL_EXPORTER_OTLP_ENDPOINT"),
+	}
+	if c.WorkerDatabaseURL == "" {
+		c.WorkerDatabaseURL = c.DatabaseURL
+	}
+	for _, o := range strings.Split(get("ALLOWED_ORIGINS", "http://localhost:3000"), ",") {
+		if o = strings.TrimSpace(o); o != "" {
+			c.AllowedOrigins = append(c.AllowedOrigins, o)
+		}
+	}
+
+	var errs []error
+	maxConns, err := getInt("DB_MAX_CONNS", 10)
+	errs = append(errs, err)
+	if maxConns < 1 || maxConns > 1000 {
+		errs = append(errs, errors.New("DB_MAX_CONNS must be between 1 and 1000"))
+		maxConns = 1
+	}
+	c.DBMaxConns = int32(maxConns) //nolint:gosec // bounded just above
+	c.RateLimitPerMin, err = getInt("RATE_LIMIT_PER_MINUTE", 120)
+	errs = append(errs, err)
+	c.TrustProxy, err = getBool("TRUST_PROXY", false)
+	errs = append(errs, err)
+	c.ShutdownTimeout, err = getDuration("SHUTDOWN_TIMEOUT", 20*time.Second)
+	errs = append(errs, err)
+
+	switch c.Env {
+	case "development", "staging", "production":
+	default:
+		errs = append(errs, fmt.Errorf("EDUMART_ENV: %q is not development, staging or production", c.Env))
+	}
+	if c.DatabaseURL == "" {
+		errs = append(errs, errors.New("DATABASE_URL is required"))
+	}
+	if c.RateLimitPerMin < 1 {
+		errs = append(errs, errors.New("RATE_LIMIT_PER_MINUTE must be at least 1"))
+	}
+	for _, o := range c.AllowedOrigins {
+		if o == "*" {
+			errs = append(errs, errors.New("ALLOWED_ORIGINS must list origins; * is not allowed"))
+		}
+	}
+	return c, errors.Join(errs...)
+}
+
+// ValidateAuth checks the settings only the API needs. The worker and the one-off commands
+// never verify tokens, so they do not call it.
+func (c Config) ValidateAuth() error {
+	var errs []error
+	if c.AuthJWKSURL == "" && c.AuthJWTSecret == "" {
+		errs = append(errs, errors.New("set AUTH_JWKS_URL or AUTH_JWT_SECRET"))
+	}
+	if c.AuthJWTSecret != "" && len(c.AuthJWTSecret) < 32 {
+		errs = append(errs, errors.New("AUTH_JWT_SECRET must be at least 32 characters"))
+	}
+	if c.Env != "development" && c.AuthIssuer == "" {
+		errs = append(errs, errors.New("AUTH_ISSUER is required outside development"))
+	}
+	if c.RedisURL == "" {
+		errs = append(errs, errors.New("REDIS_URL is required"))
+	}
+	return errors.Join(errs...)
+}
+
+// IsProduction reports whether production-only hardening applies.
+func (c Config) IsProduction() bool { return c.Env == "production" }
+
+func get(key, fallback string) string {
+	if v := os.Getenv(key); v != "" {
+		return v
+	}
+	return fallback
+}
+
+func getInt(key string, fallback int) (int, error) {
+	v := os.Getenv(key)
+	if v == "" {
+		return fallback, nil
+	}
+	n, err := strconv.Atoi(v)
+	if err != nil {
+		return 0, fmt.Errorf("%s: %q is not a whole number", key, v)
+	}
+	return n, nil
+}
+
+func getBool(key string, fallback bool) (bool, error) {
+	v := os.Getenv(key)
+	if v == "" {
+		return fallback, nil
+	}
+	b, err := strconv.ParseBool(v)
+	if err != nil {
+		return false, fmt.Errorf("%s: %q is not true or false", key, v)
+	}
+	return b, nil
+}
+
+func getDuration(key string, fallback time.Duration) (time.Duration, error) {
+	v := os.Getenv(key)
+	if v == "" {
+		return fallback, nil
+	}
+	d, err := time.ParseDuration(v)
+	if err != nil {
+		return 0, fmt.Errorf("%s: %q is not a duration such as 20s", key, v)
+	}
+	return d, nil
+}

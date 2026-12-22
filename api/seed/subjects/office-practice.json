@@ -1,0 +1,313 @@
+{
+  "subject": "office-practice",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "the-office-and-its-functions",
+      "name": "The Office and its Functions"
+    },
+    {
+      "slug": "filing-and-records-management",
+      "name": "Filing and Records Management"
+    },
+    {
+      "slug": "office-equipment",
+      "name": "Office Machines and Equipment"
+    },
+    {
+      "slug": "mail-handling-and-reception",
+      "name": "Mail Handling and Reception Duties"
+    },
+    {
+      "slug": "communication-and-business-documents",
+      "name": "Communication and Business Documents"
+    },
+    {
+      "slug": "meetings",
+      "name": "Meetings"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "the-office-and-its-functions",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following best describes the main function of an office?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Receiving, recording, processing and giving out information"
+        },
+        {
+          "label": "B",
+          "body": "Manufacturing the goods sold by the organisation"
+        },
+        {
+          "label": "C",
+          "body": "Transporting finished goods to customers"
+        },
+        {
+          "label": "D",
+          "body": "Recruiting customers for the organisation"
+        }
+      ],
+      "answer": "A",
+      "explanation": "An office is the information centre of an organisation. Its basic functions are to receive, record, arrange, store and give out information so that management can take decisions. Manufacturing and transporting goods are functions of the production and distribution departments."
+    },
+    {
+      "topic": "the-office-and-its-functions",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "One advantage of an open-plan office over closed (cellular) offices is that it",
+      "options": [
+        {
+          "label": "A",
+          "body": "gives every worker complete privacy"
+        },
+        {
+          "label": "B",
+          "body": "reduces noise and distraction"
+        },
+        {
+          "label": "C",
+          "body": "makes supervision of staff easier"
+        },
+        {
+          "label": "D",
+          "body": "is best for confidential work"
+        }
+      ],
+      "answer": "C",
+      "explanation": "In an open-plan office many workers share one large room, so a supervisor can see and coordinate everybody easily, and space and lighting are used economically. Privacy, low noise and confidentiality are advantages of closed offices, not open-plan offices."
+    },
+    {
+      "topic": "filing-and-records-management",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A clerk arranges the letters in a file according to the dates on which they were written. This method of classification is called",
+      "options": [
+        {
+          "label": "A",
+          "body": "alphabetical filing"
+        },
+        {
+          "label": "B",
+          "body": "chronological filing"
+        },
+        {
+          "label": "C",
+          "body": "geographical filing"
+        },
+        {
+          "label": "D",
+          "body": "subject filing"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Chronological filing arranges documents in order of date. Alphabetical filing uses the names of correspondents, geographical filing uses places such as towns or states, and subject filing groups papers by topic."
+    },
+    {
+      "topic": "communication-and-business-documents",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which document does a seller send to a buyer to show the quantity, description and price of goods supplied on credit and the total amount due?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Quotation"
+        },
+        {
+          "label": "B",
+          "body": "Purchase order"
+        },
+        {
+          "label": "C",
+          "body": "Receipt"
+        },
+        {
+          "label": "D",
+          "body": "Invoice"
+        }
+      ],
+      "answer": "D",
+      "explanation": "An invoice is prepared by the seller and sent to the buyer, stating the goods supplied and the amount owed. A quotation is sent before the sale to state prices, a purchase order is prepared by the buyer, and a receipt is issued only after payment has been made."
+    },
+    {
+      "topic": "mail-handling-and-reception",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In the mail room of a company in Ibadan, particulars of letters and parcels sent out of the organisation are entered in the",
+      "options": [
+        {
+          "label": "A",
+          "body": "despatch book"
+        },
+        {
+          "label": "B",
+          "body": "visitors' book"
+        },
+        {
+          "label": "C",
+          "body": "petty cash book"
+        },
+        {
+          "label": "D",
+          "body": "attendance register"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The despatch book, also called the outgoing mail register, records each item sent out, the addressee and the date. The visitors' book records callers, the petty cash book records small cash payments and the attendance register records when staff report for work."
+    },
+    {
+      "topic": "meetings",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The officer responsible for taking and keeping the minutes of a meeting is the",
+      "options": [
+        {
+          "label": "A",
+          "body": "chairman"
+        },
+        {
+          "label": "B",
+          "body": "treasurer"
+        },
+        {
+          "label": "C",
+          "body": "secretary"
+        },
+        {
+          "label": "D",
+          "body": "auditor"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The secretary sends out the notice and agenda, records the proceedings and keeps the minutes. The chairman presides over and controls the meeting, while the treasurer looks after the funds."
+    },
+    {
+      "topic": "meetings",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "At the annual general meeting of a cooperative society, business could not start because a quorum had not been formed. A quorum is the",
+      "options": [
+        {
+          "label": "A",
+          "body": "list of items to be discussed at the meeting"
+        },
+        {
+          "label": "B",
+          "body": "written record of what was decided at the last meeting"
+        },
+        {
+          "label": "C",
+          "body": "person appointed to vote on behalf of an absent member"
+        },
+        {
+          "label": "D",
+          "body": "minimum number of members who must be present for the meeting to be valid"
+        }
+      ],
+      "answer": "D",
+      "explanation": "A quorum is the smallest number of members whose presence is required before a meeting can validly transact business. The list of items for discussion is the agenda, the written record is the minutes, and a person who votes for an absent member is a proxy."
+    },
+    {
+      "topic": "office-equipment",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which office machine is used to destroy confidential documents that are no longer needed?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Photocopier"
+        },
+        {
+          "label": "B",
+          "body": "Shredder"
+        },
+        {
+          "label": "C",
+          "body": "Laminator"
+        },
+        {
+          "label": "D",
+          "body": "Scanner"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A shredder cuts paper into thin strips or tiny pieces so that the information cannot be read. A photocopier makes copies, a laminator seals a document in plastic to protect it, and a scanner converts a paper document into an electronic image."
+    },
+    {
+      "topic": "mail-handling-and-reception",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which record does a receptionist use to note the name, address, time of arrival and purpose of each caller?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Visitors' book"
+        },
+        {
+          "label": "B",
+          "body": "Despatch book"
+        },
+        {
+          "label": "C",
+          "body": "Postage book"
+        },
+        {
+          "label": "D",
+          "body": "Telephone directory"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Callers are asked to complete the visitors' book (callers' register), which shows who came, when, whom they wished to see and why. The despatch and postage books deal with outgoing mail and stamps, while a telephone directory only lists telephone numbers."
+    },
+    {
+      "topic": "communication-and-business-documents",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The manager of the accounts department wishes to send a brief written instruction to staff in the sales department of the same company. The most suitable document is a",
+      "options": [
+        {
+          "label": "A",
+          "body": "circular letter"
+        },
+        {
+          "label": "B",
+          "body": "press release"
+        },
+        {
+          "label": "C",
+          "body": "memorandum"
+        },
+        {
+          "label": "D",
+          "body": "business letter"
+        }
+      ],
+      "answer": "C",
+      "explanation": "A memorandum (memo) is a short written message used for communication within an organisation. Business letters and circular letters are normally sent to people outside the organisation, and a press release is issued to the news media."
+    }
+  ]
+}
