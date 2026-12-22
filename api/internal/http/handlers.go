@@ -39,6 +39,8 @@ type handlers struct {
 	version   string
 	catalogue CatalogueService
 	profiles  ProfileService
+	practice  PracticeService
+	media     MediaService
 	checks    []ReadinessCheck
 }
 

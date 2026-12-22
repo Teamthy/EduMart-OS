@@ -26,6 +26,8 @@ type Deps struct {
 	Version         string
 	Catalogue       CatalogueService
 	Profiles        ProfileService
+	Practice        PracticeService
+	Media           MediaService
 	Verifier        TokenVerifier
 	Limiter         Limiter
 	Readiness       []ReadinessCheck
@@ -51,7 +53,7 @@ func NewRouter(d Deps) (http.Handler, error) {
 	spec.Servers = nil
 	secured := securedOperations(spec)
 
-	h := &handlers{version: d.Version, catalogue: d.Catalogue, profiles: d.Profiles, checks: d.Readiness}
+	h := &handlers{version: d.Version, catalogue: d.Catalogue, profiles: d.Profiles, practice: d.Practice, media: d.Media, checks: d.Readiness}
 	strict := api.NewStrictHandlerWithOptions(h, nil, api.StrictHTTPServerOptions{
 		RequestErrorHandlerFunc: func(w http.ResponseWriter, r *http.Request, _ error) {
 			writeError(w, r, &service.Error{Code: service.CodeBadRequest, Message: "The request could not be read."})
@@ -83,7 +85,7 @@ func NewRouter(d Deps) (http.Handler, error) {
 	r.Use(cors.Handler(cors.Options{
 		AllowedOrigins:   d.AllowedOrigins,
 		AllowedMethods:   []string{"GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"},
-		AllowedHeaders:   []string{"Authorization", "Content-Type", "If-None-Match", "Idempotency-Key", "X-Request-Id"},
+		AllowedHeaders:   []string{"Authorization", "Content-Type", "If-None-Match", "Idempotency-Key", "X-Request-Id", "X-Guest-Token"},
 		ExposedHeaders:   []string{"ETag", "X-Request-Id", "Retry-After"},
 		AllowCredentials: false,
 		MaxAge:           600,
@@ -132,18 +134,34 @@ func NewRouter(d Deps) (http.Handler, error) {
 	})), nil
 }
 
-// securedOperations lists "METHOD /path" for every operation that requires a token. An
-// operation inherits the document's security unless it declares its own.
-func securedOperations(spec *openapi3.T) map[string]bool {
-	out := map[string]bool{}
+// access is what an operation's security requirement allows.
+type access struct {
+	bearer bool // a signed-in student
+	guest  bool // a guest trial token, as an alternative
+}
+
+// securedOperations maps "METHOD /path" to what each operation requires. An operation
+// inherits the document's security unless it declares its own; one with no requirement is
+// public and absent from the map.
+func securedOperations(spec *openapi3.T) map[string]access {
+	out := map[string]access{}
 	for path, item := range spec.Paths.Map() {
 		for method, op := range item.Operations() {
 			req := spec.Security
 			if op.Security != nil {
 				req = *op.Security
 			}
-			if len(req) > 0 {
-				out[method+" "+path] = true
+			var a access
+			for _, alternative := range req {
+				if _, ok := alternative["bearerAuth"]; ok {
+					a.bearer = true
+				}
+				if _, ok := alternative["guestToken"]; ok {
+					a.guest = true
+				}
+			}
+			if a.bearer || a.guest {
+				out[method+" "+path] = a
 			}
 		}
 	}

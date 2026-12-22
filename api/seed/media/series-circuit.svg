@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 220" width="340" height="220" font-family="sans-serif" font-size="16">
+  <rect width="340" height="220" fill="#fff"/>
+  <g fill="none" stroke="#14121f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M150 180 H40 V50 H90"/><path d="M150 50 H190"/><path d="M250 50 H300 V180 H170"/>
+    <rect x="90" y="38" width="60" height="24" fill="#fff"/><rect x="190" y="38" width="60" height="24" fill="#fff"/>
+    <path d="M150 162 V198" stroke-width="2.5"/><path d="M170 170 V190" stroke-width="5"/>
+  </g>
+  <text x="103" y="30">4 Ω</text><text x="203" y="30">8 Ω</text><text x="140" y="216">6 V</text>
+</svg>
