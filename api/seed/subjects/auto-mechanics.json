@@ -1,0 +1,309 @@
+{
+  "subject": "auto-mechanics",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "engine-principles",
+      "name": "Engine Principles and Operation"
+    },
+    {
+      "slug": "cooling-and-lubrication",
+      "name": "Cooling and Lubrication Systems"
+    },
+    {
+      "slug": "transmission-system",
+      "name": "Transmission System"
+    },
+    {
+      "slug": "braking-system",
+      "name": "Braking System"
+    },
+    {
+      "slug": "electrical-system",
+      "name": "Vehicle Electrical System"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "engine-principles",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "What is the correct order of the strokes in a four-stroke petrol engine?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Compression, induction, power, exhaust"
+        },
+        {
+          "label": "B",
+          "body": "Induction, compression, power, exhaust"
+        },
+        {
+          "label": "C",
+          "body": "Induction, power, compression, exhaust"
+        },
+        {
+          "label": "D",
+          "body": "Power, induction, exhaust, compression"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The piston first draws in the air–fuel mixture (induction), then compresses it (compression). The mixture is ignited and the expanding gases drive the piston down (power), and finally the burnt gases are pushed out (exhaust). The mixture must be compressed before it is ignited, which rules out the other orders."
+    },
+    {
+      "topic": "engine-principles",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "How many revolutions does the crankshaft make during one complete working cycle of a four-stroke engine?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Half a revolution"
+        },
+        {
+          "label": "B",
+          "body": "One revolution"
+        },
+        {
+          "label": "C",
+          "body": "Four revolutions"
+        },
+        {
+          "label": "D",
+          "body": "Two revolutions"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Each stroke of the piston corresponds to half a revolution ($180^\\circ$) of the crankshaft. Four strokes therefore take $4 \\times 180^\\circ = 720^\\circ$, which is two revolutions. One revolution per cycle is true of a two-stroke engine."
+    },
+    {
+      "topic": "engine-principles",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "An engine cylinder has a swept volume of $450\\ \\text{cm}^3$ and a clearance volume of $50\\ \\text{cm}^3$. What is its compression ratio?",
+      "options": [
+        {
+          "label": "A",
+          "body": "$10:1$"
+        },
+        {
+          "label": "B",
+          "body": "$9:1$"
+        },
+        {
+          "label": "C",
+          "body": "$8:1$"
+        },
+        {
+          "label": "D",
+          "body": "$11:1$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Compression ratio $= \\dfrac{\\text{swept volume} + \\text{clearance volume}}{\\text{clearance volume}} = \\dfrac{450 + 50}{50} = \\dfrac{500}{50} = 10$, that is $10:1$. Option B is the common error of dividing the swept volume alone by the clearance volume."
+    },
+    {
+      "topic": "cooling-and-lubrication",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The function of the thermostat in a water-cooled engine is to",
+      "options": [
+        {
+          "label": "A",
+          "body": "pump coolant round the engine"
+        },
+        {
+          "label": "B",
+          "body": "increase the pressure in the radiator"
+        },
+        {
+          "label": "C",
+          "body": "control the flow of coolant so that the engine reaches and keeps its working temperature"
+        },
+        {
+          "label": "D",
+          "body": "drive the cooling fan"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The thermostat is a temperature-sensitive valve. It stays closed while the engine is cold so that the engine warms up quickly, then opens to let coolant flow to the radiator. Circulating the coolant is the work of the water pump, and pressure is controlled by the radiator cap."
+    },
+    {
+      "topic": "engine-principles",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In a compression-ignition (diesel) engine, the fuel is ignited by",
+      "options": [
+        {
+          "label": "A",
+          "body": "a spark from a spark plug"
+        },
+        {
+          "label": "B",
+          "body": "the heat of the highly compressed air"
+        },
+        {
+          "label": "C",
+          "body": "a carburettor"
+        },
+        {
+          "label": "D",
+          "body": "the contact breaker points"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A diesel engine draws in air only and compresses it to a very high pressure, which raises its temperature above the ignition point of the fuel. Fuel injected into this hot air ignites by itself. Spark plugs, carburettors and contact breakers belong to petrol (spark-ignition) engines."
+    },
+    {
+      "topic": "cooling-and-lubrication",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The SAE number marked on a container of engine oil indicates the oil's",
+      "options": [
+        {
+          "label": "A",
+          "body": "viscosity"
+        },
+        {
+          "label": "B",
+          "body": "colour"
+        },
+        {
+          "label": "C",
+          "body": "density"
+        },
+        {
+          "label": "D",
+          "body": "flash point"
+        }
+      ],
+      "answer": "A",
+      "explanation": "SAE grades classify oils by viscosity, that is, how easily the oil flows; a higher number means a thicker oil. In a multigrade oil such as SAE 20W-50, the two numbers show its viscosity grade when cold and when hot. The number says nothing about colour, density or flash point."
+    },
+    {
+      "topic": "transmission-system",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The purpose of the clutch in a vehicle with a manual gearbox is to",
+      "options": [
+        {
+          "label": "A",
+          "body": "increase the power of the engine"
+        },
+        {
+          "label": "B",
+          "body": "change the direction of the drive through $90^\\circ$"
+        },
+        {
+          "label": "C",
+          "body": "allow the driving wheels to turn at different speeds"
+        },
+        {
+          "label": "D",
+          "body": "connect and disconnect the engine from the gearbox"
+        }
+      ],
+      "answer": "D",
+      "explanation": "The clutch lets the driver disconnect the engine from the transmission for changing gear and stopping, and take up the drive smoothly when moving off. Turning the drive through $90^\\circ$ is done by the final drive, and letting the wheels turn at different speeds is the work of the differential."
+    },
+    {
+      "topic": "braking-system",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The hydraulic braking system of a car works on the principle that pressure applied to an enclosed fluid is transmitted equally in all directions. This is",
+      "options": [
+        {
+          "label": "A",
+          "body": "Boyle's law"
+        },
+        {
+          "label": "B",
+          "body": "Archimedes' principle"
+        },
+        {
+          "label": "C",
+          "body": "Pascal's principle"
+        },
+        {
+          "label": "D",
+          "body": "Hooke's law"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Pascal's principle explains why the pressure created in the master cylinder reaches every wheel cylinder undiminished, so the brakes are applied together. Boyle's law deals with the pressure and volume of gases, Archimedes' principle with upthrust and Hooke's law with elastic extension."
+    },
+    {
+      "topic": "transmission-system",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A driving gear with 20 teeth meshes with a driven gear having 60 teeth. If the driving gear rotates at $3000\\ \\text{rev/min}$, what is the speed of the driven gear?",
+      "options": [
+        {
+          "label": "A",
+          "body": "$9000\\ \\text{rev/min}$"
+        },
+        {
+          "label": "B",
+          "body": "$1000\\ \\text{rev/min}$"
+        },
+        {
+          "label": "C",
+          "body": "$1500\\ \\text{rev/min}$"
+        },
+        {
+          "label": "D",
+          "body": "$3000\\ \\text{rev/min}$"
+        }
+      ],
+      "answer": "B",
+      "explanation": "For meshing gears, speed is inversely proportional to the number of teeth: $N_2 = N_1 \\times \\dfrac{T_1}{T_2} = 3000 \\times \\dfrac{20}{60} = 1000\\ \\text{rev/min}$. The larger driven gear turns more slowly but with greater torque. Option A inverts the ratio."
+    },
+    {
+      "topic": "electrical-system",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A fully charged $12\\ \\text{V}$ lead–acid car battery is made up of how many cells connected in series?",
+      "options": [
+        {
+          "label": "A",
+          "body": "2"
+        },
+        {
+          "label": "B",
+          "body": "3"
+        },
+        {
+          "label": "C",
+          "body": "12"
+        },
+        {
+          "label": "D",
+          "body": "6"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Each lead–acid cell has a nominal voltage of about $2\\ \\text{V}$. Connecting cells in series adds their voltages, so a $12\\ \\text{V}$ battery needs $12 \\div 2 = 6$ cells."
+    }
+  ]
+}

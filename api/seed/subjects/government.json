@@ -1,0 +1,309 @@
+{
+  "subject": "government",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "basic-concepts",
+      "name": "Basic Concepts of Government"
+    },
+    {
+      "slug": "organs-of-government",
+      "name": "Organs and Structure of Government"
+    },
+    {
+      "slug": "constitutional-development",
+      "name": "Constitutional Development in Nigeria"
+    },
+    {
+      "slug": "parties-and-pressure-groups",
+      "name": "Political Parties, Pressure Groups and Elections"
+    },
+    {
+      "slug": "international-organisations",
+      "name": "International Organisations"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "organs-of-government",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which organ of government is primarily responsible for interpreting the law?",
+      "options": [
+        {
+          "label": "A",
+          "body": "The legislature"
+        },
+        {
+          "label": "B",
+          "body": "The executive"
+        },
+        {
+          "label": "C",
+          "body": "The judiciary"
+        },
+        {
+          "label": "D",
+          "body": "The civil service"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The judiciary, made up of the courts, interprets the law and settles disputes. The legislature makes the law and the executive carries it out. The civil service is part of the executive arm and helps to implement government policies."
+    },
+    {
+      "topic": "constitutional-development",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Nigeria gained independence from Britain on",
+      "options": [
+        {
+          "label": "A",
+          "body": "1 October 1954"
+        },
+        {
+          "label": "B",
+          "body": "1 October 1960"
+        },
+        {
+          "label": "C",
+          "body": "1 October 1963"
+        },
+        {
+          "label": "D",
+          "body": "29 May 1999"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Nigeria became an independent state on 1 October 1960. On 1 October 1963 the country became a republic, replacing the British monarch with a Nigerian President as head of state. 29 May 1999 marks the return to civilian rule at the start of the Fourth Republic."
+    },
+    {
+      "topic": "basic-concepts",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The doctrine of separation of powers is most closely associated with the writings of",
+      "options": [
+        {
+          "label": "A",
+          "body": "Baron de Montesquieu"
+        },
+        {
+          "label": "B",
+          "body": "A. V. Dicey"
+        },
+        {
+          "label": "C",
+          "body": "Karl Marx"
+        },
+        {
+          "label": "D",
+          "body": "Thomas Hobbes"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The French thinker Montesquieu, in *The Spirit of the Laws* (1748), argued that liberty is best protected when legislative, executive and judicial powers are held by separate bodies. A. V. Dicey is associated with the rule of law, Karl Marx with communism, and Thomas Hobbes with the social contract and absolute sovereignty."
+    },
+    {
+      "topic": "constitutional-development",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The elective principle was first introduced into Nigerian politics by the",
+      "options": [
+        {
+          "label": "A",
+          "body": "Richards Constitution of 1946"
+        },
+        {
+          "label": "B",
+          "body": "Macpherson Constitution of 1951"
+        },
+        {
+          "label": "C",
+          "body": "Lyttelton Constitution of 1954"
+        },
+        {
+          "label": "D",
+          "body": "Clifford Constitution of 1922"
+        }
+      ],
+      "answer": "D",
+      "explanation": "The Clifford Constitution of 1922 allowed four members of the Legislative Council to be elected, three for Lagos and one for Calabar, which was the first use of the elective principle in Nigeria. The Richards Constitution of 1946 introduced regionalism, and the Lyttelton Constitution of 1954 established a federal system. These later constitutions built on, but did not begin, elected representation."
+    },
+    {
+      "topic": "international-organisations",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The Economic Community of West African States (ECOWAS) was established in 1975 by a treaty signed in",
+      "options": [
+        {
+          "label": "A",
+          "body": "Lagos"
+        },
+        {
+          "label": "B",
+          "body": "Lomé"
+        },
+        {
+          "label": "C",
+          "body": "Accra"
+        },
+        {
+          "label": "D",
+          "body": "Abuja"
+        }
+      ],
+      "answer": "A",
+      "explanation": "ECOWAS was created by the Treaty of Lagos, signed on 28 May 1975. General Yakubu Gowon of Nigeria and President Gnassingbé Eyadéma of Togo were leading promoters of the community. Abuja now hosts the ECOWAS headquarters, but the founding treaty was signed in Lagos, which was then Nigeria's capital."
+    },
+    {
+      "topic": "basic-concepts",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A system of government in which the constitution divides powers between a central government and the governments of the component units is called",
+      "options": [
+        {
+          "label": "A",
+          "body": "a unitary system"
+        },
+        {
+          "label": "B",
+          "body": "a confederal system"
+        },
+        {
+          "label": "C",
+          "body": "a federal system"
+        },
+        {
+          "label": "D",
+          "body": "a parliamentary system"
+        }
+      ],
+      "answer": "C",
+      "explanation": "In a federal system the constitution shares powers between the central government and the component units, such as states, and each level is supreme in its own sphere. In a unitary system all power belongs to the central government, which may delegate some to local units. In a confederation the component units hold the real power and the centre is weak."
+    },
+    {
+      "topic": "parties-and-pressure-groups",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In the study of government, the term *franchise* means the right to",
+      "options": [
+        {
+          "label": "A",
+          "body": "own property"
+        },
+        {
+          "label": "B",
+          "body": "form a political party"
+        },
+        {
+          "label": "C",
+          "body": "speak freely in public"
+        },
+        {
+          "label": "D",
+          "body": "vote in elections"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Franchise, also called suffrage, is the right of qualified citizens to vote in elections. Under universal adult suffrage, every citizen who has reached the voting age, which is 18 years in Nigeria, may vote. The other options are civil or political rights, but they are not what franchise means."
+    },
+    {
+      "topic": "parties-and-pressure-groups",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The main difference between a pressure group and a political party is that a pressure group",
+      "options": [
+        {
+          "label": "A",
+          "body": "always has a larger membership than a political party"
+        },
+        {
+          "label": "B",
+          "body": "seeks to influence government policy rather than to take control of government"
+        },
+        {
+          "label": "C",
+          "body": "is formed and financed by the government"
+        },
+        {
+          "label": "D",
+          "body": "presents candidates for election in every constituency"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A pressure group, such as the Nigeria Labour Congress or the Nigerian Bar Association, tries to influence government decisions in favour of its members' interests. A political party aims to win elections and control the machinery of government. Pressure groups do not normally sponsor candidates, and they are not created or funded by the government."
+    },
+    {
+      "topic": "organs-of-government",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Under the 1999 Constitution, each of Nigeria's 36 states elects three senators and the Federal Capital Territory elects one. How many members does the Senate have?",
+      "options": [
+        {
+          "label": "A",
+          "body": "108"
+        },
+        {
+          "label": "B",
+          "body": "109"
+        },
+        {
+          "label": "C",
+          "body": "110"
+        },
+        {
+          "label": "D",
+          "body": "360"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The number of senators is $(36 \\times 3) + 1 = 108 + 1 = 109$. The figure 108 leaves out the senator for the Federal Capital Territory, Abuja. The number 360 is the membership of the House of Representatives, the other chamber of the National Assembly."
+    },
+    {
+      "topic": "international-organisations",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following countries is **not** a permanent member of the United Nations Security Council?",
+      "options": [
+        {
+          "label": "A",
+          "body": "China"
+        },
+        {
+          "label": "B",
+          "body": "France"
+        },
+        {
+          "label": "C",
+          "body": "Russia"
+        },
+        {
+          "label": "D",
+          "body": "Germany"
+        }
+      ],
+      "answer": "D",
+      "explanation": "The five permanent members of the Security Council are China, France, Russia, the United Kingdom and the United States, and each holds the power of veto. Germany is not a permanent member, although it has served several terms as an elected non-permanent member. The ten non-permanent members are elected by the General Assembly for two-year terms."
+    }
+  ]
+}

@@ -1,0 +1,309 @@
+{
+  "subject": "efik",
+  "placeholder": true,
+  "topics": [
+    {
+      "slug": "language-background",
+      "name": "Language Background"
+    },
+    {
+      "slug": "orthography",
+      "name": "Alphabet and Orthography"
+    },
+    {
+      "slug": "sound-system",
+      "name": "Sound System"
+    },
+    {
+      "slug": "grammar-terms",
+      "name": "General Grammar Terms"
+    },
+    {
+      "slug": "culture-and-history",
+      "name": "Culture and History"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "language-background",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Efik is spoken mainly in which Nigerian state?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Cross River"
+        },
+        {
+          "label": "B",
+          "body": "Kano"
+        },
+        {
+          "label": "C",
+          "body": "Ogun"
+        },
+        {
+          "label": "D",
+          "body": "Benue"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Efik is the language of the Efik people of Calabar and neighbouring areas in Cross River State. Kano is predominantly Hausa-speaking, Ogun is Yoruba-speaking and Benue is the home of Tiv and Idoma."
+    },
+    {
+      "topic": "language-background",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following languages is most closely related to Efik?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Hausa"
+        },
+        {
+          "label": "B",
+          "body": "Ibibio"
+        },
+        {
+          "label": "C",
+          "body": "Yoruba"
+        },
+        {
+          "label": "D",
+          "body": "Nupe"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Efik and Ibibio (together with Anaang) belong to the same Lower Cross group and are so similar that speakers understand one another to a large extent. Hausa belongs to a different family altogether, and Yoruba and Nupe are much more distant relatives."
+    },
+    {
+      "topic": "orthography",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In Efik writing, the letter ñ represents",
+      "options": [
+        {
+          "label": "A",
+          "body": "a vowel with a high tone"
+        },
+        {
+          "label": "B",
+          "body": "the same sound as the letter n"
+        },
+        {
+          "label": "C",
+          "body": "a sound like \"ny\" in \"canyon\""
+        },
+        {
+          "label": "D",
+          "body": "a velar nasal, like \"ng\" in the English word \"sing\""
+        }
+      ],
+      "answer": "D",
+      "explanation": "In the Efik alphabet ñ stands for the velar nasal, the sound at the end of the English word \"sing\". This differs from Spanish, where the same letter is pronounced \"ny\", which is why that option is tempting. It is a consonant distinct from plain n."
+    },
+    {
+      "topic": "orthography",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following sets of special letters is used in the Efik alphabet?",
+      "options": [
+        {
+          "label": "A",
+          "body": "ɓ, ɗ, ƙ"
+        },
+        {
+          "label": "B",
+          "body": "ä, ö, ü"
+        },
+        {
+          "label": "C",
+          "body": "ẹ, ọ, ñ"
+        },
+        {
+          "label": "D",
+          "body": "ç, ş, ğ"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Efik uses the subdotted vowels ẹ and ọ and the consonant ñ in addition to ordinary Latin letters. The hooked letters ɓ, ɗ, ƙ belong to Hausa, and the other two sets are not used in Nigerian orthographies."
+    },
+    {
+      "topic": "sound-system",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Efik is a tone language. Which statement about a tone language is correct?",
+      "options": [
+        {
+          "label": "A",
+          "body": "The pitch on a syllable can distinguish one word from another"
+        },
+        {
+          "label": "B",
+          "body": "Every word is pronounced on the same pitch"
+        },
+        {
+          "label": "C",
+          "body": "Tone is used only when singing"
+        },
+        {
+          "label": "D",
+          "body": "Only questions are marked by pitch"
+        }
+      ],
+      "answer": "A",
+      "explanation": "In a tone language, pitch belongs to the word itself, so words with the same consonants and vowels may differ in meaning only by tone. This is different from English, where pitch mainly signals things such as questions or emphasis."
+    },
+    {
+      "topic": "sound-system",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In the study of the sounds of any language, including Efik, the smallest unit of sound that can distinguish one word from another is called a",
+      "options": [
+        {
+          "label": "A",
+          "body": "morpheme"
+        },
+        {
+          "label": "B",
+          "body": "phoneme"
+        },
+        {
+          "label": "C",
+          "body": "syllable"
+        },
+        {
+          "label": "D",
+          "body": "clause"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A phoneme is the smallest sound unit that makes a difference in meaning; for example, /p/ and /b/ distinguish \"pin\" from \"bin\" in English. A morpheme is the smallest unit of meaning, not of sound, and syllables and clauses are larger units."
+    },
+    {
+      "topic": "grammar-terms",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In grammar, a morpheme is best defined as",
+      "options": [
+        {
+          "label": "A",
+          "body": "a group of words containing a subject and a verb"
+        },
+        {
+          "label": "B",
+          "body": "the highest pitch in a sentence"
+        },
+        {
+          "label": "C",
+          "body": "a letter that is written but not pronounced"
+        },
+        {
+          "label": "D",
+          "body": "the smallest unit of a language that carries meaning"
+        }
+      ],
+      "answer": "D",
+      "explanation": "A morpheme is the smallest meaningful unit; a word may consist of one morpheme or of a root plus prefixes or suffixes. A group of words with a subject and a verb is a clause, and the other two options have nothing to do with meaningful units."
+    },
+    {
+      "topic": "culture-and-history",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The paramount traditional ruler of the Efik people bears the title",
+      "options": [
+        {
+          "label": "A",
+          "body": "Oba of Benin"
+        },
+        {
+          "label": "B",
+          "body": "Emir of Kano"
+        },
+        {
+          "label": "C",
+          "body": "Obi of Onitsha"
+        },
+        {
+          "label": "D",
+          "body": "Obong of Calabar"
+        }
+      ],
+      "answer": "D",
+      "explanation": "The traditional ruler of the Efik is the Obong of Calabar. The Oba of Benin rules the Edo, the Emir of Kano is a Hausa-Fulani ruler and the Obi of Onitsha is an Igbo monarch."
+    },
+    {
+      "topic": "culture-and-history",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Among the Efik and their neighbours, *Ekpe* is best described as",
+      "options": [
+        {
+          "label": "A",
+          "body": "a traditional society that played an important role in government and social order"
+        },
+        {
+          "label": "B",
+          "body": "a type of resist-dyed cloth"
+        },
+        {
+          "label": "C",
+          "body": "a planting season"
+        },
+        {
+          "label": "D",
+          "body": "a musical instrument made of brass"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Ekpe (the \"leopard\" society) is a traditional institution of the Efik and neighbouring peoples of the Cross River area which historically made and enforced laws and settled disputes. It is not a cloth, a season or a musical instrument."
+    },
+    {
+      "topic": "culture-and-history",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which missionary, remembered for many years of work in Calabar and the surrounding area, learnt and used the Efik language in that work?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Samuel Ajayi Crowther"
+        },
+        {
+          "label": "B",
+          "body": "Henry Townsend"
+        },
+        {
+          "label": "C",
+          "body": "Mary Slessor"
+        },
+        {
+          "label": "D",
+          "body": "Thomas Birch Freeman"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Mary Slessor, a Scottish Presbyterian missionary, lived and worked in Calabar and its hinterland from the 1870s until her death in 1915 and spoke Efik fluently. Crowther and Townsend are associated mainly with Yoruba-speaking areas, and Freeman with Badagry and the Gold Coast."
+    }
+  ]
+}

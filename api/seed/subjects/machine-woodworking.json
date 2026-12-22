@@ -1,0 +1,305 @@
+{
+  "subject": "machine-woodworking",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "machine-shop-safety",
+      "name": "Machine Shop Safety"
+    },
+    {
+      "slug": "sawing-machines",
+      "name": "Sawing Machines"
+    },
+    {
+      "slug": "planing-machines",
+      "name": "Planing Machines"
+    },
+    {
+      "slug": "mortising-and-turning-machines",
+      "name": "Mortising and Turning Machines"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "machine-shop-safety",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A push stick is used at a circular saw bench in order to",
+      "options": [
+        {
+          "label": "A",
+          "body": "measure the width of the timber being cut"
+        },
+        {
+          "label": "B",
+          "body": "remove sawdust from under the saw table"
+        },
+        {
+          "label": "C",
+          "body": "hold the fence firmly in position"
+        },
+        {
+          "label": "D",
+          "body": "feed the last part of the timber past the blade while keeping the hands away from it"
+        }
+      ],
+      "answer": "D",
+      "explanation": "A push stick is a notched length of wood used to push the workpiece, especially short or narrow pieces, through the final part of the cut. It keeps the operator's fingers well away from the revolving blade. It is not a measuring or cleaning tool."
+    },
+    {
+      "topic": "machine-shop-safety",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Before the blade of a woodworking machine is changed or adjusted, the first thing the operator must do is",
+      "options": [
+        {
+          "label": "A",
+          "body": "isolate the machine from the electricity supply"
+        },
+        {
+          "label": "B",
+          "body": "remove all the guards"
+        },
+        {
+          "label": "C",
+          "body": "oil the spindle bearings"
+        },
+        {
+          "label": "D",
+          "body": "sweep the floor around the machine"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The machine must be switched off and isolated from the supply, so that it cannot start accidentally while hands are near the cutters. Only after isolation should guards be opened and the blade handled. Good housekeeping and lubrication matter, but they are not the first safety step."
+    },
+    {
+      "topic": "sawing-machines",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Sawing a board along the direction of its grain is known as",
+      "options": [
+        {
+          "label": "A",
+          "body": "cross-cutting"
+        },
+        {
+          "label": "B",
+          "body": "ripping"
+        },
+        {
+          "label": "C",
+          "body": "mitring"
+        },
+        {
+          "label": "D",
+          "body": "rebating"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Ripping is sawing parallel to the grain, usually to reduce the width of a board. Cross-cutting is sawing across the grain to cut timber to length. Mitring is cutting at an angle, commonly 45°, and rebating is cutting a step along an edge."
+    },
+    {
+      "topic": "sawing-machines",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The riving knife fitted behind the blade of a circular saw bench",
+      "options": [
+        {
+          "label": "A",
+          "body": "sharpens the teeth as the blade rotates"
+        },
+        {
+          "label": "B",
+          "body": "controls the height of the blade above the table"
+        },
+        {
+          "label": "C",
+          "body": "keeps the saw cut open so the timber does not bind on the blade and get thrown back"
+        },
+        {
+          "label": "D",
+          "body": "guides the timber so that the cut is parallel to the fence"
+        }
+      ],
+      "answer": "C",
+      "explanation": "As timber is ripped, the cut (kerf) may close up and grip the rising back teeth of the blade, which can throw the piece violently towards the operator (kickback). The riving knife, a curved steel plate fixed in line just behind the blade, keeps the kerf open and prevents this. Guiding the timber parallel to the blade is the job of the fence."
+    },
+    {
+      "topic": "sawing-machines",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which machine is most suitable for cutting curved shapes, such as the shaped back leg of a chair, from a thick board?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Narrow bandsaw"
+        },
+        {
+          "label": "B",
+          "body": "Circular saw bench"
+        },
+        {
+          "label": "C",
+          "body": "Thicknesser"
+        },
+        {
+          "label": "D",
+          "body": "Surface planer"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A narrow bandsaw has a thin, continuous blade running over two wheels, which allows the timber to be turned as it is fed so that curves can be followed. A circular saw has a rigid flat disc and can only cut straight lines. The planer and thicknesser are for smoothing and sizing, not for cutting shapes."
+    },
+    {
+      "topic": "planing-machines",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A board has already been planed flat on one face. Which machine is used to bring it to the same thickness along its whole length?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Bandsaw"
+        },
+        {
+          "label": "B",
+          "body": "Mortising machine"
+        },
+        {
+          "label": "C",
+          "body": "Wood-turning lathe"
+        },
+        {
+          "label": "D",
+          "body": "Thicknesser"
+        }
+      ],
+      "answer": "D",
+      "explanation": "In a thicknesser (thickness planer) the board travels on a flat table with its planed face down while the cutter block above removes material from the upper face. The finished board is therefore of uniform thickness with faces parallel to each other. A surface planer flattens a face but cannot guarantee uniform thickness."
+    },
+    {
+      "topic": "planing-machines",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "On a surface planer (jointer), the depth of cut is set by adjusting the",
+      "options": [
+        {
+          "label": "A",
+          "body": "speed of the cutter block"
+        },
+        {
+          "label": "B",
+          "body": "height of the infeed table"
+        },
+        {
+          "label": "C",
+          "body": "position of the fence"
+        },
+        {
+          "label": "D",
+          "body": "height of the outfeed table"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The depth of cut equals the amount by which the infeed table is set below the top of the cutting circle of the knives. The outfeed table is kept level with the top of the cutting circle so that it supports the newly planed surface, and it is not moved to change the cut. The fence controls only the angle and position of the timber."
+    },
+    {
+      "topic": "mortising-and-turning-machines",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The hollow chisel mortiser produces a mortise by using",
+      "options": [
+        {
+          "label": "A",
+          "body": "a circular saw blade rotating inside a guard"
+        },
+        {
+          "label": "B",
+          "body": "an abrasive belt running over two drums"
+        },
+        {
+          "label": "C",
+          "body": "an auger bit rotating inside a square hollow chisel"
+        },
+        {
+          "label": "D",
+          "body": "a pair of knives in a rotating cutter block"
+        }
+      ],
+      "answer": "C",
+      "explanation": "In a hollow chisel mortiser an auger bit revolves inside a square, hollow chisel. The auger bores out most of the waste while the sharp edges of the chisel are pressed down to square the corners, giving a square hole. A series of these holes side by side forms a rectangular mortise."
+    },
+    {
+      "topic": "sawing-machines",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A circular saw blade of diameter $0.4\\ \\mathrm{m}$ rotates at $3000\\ \\mathrm{rev/min}$. What is the speed of its teeth at the rim? (Take $\\pi = 3.14$)",
+      "options": [
+        {
+          "label": "A",
+          "body": "$62.8\\ \\mathrm{m/s}$"
+        },
+        {
+          "label": "B",
+          "body": "$31.4\\ \\mathrm{m/s}$"
+        },
+        {
+          "label": "C",
+          "body": "$125.6\\ \\mathrm{m/s}$"
+        },
+        {
+          "label": "D",
+          "body": "$20\\ \\mathrm{m/s}$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The rotational speed is $\\frac{3000}{60} = 50\\ \\mathrm{rev/s}$. Peripheral speed $v = \\pi D N = 3.14 \\times 0.4 \\times 50 = 62.8\\ \\mathrm{m/s}$. Using the radius ($0.2\\ \\mathrm{m}$) in place of the diameter gives the wrong value of $31.4\\ \\mathrm{m/s}$."
+    },
+    {
+      "topic": "mortising-and-turning-machines",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which machine would a woodworker in Benin City use to produce round, tapered legs for a stool?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Thicknesser"
+        },
+        {
+          "label": "B",
+          "body": "Hollow chisel mortiser"
+        },
+        {
+          "label": "C",
+          "body": "Wood-turning lathe"
+        },
+        {
+          "label": "D",
+          "body": "Circular saw bench"
+        }
+      ],
+      "answer": "C",
+      "explanation": "On a wood-turning lathe the timber is held between centres and rotated while chisels and gouges on a tool rest shape it. This produces work that is circular in cross-section, such as round legs, spindles and tool handles. None of the other machines can produce a cylindrical or tapered round shape."
+    }
+  ]
+}

@@ -1,0 +1,317 @@
+{
+  "subject": "literature-in-english",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "unseen-poetry",
+      "name": "Unseen Poetry Appreciation"
+    },
+    {
+      "slug": "figures-of-speech",
+      "name": "Figures of Speech and Sound Devices"
+    },
+    {
+      "slug": "poetic-forms",
+      "name": "Poetic Forms and Structure"
+    },
+    {
+      "slug": "drama",
+      "name": "Elements of Drama"
+    },
+    {
+      "slug": "prose",
+      "name": "Elements of Prose Fiction"
+    }
+  ],
+  "passages": [
+    {
+      "key": "p1",
+      "title": "Harmattan Morning",
+      "body": "The harmattan arrives like an uninvited uncle,  \ndusting every roof in Kano with his grey flour.  \nThe sun, a pale coin, hides in his pocket;  \nthe trees stand shivering, stripped of their gossip.\n\nMama's kettle sings on the charcoal stove,  \nand the road coughs up its early travellers,  \nwrapped in wrappers, wrapped in silence.  \nBy noon he loosens his grip, but never his dust.\n\nO dry wind, you thief of rivers,  \nyou crack our lips and crack our walls,  \nyet you ripen the guinea corn  \nand teach the children the worth of a warm hand.",
+      "lang": "en",
+      "dir": "ltr"
+    }
+  ],
+  "questions": [
+    {
+      "topic": "unseen-poetry",
+      "difficulty": 1,
+      "passage": "p1",
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The figure of speech in the first line, \"The harmattan arrives like an uninvited uncle\", is",
+      "options": [
+        {
+          "label": "A",
+          "body": "metonymy"
+        },
+        {
+          "label": "B",
+          "body": "simile"
+        },
+        {
+          "label": "C",
+          "body": "oxymoron"
+        },
+        {
+          "label": "D",
+          "body": "onomatopoeia"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A simile compares two unlike things directly using \"like\" or \"as\". Here the harmattan is compared to an uninvited uncle with the word \"like\". There is no contradiction of terms (oxymoron), no word imitating a sound (onomatopoeia) and no substitution of an associated name (metonymy)."
+    },
+    {
+      "topic": "unseen-poetry",
+      "difficulty": 2,
+      "passage": "p1",
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In the line \"O dry wind, you thief of rivers\", the speaker talks directly to the wind as though it could hear and reply. This device is called",
+      "options": [
+        {
+          "label": "A",
+          "body": "apostrophe"
+        },
+        {
+          "label": "B",
+          "body": "euphemism"
+        },
+        {
+          "label": "C",
+          "body": "litotes"
+        },
+        {
+          "label": "D",
+          "body": "synecdoche"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Apostrophe is a direct address to an absent person, an abstract idea or a non-human thing as if it were present and listening. The exclamatory \"O\" followed by \"you\" shows the speaker addressing the wind. Euphemism softens an unpleasant idea, litotes is deliberate understatement, and synecdoche uses a part to stand for the whole; none of these describes the direct address."
+    },
+    {
+      "topic": "unseen-poetry",
+      "difficulty": 3,
+      "passage": "p1",
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following best describes the speaker's attitude to the harmattan in the final stanza?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Complete hatred, because the wind brings only destruction"
+        },
+        {
+          "label": "B",
+          "body": "Indifference, because the wind has no effect on the people"
+        },
+        {
+          "label": "C",
+          "body": "Fear, because the wind is about to destroy the harvest"
+        },
+        {
+          "label": "D",
+          "body": "Mixed feelings, because the wind both harms and benefits the people"
+        }
+      ],
+      "answer": "D",
+      "explanation": "In the last stanza the wind is blamed as a \"thief of rivers\" that cracks lips and walls, but the word \"yet\" introduces its benefits: it ripens the guinea corn and teaches children the worth of a warm hand. The speaker therefore holds a mixed, or ambivalent, attitude. The stanza cannot show complete hatred or fear for the harvest, since the wind is said to ripen the crop."
+    },
+    {
+      "topic": "drama",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A speech in which a character, alone on stage, speaks his or her private thoughts aloud is called",
+      "options": [
+        {
+          "label": "A",
+          "body": "an aside"
+        },
+        {
+          "label": "B",
+          "body": "a prologue"
+        },
+        {
+          "label": "C",
+          "body": "a soliloquy"
+        },
+        {
+          "label": "D",
+          "body": "an epilogue"
+        }
+      ],
+      "answer": "C",
+      "explanation": "A soliloquy is delivered by a character who is alone on stage, or believes he or she is alone, and it reveals inner thoughts to the audience. An aside is a brief remark made while other characters are present but supposedly unable to hear it. A prologue introduces a play and an epilogue closes it."
+    },
+    {
+      "topic": "prose",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A novel begins: \"I was twelve when my father sold our last goat to pay my school fees.\" From which point of view is this story told?",
+      "options": [
+        {
+          "label": "A",
+          "body": "First-person"
+        },
+        {
+          "label": "B",
+          "body": "Second-person"
+        },
+        {
+          "label": "C",
+          "body": "Third-person omniscient"
+        },
+        {
+          "label": "D",
+          "body": "Third-person limited"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The narrator uses \"I\" and \"my\" and is a character inside the story, so the narration is in the first person. Third-person narration refers to all the characters as \"he\", \"she\" or \"they\". Second-person narration addresses the reader as \"you\" and is rare in novels."
+    },
+    {
+      "topic": "figures-of-speech",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which sound device is most prominent in the line \"Bola bought big baskets of bitter kola\"?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Assonance"
+        },
+        {
+          "label": "B",
+          "body": "Onomatopoeia"
+        },
+        {
+          "label": "C",
+          "body": "Rhyme"
+        },
+        {
+          "label": "D",
+          "body": "Alliteration"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Alliteration is the repetition of the same consonant sound at the beginning of words that are close together. In the line the /b/ sound begins \"Bola\", \"bought\", \"big\", \"baskets\" and \"bitter\". Assonance is the repetition of vowel sounds, and onomatopoeia is the use of words that imitate sounds."
+    },
+    {
+      "topic": "poetic-forms",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A lyric poem of fourteen lines that follows a fixed rhyme scheme is known as",
+      "options": [
+        {
+          "label": "A",
+          "body": "an ode"
+        },
+        {
+          "label": "B",
+          "body": "a sonnet"
+        },
+        {
+          "label": "C",
+          "body": "a ballad"
+        },
+        {
+          "label": "D",
+          "body": "an epic"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A sonnet is a fourteen-line poem with a set rhyme scheme, the best-known kinds being the Petrarchan (Italian) and the Shakespearean (English) sonnet. An ode is a poem of praise with no fixed number of lines, a ballad is a narrative song-poem usually in four-line stanzas, and an epic is a very long narrative poem about heroic deeds."
+    },
+    {
+      "topic": "drama",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A serious play in which the hero's own flaw or error leads to his or her downfall is",
+      "options": [
+        {
+          "label": "A",
+          "body": "a farce"
+        },
+        {
+          "label": "B",
+          "body": "a comedy"
+        },
+        {
+          "label": "C",
+          "body": "a tragedy"
+        },
+        {
+          "label": "D",
+          "body": "a pantomime"
+        }
+      ],
+      "answer": "C",
+      "explanation": "A tragedy presents a serious action in which the protagonist falls from fortune to misery or death, usually through a flaw of character or an error of judgement. A comedy ends happily, and a farce is an exaggerated comedy built on absurd situations. A pantomime is a light musical entertainment or a performance in gestures without words."
+    },
+    {
+      "topic": "drama",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In a play, the audience watches a steward secretly poison the palm wine. Moments later Chief Okoro, who knows nothing of this, raises his cup and declares, \"Tonight I drink to a long life!\" This situation is an example of",
+      "options": [
+        {
+          "label": "A",
+          "body": "flashback"
+        },
+        {
+          "label": "B",
+          "body": "dramatic irony"
+        },
+        {
+          "label": "C",
+          "body": "poetic justice"
+        },
+        {
+          "label": "D",
+          "body": "pathetic fallacy"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Dramatic irony occurs when the audience knows something important that a character on stage does not, so that the character's words carry a meaning he or she does not intend. The audience knows the wine is poisoned, which makes the Chief's toast to long life ironic. It is not poetic justice, because nothing suggests the Chief is being punished for wrongdoing, and no earlier event is being replayed as in a flashback."
+    },
+    {
+      "topic": "prose",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The central idea or underlying message that a novel explores is its",
+      "options": [
+        {
+          "label": "A",
+          "body": "theme"
+        },
+        {
+          "label": "B",
+          "body": "setting"
+        },
+        {
+          "label": "C",
+          "body": "plot"
+        },
+        {
+          "label": "D",
+          "body": "diction"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The theme is the main idea or message that runs through a literary work, such as the conflict between tradition and change. The setting is the time and place of the action, and the plot is the ordered sequence of events. Diction refers to the writer's choice of words."
+    }
+  ]
+}

@@ -1,0 +1,313 @@
+{
+  "subject": "gsm-maintenance-and-repairs",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "gsm-fundamentals",
+      "name": "Fundamentals of GSM and mobile networks"
+    },
+    {
+      "slug": "tools-and-equipment",
+      "name": "Repair tools and equipment"
+    },
+    {
+      "slug": "phone-components",
+      "name": "Components of a mobile phone"
+    },
+    {
+      "slug": "fault-diagnosis",
+      "name": "Fault diagnosis and repair"
+    },
+    {
+      "slug": "phone-software",
+      "name": "Phone software and flashing"
+    },
+    {
+      "slug": "workshop-safety",
+      "name": "Workshop safety practices"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "gsm-fundamentals",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "What is the full meaning of GSM?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Global System for Mobile Communications"
+        },
+        {
+          "label": "B",
+          "body": "General Service for Mobile Machines"
+        },
+        {
+          "label": "C",
+          "body": "Global Satellite Messaging"
+        },
+        {
+          "label": "D",
+          "body": "Guided Signal Modulation"
+        }
+      ],
+      "answer": "A",
+      "explanation": "GSM stands for Global System for Mobile Communications, the digital cellular standard on which mobile telephone services were launched in Nigeria in 2001. The other options are invented expansions."
+    },
+    {
+      "topic": "gsm-fundamentals",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The small card inserted into a mobile phone to identify the subscriber to the network is called a SIM, which stands for",
+      "options": [
+        {
+          "label": "A",
+          "body": "System Internal Memory."
+        },
+        {
+          "label": "B",
+          "body": "Signal Input Module."
+        },
+        {
+          "label": "C",
+          "body": "Subscriber Identity Module."
+        },
+        {
+          "label": "D",
+          "body": "Secure Internet Modem."
+        }
+      ],
+      "answer": "C",
+      "explanation": "SIM means Subscriber Identity Module. It stores the subscriber's identity number and security keys, which the network uses to recognise and authenticate the user."
+    },
+    {
+      "topic": "gsm-fundamentals",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which code is dialled on most mobile phones to display the IMEI number of the handset?",
+      "options": [
+        {
+          "label": "A",
+          "body": "*123#"
+        },
+        {
+          "label": "B",
+          "body": "*#0000#"
+        },
+        {
+          "label": "C",
+          "body": "#31#"
+        },
+        {
+          "label": "D",
+          "body": "*#06#"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Dialling *#06# displays the International Mobile Equipment Identity (IMEI), a number, normally 15 digits long, that identifies the handset itself rather than the SIM. The IMEI is also usually printed on a label inside the phone or on its pack."
+    },
+    {
+      "topic": "tools-and-equipment",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which instrument would a technician use to measure voltage and to test continuity on a phone circuit board?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Tweezers"
+        },
+        {
+          "label": "B",
+          "body": "Digital multimeter"
+        },
+        {
+          "label": "C",
+          "body": "Soldering iron"
+        },
+        {
+          "label": "D",
+          "body": "Screwdriver"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A multimeter can be set to measure voltage, current and resistance, and its continuity setting shows whether a track or component forms a complete path. Tweezers and a screwdriver are handling tools, and a soldering iron is used for joining, not measuring."
+    },
+    {
+      "topic": "tools-and-equipment",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which piece of equipment is most suitable for removing a surface-mounted integrated circuit (IC) from a phone's circuit board?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Bench power supply"
+        },
+        {
+          "label": "B",
+          "body": "Ultrasonic cleaner"
+        },
+        {
+          "label": "C",
+          "body": "Hot-air rework station"
+        },
+        {
+          "label": "D",
+          "body": "Magnifying lamp"
+        }
+      ],
+      "answer": "C",
+      "explanation": "A hot-air rework station blows controlled hot air that melts the solder on all the pins or solder balls of an IC at once, so the chip can be lifted off without damage. A bench power supply provides power for testing, an ultrasonic cleaner removes dirt and corrosion, and a magnifying lamp only helps the technician to see."
+    },
+    {
+      "topic": "phone-components",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which component of a mobile phone converts the user's voice into electrical signals?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Earpiece speaker"
+        },
+        {
+          "label": "B",
+          "body": "Vibrator motor"
+        },
+        {
+          "label": "C",
+          "body": "Antenna"
+        },
+        {
+          "label": "D",
+          "body": "Microphone"
+        }
+      ],
+      "answer": "D",
+      "explanation": "The microphone (mouthpiece) changes sound waves from the user's voice into electrical signals for transmission. The earpiece speaker does the opposite, turning electrical signals into sound, while the antenna sends and receives radio waves."
+    },
+    {
+      "topic": "fault-diagnosis",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A customer in Aba complains that her phone does not charge. The charger and cable have been tested and work on other phones. Which part of the phone should the technician inspect first?",
+      "options": [
+        {
+          "label": "A",
+          "body": "The camera lens"
+        },
+        {
+          "label": "B",
+          "body": "The charging port"
+        },
+        {
+          "label": "C",
+          "body": "The ringer"
+        },
+        {
+          "label": "D",
+          "body": "The SIM tray"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Since the charger and cable are good, the fault lies in the phone, and the charging port is the first point the charging current passes through. Dirt, corrosion or bent and broken pins in the port are among the commonest causes of charging failure. The camera, ringer and SIM tray are not part of the charging path."
+    },
+    {
+      "topic": "phone-components",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A fully charged phone battery is rated 4,000 mAh. If the phone draws an average current of 200 mA for 10 hours, what percentage of the battery's capacity remains?",
+      "options": [
+        {
+          "label": "A",
+          "body": "50%"
+        },
+        {
+          "label": "B",
+          "body": "20%"
+        },
+        {
+          "label": "C",
+          "body": "80%"
+        },
+        {
+          "label": "D",
+          "body": "5%"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Charge used = current × time = 200 mA × 10 h = 2,000 mAh. Charge remaining = 4,000 − 2,000 = 2,000 mAh. Percentage remaining = 2,000 ÷ 4,000 × 100 = 50%."
+    },
+    {
+      "topic": "phone-software",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In phone repair, 'flashing' a handset means",
+      "options": [
+        {
+          "label": "A",
+          "body": "replacing the camera flash light."
+        },
+        {
+          "label": "B",
+          "body": "reinstalling or updating the phone's firmware."
+        },
+        {
+          "label": "C",
+          "body": "cleaning the circuit board with spirit."
+        },
+        {
+          "label": "D",
+          "body": "charging the battery very quickly."
+        }
+      ],
+      "answer": "B",
+      "explanation": "Flashing is the process of writing a fresh copy of the firmware (the phone's system software) to its memory, usually with a computer and a suitable cable or flashing box. It is used to correct software faults such as a phone that hangs on the start-up logo. It has nothing to do with the camera flash."
+    },
+    {
+      "topic": "workshop-safety",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Why does a technician wear an earthed anti-static wrist strap when working on a phone's circuit board?",
+      "options": [
+        {
+          "label": "A",
+          "body": "To keep the hands warm"
+        },
+        {
+          "label": "B",
+          "body": "To make the soldering iron heat up faster"
+        },
+        {
+          "label": "C",
+          "body": "To measure the battery voltage"
+        },
+        {
+          "label": "D",
+          "body": "To prevent electrostatic discharge from damaging sensitive components"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Static electricity that builds up on the body can discharge into integrated circuits and destroy them, even when no spark is felt. The wrist strap safely conducts this charge to earth, keeping the technician and the board at the same potential."
+    }
+  ]
+}

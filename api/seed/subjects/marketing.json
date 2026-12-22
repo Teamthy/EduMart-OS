@@ -1,0 +1,309 @@
+{
+  "subject": "marketing",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "marketing-concepts",
+      "name": "Introduction to marketing and marketing concepts"
+    },
+    {
+      "slug": "product-and-pricing",
+      "name": "Product and pricing"
+    },
+    {
+      "slug": "promotion",
+      "name": "Promotion"
+    },
+    {
+      "slug": "distribution",
+      "name": "Distribution and channels"
+    },
+    {
+      "slug": "consumer-behaviour",
+      "name": "Consumer behaviour and market segmentation"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "marketing-concepts",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "According to the marketing concept, a business achieves its goals best by",
+      "options": [
+        {
+          "label": "A",
+          "body": "finding out what customers need and satisfying those needs better than competitors."
+        },
+        {
+          "label": "B",
+          "body": "producing as much as possible at the lowest cost."
+        },
+        {
+          "label": "C",
+          "body": "using aggressive selling to push whatever has been produced."
+        },
+        {
+          "label": "D",
+          "body": "making the highest-quality product regardless of what buyers want."
+        }
+      ],
+      "answer": "A",
+      "explanation": "The marketing concept starts with the customer: the firm identifies needs and wants and then designs its offering to satisfy them profitably. Mass low-cost output describes the production concept, hard selling describes the selling concept, and focusing only on quality describes the product concept."
+    },
+    {
+      "topic": "marketing-concepts",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following is **not** one of the four Ps of the traditional marketing mix?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Product"
+        },
+        {
+          "label": "B",
+          "body": "Promotion"
+        },
+        {
+          "label": "C",
+          "body": "Profit"
+        },
+        {
+          "label": "D",
+          "body": "Place"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The traditional marketing mix consists of Product, Price, Place and Promotion. Profit is a goal that results from managing the mix well; it is not itself an element of the mix."
+    },
+    {
+      "topic": "product-and-pricing",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "At which stage of the product life cycle do sales rise rapidly while competitors begin to enter the market?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Introduction"
+        },
+        {
+          "label": "B",
+          "body": "Growth"
+        },
+        {
+          "label": "C",
+          "body": "Maturity"
+        },
+        {
+          "label": "D",
+          "body": "Decline"
+        }
+      ],
+      "answer": "B",
+      "explanation": "In the growth stage the product has been accepted, sales and profits rise quickly, and the success attracts competitors. At introduction sales are still low and slow, at maturity sales level off, and in decline they fall."
+    },
+    {
+      "topic": "product-and-pricing",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A phone maker launches a new model in Lagos at a very high price and plans to reduce the price gradually as demand from early buyers is satisfied. This pricing strategy is called",
+      "options": [
+        {
+          "label": "A",
+          "body": "penetration pricing."
+        },
+        {
+          "label": "B",
+          "body": "cost-plus pricing."
+        },
+        {
+          "label": "C",
+          "body": "psychological pricing."
+        },
+        {
+          "label": "D",
+          "body": "price skimming."
+        }
+      ],
+      "answer": "D",
+      "explanation": "Price skimming means starting with a high price to earn high margins from buyers who are willing to pay more, then lowering the price over time to reach other segments. Penetration pricing is the opposite: a low opening price to win market share quickly."
+    },
+    {
+      "topic": "product-and-pricing",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A trader in Kano buys a bag of rice for ₦40,000 and adds a mark-up of 25% on cost. What is the selling price?",
+      "options": [
+        {
+          "label": "A",
+          "body": "₦41,000"
+        },
+        {
+          "label": "B",
+          "body": "₦50,000"
+        },
+        {
+          "label": "C",
+          "body": "₦53,333"
+        },
+        {
+          "label": "D",
+          "body": "₦65,000"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Mark-up = 25% of ₦40,000 = 0.25 × 40,000 = ₦10,000. Selling price = cost + mark-up = ₦40,000 + ₦10,000 = ₦50,000. The figure ₦53,333 would result if 25% were a margin on the selling price rather than a mark-up on cost."
+    },
+    {
+      "topic": "promotion",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Free samples, coupons and 'buy two, get one free' offers are examples of",
+      "options": [
+        {
+          "label": "A",
+          "body": "personal selling."
+        },
+        {
+          "label": "B",
+          "body": "public relations."
+        },
+        {
+          "label": "C",
+          "body": "sales promotion."
+        },
+        {
+          "label": "D",
+          "body": "advertising."
+        }
+      ],
+      "answer": "C",
+      "explanation": "Sales promotion consists of short-term incentives that encourage immediate purchase, such as samples, coupons, bonus packs and price-off deals. Advertising is paid non-personal communication through the media, and personal selling involves face-to-face presentation by a salesperson."
+    },
+    {
+      "topic": "promotion",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The main difference between publicity and advertising is that publicity",
+      "options": [
+        {
+          "label": "A",
+          "body": "is not directly paid for by the organisation it concerns."
+        },
+        {
+          "label": "B",
+          "body": "always uses salespeople."
+        },
+        {
+          "label": "C",
+          "body": "can only appear on television."
+        },
+        {
+          "label": "D",
+          "body": "is fully controlled by the organisation."
+        }
+      ],
+      "answer": "A",
+      "explanation": "Publicity is news or editorial coverage about an organisation or its products that the media carry without the organisation paying for the space or time. Because the media decide what to publish, the organisation has little control over it, unlike advertising, which is paid for and controlled by an identified sponsor."
+    },
+    {
+      "topic": "distribution",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A soft-drink producer sells to wholesalers, who sell to retailers, who in turn sell to final consumers. This arrangement is best described as a",
+      "options": [
+        {
+          "label": "A",
+          "body": "direct (zero-level) channel."
+        },
+        {
+          "label": "B",
+          "body": "one-level channel."
+        },
+        {
+          "label": "C",
+          "body": "two-level channel."
+        },
+        {
+          "label": "D",
+          "body": "reverse channel."
+        }
+      ],
+      "answer": "C",
+      "explanation": "Channel levels are counted by the number of intermediary levels between producer and consumer. Here there are two, the wholesaler and the retailer, so it is a two-level channel. A direct channel has no intermediary and a one-level channel has only one, usually a retailer."
+    },
+    {
+      "topic": "consumer-behaviour",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A company that divides its market according to age, sex and income is using which basis of segmentation?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Geographic"
+        },
+        {
+          "label": "B",
+          "body": "Psychographic"
+        },
+        {
+          "label": "C",
+          "body": "Behavioural"
+        },
+        {
+          "label": "D",
+          "body": "Demographic"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Demographic segmentation groups buyers by measurable population characteristics such as age, sex, income, occupation and family size. Geographic segmentation uses location, psychographic uses lifestyle and personality, and behavioural uses how people buy and use the product."
+    },
+    {
+      "topic": "consumer-behaviour",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "After paying for an expensive television, Mrs Okafor begins to worry about whether she chose the right brand. This feeling is known as",
+      "options": [
+        {
+          "label": "A",
+          "body": "brand loyalty."
+        },
+        {
+          "label": "B",
+          "body": "cognitive dissonance."
+        },
+        {
+          "label": "C",
+          "body": "impulse buying."
+        },
+        {
+          "label": "D",
+          "body": "selective exposure."
+        }
+      ],
+      "answer": "B",
+      "explanation": "Cognitive dissonance is the doubt or discomfort a buyer may feel after a purchase, especially an expensive one with attractive alternatives. Marketers reduce it through reassurance, guarantees and good after-sales service. Impulse buying refers to unplanned purchase, which happens before, not after, the decision."
+    }
+  ]
+}

@@ -1,0 +1,309 @@
+{
+  "subject": "christian-religious-studies",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "creation-and-covenant",
+      "name": "Creation, Covenant and the Exodus"
+    },
+    {
+      "slug": "leadership-in-israel",
+      "name": "Leadership in Israel"
+    },
+    {
+      "slug": "life-and-teachings-of-jesus",
+      "name": "The Life and Teachings of Jesus"
+    },
+    {
+      "slug": "the-early-church",
+      "name": "The Early Church"
+    },
+    {
+      "slug": "the-epistles",
+      "name": "Themes from the Epistles"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "creation-and-covenant",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "According to the first creation account in Genesis 1, on which day did God create human beings?",
+      "options": [
+        {
+          "label": "A",
+          "body": "The third day"
+        },
+        {
+          "label": "B",
+          "body": "The fifth day"
+        },
+        {
+          "label": "C",
+          "body": "The sixth day"
+        },
+        {
+          "label": "D",
+          "body": "The seventh day"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Genesis 1 records that God made the land animals and then created man and woman in His own image on the sixth day. On the fifth day He made the sea creatures and the birds. On the seventh day God rested from His work and blessed that day."
+    },
+    {
+      "topic": "creation-and-covenant",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "After the flood, what did God give as the sign of His covenant with Noah?",
+      "options": [
+        {
+          "label": "A",
+          "body": "A rainbow in the clouds"
+        },
+        {
+          "label": "B",
+          "body": "A pillar of cloud"
+        },
+        {
+          "label": "C",
+          "body": "A burning bush"
+        },
+        {
+          "label": "D",
+          "body": "Circumcision"
+        }
+      ],
+      "answer": "A",
+      "explanation": "In Genesis 9 God set His bow in the clouds as the sign of the covenant that He would never again destroy all flesh by a flood. Circumcision was the sign of God's covenant with Abraham. The burning bush and the pillar of cloud belong to the story of Moses and the Exodus."
+    },
+    {
+      "topic": "creation-and-covenant",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "On which mountain did God give Moses the Ten Commandments?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Mount Carmel"
+        },
+        {
+          "label": "B",
+          "body": "Mount Sinai"
+        },
+        {
+          "label": "C",
+          "body": "Mount Nebo"
+        },
+        {
+          "label": "D",
+          "body": "Mount Moriah"
+        }
+      ],
+      "answer": "B",
+      "explanation": "God gave the Ten Commandments to Moses on Mount Sinai, also called Horeb, after the Israelites left Egypt (Exodus 19–20). Mount Carmel is where Elijah challenged the prophets of Baal, and Mount Nebo is where Moses viewed the promised land before his death. Mount Moriah is linked with Abraham's offering of Isaac."
+    },
+    {
+      "topic": "leadership-in-israel",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Who was the first king of Israel, anointed by the prophet Samuel?",
+      "options": [
+        {
+          "label": "A",
+          "body": "David"
+        },
+        {
+          "label": "B",
+          "body": "Solomon"
+        },
+        {
+          "label": "C",
+          "body": "Jeroboam"
+        },
+        {
+          "label": "D",
+          "body": "Saul"
+        }
+      ],
+      "answer": "D",
+      "explanation": "When the people demanded a king, Samuel anointed Saul, the son of Kish from the tribe of Benjamin, as the first king of Israel (1 Samuel 9–10). David was anointed later, after God rejected Saul for his disobedience. Solomon was David's son and successor, and Jeroboam was the first king of the northern kingdom after the division."
+    },
+    {
+      "topic": "life-and-teachings-of-jesus",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Jesus was baptised by John the Baptist in the",
+      "options": [
+        {
+          "label": "A",
+          "body": "Sea of Galilee"
+        },
+        {
+          "label": "B",
+          "body": "River Jordan"
+        },
+        {
+          "label": "C",
+          "body": "Pool of Siloam"
+        },
+        {
+          "label": "D",
+          "body": "Red Sea"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The Gospels record that Jesus came from Galilee to the River Jordan to be baptised by John. As He came out of the water the Spirit descended on Him like a dove and a voice from heaven declared Him the beloved Son. The Sea of Galilee is where He later called His first disciples."
+    },
+    {
+      "topic": "life-and-teachings-of-jesus",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In the parable of the Good Samaritan, which two people passed by the wounded man before the Samaritan stopped to help him?",
+      "options": [
+        {
+          "label": "A",
+          "body": "A priest and a Levite"
+        },
+        {
+          "label": "B",
+          "body": "A Pharisee and a tax collector"
+        },
+        {
+          "label": "C",
+          "body": "A scribe and a Sadducee"
+        },
+        {
+          "label": "D",
+          "body": "A lawyer and a rich young ruler"
+        }
+      ],
+      "answer": "A",
+      "explanation": "In Luke 10:30–35 a priest and then a Levite saw the wounded man and passed by on the other side. The Samaritan, from a people despised by the Jews, was the one who showed mercy. Jesus used the story to teach that a neighbour is anyone in need, whatever his or her background. The Pharisee and the tax collector appear in a different parable about prayer."
+    },
+    {
+      "topic": "the-early-church",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "About how many people were added to the church after Peter's sermon on the day of Pentecost?",
+      "options": [
+        {
+          "label": "A",
+          "body": "120"
+        },
+        {
+          "label": "B",
+          "body": "500"
+        },
+        {
+          "label": "C",
+          "body": "5,000"
+        },
+        {
+          "label": "D",
+          "body": "3,000"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Acts 2:41 states that those who received Peter's word were baptised, and about three thousand souls were added that day. The number 120 refers to the believers gathered before Pentecost (Acts 1:15). About five thousand is the number of men mentioned later, in Acts 4:4."
+    },
+    {
+      "topic": "the-early-church",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "After Saul was blinded on the road to Damascus, which disciple did the Lord send to lay hands on him so that he might regain his sight?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Barnabas"
+        },
+        {
+          "label": "B",
+          "body": "Stephen"
+        },
+        {
+          "label": "C",
+          "body": "Ananias"
+        },
+        {
+          "label": "D",
+          "body": "Philip"
+        }
+      ],
+      "answer": "C",
+      "explanation": "In Acts 9 the Lord spoke in a vision to a disciple in Damascus named Ananias and sent him to Saul. Ananias laid hands on him, Saul's sight was restored and he was baptised. Barnabas later introduced Saul to the apostles in Jerusalem, and Stephen had already been martyred with Saul's approval."
+    },
+    {
+      "topic": "the-epistles",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The teaching that \"faith without works is dead\" is found in the Epistle of",
+      "options": [
+        {
+          "label": "A",
+          "body": "Jude"
+        },
+        {
+          "label": "B",
+          "body": "Philemon"
+        },
+        {
+          "label": "C",
+          "body": "James"
+        },
+        {
+          "label": "D",
+          "body": "Titus"
+        }
+      ],
+      "answer": "C",
+      "explanation": "In James 2:14–26 the writer argues that genuine faith must show itself in good deeds, concluding that faith without works is dead. He uses the examples of Abraham and Rahab to make the point. The teaching does not deny the importance of faith; it insists that real faith is active."
+    },
+    {
+      "topic": "leadership-in-israel",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which prophet rebuked King David with the parable of a rich man who took a poor man's only ewe lamb?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Nathan"
+        },
+        {
+          "label": "B",
+          "body": "Gad"
+        },
+        {
+          "label": "C",
+          "body": "Elijah"
+        },
+        {
+          "label": "D",
+          "body": "Samuel"
+        }
+      ],
+      "answer": "A",
+      "explanation": "In 2 Samuel 12 the prophet Nathan told David this parable after David had taken Bathsheba and arranged the death of her husband, Uriah. When David angrily condemned the rich man, Nathan replied, \"You are the man.\" Samuel had died before David became king, and Elijah lived much later, in the time of King Ahab."
+    }
+  ]
+}

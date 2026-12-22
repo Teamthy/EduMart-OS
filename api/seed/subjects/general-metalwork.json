@@ -1,0 +1,313 @@
+{
+  "subject": "general-metalwork",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "workshop-safety",
+      "name": "Workshop Safety"
+    },
+    {
+      "slug": "metals-and-their-properties",
+      "name": "Metals and their Properties"
+    },
+    {
+      "slug": "bench-work-and-measurement",
+      "name": "Bench Work, Marking Out and Measurement"
+    },
+    {
+      "slug": "heat-treatment",
+      "name": "Heat Treatment of Metals"
+    },
+    {
+      "slug": "joining-of-metals",
+      "name": "Joining of Metals"
+    },
+    {
+      "slug": "machine-tools",
+      "name": "Machine Tools"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "workshop-safety",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which item of protective equipment is most important when using an off-hand grinding machine?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Safety goggles"
+        },
+        {
+          "label": "B",
+          "body": "A wrist watch"
+        },
+        {
+          "label": "C",
+          "body": "Loose woollen gloves"
+        },
+        {
+          "label": "D",
+          "body": "A neck tie"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Grinding throws off hot sparks and abrasive particles that can damage the eyes, so goggles or a face shield must be worn. Loose gloves, ties and wrist watches are dangerous near rotating machinery because they can be caught and drag the operator in."
+    },
+    {
+      "topic": "metals-and-their-properties",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Brass is an alloy of",
+      "options": [
+        {
+          "label": "A",
+          "body": "copper and tin"
+        },
+        {
+          "label": "B",
+          "body": "iron and carbon"
+        },
+        {
+          "label": "C",
+          "body": "copper and zinc"
+        },
+        {
+          "label": "D",
+          "body": "lead and tin"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Brass consists mainly of copper and zinc. Copper and tin form bronze, iron and carbon form steel, and lead and tin form soft solder."
+    },
+    {
+      "topic": "metals-and-their-properties",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The property that allows copper to be drawn out into thin wire without breaking is",
+      "options": [
+        {
+          "label": "A",
+          "body": "hardness"
+        },
+        {
+          "label": "B",
+          "body": "ductility"
+        },
+        {
+          "label": "C",
+          "body": "brittleness"
+        },
+        {
+          "label": "D",
+          "body": "malleability"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Ductility is the ability of a metal to be stretched or drawn into wire under a tensile force. Malleability is the tempting wrong answer: it is the ability to be hammered or rolled into thin sheets under compression. Brittle materials break with little or no deformation."
+    },
+    {
+      "topic": "bench-work-and-measurement",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Before drilling a hole in a mild steel plate, the centre of the hole should be marked with a",
+      "options": [
+        {
+          "label": "A",
+          "body": "scriber"
+        },
+        {
+          "label": "B",
+          "body": "cold chisel"
+        },
+        {
+          "label": "C",
+          "body": "drift"
+        },
+        {
+          "label": "D",
+          "body": "centre punch"
+        }
+      ],
+      "answer": "D",
+      "explanation": "A centre punch makes a small conical dent that locates the point of the twist drill and stops it from wandering at the start of the cut. A scriber only marks fine lines on the surface, and a cold chisel is used for cutting metal."
+    },
+    {
+      "topic": "bench-work-and-measurement",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "On a metric micrometer, the sleeve shows 7.5 mm and line 23 on the thimble coincides with the datum line. If each thimble division is $0.01\\ \\text{mm}$, the reading is",
+      "options": [
+        {
+          "label": "A",
+          "body": "7.73 mm"
+        },
+        {
+          "label": "B",
+          "body": "7.523 mm"
+        },
+        {
+          "label": "C",
+          "body": "9.80 mm"
+        },
+        {
+          "label": "D",
+          "body": "7.27 mm"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Thimble reading = $23 \\times 0.01 = 0.23\\ \\text{mm}$. Total reading = $7.5 + 0.23 = 7.73\\ \\text{mm}$. Option B wrongly treats each thimble division as 0.001 mm."
+    },
+    {
+      "topic": "heat-treatment",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A cold chisel made from high-carbon steel is tempered after hardening in order to",
+      "options": [
+        {
+          "label": "A",
+          "body": "increase its carbon content"
+        },
+        {
+          "label": "B",
+          "body": "make it as soft as possible"
+        },
+        {
+          "label": "C",
+          "body": "reduce its brittleness and make it tougher"
+        },
+        {
+          "label": "D",
+          "body": "protect it from rusting"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Hardened steel is very hard but brittle, so it could chip or shatter in use. Tempering, which is reheating to a suitable temperature and then cooling, removes some hardness in exchange for toughness. Making steel as soft as possible is the purpose of annealing, not tempering."
+    },
+    {
+      "topic": "machine-tools",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A mild steel bar of diameter 20 mm is to be turned on a centre lathe at a cutting speed of 22 m/min. Using $N = \\dfrac{1000S}{\\pi d}$ and taking $\\pi = \\frac{22}{7}$, the spindle speed is",
+      "options": [
+        {
+          "label": "A",
+          "body": "110 rev/min"
+        },
+        {
+          "label": "B",
+          "body": "350 rev/min"
+        },
+        {
+          "label": "C",
+          "body": "700 rev/min"
+        },
+        {
+          "label": "D",
+          "body": "1100 rev/min"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Here $S = 22\\ \\text{m/min}$ and $d = 20\\ \\text{mm}$. $N = \\dfrac{1000 \\times 22}{\\frac{22}{7} \\times 20} = \\dfrac{22\\,000 \\times 7}{440} = 350\\ \\text{rev/min}$. Option C results from using the radius of 10 mm instead of the diameter."
+    },
+    {
+      "topic": "joining-of-metals",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Traditional soft solder used for joining tinplate is an alloy of",
+      "options": [
+        {
+          "label": "A",
+          "body": "copper and zinc"
+        },
+        {
+          "label": "B",
+          "body": "copper and tin"
+        },
+        {
+          "label": "C",
+          "body": "aluminium and copper"
+        },
+        {
+          "label": "D",
+          "body": "tin and lead"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Soft solder is a low-melting alloy of tin and lead, applied with a soldering iron and a flux. Copper and zinc form brass, which is used as the filler (spelter) in brazing at a much higher temperature. Copper and tin form bronze."
+    },
+    {
+      "topic": "bench-work-and-measurement",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "When a blade is fitted to a hacksaw frame, the teeth should point",
+      "options": [
+        {
+          "label": "A",
+          "body": "away from the handle"
+        },
+        {
+          "label": "B",
+          "body": "towards the handle"
+        },
+        {
+          "label": "C",
+          "body": "upwards into the frame"
+        },
+        {
+          "label": "D",
+          "body": "in either direction"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A hacksaw cuts on the forward stroke, so the teeth must point forwards, away from the handle. If the blade is fitted the other way round it cuts poorly and the teeth wear out quickly."
+    },
+    {
+      "topic": "joining-of-metals",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In oxy-acetylene welding, the flame produced by burning approximately equal volumes of oxygen and acetylene, and normally used for welding mild steel, is the",
+      "options": [
+        {
+          "label": "A",
+          "body": "carburising flame"
+        },
+        {
+          "label": "B",
+          "body": "oxidising flame"
+        },
+        {
+          "label": "C",
+          "body": "neutral flame"
+        },
+        {
+          "label": "D",
+          "body": "reducing flame"
+        }
+      ],
+      "answer": "C",
+      "explanation": "A neutral flame burns roughly equal volumes of oxygen and acetylene and does not add carbon to or oxidise the molten metal, which makes it suitable for mild steel. A carburising (reducing) flame has excess acetylene, while an oxidising flame has excess oxygen."
+    }
+  ]
+}

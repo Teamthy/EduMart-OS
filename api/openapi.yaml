@@ -1,0 +1,731 @@
+openapi: 3.0.3
+info:
+  title: Edumart API
+  version: 0.1.0
+  description: |
+    The only path to Edumart data. Every route is under /v1 except the two probes.
+    This file is the source of truth: the Go server interface and the TypeScript client
+    are both generated from it, and CI fails if either is stale.
+servers:
+  - url: http://localhost:8080
+tags:
+  - name: system
+  - name: catalogue
+  - name: profile
+paths:
+  /healthz:
+    get:
+      tags: [system]
+      operationId: getHealth
+      summary: Liveness. Checks nothing outside the process.
+      security: []
+      responses:
+        "200":
+          description: The process is running.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Health" }
+  /readyz:
+    get:
+      tags: [system]
+      operationId: getReady
+      summary: Readiness. Checks the database, its schema version and Redis.
+      security: []
+      responses:
+        "200":
+          description: Ready to serve.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Readiness" }
+        "503":
+          description: A dependency is unavailable.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Readiness" }
+  /v1/exams:
+    get:
+      tags: [catalogue]
+      operationId: listExams
+      summary: The exams Edumart covers.
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/IfNoneMatch"
+      responses:
+        "200":
+          description: Active exams in display order.
+          headers:
+            ETag: { $ref: "#/components/headers/ETag" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ExamList" }
+        "304": { $ref: "#/components/responses/NotModified" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/exams/{examCode}/subjects:
+    get:
+      tags: [catalogue]
+      operationId: listExamSubjects
+      summary: The subjects listed for an exam.
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/ExamCode"
+        - $ref: "#/components/parameters/IfNoneMatch"
+      responses:
+        "200":
+          description: Listed subjects in display order.
+          headers:
+            ETag: { $ref: "#/components/headers/ETag" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ExamSubjectList" }
+        "304": { $ref: "#/components/responses/NotModified" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/exams/{examCode}/subjects/{subjectSlug}:
+    get:
+      tags: [catalogue]
+      operationId: getExamSubject
+      summary: One subject in an exam, with its syllabus topics and format.
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/ExamCode"
+        - name: subjectSlug
+          in: path
+          required: true
+          schema: { type: string, pattern: "^[a-z0-9]+(-[a-z0-9]+)*$", maxLength: 80 }
+        - $ref: "#/components/parameters/IfNoneMatch"
+      responses:
+        "200":
+          description: The subject.
+          headers:
+            ETag: { $ref: "#/components/headers/ETag" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ExamSubjectDetail" }
+        "304": { $ref: "#/components/responses/NotModified" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/me:
+    get:
+      tags: [profile]
+      operationId: getMe
+      summary: The signed-in student's profile. Created on first call.
+      responses:
+        "200":
+          description: The profile.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Profile" }
+        default: { $ref: "#/components/responses/Error" }
+    patch:
+      tags: [profile]
+      operationId: updateMe
+      summary: Change profile fields. Omitted fields are left as they are.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ProfileUpdate" }
+      responses:
+        "200":
+          description: The updated profile.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Profile" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/guest-sessions:
+    post:
+      tags: [practice]
+      operationId: createGuestSession
+      summary: Start a guest trial. The token returned allows one practice set without an account.
+      security: []
+      responses:
+        "201":
+          description: The guest session. The token is shown once and cannot be recovered.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/GuestSession" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/me/claim-guest:
+    post:
+      tags: [practice]
+      operationId: claimGuestSession
+      summary: Move a guest trial's practice set into the signed-in student's account.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token]
+              additionalProperties: false
+              properties:
+                token: { type: string, minLength: 20, maxLength: 100 }
+      responses:
+        "200":
+          description: How many practice sets were moved. Zero if the token was already used or has expired.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [claimedSets]
+                additionalProperties: false
+                properties:
+                  claimedSets: { type: integer }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/me/study-bank:
+    get:
+      tags: [practice]
+      operationId: getStudyBank
+      summary: How many missed and saved questions the student has in one subject.
+      parameters:
+        - { name: examCode, in: query, required: true, schema: { type: string, pattern: "^[a-z0-9-]+$", maxLength: 40 } }
+        - { name: subjectSlug, in: query, required: true, schema: { type: string, pattern: "^[a-z0-9]+(-[a-z0-9]+)*$", maxLength: 80 } }
+      responses:
+        "200":
+          description: The counts.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/StudyBank" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/practice-sets:
+    post:
+      tags: [practice]
+      operationId: createPracticeSet
+      summary: Build a practice set. The questions are fixed when the set is created.
+      security:
+        - bearerAuth: []
+        - guestToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PracticeSetCreate" }
+      responses:
+        "201":
+          description: The new set, or the existing one if clientRequestId was seen before.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PracticeSet" }
+        default: { $ref: "#/components/responses/Error" }
+    get:
+      tags: [practice]
+      operationId: listPracticeSets
+      summary: The student's practice sets, newest first.
+      parameters:
+        - name: status
+          in: query
+          required: false
+          schema: { type: string, enum: [in_progress, submitted], default: in_progress }
+        - { name: limit, in: query, required: false, schema: { type: integer, minimum: 1, maximum: 50, default: 20 } }
+        - { name: cursor, in: query, required: false, schema: { type: string, maxLength: 200 } }
+      responses:
+        "200":
+          description: One page of sets.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PracticeSetList" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/practice-sets/{setId}:
+    get:
+      tags: [practice]
+      operationId: getPracticeSet
+      summary: A practice set. Answers and explanations are included only for questions already answered.
+      security:
+        - bearerAuth: []
+        - guestToken: []
+      parameters:
+        - $ref: "#/components/parameters/SetId"
+      responses:
+        "200":
+          description: The set.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PracticeSet" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/practice-sets/{setId}/answers:
+    post:
+      tags: [practice]
+      operationId: answerPracticeQuestion
+      summary: Answer one question and receive the correct option and explanation.
+      description: >
+        The first answer to a question is final. Sending the question again returns the result of
+        that first answer, so a retried request is harmless.
+      security:
+        - bearerAuth: []
+        - guestToken: []
+      parameters:
+        - $ref: "#/components/parameters/SetId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PracticeAnswer" }
+      responses:
+        "200":
+          description: The marked answer.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PracticeAnswerResult" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/practice-sets/{setId}/finish:
+    post:
+      tags: [practice]
+      operationId: finishPracticeSet
+      summary: Close the set and get the summary. Calling it again returns the same result.
+      security:
+        - bearerAuth: []
+        - guestToken: []
+      parameters:
+        - $ref: "#/components/parameters/SetId"
+      responses:
+        "200":
+          description: The finished set.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PracticeSet" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/bookmarks/{questionId}:
+    parameters:
+      - { name: questionId, in: path, required: true, schema: { type: string, format: uuid } }
+    put:
+      tags: [practice]
+      operationId: putBookmark
+      summary: Save a question.
+      responses:
+        "204": { description: Saved. }
+        default: { $ref: "#/components/responses/Error" }
+    delete:
+      tags: [practice]
+      operationId: deleteBookmark
+      summary: Remove a saved question.
+      responses:
+        "204": { description: Removed. }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/media/{mediaId}:
+    get:
+      tags: [content]
+      operationId: getMedia
+      summary: An image used by a question.
+      security: []
+      parameters:
+        - { name: mediaId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "200":
+          description: The image.
+          headers:
+            Cache-Control: { schema: { type: string } }
+            Cross-Origin-Resource-Policy: { schema: { type: string } }
+          content:
+            image/svg+xml: { schema: { type: string, format: binary } }
+            image/png: { schema: { type: string, format: binary } }
+            image/webp: { schema: { type: string, format: binary } }
+        default: { $ref: "#/components/responses/Error" }
+security:
+  - bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: The access token issued by Supabase Auth.
+    guestToken:
+      type: apiKey
+      in: header
+      name: X-Guest-Token
+      description: A guest trial token from POST /v1/guest-sessions.
+  parameters:
+    ExamCode:
+      name: examCode
+      in: path
+      required: true
+      schema: { type: string, pattern: "^[a-z0-9-]+$", maxLength: 40 }
+    SetId:
+      name: setId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    IfNoneMatch:
+      name: If-None-Match
+      in: header
+      required: false
+      schema: { type: string }
+  headers:
+    ETag:
+      schema: { type: string }
+      description: Validator for conditional requests.
+  responses:
+    NotModified:
+      description: The cached copy is still current.
+    Error:
+      description: Any failure. `error.code` is stable and safe to branch on.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorResponse" }
+  schemas:
+    ErrorResponse:
+      type: object
+      required: [error]
+      additionalProperties: false
+      properties:
+        error:
+          type: object
+          required: [code, message, requestId]
+          additionalProperties: false
+          properties:
+            code:
+              type: string
+              enum:
+                - bad_request
+                - validation_failed
+                - unauthenticated
+                - forbidden
+                - account_suspended
+                - not_found
+                - conflict
+                - rate_limited
+                - internal
+            message: { type: string }
+            requestId: { type: string }
+            fields:
+              type: array
+              items:
+                type: object
+                required: [field, message]
+                additionalProperties: false
+                properties:
+                  field: { type: string }
+                  message: { type: string }
+    Health:
+      type: object
+      required: [status, version]
+      additionalProperties: false
+      properties:
+        status: { type: string, enum: [ok] }
+        version: { type: string }
+    Readiness:
+      type: object
+      required: [status, checks]
+      additionalProperties: false
+      properties:
+        status: { type: string, enum: [ok, unavailable] }
+        checks:
+          type: array
+          items:
+            type: object
+            required: [name, status]
+            additionalProperties: false
+            properties:
+              name: { type: string }
+              status: { type: string, enum: [ok, failed] }
+              detail: { type: string }
+    Exam:
+      type: object
+      required: [code, name, body]
+      additionalProperties: false
+      properties:
+        code: { type: string, example: utme }
+        name: { type: string, example: JAMB UTME }
+        body: { type: string }
+    ExamList:
+      type: object
+      required: [data]
+      additionalProperties: false
+      properties:
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/Exam" }
+    Direction:
+      type: string
+      enum: [ltr, rtl]
+    ExamSubject:
+      type: object
+      required: [id, slug, name, group, isCompulsory, lang, dir, publishedQuestions]
+      additionalProperties: false
+      properties:
+        id: { type: string, format: uuid }
+        slug: { type: string }
+        name:
+          type: string
+          description: The subject's name in this exam, e.g. "Use of English" for UTME.
+        group: { type: string }
+        isCompulsory: { type: boolean }
+        lang: { type: string, description: BCP 47 language tag of the subject's content. }
+        dir: { $ref: "#/components/schemas/Direction" }
+        publishedQuestions: { type: integer, minimum: 0 }
+    ExamSubjectList:
+      type: object
+      required: [data]
+      additionalProperties: false
+      properties:
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/ExamSubject" }
+    Topic:
+      type: object
+      required: [id, slug, name, publishedQuestions]
+      additionalProperties: false
+      properties:
+        id: { type: string, format: uuid }
+        slug: { type: string }
+        name: { type: string }
+        publishedQuestions: { type: integer, minimum: 0 }
+    ExamFormat:
+      type: object
+      required: [questionCount, durationSeconds, durationScope, verified]
+      additionalProperties: false
+      properties:
+        questionCount: { type: integer, minimum: 1 }
+        durationSeconds: { type: integer, minimum: 1 }
+        durationScope:
+          type: string
+          enum: [sitting, paper]
+          description: Whether the duration covers the whole sitting or this paper alone.
+        verified:
+          type: boolean
+          description: False until the format has been confirmed against the exam body's own documents.
+    ExamSubjectDetail:
+      type: object
+      required: [exam, subject, topics]
+      additionalProperties: false
+      properties:
+        exam: { $ref: "#/components/schemas/Exam" }
+        subject: { $ref: "#/components/schemas/ExamSubject" }
+        topics:
+          type: array
+          items: { $ref: "#/components/schemas/Topic" }
+        format: { $ref: "#/components/schemas/ExamFormat" }
+    Role:
+      type: string
+      enum: [student, editor, reviewer, admin]
+    Plan:
+      type: object
+      required: [code, name]
+      additionalProperties: false
+      properties:
+        code: { type: string }
+        name: { type: string }
+    ProfileSettings:
+      type: object
+      required: [fontScale, dataSaver]
+      additionalProperties: false
+      properties:
+        fontScale: { type: number, minimum: 0.85, maximum: 1.6 }
+        dataSaver: { type: boolean }
+    Profile:
+      type: object
+      required: [id, firstName, roles, plan, subjectIds, settings, onboarded, guardianConsent, termsAccepted]
+      additionalProperties: false
+      properties:
+        id: { type: string, format: uuid }
+        firstName: { type: string }
+        targetExam: { type: string, description: Exam code. }
+        examYear: { type: integer }
+        isUnder18: { type: boolean }
+        guardianConsent: { type: boolean }
+        termsAccepted: { type: boolean }
+        subjectIds:
+          type: array
+          items: { type: string, format: uuid }
+        roles:
+          type: array
+          items: { $ref: "#/components/schemas/Role" }
+        plan: { $ref: "#/components/schemas/Plan" }
+        settings: { $ref: "#/components/schemas/ProfileSettings" }
+        onboarded: { type: boolean }
+    ProfileUpdate:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        firstName: { type: string, minLength: 1, maxLength: 60 }
+        targetExam: { type: string, pattern: "^[a-z0-9-]+$", maxLength: 40 }
+        examYear: { type: integer, minimum: 2020, maximum: 2100 }
+        isUnder18: { type: boolean }
+        guardianConsent:
+          type: boolean
+          description: True records that a parent or guardian has agreed. Required when isUnder18 is true.
+        termsAccepted: { type: boolean }
+        subjectIds:
+          type: array
+          maxItems: 12
+          uniqueItems: true
+          items: { type: string, format: uuid }
+        settings: { $ref: "#/components/schemas/ProfileSettings" }
+    GuestSession:
+      type: object
+      required: [token, expiresAt]
+      additionalProperties: false
+      properties:
+        token: { type: string }
+        expiresAt: { type: string, format: date-time }
+    StudyBank:
+      type: object
+      required: [missed, bookmarked]
+      additionalProperties: false
+      properties:
+        missed: { type: integer, description: Questions answered wrongly and not yet answered correctly twice in a row. }
+        bookmarked: { type: integer }
+    PracticeSource:
+      type: string
+      enum: [bank, missed, bookmarks]
+      description: Where the questions come from. Guests may only use bank.
+    PracticeSetCreate:
+      type: object
+      required: [examCode, subjectSlug, count]
+      additionalProperties: false
+      properties:
+        examCode: { type: string, pattern: "^[a-z0-9-]+$", maxLength: 40 }
+        subjectSlug: { type: string, pattern: "^[a-z0-9]+(-[a-z0-9]+)*$", maxLength: 80 }
+        topicIds:
+          type: array
+          maxItems: 50
+          uniqueItems: true
+          items: { type: string, format: uuid }
+          description: Empty or omitted means every topic.
+        year: { type: integer, minimum: 1970, maximum: 2100 }
+        count: { type: integer, minimum: 1, maximum: 50 }
+        source: { $ref: "#/components/schemas/PracticeSource" }
+        clientRequestId:
+          type: string
+          format: uuid
+          description: Chosen by the client. Repeating it returns the set already created instead of a new one.
+    PracticeSetStatus:
+      type: string
+      enum: [in_progress, submitted, abandoned]
+    PracticeSetSummary:
+      type: object
+      required: [id, status, examCode, subjectSlug, subjectName, questionCount, answeredCount, correctCount, startedAt]
+      additionalProperties: false
+      properties:
+        id: { type: string, format: uuid }
+        status: { $ref: "#/components/schemas/PracticeSetStatus" }
+        examCode: { type: string }
+        subjectSlug: { type: string }
+        subjectName: { type: string }
+        questionCount: { type: integer }
+        answeredCount: { type: integer }
+        correctCount: { type: integer }
+        startedAt: { type: string, format: date-time }
+        finishedAt: { type: string, format: date-time }
+    PracticeSetList:
+      type: object
+      required: [data]
+      additionalProperties: false
+      properties:
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/PracticeSetSummary" }
+        nextCursor: { type: string, description: Present when there are more results. }
+    PracticeSet:
+      type: object
+      required: [id, status, examCode, subjectSlug, subjectName, questionCount, answeredCount, correctCount, startedAt, questions, passages, topics]
+      additionalProperties: false
+      properties:
+        id: { type: string, format: uuid }
+        status: { $ref: "#/components/schemas/PracticeSetStatus" }
+        examCode: { type: string }
+        subjectSlug: { type: string }
+        subjectName: { type: string }
+        questionCount: { type: integer }
+        answeredCount: { type: integer }
+        correctCount: { type: integer }
+        startedAt: { type: string, format: date-time }
+        finishedAt: { type: string, format: date-time }
+        questions:
+          type: array
+          items: { $ref: "#/components/schemas/PracticeQuestion" }
+        passages:
+          type: array
+          items: { $ref: "#/components/schemas/Passage" }
+        topics:
+          type: array
+          description: Score by topic, counting answered questions only.
+          items: { $ref: "#/components/schemas/TopicScore" }
+    TopicScore:
+      type: object
+      required: [topicId, name, total, answered, correct]
+      additionalProperties: false
+      properties:
+        topicId: { type: string, format: uuid }
+        name: { type: string }
+        total: { type: integer }
+        answered: { type: integer }
+        correct: { type: integer }
+    Passage:
+      type: object
+      required: [id, title, body, lang, dir]
+      additionalProperties: false
+      properties:
+        id: { type: string, format: uuid }
+        title: { type: string }
+        body: { type: string, description: Markdown with LaTeX. }
+        lang: { type: string }
+        dir: { $ref: "#/components/schemas/Direction" }
+    QuestionImage:
+      type: object
+      required: [url, alt]
+      additionalProperties: false
+      properties:
+        url: { type: string, description: Path on this API. }
+        alt: { type: string }
+        width: { type: integer }
+        height: { type: integer }
+    PracticeOption:
+      type: object
+      required: [id, label, body]
+      additionalProperties: false
+      description: An answer option. It never says whether it is correct.
+      properties:
+        id: { type: string, format: uuid }
+        label: { type: string }
+        body: { type: string, description: Markdown with LaTeX. }
+        lang: { type: string }
+        dir: { $ref: "#/components/schemas/Direction" }
+    PracticeQuestion:
+      type: object
+      required: [id, position, topicId, topicName, stem, lang, dir, isSample, bookmarked, options]
+      additionalProperties: false
+      properties:
+        id: { type: string, format: uuid }
+        position: { type: integer, minimum: 1 }
+        topicId: { type: string, format: uuid }
+        topicName: { type: string }
+        stem: { type: string, description: Markdown with LaTeX. }
+        lang: { type: string }
+        dir: { $ref: "#/components/schemas/Direction" }
+        passageId: { type: string, format: uuid }
+        image: { $ref: "#/components/schemas/QuestionImage" }
+        year: { type: integer }
+        isSample: { type: boolean, description: True for an original sample question that is not from a past paper. }
+        bookmarked: { type: boolean }
+        options:
+          type: array
+          items: { $ref: "#/components/schemas/PracticeOption" }
+        result: { $ref: "#/components/schemas/QuestionResult" }
+    QuestionResult:
+      type: object
+      required: [selectedOptionId, isCorrect, correctOptionId, explanation]
+      additionalProperties: false
+      description: Present only once the question has been answered.
+      properties:
+        selectedOptionId: { type: string, format: uuid }
+        isCorrect: { type: boolean }
+        correctOptionId: { type: string, format: uuid }
+        explanation: { type: string, description: Markdown with LaTeX. }
+    PracticeAnswer:
+      type: object
+      required: [questionId, optionId]
+      additionalProperties: false
+      properties:
+        questionId: { type: string, format: uuid }
+        optionId: { type: string, format: uuid }
+        timeSpentMs: { type: integer, minimum: 0, maximum: 3600000 }
+    PracticeAnswerResult:
+      type: object
+      required: [questionId, result, answeredCount, correctCount, questionCount]
+      additionalProperties: false
+      properties:
+        questionId: { type: string, format: uuid }
+        result: { $ref: "#/components/schemas/QuestionResult" }
+        answeredCount: { type: integer }
+        correctCount: { type: integer }
+        questionCount: { type: integer }

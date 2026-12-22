@@ -1,0 +1,305 @@
+{
+  "subject": "hausa",
+  "placeholder": true,
+  "topics": [
+    {
+      "slug": "language-background",
+      "name": "Language Background and Classification"
+    },
+    {
+      "slug": "orthography",
+      "name": "Alphabet and Orthography"
+    },
+    {
+      "slug": "sound-system",
+      "name": "Sound System"
+    },
+    {
+      "slug": "literature",
+      "name": "Literature"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "language-background",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Hausa belongs to the Chadic branch of which language family?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Niger-Congo"
+        },
+        {
+          "label": "B",
+          "body": "Afroasiatic"
+        },
+        {
+          "label": "C",
+          "body": "Nilo-Saharan"
+        },
+        {
+          "label": "D",
+          "body": "Khoisan"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Hausa is the most widely spoken Chadic language, and Chadic is a branch of the Afroasiatic family, which also includes Arabic. Yoruba and Igbo are Niger-Congo languages, which is why that option is tempting, and Kanuri is Nilo-Saharan."
+    },
+    {
+      "topic": "orthography",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The Latin-based alphabet used for writing Hausa today is known as",
+      "options": [
+        {
+          "label": "A",
+          "body": "Ajami"
+        },
+        {
+          "label": "B",
+          "body": "Nsibidi"
+        },
+        {
+          "label": "C",
+          "body": "Boko"
+        },
+        {
+          "label": "D",
+          "body": "Tifinagh"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Boko is the Roman (Latin) script orthography that is standard for Hausa in schools, newspapers and books. Ajami is the older way of writing Hausa with Arabic letters. Nsibidi and Tifinagh are scripts of other peoples."
+    },
+    {
+      "topic": "orthography",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following sets consists only of the \"hooked\" letters of the Hausa alphabet?",
+      "options": [
+        {
+          "label": "A",
+          "body": "ɓ, ɗ, ƙ"
+        },
+        {
+          "label": "B",
+          "body": "ẹ, ọ, ṣ"
+        },
+        {
+          "label": "C",
+          "body": "ị, ọ, ụ"
+        },
+        {
+          "label": "D",
+          "body": "ä, ö, ü"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The Hausa Boko alphabet adds the hooked letters ɓ, ɗ and ƙ (and ƴ) to the ordinary Latin letters. The subdotted letters ẹ, ọ, ṣ belong to Yoruba and ị, ọ, ụ to Igbo, while ä, ö, ü are not used in Nigerian orthographies."
+    },
+    {
+      "topic": "sound-system",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The Hausa letters ɓ and ɗ represent sounds that phoneticians classify as",
+      "options": [
+        {
+          "label": "A",
+          "body": "nasal consonants"
+        },
+        {
+          "label": "B",
+          "body": "fricative consonants"
+        },
+        {
+          "label": "C",
+          "body": "long vowels"
+        },
+        {
+          "label": "D",
+          "body": "implosive consonants"
+        }
+      ],
+      "answer": "D",
+      "explanation": "ɓ and ɗ are implosives: glottalised versions of b and d made with a slight inward movement of air. They are separate sounds from plain b and d and can distinguish one word from another. They are not nasals, fricatives or vowels."
+    },
+    {
+      "topic": "sound-system",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "How does the sound written ƙ differ from the sound written k in Hausa?",
+      "options": [
+        {
+          "label": "A",
+          "body": "ƙ is a nasal sound, while k is oral"
+        },
+        {
+          "label": "B",
+          "body": "ƙ is an ejective (glottalised) sound, while k is plain"
+        },
+        {
+          "label": "C",
+          "body": "ƙ is always doubled, while k is always single"
+        },
+        {
+          "label": "D",
+          "body": "ƙ is a vowel, while k is a consonant"
+        }
+      ],
+      "answer": "B",
+      "explanation": "ƙ represents a glottalised k, an ejective produced with the glottis closed, whereas k is the plain voiceless velar stop. The hook on the letter signals glottalisation, just as it does on ɓ and ɗ. The difference has nothing to do with nasality or doubling."
+    },
+    {
+      "topic": "orthography",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The Hausa letter ƴ represents a glottalised form of which sound?",
+      "options": [
+        {
+          "label": "A",
+          "body": "y"
+        },
+        {
+          "label": "B",
+          "body": "w"
+        },
+        {
+          "label": "C",
+          "body": "k"
+        },
+        {
+          "label": "D",
+          "body": "s"
+        }
+      ],
+      "answer": "A",
+      "explanation": "ƴ is a glottalised y; it has also been written as 'y, with an apostrophe before the y. The glottalised counterpart of k is ƙ, and w and s have no hooked counterparts in the Hausa alphabet."
+    },
+    {
+      "topic": "sound-system",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Hausa is a tone language. In the standard everyday (Boko) orthography, tone is",
+      "options": [
+        {
+          "label": "A",
+          "body": "marked with a dot under every vowel"
+        },
+        {
+          "label": "B",
+          "body": "marked with an accent on every syllable"
+        },
+        {
+          "label": "C",
+          "body": "shown by doubling the consonant"
+        },
+        {
+          "label": "D",
+          "body": "not marked at all"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Ordinary Hausa writing in Boko does not mark tone (or vowel length); readers work it out from the context. Accents for tone appear only in dictionaries, grammars and other teaching materials. Subdots and doubled consonants are not used to show tone."
+    },
+    {
+      "topic": "language-background",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Standard written Hausa is based mainly on the dialect of which city?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Sokoto"
+        },
+        {
+          "label": "B",
+          "body": "Katsina"
+        },
+        {
+          "label": "C",
+          "body": "Kano"
+        },
+        {
+          "label": "D",
+          "body": "Zaria"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Standard Hausa, used in education, broadcasting and publishing, is based mainly on the Kano dialect (Kananci). The speech of Sokoto, Katsina and Zaria represents other well-known dialects that differ from the standard in some sounds and words."
+    },
+    {
+      "topic": "literature",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Who wrote the classic Hausa story collection *Magana Jari Ce*?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Abubakar Imam"
+        },
+        {
+          "label": "B",
+          "body": "Abubakar Tafawa Balewa"
+        },
+        {
+          "label": "C",
+          "body": "Aminu Kano"
+        },
+        {
+          "label": "D",
+          "body": "Sa'adu Zungur"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Magana Jari Ce was written by Abubakar Imam, one of the founders of modern Hausa prose, who also wrote Ruwan Bagaja. Abubakar Tafawa Balewa wrote a different early Hausa novel, Shaihu Umar, so he is the tempting wrong choice."
+    },
+    {
+      "topic": "literature",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The early Hausa novel *Shaihu Umar* was written by",
+      "options": [
+        {
+          "label": "A",
+          "body": "Abubakar Imam"
+        },
+        {
+          "label": "B",
+          "body": "Abubakar Tafawa Balewa"
+        },
+        {
+          "label": "C",
+          "body": "Ahmadu Bello"
+        },
+        {
+          "label": "D",
+          "body": "Shehu Shagari"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Shaihu Umar was written by Abubakar Tafawa Balewa, who later became the first Prime Minister of Nigeria. Abubakar Imam was the author of Ruwan Bagaja and Magana Jari Ce, not of this novel."
+    }
+  ]
+}

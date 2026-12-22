@@ -1,0 +1,309 @@
+{
+  "subject": "home-economics",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "family-living",
+      "name": "Family Living"
+    },
+    {
+      "slug": "food-and-nutrition",
+      "name": "Food and Nutrition"
+    },
+    {
+      "slug": "clothing-and-laundry",
+      "name": "Clothing and Laundry"
+    },
+    {
+      "slug": "home-management",
+      "name": "Home Management"
+    },
+    {
+      "slug": "consumer-education",
+      "name": "Consumer Education"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "family-living",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A family made up of a father, a mother and their children only is known as",
+      "options": [
+        {
+          "label": "A",
+          "body": "an extended family"
+        },
+        {
+          "label": "B",
+          "body": "a polygamous family"
+        },
+        {
+          "label": "C",
+          "body": "a nuclear family"
+        },
+        {
+          "label": "D",
+          "body": "a foster family"
+        }
+      ],
+      "answer": "C",
+      "explanation": "A nuclear family consists of two parents and their children living as one unit. An extended family adds other relatives such as grandparents, uncles, aunts and cousins. A polygamous family involves one spouse married to more than one partner."
+    },
+    {
+      "topic": "food-and-nutrition",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A child whose diet has lacked vitamin C for a long time is most likely to suffer from",
+      "options": [
+        {
+          "label": "A",
+          "body": "rickets"
+        },
+        {
+          "label": "B",
+          "body": "scurvy"
+        },
+        {
+          "label": "C",
+          "body": "night blindness"
+        },
+        {
+          "label": "D",
+          "body": "goitre"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Vitamin C (ascorbic acid) is needed for healthy gums and connective tissue, and its deficiency causes scurvy, with bleeding gums and slow healing of wounds. Rickets is due to lack of vitamin D, night blindness to lack of vitamin A, and goitre to lack of iodine."
+    },
+    {
+      "topic": "food-and-nutrition",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Kwashiorkor in young children is caused mainly by a diet that is deficient in",
+      "options": [
+        {
+          "label": "A",
+          "body": "protein"
+        },
+        {
+          "label": "B",
+          "body": "fats and oils"
+        },
+        {
+          "label": "C",
+          "body": "vitamin A"
+        },
+        {
+          "label": "D",
+          "body": "water"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Kwashiorkor is a form of protein-energy malnutrition that occurs when a child receives too little protein, often after being weaned onto a starchy diet. Signs include swollen belly and legs (oedema) and thin, discoloured hair. It can be prevented with protein foods such as beans, eggs, fish and milk."
+    },
+    {
+      "topic": "food-and-nutrition",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which method of cooking vegetables conserves the most vitamin C?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Boiling for a long time in plenty of water"
+        },
+        {
+          "label": "B",
+          "body": "Soaking in water for an hour and then boiling"
+        },
+        {
+          "label": "C",
+          "body": "Boiling with a pinch of potash (kaun)"
+        },
+        {
+          "label": "D",
+          "body": "Steaming for a short time"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Vitamin C dissolves in water and is destroyed by prolonged heat and by alkalis. Short steaming keeps the vegetables out of the cooking water and limits heating time, so losses are smallest. Soaking, long boiling and adding potash (an alkali) all increase the loss."
+    },
+    {
+      "topic": "clothing-and-laundry",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following textile fibres is obtained from an animal?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Cotton"
+        },
+        {
+          "label": "B",
+          "body": "Linen"
+        },
+        {
+          "label": "C",
+          "body": "Nylon"
+        },
+        {
+          "label": "D",
+          "body": "Wool"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Wool comes from the fleece of sheep, so it is an animal (protein) fibre. Cotton and linen are plant (cellulose) fibres from the cotton boll and the flax stem respectively. Nylon is a synthetic, man-made fibre."
+    },
+    {
+      "topic": "clothing-and-laundry",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "What is the best first treatment for a fresh blood stain on a white cotton school shirt?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Soak it in cold water"
+        },
+        {
+          "label": "B",
+          "body": "Pour boiling water over it"
+        },
+        {
+          "label": "C",
+          "body": "Iron it with a hot iron"
+        },
+        {
+          "label": "D",
+          "body": "Rub it with palm oil"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Blood is a protein stain. Cold water dissolves and loosens it, whereas heat from boiling water or a hot iron coagulates the protein and fixes the stain in the fabric. After the cold soak the shirt can be washed normally."
+    },
+    {
+      "topic": "home-management",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Mrs Adeyemi earns ₦120,000 a month. She spends 40% on food, 25% on rent and 15% on transport, and saves the rest. How much does she save each month?",
+      "options": [
+        {
+          "label": "A",
+          "body": "₦18,000"
+        },
+        {
+          "label": "B",
+          "body": "₦20,000"
+        },
+        {
+          "label": "C",
+          "body": "₦24,000"
+        },
+        {
+          "label": "D",
+          "body": "₦30,000"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Total spent = 40% + 25% + 15% = 80%, so savings = 100% − 80% = 20% of income. 20% of ₦120,000 = 0.20 × 120,000 = ₦24,000. ₦18,000 is the transport share (15%) and ₦30,000 is the rent (25%)."
+    },
+    {
+      "topic": "home-management",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of these is the first step in the decision-making process?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Choosing the best alternative"
+        },
+        {
+          "label": "B",
+          "body": "Identifying the problem"
+        },
+        {
+          "label": "C",
+          "body": "Evaluating the result"
+        },
+        {
+          "label": "D",
+          "body": "Listing the possible alternatives"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A decision cannot be made until the problem or need has been clearly recognised. After identifying the problem, one gathers information and lists alternatives, weighs them, chooses one, acts on it and finally evaluates the result."
+    },
+    {
+      "topic": "consumer-education",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Buying an item on the spur of the moment without having planned for it is called",
+      "options": [
+        {
+          "label": "A",
+          "body": "impulse buying"
+        },
+        {
+          "label": "B",
+          "body": "bulk buying"
+        },
+        {
+          "label": "C",
+          "body": "hire purchase"
+        },
+        {
+          "label": "D",
+          "body": "window shopping"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Impulse buying is unplanned purchasing, often triggered by attractive displays or advertising, and it can upset the family budget. Bulk buying is purchasing in large quantities, hire purchase is paying by instalments, and window shopping is looking at goods without buying."
+    },
+    {
+      "topic": "consumer-education",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which Nigerian agency is responsible for regulating and registering packaged foods, drugs and cosmetics to make sure they are safe for consumers?",
+      "options": [
+        {
+          "label": "A",
+          "body": "NDLEA"
+        },
+        {
+          "label": "B",
+          "body": "FRSC"
+        },
+        {
+          "label": "C",
+          "body": "NAFDAC"
+        },
+        {
+          "label": "D",
+          "body": "NECO"
+        }
+      ],
+      "answer": "C",
+      "explanation": "NAFDAC, the National Agency for Food and Drug Administration and Control, regulates the manufacture, importation, sale and advertisement of foods, drugs and cosmetics; registered products carry a NAFDAC number. NDLEA deals with illegal drugs, FRSC with road safety and NECO with examinations."
+    }
+  ]
+}

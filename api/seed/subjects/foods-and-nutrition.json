@@ -1,0 +1,313 @@
+{
+  "subject": "foods-and-nutrition",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "nutrients-and-deficiency-diseases",
+      "name": "Nutrients and Deficiency Diseases"
+    },
+    {
+      "slug": "digestion-and-absorption",
+      "name": "Digestion and Absorption"
+    },
+    {
+      "slug": "cooking-methods-and-food-science",
+      "name": "Cooking Methods and Food Science"
+    },
+    {
+      "slug": "food-preservation-and-storage",
+      "name": "Food Preservation and Storage"
+    },
+    {
+      "slug": "meal-planning",
+      "name": "Meal Planning"
+    },
+    {
+      "slug": "kitchen-hygiene-and-safety",
+      "name": "Kitchen Hygiene and Safety"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "nutrients-and-deficiency-diseases",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A snack contains 20 g of carbohydrate, 5 g of protein and 10 g of fat. Taking the energy values as 4 kcal per gram for carbohydrate, 4 kcal per gram for protein and 9 kcal per gram for fat, what is the total energy value of the snack?",
+      "options": [
+        {
+          "label": "A",
+          "body": "140 kcal"
+        },
+        {
+          "label": "B",
+          "body": "190 kcal"
+        },
+        {
+          "label": "C",
+          "body": "235 kcal"
+        },
+        {
+          "label": "D",
+          "body": "315 kcal"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Carbohydrate: 20 × 4 = 80 kcal. Protein: 5 × 4 = 20 kcal. Fat: 10 × 9 = 90 kcal. Total = 80 + 20 + 90 = 190 kcal. 140 kcal results from wrongly using 4 kcal per gram for fat as well."
+    },
+    {
+      "topic": "nutrients-and-deficiency-diseases",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Lack of iodine in the diet leads to",
+      "options": [
+        {
+          "label": "A",
+          "body": "anaemia"
+        },
+        {
+          "label": "B",
+          "body": "beriberi"
+        },
+        {
+          "label": "C",
+          "body": "pellagra"
+        },
+        {
+          "label": "D",
+          "body": "goitre"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Iodine is needed by the thyroid gland to make its hormones; when it is lacking the gland enlarges, producing a swelling in the neck called goitre. Anaemia is linked to lack of iron, beriberi to lack of vitamin B1 (thiamine) and pellagra to lack of niacin."
+    },
+    {
+      "topic": "nutrients-and-deficiency-diseases",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which vitamin helps the body to absorb calcium for the formation of strong bones and teeth?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Vitamin D"
+        },
+        {
+          "label": "B",
+          "body": "Vitamin K"
+        },
+        {
+          "label": "C",
+          "body": "Vitamin B1"
+        },
+        {
+          "label": "D",
+          "body": "Vitamin C"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Vitamin D promotes the absorption of calcium and phosphorus from the intestine, which is why its deficiency causes rickets in children. Vitamin K is concerned with blood clotting, vitamin B1 with the release of energy from carbohydrate, and vitamin C with healthy gums and wound healing."
+    },
+    {
+      "topic": "digestion-and-absorption",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Digestion of cooked starch begins in the mouth through the action of the enzyme",
+      "options": [
+        {
+          "label": "A",
+          "body": "pepsin"
+        },
+        {
+          "label": "B",
+          "body": "lipase"
+        },
+        {
+          "label": "C",
+          "body": "salivary amylase"
+        },
+        {
+          "label": "D",
+          "body": "trypsin"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Saliva contains salivary amylase (ptyalin), which starts breaking cooked starch down to maltose in the mouth. Pepsin (in the stomach) and trypsin (from the pancreas) act on proteins, while lipase acts on fats."
+    },
+    {
+      "topic": "cooking-methods-and-food-science",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following is a moist-heat method of cooking?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Roasting"
+        },
+        {
+          "label": "B",
+          "body": "Grilling"
+        },
+        {
+          "label": "C",
+          "body": "Baking"
+        },
+        {
+          "label": "D",
+          "body": "Stewing"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Stewing cooks food slowly in a small amount of liquid, so it is a moist-heat method. Roasting, grilling and baking all use dry heat from an oven, open fire or grill, with no cooking liquid."
+    },
+    {
+      "topic": "cooking-methods-and-food-science",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "When a mixture of corn flour (pap/ogi) and water is heated and stirred, the starch grains absorb water, swell and burst, and the mixture thickens. This change is known as",
+      "options": [
+        {
+          "label": "A",
+          "body": "gelatinisation"
+        },
+        {
+          "label": "B",
+          "body": "caramelisation"
+        },
+        {
+          "label": "C",
+          "body": "dextrinisation"
+        },
+        {
+          "label": "D",
+          "body": "coagulation"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Gelatinisation is the thickening that occurs when starch is heated in a liquid and the grains swell and rupture. Caramelisation is the browning of sugar on heating, dextrinisation is the browning of starch by dry heat (as in toast), and coagulation is the setting of protein, as in a boiled egg."
+    },
+    {
+      "topic": "cooking-methods-and-food-science",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Baking powder makes a cake rise because, when moistened and heated, it produces",
+      "options": [
+        {
+          "label": "A",
+          "body": "oxygen"
+        },
+        {
+          "label": "B",
+          "body": "carbon dioxide"
+        },
+        {
+          "label": "C",
+          "body": "steam only"
+        },
+        {
+          "label": "D",
+          "body": "nitrogen"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Baking powder is a mixture of an alkali (sodium bicarbonate) and an acid ingredient. With moisture and heat they react to give off carbon dioxide gas, which expands in the mixture and makes it light. It does not produce oxygen or nitrogen."
+    },
+    {
+      "topic": "food-preservation-and-storage",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Sun-drying preserves foods such as pepper, okra and fish mainly by",
+      "options": [
+        {
+          "label": "A",
+          "body": "killing all micro-organisms with ultraviolet light"
+        },
+        {
+          "label": "B",
+          "body": "adding chemicals that poison bacteria"
+        },
+        {
+          "label": "C",
+          "body": "removing the moisture that micro-organisms need to grow"
+        },
+        {
+          "label": "D",
+          "body": "sealing the food from air"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Micro-organisms and enzymes need water to act, so reducing the moisture content of food stops or greatly slows spoilage. Sun-drying does not sterilise the food or add any chemical, and the food remains exposed to air. This is why dried foods must be kept dry in storage."
+    },
+    {
+      "topic": "meal-planning",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of these lunches is the best example of a balanced meal for a secondary school student?",
+      "options": [
+        {
+          "label": "A",
+          "body": "White rice, fried plantain and a soft drink"
+        },
+        {
+          "label": "B",
+          "body": "Boiled yam, vegetable soup with fish, and an orange"
+        },
+        {
+          "label": "C",
+          "body": "Bread, biscuits and tea"
+        },
+        {
+          "label": "D",
+          "body": "Eba and boiled yam with water"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A balanced meal supplies all the nutrients in suitable amounts. Yam gives carbohydrate, fish gives protein, the vegetable soup (with palm oil) gives fat, vitamins and minerals, and the orange adds vitamin C. The other meals are made up almost entirely of carbohydrate foods and lack protein and fresh fruit or vegetables."
+    },
+    {
+      "topic": "kitchen-hygiene-and-safety",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Using one chopping board for raw chicken and a separate board for salad vegetables is a practice intended to prevent",
+      "options": [
+        {
+          "label": "A",
+          "body": "loss of vitamins"
+        },
+        {
+          "label": "B",
+          "body": "food wastage"
+        },
+        {
+          "label": "C",
+          "body": "discolouration of the vegetables"
+        },
+        {
+          "label": "D",
+          "body": "cross-contamination"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Raw meat and poultry can carry harmful bacteria such as Salmonella. If the same board or knife is then used for foods eaten raw, the bacteria are transferred to them; this transfer is called cross-contamination and can cause food poisoning. Separate boards, or thorough washing between uses, prevent it."
+    }
+  ]
+}

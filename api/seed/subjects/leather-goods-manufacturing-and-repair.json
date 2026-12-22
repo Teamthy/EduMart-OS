@@ -1,0 +1,309 @@
+{
+  "subject": "leather-goods-manufacturing-and-repair",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "hides-skins-and-leather",
+      "name": "Hides, skins and leather"
+    },
+    {
+      "slug": "tanning",
+      "name": "Tanning"
+    },
+    {
+      "slug": "tools-and-equipment",
+      "name": "Tools and equipment"
+    },
+    {
+      "slug": "construction-techniques",
+      "name": "Construction techniques"
+    },
+    {
+      "slug": "repair-and-maintenance",
+      "name": "Repair and maintenance"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "hides-skins-and-leather",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In the leather trade, the pelt of which animal is correctly called a *hide* rather than a *skin*?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Goat"
+        },
+        {
+          "label": "B",
+          "body": "Sheep"
+        },
+        {
+          "label": "C",
+          "body": "Cow"
+        },
+        {
+          "label": "D",
+          "body": "Rabbit"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The term hide is used for the pelts of large animals such as cattle, while skin is used for small animals such as goats, sheep and rabbits. A cow therefore yields a hide."
+    },
+    {
+      "topic": "tanning",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "What is the main purpose of tanning?",
+      "options": [
+        {
+          "label": "A",
+          "body": "To convert raw hide into a stable material that does not rot"
+        },
+        {
+          "label": "B",
+          "body": "To remove the hair from the hide"
+        },
+        {
+          "label": "C",
+          "body": "To add a printed pattern to the surface"
+        },
+        {
+          "label": "D",
+          "body": "To cut the hide into the shapes needed for shoes"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Tanning chemically stabilises the collagen fibres of the hide so that the material resists decay and remains flexible when dry. Removing the hair is a preparatory stage carried out before tanning, and patterning and cutting come afterwards."
+    },
+    {
+      "topic": "tanning",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Vegetable tanning relies on",
+      "options": [
+        {
+          "label": "A",
+          "body": "chromium salts"
+        },
+        {
+          "label": "B",
+          "body": "tannins extracted from plant materials such as bark and pods"
+        },
+        {
+          "label": "C",
+          "body": "fish oil worked into the skin"
+        },
+        {
+          "label": "D",
+          "body": "common salt alone"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Vegetable tanning uses tannins obtained from barks, pods, leaves and wood; in northern Nigeria the pods of the acacia tree are a traditional source. Chromium salts are used in chrome tanning and oils in oil (chamois) tanning. Salt only cures a hide temporarily and does not tan it."
+    },
+    {
+      "topic": "tanning",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Chrome-tanned leather that is still wet and has not yet been dyed or finished is commonly known as",
+      "options": [
+        {
+          "label": "A",
+          "body": "rawhide"
+        },
+        {
+          "label": "B",
+          "body": "crust"
+        },
+        {
+          "label": "C",
+          "body": "patent leather"
+        },
+        {
+          "label": "D",
+          "body": "wet blue"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Chromium salts give the tanned, undried hide a pale blue-green colour, hence the trade name wet blue. Rawhide is untanned, crust is leather that has been tanned and dried but not finished, and patent leather has a high-gloss coated finish."
+    },
+    {
+      "topic": "tools-and-equipment",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which hand tool is used to pierce holes in leather for stitching?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Awl"
+        },
+        {
+          "label": "B",
+          "body": "Mallet"
+        },
+        {
+          "label": "C",
+          "body": "Edge beveller"
+        },
+        {
+          "label": "D",
+          "body": "Bone folder"
+        }
+      ],
+      "answer": "A",
+      "explanation": "An awl has a sharp pointed blade that pierces stitch holes through leather. A mallet strikes punches and stamps, an edge beveller rounds off the corners of cut edges, and a bone folder creases and smooths folds."
+    },
+    {
+      "topic": "tools-and-equipment",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In shoemaking, a *last* is",
+      "options": [
+        {
+          "label": "A",
+          "body": "the final coat of polish on a finished shoe"
+        },
+        {
+          "label": "B",
+          "body": "a strip of leather sewn round the edge of the sole"
+        },
+        {
+          "label": "C",
+          "body": "a foot-shaped form on which the shoe is built"
+        },
+        {
+          "label": "D",
+          "body": "a machine for splitting leather"
+        }
+      ],
+      "answer": "C",
+      "explanation": "A last is a solid form shaped like a foot, made of wood, plastic or metal, over which the upper is pulled and shaped and to which the sole is attached. It determines the fit and shape of the shoe. The strip sewn round the edge of the sole is the welt."
+    },
+    {
+      "topic": "construction-techniques",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Skiving is the process of",
+      "options": [
+        {
+          "label": "A",
+          "body": "dyeing the edges of leather"
+        },
+        {
+          "label": "B",
+          "body": "polishing the grain surface"
+        },
+        {
+          "label": "C",
+          "body": "punching decorative holes"
+        },
+        {
+          "label": "D",
+          "body": "thinning the edge of leather to reduce bulk"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Skiving pares away part of the thickness from the flesh side, usually along edges that will be folded or overlapped, so the seam or fold is neat and not bulky. It is done with a skiving knife or machine."
+    },
+    {
+      "topic": "construction-techniques",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Why is the thread used for hand-stitching leather usually waxed?",
+      "options": [
+        {
+          "label": "A",
+          "body": "To make the thread change colour"
+        },
+        {
+          "label": "B",
+          "body": "To strengthen it, reduce fraying and help the stitches hold"
+        },
+        {
+          "label": "C",
+          "body": "To make the thread stretch like rubber"
+        },
+        {
+          "label": "D",
+          "body": "To make the leather softer"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Wax binds the fibres of the thread together so it resists fraying as it is pulled through the holes, grips in the stitch holes and resists moisture. It does not make the thread elastic and it has no softening effect on the leather."
+    },
+    {
+      "topic": "repair-and-maintenance",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The sole of a customer's shoe has partly come away from the upper. What should the repairer do first before re-attaching it?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Clean and roughen both surfaces to be joined"
+        },
+        {
+          "label": "B",
+          "body": "Apply polish to the loose sole"
+        },
+        {
+          "label": "C",
+          "body": "Soak the whole shoe in water overnight"
+        },
+        {
+          "label": "D",
+          "body": "Paint the sole with leather dye"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Adhesive bonds properly only to clean, dry, slightly roughened surfaces, so old glue and dirt are removed and both faces are scuffed before fresh adhesive is applied and the parts are pressed together. Polish or dye on the surfaces would prevent the adhesive from holding, and soaking would damage the shoe."
+    },
+    {
+      "topic": "hides-skins-and-leather",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which part of a cattle hide has the tightest fibre structure and is therefore preferred for soles and belts?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Belly"
+        },
+        {
+          "label": "B",
+          "body": "Flank"
+        },
+        {
+          "label": "C",
+          "body": "Butt"
+        },
+        {
+          "label": "D",
+          "body": "Shank"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The butt, the area along the back on either side of the backbone, has the densest and most even fibre structure, so it gives firm, hard-wearing leather. The belly, flank and shank are thinner, looser and stretchier and are used for less demanding parts."
+    }
+  ]
+}

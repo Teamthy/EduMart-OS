@@ -1,0 +1,309 @@
+{
+  "subject": "auto-mechanical-work",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "engine-principles",
+      "name": "Engine Principles and Operation"
+    },
+    {
+      "slug": "fuel-systems",
+      "name": "Fuel Systems"
+    },
+    {
+      "slug": "cooling-and-lubrication",
+      "name": "Cooling and Lubrication Systems"
+    },
+    {
+      "slug": "transmission-system",
+      "name": "Transmission System"
+    },
+    {
+      "slug": "braking-system",
+      "name": "Braking System"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "engine-principles",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "How many revolutions does the crankshaft make during one complete cycle of a four-stroke engine?",
+      "options": [
+        {
+          "label": "A",
+          "body": "One"
+        },
+        {
+          "label": "B",
+          "body": "One and a half"
+        },
+        {
+          "label": "C",
+          "body": "Two"
+        },
+        {
+          "label": "D",
+          "body": "Four"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The four strokes are induction, compression, power and exhaust. Each stroke takes half a revolution of the crankshaft (180°), so the complete cycle takes 4 × 180° = 720°, which is two revolutions. Four is the number of strokes, not revolutions."
+    },
+    {
+      "topic": "engine-principles",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "An engine cylinder has a swept volume of 450 cm³ and a clearance volume of 50 cm³. What is its compression ratio?",
+      "options": [
+        {
+          "label": "A",
+          "body": "10 : 1"
+        },
+        {
+          "label": "B",
+          "body": "9 : 1"
+        },
+        {
+          "label": "C",
+          "body": "8 : 1"
+        },
+        {
+          "label": "D",
+          "body": "11 : 1"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Compression ratio $= \\frac{\\text{swept volume} + \\text{clearance volume}}{\\text{clearance volume}} = \\frac{450 + 50}{50} = \\frac{500}{50} = 10$, i.e. 10 : 1. Dividing swept volume alone by clearance volume gives 9 : 1, which is a common mistake because it leaves out the clearance volume from the total."
+    },
+    {
+      "topic": "engine-principles",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following is a commonly used firing order for a four-cylinder in-line engine?",
+      "options": [
+        {
+          "label": "A",
+          "body": "1-2-3-4"
+        },
+        {
+          "label": "B",
+          "body": "1-4-2-3"
+        },
+        {
+          "label": "C",
+          "body": "1-3-2-4"
+        },
+        {
+          "label": "D",
+          "body": "1-3-4-2"
+        }
+      ],
+      "answer": "D",
+      "explanation": "In a four-cylinder in-line engine, pistons 1 and 4 move together and pistons 2 and 3 move together. To spread the power strokes evenly and balance the engine, the usual firing orders are 1-3-4-2 or 1-2-4-3. Of the options given, only 1-3-4-2 is one of these."
+    },
+    {
+      "topic": "fuel-systems",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In a diesel (compression-ignition) engine, the fuel is ignited by",
+      "options": [
+        {
+          "label": "A",
+          "body": "a spark from the spark plug"
+        },
+        {
+          "label": "B",
+          "body": "the heat of the highly compressed air in the cylinder"
+        },
+        {
+          "label": "C",
+          "body": "a flame from the exhaust manifold"
+        },
+        {
+          "label": "D",
+          "body": "the heat of the cooling water"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A diesel engine draws in and compresses air only, at a high compression ratio, which raises its temperature well above the ignition temperature of the fuel. Fuel sprayed in by the injector near the end of compression then ignites by itself. Spark plugs are used in petrol engines, not diesel engines."
+    },
+    {
+      "topic": "cooling-and-lubrication",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The function of the thermostat in a water-cooling system is to",
+      "options": [
+        {
+          "label": "A",
+          "body": "pump coolant round the engine"
+        },
+        {
+          "label": "B",
+          "body": "raise the boiling point of the coolant"
+        },
+        {
+          "label": "C",
+          "body": "control coolant flow to the radiator so the engine warms up quickly and stays at working temperature"
+        },
+        {
+          "label": "D",
+          "body": "cool the air passing through the radiator"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The thermostat is a temperature-sensitive valve that stays closed while the engine is cold, stopping coolant from going to the radiator so that the engine warms up fast. It opens as the working temperature is reached. Circulation is done by the water pump, and the pressurised radiator cap raises the boiling point."
+    },
+    {
+      "topic": "cooling-and-lubrication",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In the oil grade SAE 20W-50, the letter W stands for",
+      "options": [
+        {
+          "label": "A",
+          "body": "winter"
+        },
+        {
+          "label": "B",
+          "body": "weight"
+        },
+        {
+          "label": "C",
+          "body": "water"
+        },
+        {
+          "label": "D",
+          "body": "wear"
+        }
+      ],
+      "answer": "A",
+      "explanation": "In a multigrade oil, the first number followed by W (winter) describes the oil's viscosity behaviour at low temperature, and the second number describes its viscosity at normal engine operating temperature. It does not stand for weight, although the grades are informally called weights."
+    },
+    {
+      "topic": "transmission-system",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The main function of the clutch in a vehicle with a manual gearbox is to",
+      "options": [
+        {
+          "label": "A",
+          "body": "increase engine power"
+        },
+        {
+          "label": "B",
+          "body": "allow the driving wheels to turn at different speeds"
+        },
+        {
+          "label": "C",
+          "body": "change the direction of drive through 90°"
+        },
+        {
+          "label": "D",
+          "body": "connect and disconnect the engine from the gearbox"
+        }
+      ],
+      "answer": "D",
+      "explanation": "The clutch allows the drive from the engine to be disengaged for gear changing and for stopping with the engine running, and to be taken up smoothly when moving off. Letting the wheels turn at different speeds is the job of the differential, and turning the drive through 90° is done by the final drive."
+    },
+    {
+      "topic": "transmission-system",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A gear with 20 teeth on the input shaft drives a gear with 60 teeth on the output shaft. If the input shaft turns at 3000 rev/min, what is the speed of the output shaft?",
+      "options": [
+        {
+          "label": "A",
+          "body": "9000 rev/min"
+        },
+        {
+          "label": "B",
+          "body": "1000 rev/min"
+        },
+        {
+          "label": "C",
+          "body": "1500 rev/min"
+        },
+        {
+          "label": "D",
+          "body": "3000 rev/min"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Gear ratio = driven teeth ÷ driver teeth = 60 ÷ 20 = 3 : 1. Output speed = input speed ÷ gear ratio = 3000 ÷ 3 = 1000 rev/min. The larger driven gear turns more slowly but with greater torque; 9000 rev/min wrongly multiplies instead of dividing."
+    },
+    {
+      "topic": "transmission-system",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which component allows the two driving wheels on an axle to rotate at different speeds when the vehicle is cornering?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Differential"
+        },
+        {
+          "label": "B",
+          "body": "Propeller shaft"
+        },
+        {
+          "label": "C",
+          "body": "Universal joint"
+        },
+        {
+          "label": "D",
+          "body": "Synchromesh unit"
+        }
+      ],
+      "answer": "A",
+      "explanation": "On a bend the outer wheel travels farther than the inner wheel and must turn faster. The differential shares the drive between the two half-shafts while permitting this difference in speed. The propeller shaft carries drive from gearbox to rear axle, and universal joints allow for changes in its angle."
+    },
+    {
+      "topic": "braking-system",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A driver complains that the brake pedal feels soft and spongy. The most likely cause, and its remedy, is",
+      "options": [
+        {
+          "label": "A",
+          "body": "worn tyres; replace the tyres"
+        },
+        {
+          "label": "B",
+          "body": "a weak battery; recharge the battery"
+        },
+        {
+          "label": "C",
+          "body": "air in the hydraulic system; bleed the brakes"
+        },
+        {
+          "label": "D",
+          "body": "too much brake fluid; drain the reservoir"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Brake fluid is practically incompressible, but air is easily compressed. If air gets into the hydraulic lines, pedal effort is used in squeezing the air instead of applying the brakes, giving a spongy pedal. Bleeding the system at each wheel cylinder or caliper removes the air."
+    }
+  ]
+}

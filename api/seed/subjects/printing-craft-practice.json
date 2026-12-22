@@ -1,0 +1,305 @@
+{
+  "subject": "printing-craft-practice",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "printing-processes",
+      "name": "Printing processes"
+    },
+    {
+      "slug": "typography-and-pre-press",
+      "name": "Typography and pre-press"
+    },
+    {
+      "slug": "paper-and-ink",
+      "name": "Paper and ink"
+    },
+    {
+      "slug": "finishing-and-binding",
+      "name": "Finishing and binding"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "printing-processes",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In which printing process is ink forced through a fine mesh carrying a stencil by drawing a squeegee across it?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Letterpress"
+        },
+        {
+          "label": "B",
+          "body": "Screen printing"
+        },
+        {
+          "label": "C",
+          "body": "Gravure"
+        },
+        {
+          "label": "D",
+          "body": "Offset lithography"
+        }
+      ],
+      "answer": "B",
+      "explanation": "In screen printing the stencil blocks the non-image areas of the mesh and the squeegee pushes ink through the open areas on to the material beneath. It is widely used for T-shirts, banners and posters. The other processes transfer ink from a plate, cylinder or raised type rather than through a mesh."
+    },
+    {
+      "topic": "printing-processes",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Offset lithography depends on which basic principle?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Image areas are raised above the non-image areas"
+        },
+        {
+          "label": "B",
+          "body": "Image areas are etched below the plate surface"
+        },
+        {
+          "label": "C",
+          "body": "Ink passes through openings in a stencil"
+        },
+        {
+          "label": "D",
+          "body": "Grease and water do not mix"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Lithography is a planographic process: image and non-image areas lie on the same level of the plate. The image areas accept greasy ink and repel water, while the dampened non-image areas repel ink. Raised images describe letterpress, etched cells describe gravure, and stencils describe screen printing."
+    },
+    {
+      "topic": "printing-processes",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A process in which the printing image stands in relief above the non-printing background is",
+      "options": [
+        {
+          "label": "A",
+          "body": "letterpress"
+        },
+        {
+          "label": "B",
+          "body": "gravure"
+        },
+        {
+          "label": "C",
+          "body": "lithography"
+        },
+        {
+          "label": "D",
+          "body": "screen printing"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Letterpress is a relief process: the raised surface is inked and pressed against the paper. Gravure is an intaglio process with the image sunk below the surface, lithography prints from a flat surface, and screen printing uses a stencil on a mesh."
+    },
+    {
+      "topic": "typography-and-pre-press",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The four process colours used in full-colour printing are",
+      "options": [
+        {
+          "label": "A",
+          "body": "red, green, blue and white"
+        },
+        {
+          "label": "B",
+          "body": "red, yellow, blue and black"
+        },
+        {
+          "label": "C",
+          "body": "cyan, magenta, yellow and black"
+        },
+        {
+          "label": "D",
+          "body": "cyan, magenta, green and white"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Full-colour printing uses the subtractive colours cyan, magenta and yellow, with black added for depth and sharp text, abbreviated CMYK. Red, green and blue (RGB) are the additive colours of light used by screens, not printing inks."
+    },
+    {
+      "topic": "typography-and-pre-press",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In the printer's point system, how many points make one pica?",
+      "options": [
+        {
+          "label": "A",
+          "body": "12"
+        },
+        {
+          "label": "B",
+          "body": "6"
+        },
+        {
+          "label": "C",
+          "body": "10"
+        },
+        {
+          "label": "D",
+          "body": "72"
+        }
+      ],
+      "answer": "A",
+      "explanation": "One pica equals 12 points. Six picas, or 72 points, make approximately one inch, which is why 72 is a tempting but wrong answer here."
+    },
+    {
+      "topic": "paper-and-ink",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "What are the dimensions of an A4 sheet of paper?",
+      "options": [
+        {
+          "label": "A",
+          "body": "148 mm × 210 mm"
+        },
+        {
+          "label": "B",
+          "body": "297 mm × 420 mm"
+        },
+        {
+          "label": "C",
+          "body": "210 mm × 297 mm"
+        },
+        {
+          "label": "D",
+          "body": "216 mm × 279 mm"
+        }
+      ],
+      "answer": "C",
+      "explanation": "A4 measures 210 mm × 297 mm in the ISO A series. 148 mm × 210 mm is A5 (half of A4), 297 mm × 420 mm is A3 (double A4), and 216 mm × 279 mm is the American letter size."
+    },
+    {
+      "topic": "finishing-and-binding",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A sheet of A2 paper printed on both sides is folded in half twice to give a section of A4 pages. How many pages does the section contain?",
+      "options": [
+        {
+          "label": "A",
+          "body": "2"
+        },
+        {
+          "label": "B",
+          "body": "4"
+        },
+        {
+          "label": "C",
+          "body": "16"
+        },
+        {
+          "label": "D",
+          "body": "8"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Each fold doubles the number of leaves: one fold gives 2 leaves (A3) and a second fold gives 4 leaves (A4). Each leaf has two sides, so the number of pages is $4 \\times 2 = 8$. Four is the number of leaves, not pages."
+    },
+    {
+      "topic": "finishing-and-binding",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A 32-page school magazine is bound by driving wire staples through the fold of the spine. This binding method is called",
+      "options": [
+        {
+          "label": "A",
+          "body": "perfect binding"
+        },
+        {
+          "label": "B",
+          "body": "saddle stitching"
+        },
+        {
+          "label": "C",
+          "body": "spiral binding"
+        },
+        {
+          "label": "D",
+          "body": "case binding"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Saddle stitching fastens folded sheets with wire staples through the spine fold and suits thin booklets and magazines. Perfect binding glues the trimmed spine into a cover, spiral binding uses a coil through punched holes, and case binding produces a hard-cover book."
+    },
+    {
+      "topic": "finishing-and-binding",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which machine is used to trim a thick stack of printed sheets cleanly to its final size?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Guillotine"
+        },
+        {
+          "label": "B",
+          "body": "Platen press"
+        },
+        {
+          "label": "C",
+          "body": "Folding machine"
+        },
+        {
+          "label": "D",
+          "body": "Imagesetter"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A guillotine has a heavy blade that cuts through a clamped pile of paper in one stroke. A platen press prints, a folding machine folds sheets, and an imagesetter outputs film or plates in pre-press."
+    },
+    {
+      "topic": "paper-and-ink",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A printer in Onitsha must deliver 2,000 flyers. Four flyers are cut from each printed sheet, and 10% extra sheets are allowed for spoilage. How many sheets should be issued for the job?",
+      "options": [
+        {
+          "label": "A",
+          "body": "500"
+        },
+        {
+          "label": "B",
+          "body": "550"
+        },
+        {
+          "label": "C",
+          "body": "2,200"
+        },
+        {
+          "label": "D",
+          "body": "8,000"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Sheets needed without spoilage $= \\dfrac{2000}{4} = 500$. Spoilage allowance $= 10\\%$ of $500 = 50$. Total $= 500 + 50 = 550$ sheets. 2,200 is the number of flyers including spoilage, not the number of sheets."
+    }
+  ]
+}

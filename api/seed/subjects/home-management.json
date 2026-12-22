@@ -1,0 +1,309 @@
+{
+  "subject": "home-management",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "management-process-and-decision-making",
+      "name": "Management Process and Decision Making"
+    },
+    {
+      "slug": "family-resources",
+      "name": "Family Resources"
+    },
+    {
+      "slug": "family-finance",
+      "name": "Family Finance and Budgeting"
+    },
+    {
+      "slug": "housing-and-home-care",
+      "name": "Housing and Care of the Home"
+    },
+    {
+      "slug": "family-health-and-child-care",
+      "name": "Family Health and Child Care"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "management-process-and-decision-making",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following is the first stage of the home management process?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Planning"
+        },
+        {
+          "label": "B",
+          "body": "Evaluating"
+        },
+        {
+          "label": "C",
+          "body": "Implementing"
+        },
+        {
+          "label": "D",
+          "body": "Organising"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The management process begins with planning, in which goals are set and the way to reach them is worked out. Organising and implementing (controlling) follow, and evaluating comes last because it reviews how well the plan worked."
+    },
+    {
+      "topic": "management-process-and-decision-making",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The Okafor family agree that their sitting room will be judged tidy only if it is swept daily and dusted twice a week. This measure, by which they judge whether a goal has been achieved, is best described as a",
+      "options": [
+        {
+          "label": "A",
+          "body": "value"
+        },
+        {
+          "label": "B",
+          "body": "need"
+        },
+        {
+          "label": "C",
+          "body": "resource"
+        },
+        {
+          "label": "D",
+          "body": "standard"
+        }
+      ],
+      "answer": "D",
+      "explanation": "A standard is a measure of quality or quantity used to judge whether a goal has been satisfactorily met. A value is a belief about what is important (for example, cleanliness), from which goals and standards arise. A resource is something used to reach the goal, such as time, energy or money."
+    },
+    {
+      "topic": "family-resources",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following is a human resource available to a family?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Money"
+        },
+        {
+          "label": "B",
+          "body": "Land"
+        },
+        {
+          "label": "C",
+          "body": "Skills"
+        },
+        {
+          "label": "D",
+          "body": "A sewing machine"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Human resources exist within people and include skills, knowledge, energy, time and attitudes. Money, land and equipment such as a sewing machine are material (non-human) resources."
+    },
+    {
+      "topic": "family-resources",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The main aim of work simplification in the home is to",
+      "options": [
+        {
+          "label": "A",
+          "body": "increase the number of household tasks"
+        },
+        {
+          "label": "B",
+          "body": "complete tasks using less time and energy"
+        },
+        {
+          "label": "C",
+          "body": "employ more domestic helpers"
+        },
+        {
+          "label": "D",
+          "body": "buy more labour-saving equipment"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Work simplification means finding easier and quicker ways of doing a task, for example by arranging tools within reach or combining steps, so that time and energy are saved. It does not necessarily require new equipment or extra helpers."
+    },
+    {
+      "topic": "family-finance",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Chinedu wants to buy a blender that costs ₦45,000. He has saved ₦2,500 every week for 12 weeks. If he keeps saving at the same rate, how many more weeks will he need?",
+      "options": [
+        {
+          "label": "A",
+          "body": "4 weeks"
+        },
+        {
+          "label": "B",
+          "body": "6 weeks"
+        },
+        {
+          "label": "C",
+          "body": "8 weeks"
+        },
+        {
+          "label": "D",
+          "body": "18 weeks"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Amount saved so far = 12 × ₦2,500 = ₦30,000. Amount still needed = ₦45,000 − ₦30,000 = ₦15,000. Weeks needed = 15,000 ÷ 2,500 = 6 weeks. 18 weeks is the total saving time from the start (45,000 ÷ 2,500), not the additional time."
+    },
+    {
+      "topic": "family-finance",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of these items in a family budget is a fixed expenditure?",
+      "options": [
+        {
+          "label": "A",
+          "body": "House rent"
+        },
+        {
+          "label": "B",
+          "body": "Entertainment"
+        },
+        {
+          "label": "C",
+          "body": "Gifts"
+        },
+        {
+          "label": "D",
+          "body": "Snacks"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A fixed expenditure is one whose amount is agreed in advance and does not change from one period to the next, such as rent, school fees or insurance premiums. Spending on entertainment, gifts and snacks varies and can be adjusted, so these are flexible expenses."
+    },
+    {
+      "topic": "housing-and-home-care",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following is an abrasive cleaning agent?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Vinegar"
+        },
+        {
+          "label": "B",
+          "body": "Methylated spirit"
+        },
+        {
+          "label": "C",
+          "body": "Liquid soap"
+        },
+        {
+          "label": "D",
+          "body": "Scouring powder"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Abrasives clean by friction, rubbing dirt off a surface; scouring powder, fine sand and steel wool are examples. Vinegar is a mild acid, methylated spirit is a solvent and liquid soap is a detergent, none of which works by scratching."
+    },
+    {
+      "topic": "housing-and-home-care",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Cross-ventilation in a bedroom is best achieved by providing",
+      "options": [
+        {
+          "label": "A",
+          "body": "one large window on a single wall"
+        },
+        {
+          "label": "B",
+          "body": "a ceiling fan only"
+        },
+        {
+          "label": "C",
+          "body": "windows on opposite walls"
+        },
+        {
+          "label": "D",
+          "body": "thick curtains on all windows"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Cross-ventilation occurs when fresh air enters through an opening on one side of a room and stale air leaves through an opening on the opposite side. A single window gives much weaker air movement, a fan only stirs the air already in the room, and thick curtains obstruct air flow."
+    },
+    {
+      "topic": "family-health-and-child-care",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The BCG vaccine given to babies soon after birth protects them against",
+      "options": [
+        {
+          "label": "A",
+          "body": "tuberculosis"
+        },
+        {
+          "label": "B",
+          "body": "measles"
+        },
+        {
+          "label": "C",
+          "body": "poliomyelitis"
+        },
+        {
+          "label": "D",
+          "body": "tetanus"
+        }
+      ],
+      "answer": "A",
+      "explanation": "BCG (Bacillus Calmette–Guérin) is the vaccine against tuberculosis and is given at birth or soon after. Measles, polio and tetanus are prevented by separate vaccines given later in the immunisation schedule."
+    },
+    {
+      "topic": "family-health-and-child-care",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Health workers recommend that a baby should be fed on breast milk alone, with no other food or water, for the first",
+      "options": [
+        {
+          "label": "A",
+          "body": "two weeks"
+        },
+        {
+          "label": "B",
+          "body": "two months"
+        },
+        {
+          "label": "C",
+          "body": "three months"
+        },
+        {
+          "label": "D",
+          "body": "six months"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Exclusive breastfeeding is recommended for the first six months of life because breast milk supplies all the nutrients and water a baby needs and contains antibodies that protect against infection. Complementary foods are then introduced while breastfeeding continues."
+    }
+  ]
+}

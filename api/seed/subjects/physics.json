@@ -1,0 +1,315 @@
+{
+  "subject": "physics",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "mechanics",
+      "name": "Mechanics"
+    },
+    {
+      "slug": "heat-and-thermal-physics",
+      "name": "Heat and Thermal Physics"
+    },
+    {
+      "slug": "waves-and-optics",
+      "name": "Waves and Optics"
+    },
+    {
+      "slug": "electricity-and-magnetism",
+      "name": "Electricity and Magnetism"
+    },
+    {
+      "slug": "modern-physics",
+      "name": "Atomic and Nuclear Physics"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "mechanics",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A car starts from rest and accelerates uniformly to a velocity of $20\\ \\mathrm{m\\,s^{-1}}$ in 5 s. Calculate its acceleration.",
+      "options": [
+        {
+          "label": "A",
+          "body": "$4\\ \\mathrm{m\\,s^{-2}}$"
+        },
+        {
+          "label": "B",
+          "body": "$25\\ \\mathrm{m\\,s^{-2}}$"
+        },
+        {
+          "label": "C",
+          "body": "$100\\ \\mathrm{m\\,s^{-2}}$"
+        },
+        {
+          "label": "D",
+          "body": "$0.25\\ \\mathrm{m\\,s^{-2}}$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Acceleration is the rate of change of velocity: $a=\\frac{v-u}{t}=\\frac{20-0}{5}=4\\ \\mathrm{m\\,s^{-2}}$. Multiplying velocity by time gives 100, which would be a distance-like quantity, not an acceleration."
+    },
+    {
+      "topic": "mechanics",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A stone is dropped from rest from the top of a building 45 m high. Neglecting air resistance, how long does it take to reach the ground? [$g=10\\ \\mathrm{m\\,s^{-2}}$]",
+      "options": [
+        {
+          "label": "A",
+          "body": "2.0 s"
+        },
+        {
+          "label": "B",
+          "body": "3.0 s"
+        },
+        {
+          "label": "C",
+          "body": "4.5 s"
+        },
+        {
+          "label": "D",
+          "body": "9.0 s"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Using $s=ut+\\frac{1}{2}gt^2$ with $u=0$: $45=\\frac{1}{2}\\times 10\\times t^2=5t^2$, so $t^2=9$ and $t=3.0$ s. The value 9.0 comes from forgetting to take the square root, and 4.5 s comes from dividing 45 by 10."
+    },
+    {
+      "topic": "mechanics",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A block of mass 2 kg is pulled along a rough horizontal table by a horizontal force of 12 N. If the coefficient of kinetic friction between the block and the table is 0.25, calculate the acceleration of the block. [$g=10\\ \\mathrm{m\\,s^{-2}}$]",
+      "options": [
+        {
+          "label": "A",
+          "body": "$6.0\\ \\mathrm{m\\,s^{-2}}$"
+        },
+        {
+          "label": "B",
+          "body": "$2.5\\ \\mathrm{m\\,s^{-2}}$"
+        },
+        {
+          "label": "C",
+          "body": "$3.5\\ \\mathrm{m\\,s^{-2}}$"
+        },
+        {
+          "label": "D",
+          "body": "$8.5\\ \\mathrm{m\\,s^{-2}}$"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The normal reaction is $R=mg=2\\times 10=20$ N, so the frictional force is $F_r=\\mu R=0.25\\times 20=5$ N. The resultant force is $12-5=7$ N, and $a=\\frac{F}{m}=\\frac{7}{2}=3.5\\ \\mathrm{m\\,s^{-2}}$. The value $6.0\\ \\mathrm{m\\,s^{-2}}$ ignores friction altogether."
+    },
+    {
+      "topic": "heat-and-thermal-physics",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "How much heat is required to raise the temperature of 2 kg of water from $30\\,^\\circ\\mathrm{C}$ to $80\\,^\\circ\\mathrm{C}$? [Specific heat capacity of water $=4200\\ \\mathrm{J\\,kg^{-1}\\,K^{-1}}$]",
+      "options": [
+        {
+          "label": "A",
+          "body": "$8.4\\times 10^{3}$ J"
+        },
+        {
+          "label": "B",
+          "body": "$4.2\\times 10^{4}$ J"
+        },
+        {
+          "label": "C",
+          "body": "$6.72\\times 10^{5}$ J"
+        },
+        {
+          "label": "D",
+          "body": "$4.2\\times 10^{5}$ J"
+        }
+      ],
+      "answer": "D",
+      "explanation": "$Q=mc\\Delta\\theta=2\\times 4200\\times(80-30)=2\\times 4200\\times 50=420\\,000\\ \\mathrm{J}=4.2\\times 10^{5}$ J. Option C uses the final temperature of 80 instead of the temperature change of 50, which is a common mistake."
+    },
+    {
+      "topic": "heat-and-thermal-physics",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A fixed mass of gas occupies $300\\ \\mathrm{cm^3}$ at $27\\,^\\circ\\mathrm{C}$. If the pressure is kept constant, what volume will it occupy at $127\\,^\\circ\\mathrm{C}$?",
+      "options": [
+        {
+          "label": "A",
+          "body": "$400\\ \\mathrm{cm^3}$"
+        },
+        {
+          "label": "B",
+          "body": "$1411\\ \\mathrm{cm^3}$"
+        },
+        {
+          "label": "C",
+          "body": "$225\\ \\mathrm{cm^3}$"
+        },
+        {
+          "label": "D",
+          "body": "$427\\ \\mathrm{cm^3}$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "By Charles's law, $\\frac{V_1}{T_1}=\\frac{V_2}{T_2}$ with temperatures in kelvin: $T_1=27+273=300$ K and $T_2=127+273=400$ K. So $V_2=\\frac{300\\times 400}{300}=400\\ \\mathrm{cm^3}$. Using the Celsius temperatures directly gives about $1411\\ \\mathrm{cm^3}$, which is wrong."
+    },
+    {
+      "topic": "waves-and-optics",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A wave has a frequency of 50 Hz and a wavelength of 4 m. What is its speed?",
+      "options": [
+        {
+          "label": "A",
+          "body": "$12.5\\ \\mathrm{m\\,s^{-1}}$"
+        },
+        {
+          "label": "B",
+          "body": "$54\\ \\mathrm{m\\,s^{-1}}$"
+        },
+        {
+          "label": "C",
+          "body": "$200\\ \\mathrm{m\\,s^{-1}}$"
+        },
+        {
+          "label": "D",
+          "body": "$0.08\\ \\mathrm{m\\,s^{-1}}$"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The wave equation is $v=f\\lambda=50\\times 4=200\\ \\mathrm{m\\,s^{-1}}$. Dividing the frequency by the wavelength (12.5) or the wavelength by the frequency (0.08) does not give a speed."
+    },
+    {
+      "topic": "waves-and-optics",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "An object is placed 30 cm in front of a converging lens of focal length 20 cm. Which of the following correctly describes the image formed?",
+      "options": [
+        {
+          "label": "A",
+          "body": "12 cm from the lens, real and inverted"
+        },
+        {
+          "label": "B",
+          "body": "60 cm from the lens, real and inverted"
+        },
+        {
+          "label": "C",
+          "body": "60 cm from the lens, virtual and erect"
+        },
+        {
+          "label": "D",
+          "body": "12 cm from the lens, virtual and erect"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Using $\\frac{1}{f}=\\frac{1}{u}+\\frac{1}{v}$: $\\frac{1}{v}=\\frac{1}{20}-\\frac{1}{30}=\\frac{3-2}{60}=\\frac{1}{60}$, so $v=60$ cm. Because $v$ is positive and the object lies between $f$ and $2f$, the image is real, inverted and magnified ($m=\\frac{60}{30}=2$). A converging lens gives a virtual image only when the object is closer than the focal length."
+    },
+    {
+      "topic": "electricity-and-magnetism",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The diagram shows a $4\\ \\Omega$ resistor and an $8\\ \\Omega$ resistor connected in series across a 6 V battery of negligible internal resistance. What current flows in the circuit?",
+      "image": {
+        "file": "series-circuit.svg",
+        "alt": "A circuit with a 6 volt battery connected in a single loop to a 4 ohm resistor and an 8 ohm resistor in series.",
+        "width": 340,
+        "height": 220
+      },
+      "options": [
+        {
+          "label": "A",
+          "body": "2.25 A"
+        },
+        {
+          "label": "B",
+          "body": "1.5 A"
+        },
+        {
+          "label": "C",
+          "body": "0.75 A"
+        },
+        {
+          "label": "D",
+          "body": "0.5 A"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Resistors in series add: $R = 4 + 8 = 12\\ \\Omega$. From Ohm's law, $I = \\dfrac{V}{R} = \\dfrac{6}{12} = 0.5$ A, and the same current flows through both resistors. Option A is the current that would flow if the two resistors were in parallel."
+    },
+    {
+      "topic": "electricity-and-magnetism",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "An electric pressing iron rated 1000 W is used for 3 hours every day. If electrical energy costs ₦60 per kWh, what is the cost of using the iron for 30 days?",
+      "options": [
+        {
+          "label": "A",
+          "body": "₦1,800"
+        },
+        {
+          "label": "B",
+          "body": "₦5,400"
+        },
+        {
+          "label": "C",
+          "body": "₦540"
+        },
+        {
+          "label": "D",
+          "body": "₦54,000"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Energy used $=$ power $\\times$ time $=1\\ \\mathrm{kW}\\times 3\\ \\mathrm{h}\\times 30=90$ kWh. Cost $=90\\times 60=5400$, that is ₦5,400. ₦1,800 would be the cost for only 30 hours of use, that is, one hour a day."
+    },
+    {
+      "topic": "modern-physics",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A radioactive isotope has a half-life of 8 days. What fraction of the original sample remains undecayed after 24 days?",
+      "options": [
+        {
+          "label": "A",
+          "body": "$\\frac{1}{3}$"
+        },
+        {
+          "label": "B",
+          "body": "$\\frac{1}{4}$"
+        },
+        {
+          "label": "C",
+          "body": "$\\frac{1}{8}$"
+        },
+        {
+          "label": "D",
+          "body": "$\\frac{1}{16}$"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The number of half-lives is $\\frac{24}{8}=3$. The fraction remaining is $\\left(\\frac{1}{2}\\right)^3=\\frac{1}{8}$. The answer $\\frac{1}{3}$ comes from wrongly assuming that decay is linear with time; radioactive decay is exponential."
+    }
+  ]
+}

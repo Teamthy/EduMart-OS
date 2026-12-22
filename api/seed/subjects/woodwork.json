@@ -1,0 +1,309 @@
+{
+  "subject": "woodwork",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "timber-and-seasoning",
+      "name": "Timber, Seasoning and Defects"
+    },
+    {
+      "slug": "hand-tools",
+      "name": "Hand Tools"
+    },
+    {
+      "slug": "woodwork-joints",
+      "name": "Woodwork Joints"
+    },
+    {
+      "slug": "wood-finishes",
+      "name": "Wood Finishes"
+    },
+    {
+      "slug": "timber-conversion-and-calculation",
+      "name": "Timber Conversion and Calculation"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "timber-and-seasoning",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following is a hardwood commonly obtained from Nigerian forests?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Pine"
+        },
+        {
+          "label": "B",
+          "body": "Iroko"
+        },
+        {
+          "label": "C",
+          "body": "Spruce"
+        },
+        {
+          "label": "D",
+          "body": "Fir"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Iroko is a durable tropical hardwood from a broad-leaved tree and is widely used in Nigeria for furniture and joinery. Pine, spruce and fir are softwoods from cone-bearing, needle-leaved trees that grow mainly in temperate regions."
+    },
+    {
+      "topic": "timber-and-seasoning",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The main purpose of seasoning timber is to",
+      "options": [
+        {
+          "label": "A",
+          "body": "increase the weight of the timber"
+        },
+        {
+          "label": "B",
+          "body": "change its natural colour"
+        },
+        {
+          "label": "C",
+          "body": "make it easier to fell"
+        },
+        {
+          "label": "D",
+          "body": "reduce its moisture content to a suitable level"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Seasoning is the controlled drying of timber, either naturally in air or in a kiln. Removing excess moisture makes the timber more stable and stronger, less liable to fungal attack, and better able to take glue and finishes. Seasoned timber is lighter, not heavier."
+    },
+    {
+      "topic": "timber-and-seasoning",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A board that has curved across its width, so that its face is hollow like a shallow gutter, shows the seasoning defect called",
+      "options": [
+        {
+          "label": "A",
+          "body": "cupping"
+        },
+        {
+          "label": "B",
+          "body": "bowing"
+        },
+        {
+          "label": "C",
+          "body": "twisting"
+        },
+        {
+          "label": "D",
+          "body": "a knot"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Cupping is warping across the width of a board. Bowing is a curve along the length of the face, and twisting is a spiral distortion in which the corners no longer lie in one plane. A knot is a natural defect where a branch grew, not a seasoning defect."
+    },
+    {
+      "topic": "hand-tools",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which tool is used to test whether the edge of a board is at $90^\\circ$ to its face?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Marking gauge"
+        },
+        {
+          "label": "B",
+          "body": "Sliding bevel"
+        },
+        {
+          "label": "C",
+          "body": "Try square"
+        },
+        {
+          "label": "D",
+          "body": "Spirit level"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The try square has a blade fixed at right angles to its stock and is used for marking and testing angles of $90^\\circ$. A marking gauge scribes lines parallel to an edge, and a sliding bevel is set to angles other than $90^\\circ$."
+    },
+    {
+      "topic": "hand-tools",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which saw is designed for cutting along the grain of a long plank?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Tenon saw"
+        },
+        {
+          "label": "B",
+          "body": "Rip saw"
+        },
+        {
+          "label": "C",
+          "body": "Coping saw"
+        },
+        {
+          "label": "D",
+          "body": "Crosscut saw"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The teeth of a rip saw are shaped like small chisels that cut efficiently along the grain. A crosscut saw has knife-like teeth for cutting across the grain, a tenon saw is a back saw for fine joint work, and a coping saw cuts curves."
+    },
+    {
+      "topic": "woodwork-joints",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which joint is most suitable for fixing the sides of a drawer to its front, so that the joint resists being pulled apart?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Lapped dovetail joint"
+        },
+        {
+          "label": "B",
+          "body": "Butt joint"
+        },
+        {
+          "label": "C",
+          "body": "Dowel joint"
+        },
+        {
+          "label": "D",
+          "body": "Tongue and groove joint"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The wedge-shaped tails and pins of a dovetail joint lock together and resist the pulling force applied each time the drawer is opened. The lapped form also hides the joint from the front. A butt joint relies only on glue or nails and would soon pull apart."
+    },
+    {
+      "topic": "woodwork-joints",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The rails of a dining table are traditionally joined to the legs by means of a",
+      "options": [
+        {
+          "label": "A",
+          "body": "mitre joint"
+        },
+        {
+          "label": "B",
+          "body": "housing joint"
+        },
+        {
+          "label": "C",
+          "body": "halving joint"
+        },
+        {
+          "label": "D",
+          "body": "mortise and tenon joint"
+        }
+      ],
+      "answer": "D",
+      "explanation": "In a mortise and tenon joint, a tenon cut on the end of the rail fits into a mortise chopped in the leg, giving a strong framing joint. A housing joint is used for shelves and a mitre joint for the corners of picture frames."
+    },
+    {
+      "topic": "wood-finishes",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "French polish is prepared by dissolving",
+      "options": [
+        {
+          "label": "A",
+          "body": "beeswax in water"
+        },
+        {
+          "label": "B",
+          "body": "linseed oil in kerosene"
+        },
+        {
+          "label": "C",
+          "body": "shellac in methylated spirit"
+        },
+        {
+          "label": "D",
+          "body": "animal glue in water"
+        }
+      ],
+      "answer": "C",
+      "explanation": "French polish is made from shellac dissolved in methylated spirit and is applied in many thin coats with a pad to give a high gloss. Beeswax is used in wax polish, and linseed oil is an oil finish on its own."
+    },
+    {
+      "topic": "timber-conversion-and-calculation",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A carpenter in Benin City buys 20 pieces of timber, each $3\\ \\text{m}$ long, $150\\ \\text{mm}$ wide and $50\\ \\text{mm}$ thick. What is the total volume of timber?",
+      "options": [
+        {
+          "label": "A",
+          "body": "$0.0225\\ \\text{m}^3$"
+        },
+        {
+          "label": "B",
+          "body": "$0.45\\ \\text{m}^3$"
+        },
+        {
+          "label": "C",
+          "body": "$4.5\\ \\text{m}^3$"
+        },
+        {
+          "label": "D",
+          "body": "$45\\ \\text{m}^3$"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Convert all dimensions to metres: $150\\ \\text{mm} = 0.15\\ \\text{m}$ and $50\\ \\text{mm} = 0.05\\ \\text{m}$. Volume of one piece = $3 \\times 0.15 \\times 0.05 = 0.0225\\ \\text{m}^3$. Total volume = $20 \\times 0.0225 = 0.45\\ \\text{m}^3$; option A is the volume of only one piece."
+    },
+    {
+      "topic": "timber-and-seasoning",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A sample of timber has a mass of 600 g when wet and 500 g after oven drying. Using $\\text{Moisture content} = \\dfrac{\\text{wet mass} - \\text{dry mass}}{\\text{dry mass}} \\times 100\\%$, its moisture content is",
+      "options": [
+        {
+          "label": "A",
+          "body": "$16.7\\%$"
+        },
+        {
+          "label": "B",
+          "body": "$83.3\\%$"
+        },
+        {
+          "label": "C",
+          "body": "$120\\%$"
+        },
+        {
+          "label": "D",
+          "body": "$20\\%$"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Mass of water lost = $600 - 500 = 100\\ \\text{g}$. Moisture content = $\\frac{100}{500} \\times 100\\% = 20\\%$. Option A wrongly divides by the wet mass; the moisture content of timber is expressed as a percentage of the oven-dry mass."
+    }
+  ]
+}

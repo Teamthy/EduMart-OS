@@ -1,0 +1,309 @@
+{
+  "subject": "commerce",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "occupation-and-production",
+      "name": "Occupation and Production"
+    },
+    {
+      "slug": "trade",
+      "name": "Home and Foreign Trade"
+    },
+    {
+      "slug": "business-units",
+      "name": "Business Units"
+    },
+    {
+      "slug": "banking-and-finance",
+      "name": "Money, Banking and Finance"
+    },
+    {
+      "slug": "insurance",
+      "name": "Insurance"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "occupation-and-production",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Mr Sewedo earns his living by catching fish in the lagoon at Badagry. His occupation is classified as",
+      "options": [
+        {
+          "label": "A",
+          "body": "extractive"
+        },
+        {
+          "label": "B",
+          "body": "manufacturing"
+        },
+        {
+          "label": "C",
+          "body": "constructive"
+        },
+        {
+          "label": "D",
+          "body": "commercial"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Extractive occupations obtain raw materials directly from nature, as in fishing, farming, mining and quarrying. Fishing takes fish from the water without changing their form, so it is extractive. Manufacturing and construction change raw materials into finished goods, while commercial occupations distribute them."
+    },
+    {
+      "topic": "trade",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A wholesaler in Onitsha Main Market buys 500 cartons of milk from a manufacturer and sells them five cartons at a time to shop owners. Which function of the wholesaler does this illustrate?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Branding of goods"
+        },
+        {
+          "label": "B",
+          "body": "Granting of credit"
+        },
+        {
+          "label": "C",
+          "body": "Breaking of bulk"
+        },
+        {
+          "label": "D",
+          "body": "After-sales service"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Breaking bulk means buying in large quantities from producers and reselling in smaller quantities that retailers can afford and store. That is exactly what happens here. Granting credit is also a wholesaler function, but nothing in the question mentions selling on credit."
+    },
+    {
+      "topic": "business-units",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Chidi runs a provision store alone. When the business could not pay its debts, his creditors were allowed to seize his personal car. This shows that a sole proprietor has",
+      "options": [
+        {
+          "label": "A",
+          "body": "perpetual succession"
+        },
+        {
+          "label": "B",
+          "body": "unlimited liability"
+        },
+        {
+          "label": "C",
+          "body": "a separate legal entity"
+        },
+        {
+          "label": "D",
+          "body": "limited liability"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A sole proprietorship is not legally separate from its owner, so the owner is personally responsible for all business debts. This is unlimited liability, and it allows creditors to claim private property. Limited liability, perpetual succession and separate legal entity are features of a limited liability company."
+    },
+    {
+      "topic": "business-units",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which document of a limited liability company states its name, its objects and its share capital, and so defines its relationship with the outside world?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Articles of Association"
+        },
+        {
+          "label": "B",
+          "body": "Prospectus"
+        },
+        {
+          "label": "C",
+          "body": "Certificate of Incorporation"
+        },
+        {
+          "label": "D",
+          "body": "Memorandum of Association"
+        }
+      ],
+      "answer": "D",
+      "explanation": "The Memorandum of Association contains the name, objects, liability and capital clauses and governs the company's dealings with outsiders. The Articles of Association contain the internal rules, such as the conduct of meetings and the powers of directors. A prospectus invites the public to buy shares, and the certificate of incorporation is issued by the registrar, not written by the company."
+    },
+    {
+      "topic": "banking-and-finance",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following is a function of the Central Bank of Nigeria but not of a commercial bank?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Issuing the national currency"
+        },
+        {
+          "label": "B",
+          "body": "Accepting deposits from the public"
+        },
+        {
+          "label": "C",
+          "body": "Granting overdrafts to traders"
+        },
+        {
+          "label": "D",
+          "body": "Operating current accounts for customers"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Only the central bank has the legal authority to issue naira notes and coins. Accepting deposits from the public, granting overdrafts and running current accounts are ordinary services that commercial banks provide to their customers."
+    },
+    {
+      "topic": "trade",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A trader in Aba has the following figures for one year: opening stock ₦40,000, purchases ₦320,000 and closing stock ₦60,000. What is her rate of stock turnover?",
+      "options": [
+        {
+          "label": "A",
+          "body": "5 times"
+        },
+        {
+          "label": "B",
+          "body": "6.4 times"
+        },
+        {
+          "label": "C",
+          "body": "6 times"
+        },
+        {
+          "label": "D",
+          "body": "7.5 times"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Cost of goods sold = opening stock + purchases − closing stock = ₦40,000 + ₦320,000 − ₦60,000 = ₦300,000. Average stock = (₦40,000 + ₦60,000) ÷ 2 = ₦50,000. Rate of turnover = cost of goods sold ÷ average stock = ₦300,000 ÷ ₦50,000 = 6 times. Dividing purchases by average stock (6.4) or using opening stock alone (7.5) are common mistakes."
+    },
+    {
+      "topic": "insurance",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The insurance principle which states that the insured should be restored to the financial position he was in just before the loss, without making a profit, is",
+      "options": [
+        {
+          "label": "A",
+          "body": "utmost good faith"
+        },
+        {
+          "label": "B",
+          "body": "insurable interest"
+        },
+        {
+          "label": "C",
+          "body": "proximate cause"
+        },
+        {
+          "label": "D",
+          "body": "indemnity"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Indemnity means compensation equal to the actual loss suffered, no more and no less. Utmost good faith concerns full disclosure of material facts, insurable interest concerns the insured's financial stake in the subject matter, and proximate cause concerns the direct cause of the loss."
+    },
+    {
+      "topic": "insurance",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A building worth ₦10,000,000 was insured against fire for ₦6,000,000 under a policy containing an average clause. Fire caused damage of ₦2,000,000. How much will the insurer pay?",
+      "options": [
+        {
+          "label": "A",
+          "body": "₦2,000,000"
+        },
+        {
+          "label": "B",
+          "body": "₦1,200,000"
+        },
+        {
+          "label": "C",
+          "body": "₦6,000,000"
+        },
+        {
+          "label": "D",
+          "body": "₦800,000"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Under an average clause, an under-insured person bears part of any partial loss. Compensation = (sum insured ÷ actual value) × loss = (₦6,000,000 ÷ ₦10,000,000) × ₦2,000,000 = ₦1,200,000. The owner bears the remaining ₦800,000 because only 60% of the value was insured."
+    },
+    {
+      "topic": "trade",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In foreign trade, the document issued by a shipping company which serves as a receipt for goods loaded on a ship and as a document of title to those goods is the",
+      "options": [
+        {
+          "label": "A",
+          "body": "bill of lading"
+        },
+        {
+          "label": "B",
+          "body": "bill of exchange"
+        },
+        {
+          "label": "C",
+          "body": "consular invoice"
+        },
+        {
+          "label": "D",
+          "body": "certificate of origin"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A bill of lading is a receipt for goods shipped, evidence of the contract of carriage and a document of title, so whoever holds it can claim the goods at the port of destination. A bill of exchange is a means of payment, while a consular invoice and a certificate of origin are used for customs purposes."
+    },
+    {
+      "topic": "banking-and-finance",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A cheque bearing two parallel lines drawn across its face",
+      "options": [
+        {
+          "label": "A",
+          "body": "can be cashed by anyone over the counter"
+        },
+        {
+          "label": "B",
+          "body": "is valid for only one week"
+        },
+        {
+          "label": "C",
+          "body": "has been dishonoured by the bank"
+        },
+        {
+          "label": "D",
+          "body": "must be paid into a bank account"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Two parallel lines make a cheque a crossed cheque. A crossed cheque cannot be exchanged for cash over the counter; it must be paid into a bank account, which makes it safer if it is lost or stolen. Crossing has nothing to do with how long the cheque is valid or with its being dishonoured."
+    }
+  ]
+}

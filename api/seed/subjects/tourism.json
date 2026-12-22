@@ -1,0 +1,313 @@
+{
+  "subject": "tourism",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "concepts-of-tourism",
+      "name": "Concepts of tourism"
+    },
+    {
+      "slug": "tourist-attractions-in-nigeria",
+      "name": "Tourist attractions in Nigeria"
+    },
+    {
+      "slug": "travel-and-transport",
+      "name": "Travel and transport"
+    },
+    {
+      "slug": "hospitality-and-accommodation",
+      "name": "Hospitality and accommodation"
+    },
+    {
+      "slug": "impacts-of-tourism",
+      "name": "Impacts of tourism"
+    },
+    {
+      "slug": "tourism-organisations",
+      "name": "Tourism organisations"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "concepts-of-tourism",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A family living in Kaduna travels to Calabar for a week's holiday. This is an example of",
+      "options": [
+        {
+          "label": "A",
+          "body": "inbound tourism"
+        },
+        {
+          "label": "B",
+          "body": "domestic tourism"
+        },
+        {
+          "label": "C",
+          "body": "outbound tourism"
+        },
+        {
+          "label": "D",
+          "body": "medical tourism"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Domestic tourism is travel by residents of a country within that same country, as when Nigerians holiday in another part of Nigeria. Inbound and outbound tourism both involve crossing an international border, and nothing in the question suggests the trip is for medical treatment."
+    },
+    {
+      "topic": "concepts-of-tourism",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A group of visitors from Ghana spends a week sightseeing in Lagos. From Nigeria's point of view, this is",
+      "options": [
+        {
+          "label": "A",
+          "body": "inbound tourism"
+        },
+        {
+          "label": "B",
+          "body": "outbound tourism"
+        },
+        {
+          "label": "C",
+          "body": "domestic tourism"
+        },
+        {
+          "label": "D",
+          "body": "internal migration"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Inbound tourism is the arrival of non-residents visiting a country. For Nigeria the Ghanaian visitors are inbound tourists, although the same trip counts as outbound tourism for Ghana. It is not domestic tourism because the visitors do not live in Nigeria."
+    },
+    {
+      "topic": "tourist-attractions-in-nigeria",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Yankari Game Reserve, known for its wildlife and the Wikki Warm Spring, is located in",
+      "options": [
+        {
+          "label": "A",
+          "body": "Cross River State"
+        },
+        {
+          "label": "B",
+          "body": "Plateau State"
+        },
+        {
+          "label": "C",
+          "body": "Ondo State"
+        },
+        {
+          "label": "D",
+          "body": "Bauchi State"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Yankari Game Reserve lies in Bauchi State in north-eastern Nigeria. Cross River State is known for the Obudu Mountain Resort, Plateau State for the Jos highlands, and Ondo State for the Idanre Hills."
+    },
+    {
+      "topic": "tourist-attractions-in-nigeria",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of these Nigerian attractions is inscribed on the UNESCO World Heritage List?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Olumo Rock"
+        },
+        {
+          "label": "B",
+          "body": "Ikogosi Warm Springs"
+        },
+        {
+          "label": "C",
+          "body": "Osun-Osogbo Sacred Grove"
+        },
+        {
+          "label": "D",
+          "body": "Obudu Mountain Resort"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The Osun-Osogbo Sacred Grove in Osun State was inscribed as a World Heritage Site in 2005; Nigeria's other inscribed site is the Sukur Cultural Landscape in Adamawa State. Olumo Rock, Ikogosi Warm Springs and Obudu Mountain Resort are popular attractions but are not on the list."
+    },
+    {
+      "topic": "tourist-attractions-in-nigeria",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The Argungu Fishing Festival is held in which state?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Kebbi State"
+        },
+        {
+          "label": "B",
+          "body": "Sokoto State"
+        },
+        {
+          "label": "C",
+          "body": "Kano State"
+        },
+        {
+          "label": "D",
+          "body": "Borno State"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Argungu is a town in Kebbi State, where the festival takes place on the Matan Fada river. Sokoto State is a tempting choice because Kebbi was carved out of the old Sokoto State in 1991, but the town now lies in Kebbi."
+    },
+    {
+      "topic": "travel-and-transport",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The international airport serving Abuja is named after",
+      "options": [
+        {
+          "label": "A",
+          "body": "Murtala Muhammed"
+        },
+        {
+          "label": "B",
+          "body": "Mallam Aminu Kano"
+        },
+        {
+          "label": "C",
+          "body": "Nnamdi Azikiwe"
+        },
+        {
+          "label": "D",
+          "body": "Akanu Ibiam"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Abuja is served by the Nnamdi Azikiwe International Airport. Murtala Muhammed International Airport is in Lagos, Mallam Aminu Kano International Airport is in Kano, and Akanu Ibiam International Airport is in Enugu."
+    },
+    {
+      "topic": "hospitality-and-accommodation",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which hotel department takes reservations, registers arriving guests and allocates rooms?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Housekeeping"
+        },
+        {
+          "label": "B",
+          "body": "Food and beverage"
+        },
+        {
+          "label": "C",
+          "body": "Maintenance"
+        },
+        {
+          "label": "D",
+          "body": "Front office"
+        }
+      ],
+      "answer": "D",
+      "explanation": "The front office (reception) is the guest's first point of contact: it handles reservations, check-in, room allocation, guest accounts and check-out. Housekeeping cleans and prepares rooms, food and beverage runs the restaurants and bars, and maintenance looks after the building and equipment."
+    },
+    {
+      "topic": "hospitality-and-accommodation",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A hotel in Port Harcourt has 120 rooms available for sale. On a particular night 90 rooms are occupied. What is the room occupancy rate for that night?",
+      "options": [
+        {
+          "label": "A",
+          "body": "30%"
+        },
+        {
+          "label": "B",
+          "body": "75%"
+        },
+        {
+          "label": "C",
+          "body": "90%"
+        },
+        {
+          "label": "D",
+          "body": "133%"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Occupancy rate $= \\dfrac{\\text{rooms occupied}}{\\text{rooms available}} \\times 100\\% = \\dfrac{90}{120} \\times 100\\% = 75\\%$. The figure 133% comes from dividing the wrong way round, and 90 is the number of rooms sold, not a percentage."
+    },
+    {
+      "topic": "impacts-of-tourism",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following is a negative environmental impact of poorly managed tourism?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Littering and damage to natural habitats"
+        },
+        {
+          "label": "B",
+          "body": "Earning of foreign exchange"
+        },
+        {
+          "label": "C",
+          "body": "Creation of jobs for local people"
+        },
+        {
+          "label": "D",
+          "body": "Improvement of roads and airports"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Uncontrolled visitor numbers can lead to litter, pollution, erosion and disturbance of wildlife habitats. Foreign exchange earnings, job creation and better infrastructure are benefits of tourism, and they are economic or social rather than environmental effects."
+    },
+    {
+      "topic": "tourism-organisations",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The United Nations specialised agency for tourism, long known as the UNWTO, has its headquarters in",
+      "options": [
+        {
+          "label": "A",
+          "body": "Geneva"
+        },
+        {
+          "label": "B",
+          "body": "Paris"
+        },
+        {
+          "label": "C",
+          "body": "Madrid"
+        },
+        {
+          "label": "D",
+          "body": "New York"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The World Tourism Organization (UNWTO, now branded UN Tourism) is based in Madrid, Spain. Geneva hosts agencies such as the World Health Organization, Paris hosts UNESCO, and New York is the seat of the UN General Assembly."
+    }
+  ]
+}

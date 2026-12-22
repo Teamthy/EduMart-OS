@@ -1,0 +1,313 @@
+{
+  "subject": "fisheries",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "fish-biology",
+      "name": "Fish biology and identification"
+    },
+    {
+      "slug": "pond-management",
+      "name": "Fish pond construction and management"
+    },
+    {
+      "slug": "fish-nutrition",
+      "name": "Fish nutrition and feeding"
+    },
+    {
+      "slug": "fish-seed-production",
+      "name": "Fish breeding and seed production"
+    },
+    {
+      "slug": "fishing-gear",
+      "name": "Fishing gear and craft"
+    },
+    {
+      "slug": "fish-processing",
+      "name": "Fish processing and preservation"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "fish-biology",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which organ does a bony fish such as tilapia use to take up dissolved oxygen from water?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Swim bladder"
+        },
+        {
+          "label": "B",
+          "body": "Gills"
+        },
+        {
+          "label": "C",
+          "body": "Lateral line"
+        },
+        {
+          "label": "D",
+          "body": "Operculum"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Gas exchange in fish takes place across the thin, blood-rich gill filaments, where dissolved oxygen passes into the blood and carbon dioxide passes out. The operculum is only the bony cover that protects the gills, and the swim bladder mainly controls buoyancy."
+    },
+    {
+      "topic": "fish-biology",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The lateral line of a fish is mainly used for",
+      "options": [
+        {
+          "label": "A",
+          "body": "digesting food."
+        },
+        {
+          "label": "B",
+          "body": "storing fat for the dry season."
+        },
+        {
+          "label": "C",
+          "body": "detecting vibrations and movement in the water."
+        },
+        {
+          "label": "D",
+          "body": "producing eggs."
+        }
+      ],
+      "answer": "C",
+      "explanation": "The lateral line is a row of sense organs along each side of the body. It detects pressure changes and vibrations in the surrounding water, helping the fish to sense prey, predators and obstacles. It plays no part in digestion, storage or reproduction."
+    },
+    {
+      "topic": "fish-biology",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following species is a freshwater catfish widely cultured in fish ponds in Nigeria?",
+      "options": [
+        {
+          "label": "A",
+          "body": "*Clarias gariepinus*"
+        },
+        {
+          "label": "B",
+          "body": "*Sardinella maderensis*"
+        },
+        {
+          "label": "C",
+          "body": "*Ethmalosa fimbriata*"
+        },
+        {
+          "label": "D",
+          "body": "*Scomber japonicus*"
+        }
+      ],
+      "answer": "A",
+      "explanation": "*Clarias gariepinus*, the African catfish, is hardy, grows fast and tolerates low oxygen, so it is the most commonly farmed fish in Nigeria. *Sardinella* (sardine) and *Scomber* (mackerel) are marine fishes, while *Ethmalosa* (bonga) lives in coastal and estuarine waters; none of these three is a catfish."
+    },
+    {
+      "topic": "pond-management",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A farmer in Ijebu-Ode applies agricultural lime to the bottom of a drained earthen pond before refilling it. The main purpose of this practice is to",
+      "options": [
+        {
+          "label": "A",
+          "body": "increase the depth of the pond."
+        },
+        {
+          "label": "B",
+          "body": "supply protein to the fish."
+        },
+        {
+          "label": "C",
+          "body": "lower the temperature of the water."
+        },
+        {
+          "label": "D",
+          "body": "reduce the acidity of the pond soil and water."
+        }
+      ],
+      "answer": "D",
+      "explanation": "Lime is alkaline, so it neutralises acidic pond soil and raises the pH of the water towards the range that fish and natural food organisms prefer. It also helps to kill some parasites and disease organisms on the pond bottom. Lime does not supply protein and has no effect on pond depth or temperature."
+    },
+    {
+      "topic": "pond-management",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A rectangular pond measures 20 m by 15 m. If it is to be stocked at 5 fingerlings per square metre, how many fingerlings are required?",
+      "options": [
+        {
+          "label": "A",
+          "body": "175"
+        },
+        {
+          "label": "B",
+          "body": "300"
+        },
+        {
+          "label": "C",
+          "body": "1,500"
+        },
+        {
+          "label": "D",
+          "body": "3,000"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Surface area of the pond = 20 m × 15 m = 300 m². Number of fingerlings = 300 × 5 = 1,500. The option 300 is only the area, not the number of fish."
+    },
+    {
+      "topic": "fish-nutrition",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A pond contains 2,000 catfish with an average weight of 50 g each. If they are fed at 4% of their total body weight per day, how much feed is needed daily?",
+      "options": [
+        {
+          "label": "A",
+          "body": "0.4 kg"
+        },
+        {
+          "label": "B",
+          "body": "4 kg"
+        },
+        {
+          "label": "C",
+          "body": "40 kg"
+        },
+        {
+          "label": "D",
+          "body": "100 kg"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Total weight of fish (biomass) = 2,000 × 50 g = 100,000 g = 100 kg. Daily ration = 4% of 100 kg = 0.04 × 100 = 4 kg. The option 100 kg is the biomass itself, not the feed."
+    },
+    {
+      "topic": "fish-nutrition",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Over a production cycle, a farmer used 750 kg of feed and the fish in the pond gained a total of 500 kg in weight. What is the feed conversion ratio (FCR)?",
+      "options": [
+        {
+          "label": "A",
+          "body": "1.5"
+        },
+        {
+          "label": "B",
+          "body": "0.67"
+        },
+        {
+          "label": "C",
+          "body": "2.5"
+        },
+        {
+          "label": "D",
+          "body": "250"
+        }
+      ],
+      "answer": "A",
+      "explanation": "FCR = weight of feed given ÷ weight gained by the fish = 750 kg ÷ 500 kg = 1.5. This means 1.5 kg of feed was needed to produce 1 kg of fish. The value 0.67 comes from dividing the wrong way round."
+    },
+    {
+      "topic": "fish-seed-production",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In the induced breeding of African catfish in a hatchery, a hormone is injected into the mature female brood fish in order to",
+      "options": [
+        {
+          "label": "A",
+          "body": "change her sex to male."
+        },
+        {
+          "label": "B",
+          "body": "make her eat more feed."
+        },
+        {
+          "label": "C",
+          "body": "stop her eggs from developing."
+        },
+        {
+          "label": "D",
+          "body": "bring about final ripening and release of her eggs."
+        }
+      ],
+      "answer": "D",
+      "explanation": "Catfish do not readily spawn in captivity, so a hormone (for example pituitary extract or a synthetic preparation) is injected to trigger final maturation of the eggs and ovulation. The eggs can then be stripped and fertilised with milt. The hormone is not used for sex reversal or to improve appetite."
+    },
+    {
+      "topic": "fishing-gear",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which fishing gear is set like a wall of netting in the water and catches fish when they become held by their gill covers in the mesh?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Cast net"
+        },
+        {
+          "label": "B",
+          "body": "Gill net"
+        },
+        {
+          "label": "C",
+          "body": "Hook and line"
+        },
+        {
+          "label": "D",
+          "body": "Fish trap"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A gill net hangs vertically in the water; a fish swims into it, pushes its head through a mesh and is held behind the gill covers when it tries to back out. A cast net is thrown and falls over the fish, while a hook and line and a trap do not depend on mesh size holding the gills."
+    },
+    {
+      "topic": "fish-processing",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Smoking preserves fish mainly because it",
+      "options": [
+        {
+          "label": "A",
+          "body": "adds extra water to the flesh."
+        },
+        {
+          "label": "B",
+          "body": "increases the fat content of the fish."
+        },
+        {
+          "label": "C",
+          "body": "removes moisture from the flesh and deposits smoke chemicals that slow spoilage."
+        },
+        {
+          "label": "D",
+          "body": "makes the fish alive for longer."
+        }
+      ],
+      "answer": "C",
+      "explanation": "Heat from the fire dries the fish, and bacteria and moulds cannot grow well when little water is available. Compounds in wood smoke also slow down microbial growth and rancidity. Smoking does not add water or fat to the fish."
+    }
+  ]
+}

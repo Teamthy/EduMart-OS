@@ -1,0 +1,309 @@
+{
+  "subject": "biology",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "cell-biology",
+      "name": "The Cell and Its Environment"
+    },
+    {
+      "slug": "nutrition-and-transport",
+      "name": "Nutrition and Transport"
+    },
+    {
+      "slug": "genetics-and-heredity",
+      "name": "Genetics and Heredity"
+    },
+    {
+      "slug": "ecology",
+      "name": "Ecology"
+    },
+    {
+      "slug": "classification-of-living-things",
+      "name": "Classification of Living Things"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "cell-biology",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which organelle is the main site of aerobic respiration in a cell?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Ribosome"
+        },
+        {
+          "label": "B",
+          "body": "Golgi body"
+        },
+        {
+          "label": "C",
+          "body": "Mitochondrion"
+        },
+        {
+          "label": "D",
+          "body": "Lysosome"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The mitochondrion is where most of the energy (ATP) of aerobic respiration is released, which is why it is called the powerhouse of the cell. Ribosomes make proteins, the Golgi body packages and secretes materials, and lysosomes contain digestive enzymes."
+    },
+    {
+      "topic": "cell-biology",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A plant cell is placed in a concentrated salt solution for 30 minutes. Which of the following best describes what happens to the cell?",
+      "options": [
+        {
+          "label": "A",
+          "body": "It loses water by osmosis and becomes plasmolysed."
+        },
+        {
+          "label": "B",
+          "body": "It gains water by osmosis and bursts."
+        },
+        {
+          "label": "C",
+          "body": "It gains water by osmosis and becomes turgid."
+        },
+        {
+          "label": "D",
+          "body": "It neither gains nor loses water."
+        }
+      ],
+      "answer": "A",
+      "explanation": "The salt solution is hypertonic, meaning it is more concentrated than the cell sap, so water leaves the cell by osmosis. The vacuole shrinks and the cytoplasm pulls away from the cell wall, a condition called plasmolysis. A plant cell becomes turgid only in a dilute (hypotonic) solution, and its cell wall prevents it from bursting."
+    },
+    {
+      "topic": "nutrition-and-transport",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A deficiency of vitamin C in the human diet leads to",
+      "options": [
+        {
+          "label": "A",
+          "body": "rickets"
+        },
+        {
+          "label": "B",
+          "body": "scurvy"
+        },
+        {
+          "label": "C",
+          "body": "night blindness"
+        },
+        {
+          "label": "D",
+          "body": "beriberi"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Lack of vitamin C (ascorbic acid) causes scurvy, with bleeding gums and slow healing of wounds. Rickets results from lack of vitamin D, night blindness from lack of vitamin A and beriberi from lack of vitamin B1."
+    },
+    {
+      "topic": "nutrition-and-transport",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which blood vessel carries oxygenated blood from the lungs to the heart?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Pulmonary artery"
+        },
+        {
+          "label": "B",
+          "body": "Aorta"
+        },
+        {
+          "label": "C",
+          "body": "Vena cava"
+        },
+        {
+          "label": "D",
+          "body": "Pulmonary vein"
+        }
+      ],
+      "answer": "D",
+      "explanation": "The pulmonary veins return oxygen-rich blood from the lungs to the left atrium of the heart. The pulmonary artery is the tempting wrong option: it carries deoxygenated blood from the heart to the lungs. The aorta carries blood from the heart to the body, and the vena cava brings deoxygenated blood back from the body."
+    },
+    {
+      "topic": "genetics-and-heredity",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In a species of pea, tallness (T) is dominant over dwarfness (t). A heterozygous tall plant is crossed with a dwarf plant. What percentage of the offspring is expected to be tall?",
+      "options": [
+        {
+          "label": "A",
+          "body": "50%"
+        },
+        {
+          "label": "B",
+          "body": "25%"
+        },
+        {
+          "label": "C",
+          "body": "75%"
+        },
+        {
+          "label": "D",
+          "body": "100%"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The cross is Tt × tt. The heterozygous parent produces gametes T and t, while the dwarf parent produces only t. The offspring are therefore Tt (tall) and tt (dwarf) in the ratio 1 : 1, so 50% are expected to be tall. A ratio of 75% tall arises only when two heterozygous plants (Tt × Tt) are crossed."
+    },
+    {
+      "topic": "genetics-and-heredity",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A man of blood group AB marries a woman of blood group O. Which blood groups can their children have?",
+      "options": [
+        {
+          "label": "A",
+          "body": "AB and O only"
+        },
+        {
+          "label": "B",
+          "body": "A, B, AB and O"
+        },
+        {
+          "label": "C",
+          "body": "O only"
+        },
+        {
+          "label": "D",
+          "body": "A and B only"
+        }
+      ],
+      "answer": "D",
+      "explanation": "The father's genotype is $I^AI^B$ and the mother's is $ii$. Each child receives either $I^A$ or $I^B$ from the father and $i$ from the mother, giving genotypes $I^Ai$ (group A) or $I^Bi$ (group B). No child can be AB, because the mother has no A or B allele, and none can be O, because the father has no $i$ allele."
+    },
+    {
+      "topic": "ecology",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Consider the food chain: grass → grasshopper → toad → snake → hawk. In this food chain, the toad is a",
+      "options": [
+        {
+          "label": "A",
+          "body": "producer"
+        },
+        {
+          "label": "B",
+          "body": "secondary consumer"
+        },
+        {
+          "label": "C",
+          "body": "primary consumer"
+        },
+        {
+          "label": "D",
+          "body": "tertiary consumer"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The grass is the producer and the grasshopper that feeds on it is the primary consumer. The toad eats the primary consumer, so it is the secondary consumer. The snake is the tertiary consumer and the hawk is the quaternary (top) consumer."
+    },
+    {
+      "topic": "ecology",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following is an **abiotic** factor affecting organisms in a mangrove swamp in the Niger Delta?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Decomposers"
+        },
+        {
+          "label": "B",
+          "body": "Parasites"
+        },
+        {
+          "label": "C",
+          "body": "Salinity"
+        },
+        {
+          "label": "D",
+          "body": "Predators"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Abiotic factors are the non-living physical and chemical conditions of a habitat, such as salinity, temperature, light and tides. Decomposers, parasites and predators are all living organisms, so they are biotic factors."
+    },
+    {
+      "topic": "classification-of-living-things",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following is a characteristic of all adult insects?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Four pairs of walking legs"
+        },
+        {
+          "label": "B",
+          "body": "A body divided into two parts"
+        },
+        {
+          "label": "C",
+          "body": "Absence of antennae"
+        },
+        {
+          "label": "D",
+          "body": "Three pairs of jointed legs"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Insects have a body divided into three parts (head, thorax and abdomen), one pair of antennae and three pairs of jointed legs on the thorax. Four pairs of legs, two body divisions and no antennae are features of arachnids such as spiders, not of insects."
+    },
+    {
+      "topic": "classification-of-living-things",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following organisms is correctly matched with its kingdom?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Mushroom – Plantae"
+        },
+        {
+          "label": "B",
+          "body": "Amoeba – Protista"
+        },
+        {
+          "label": "C",
+          "body": "Bacterium – Fungi"
+        },
+        {
+          "label": "D",
+          "body": "Spirogyra – Animalia"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Amoeba is a single-celled eukaryote and belongs to the kingdom Protista (also called Protoctista). A mushroom belongs to Fungi, not Plantae, because it has no chlorophyll and feeds saprophytically. Bacteria belong to Monera, and Spirogyra is a green alga, not an animal."
+    }
+  ]
+}

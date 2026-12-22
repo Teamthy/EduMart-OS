@@ -1,0 +1,72 @@
+package jobs_test
+
+import (
+	"context"
+	"io"
+	"log/slog"
+	"testing"
+	"time"
+
+	"github.com/teamthy/edumart/api/internal/jobs"
+	"github.com/teamthy/edumart/api/internal/store"
+	"github.com/teamthy/edumart/api/internal/testutil"
+)
+
+// The queue is real: River's tables are migrated, the client starts, and the scheduled job
+// runs against the database and does its work.
+func TestWorkerPurgesExpiredGuestSessions(t *testing.T) {
+	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
+	defer cancel()
+	st, err := store.Open(ctx, testutil.Postgres(t), 8)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+	if _, err := st.Migrate(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if err := jobs.MigrateQueue(ctx, st.Pool()); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := st.Pool().Exec(ctx, `
+		INSERT INTO guest_sessions (token_hash, expires_at) VALUES
+		  ('\x01', now() - interval '1 hour'),
+		  ('\x02', now() + interval '1 hour')`); err != nil {
+		t.Fatal(err)
+	}
+
+	client, err := jobs.NewClient(st.Pool(), slog.New(slog.NewTextHandler(io.Discard, nil)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := client.Start(ctx); err != nil {
+		t.Fatal(err)
+	}
+	defer func() {
+		stopCtx, stopCancel := context.WithTimeout(context.Background(), 10*time.Second)
+		defer stopCancel()
+		if err := client.Stop(stopCtx); err != nil {
+			t.Errorf("stop: %v", err)
+		}
+	}()
+
+	deadline := time.Now().Add(30 * time.Second)
+	for {
+		var expired, live int
+		if err := st.Pool().QueryRow(ctx, `
+			SELECT count(*) FILTER (WHERE expires_at < now()), count(*) FILTER (WHERE expires_at >= now())
+			FROM guest_sessions`).Scan(&expired, &live); err != nil {
+			t.Fatal(err)
+		}
+		if expired == 0 {
+			if live != 1 {
+				t.Fatalf("the job removed a session that had not expired (live=%d)", live)
+			}
+			return
+		}
+		if time.Now().After(deadline) {
+			t.Fatal("the expired guest session was not purged within 30 seconds")
+		}
+		time.Sleep(200 * time.Millisecond)
+	}
+}

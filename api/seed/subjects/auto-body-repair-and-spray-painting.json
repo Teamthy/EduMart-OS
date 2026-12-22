@@ -1,0 +1,313 @@
+{
+  "subject": "auto-body-repair-and-spray-painting",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "workshop-safety",
+      "name": "Workshop Safety"
+    },
+    {
+      "slug": "vehicle-body-construction",
+      "name": "Vehicle Body Construction"
+    },
+    {
+      "slug": "panel-beating-and-repair",
+      "name": "Panel Beating and Repair"
+    },
+    {
+      "slug": "surface-preparation",
+      "name": "Surface Preparation"
+    },
+    {
+      "slug": "spray-painting-practice",
+      "name": "Spray Painting Practice"
+    },
+    {
+      "slug": "paint-defects",
+      "name": "Paint Defects"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "workshop-safety",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which item of personal protective equipment is most important for protecting a spray painter from inhaling paint mist and solvent fumes?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Leather apron"
+        },
+        {
+          "label": "B",
+          "body": "Respirator"
+        },
+        {
+          "label": "C",
+          "body": "Ear muffs"
+        },
+        {
+          "label": "D",
+          "body": "Safety boots"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Paint mist and solvent vapour are harmful when breathed in, so a suitable respirator or air-fed mask must be worn while spraying. Ear muffs protect hearing, boots protect the feet and an apron protects clothing, but none of them protects the lungs."
+    },
+    {
+      "topic": "vehicle-body-construction",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In integral (unitary or monocoque) construction, the vehicle",
+      "options": [
+        {
+          "label": "A",
+          "body": "has a separate chassis frame bolted to the body"
+        },
+        {
+          "label": "B",
+          "body": "has a body made entirely of fibreglass"
+        },
+        {
+          "label": "C",
+          "body": "has no floor panel"
+        },
+        {
+          "label": "D",
+          "body": "body shell and chassis are built as a single load-carrying unit"
+        }
+      ],
+      "answer": "D",
+      "explanation": "In integral construction the floor, pillars, roof and other panels are welded into one shell that carries all the loads, so no separate chassis frame is needed. A separate frame bolted to the body describes composite (body-on-chassis) construction, common on lorries and some pick-ups."
+    },
+    {
+      "topic": "panel-beating-and-repair",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "When removing a dent, the panel beater holds a shaped steel block behind the panel while striking the outside with a hammer. This block is called a",
+      "options": [
+        {
+          "label": "A",
+          "body": "dolly"
+        },
+        {
+          "label": "B",
+          "body": "mallet"
+        },
+        {
+          "label": "C",
+          "body": "body file"
+        },
+        {
+          "label": "D",
+          "body": "spoon"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A dolly is a shaped hand anvil held against the back of the panel to support the metal while it is hammered from the front. A mallet is a soft-faced striking tool, a body file reveals high and low spots, and a spoon is a lever-like tool used for prying or for spreading hammer blows."
+    },
+    {
+      "topic": "panel-beating-and-repair",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Polyester body filler should be applied to a repaired panel",
+      "options": [
+        {
+          "label": "A",
+          "body": "over old flaking paint to save time"
+        },
+        {
+          "label": "B",
+          "body": "over wet primer"
+        },
+        {
+          "label": "C",
+          "body": "on clean, bare, roughened metal after the dent has been beaten out"
+        },
+        {
+          "label": "D",
+          "body": "after the final colour coat"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Filler is meant only to level small imperfections that remain after the metal has been straightened, and it bonds properly only to clean, bare metal that has been roughened with coarse abrasive. Applied over loose paint, wet primer or rust it will lose adhesion and crack or fall off."
+    },
+    {
+      "topic": "surface-preparation",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of these grades of wet-or-dry abrasive paper is the finest?",
+      "options": [
+        {
+          "label": "A",
+          "body": "P80"
+        },
+        {
+          "label": "B",
+          "body": "P180"
+        },
+        {
+          "label": "C",
+          "body": "P400"
+        },
+        {
+          "label": "D",
+          "body": "P1200"
+        }
+      ],
+      "answer": "D",
+      "explanation": "The grade number indicates the number of abrasive grains per unit area: the higher the number, the smaller the grains and the finer the scratch. P1200 is therefore the finest and is used for flatting before polishing, while P80 is very coarse and is used for shaping filler or stripping paint."
+    },
+    {
+      "topic": "surface-preparation",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The main reasons for applying primer to bare metal before the colour coats are to",
+      "options": [
+        {
+          "label": "A",
+          "body": "provide adhesion for later coats and protect the metal from corrosion"
+        },
+        {
+          "label": "B",
+          "body": "give the final gloss to the paintwork"
+        },
+        {
+          "label": "C",
+          "body": "make the paint dry more slowly"
+        },
+        {
+          "label": "D",
+          "body": "reduce the weight of the panel"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Primer is formulated to grip bare metal and give a surface to which later coats can bond; it also contains pigments that inhibit rust. Gloss comes from the colour or clear coat, not from the primer."
+    },
+    {
+      "topic": "surface-preparation",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following is the correct order of operations for refinishing a repaired panel?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Prime, degrease, apply top coat, sand"
+        },
+        {
+          "label": "B",
+          "body": "Apply top coat, sand, prime, degrease"
+        },
+        {
+          "label": "C",
+          "body": "Degrease, sand, prime, apply top coat"
+        },
+        {
+          "label": "D",
+          "body": "Sand, apply top coat, degrease, prime"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The surface is first degreased so that wax and oil are not ground into it, then sanded to give a key. Primer is applied next, and the top (colour) coat is applied last. Any order that places the top coat before the primer is wrong."
+    },
+    {
+      "topic": "spray-painting-practice",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A two-pack paint is to be mixed in the ratio 4 : 2 : 1 (paint : thinner : hardener) by volume. How much paint is needed to make 1.4 litres of ready-to-spray mixture?",
+      "options": [
+        {
+          "label": "A",
+          "body": "0.2 litre"
+        },
+        {
+          "label": "B",
+          "body": "0.8 litre"
+        },
+        {
+          "label": "C",
+          "body": "0.4 litre"
+        },
+        {
+          "label": "D",
+          "body": "1.0 litre"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Total parts = 4 + 2 + 1 = 7. One part = 1.4 ÷ 7 = 0.2 litre. Paint = 4 × 0.2 = 0.8 litre (thinner = 0.4 litre and hardener = 0.2 litre). 0.2 litre is the hardener, not the paint."
+    },
+    {
+      "topic": "spray-painting-practice",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Holding the spray gun too close to the panel and moving it too slowly is most likely to cause",
+      "options": [
+        {
+          "label": "A",
+          "body": "dry spray"
+        },
+        {
+          "label": "B",
+          "body": "overspray on adjacent panels only"
+        },
+        {
+          "label": "C",
+          "body": "runs and sags"
+        },
+        {
+          "label": "D",
+          "body": "poor colour match"
+        }
+      ],
+      "answer": "C",
+      "explanation": "A gun held too close and moved slowly deposits too much wet paint in one place; the heavy film flows downward under gravity, forming runs and sags. Dry spray is the opposite fault, caused by holding the gun too far away so that the paint partly dries before it lands."
+    },
+    {
+      "topic": "paint-defects",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A newly sprayed bonnet has an uneven, dimpled texture resembling the skin of a citrus fruit. This defect is known as",
+      "options": [
+        {
+          "label": "A",
+          "body": "blistering"
+        },
+        {
+          "label": "B",
+          "body": "orange peel"
+        },
+        {
+          "label": "C",
+          "body": "blooming"
+        },
+        {
+          "label": "D",
+          "body": "bleeding"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Orange peel is a pebbled surface caused by paint droplets failing to flow out into a smooth film, for example because the paint is too thick, air pressure is too low or the thinner evaporates too fast. Blistering is bubbles under the film, blooming is a milky haze, and bleeding is an old colour staining through the new coat."
+    }
+  ]
+}

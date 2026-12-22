@@ -1,0 +1,309 @@
+{
+  "subject": "further-mathematics",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "algebra-and-functions",
+      "name": "Algebra and Functions"
+    },
+    {
+      "slug": "matrices-and-determinants",
+      "name": "Matrices and Determinants"
+    },
+    {
+      "slug": "calculus",
+      "name": "Calculus"
+    },
+    {
+      "slug": "vectors-and-mechanics",
+      "name": "Vectors and Mechanics"
+    },
+    {
+      "slug": "statistics-and-probability",
+      "name": "Statistics and Probability"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "algebra-and-functions",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "If $\\alpha$ and $\\beta$ are the roots of the equation $2x^2-6x+3=0$, find the value of $\\alpha^2+\\beta^2$.",
+      "options": [
+        {
+          "label": "A",
+          "body": "$9$"
+        },
+        {
+          "label": "B",
+          "body": "$3$"
+        },
+        {
+          "label": "C",
+          "body": "$6$"
+        },
+        {
+          "label": "D",
+          "body": "$12$"
+        }
+      ],
+      "answer": "C",
+      "explanation": "For $ax^2+bx+c=0$, $\\alpha+\\beta=-\\frac{b}{a}=\\frac{6}{2}=3$ and $\\alpha\\beta=\\frac{c}{a}=\\frac{3}{2}$. Then $\\alpha^2+\\beta^2=(\\alpha+\\beta)^2-2\\alpha\\beta=3^2-2\\left(\\frac{3}{2}\\right)=9-3=6$. The value $9$ is $(\\alpha+\\beta)^2$ alone, which forgets to subtract $2\\alpha\\beta$."
+    },
+    {
+      "topic": "algebra-and-functions",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Find the coefficient of $x^3$ in the binomial expansion of $(2+x)^5$.",
+      "options": [
+        {
+          "label": "A",
+          "body": "$40$"
+        },
+        {
+          "label": "B",
+          "body": "$80$"
+        },
+        {
+          "label": "C",
+          "body": "$10$"
+        },
+        {
+          "label": "D",
+          "body": "$20$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The general term is $\\binom{5}{r}2^{5-r}x^r$. For $x^3$, $r=3$: $\\binom{5}{3}\\times 2^{2}=10\\times 4=40$. The value $80$ is the coefficient of $x^2$, namely $\\binom{5}{2}\\times 2^3$, and $10$ leaves out the power of 2."
+    },
+    {
+      "topic": "algebra-and-functions",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Find the remainder when $x^3-2x^2+3x-5$ is divided by $x-2$.",
+      "options": [
+        {
+          "label": "A",
+          "body": "$-27$"
+        },
+        {
+          "label": "B",
+          "body": "$5$"
+        },
+        {
+          "label": "C",
+          "body": "$-5$"
+        },
+        {
+          "label": "D",
+          "body": "$1$"
+        }
+      ],
+      "answer": "D",
+      "explanation": "By the remainder theorem, the remainder when $f(x)$ is divided by $x-2$ is $f(2)$. Here $f(2)=2^3-2(2^2)+3(2)-5=8-8+6-5=1$. The value $-27$ is $f(-2)$, which would be the remainder on division by $x+2$."
+    },
+    {
+      "topic": "matrices-and-determinants",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Evaluate the determinant $\\begin{vmatrix} 3 & -2 \\\\ 4 & 5 \\end{vmatrix}$.",
+      "options": [
+        {
+          "label": "A",
+          "body": "$7$"
+        },
+        {
+          "label": "B",
+          "body": "$23$"
+        },
+        {
+          "label": "C",
+          "body": "$-23$"
+        },
+        {
+          "label": "D",
+          "body": "$22$"
+        }
+      ],
+      "answer": "B",
+      "explanation": "For a $2\\times 2$ matrix, the determinant is $ad-bc=(3)(5)-(-2)(4)=15+8=23$. The value $7$ comes from $15-8$, which ignores the negative sign on $-2$."
+    },
+    {
+      "topic": "matrices-and-determinants",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Find the inverse of the matrix $\\begin{pmatrix} 2 & 1 \\\\ 5 & 3 \\end{pmatrix}$.",
+      "options": [
+        {
+          "label": "A",
+          "body": "$\\begin{pmatrix} 3 & -1 \\\\ -5 & 2 \\end{pmatrix}$"
+        },
+        {
+          "label": "B",
+          "body": "$\\begin{pmatrix} 3 & 1 \\\\ 5 & 2 \\end{pmatrix}$"
+        },
+        {
+          "label": "C",
+          "body": "$\\begin{pmatrix} 2 & -1 \\\\ -5 & 3 \\end{pmatrix}$"
+        },
+        {
+          "label": "D",
+          "body": "$\\begin{pmatrix} -3 & 1 \\\\ 5 & -2 \\end{pmatrix}$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The determinant is $(2)(3)-(1)(5)=1$. The inverse is $\\frac{1}{\\det}$ times the adjoint, obtained by swapping the leading-diagonal entries and changing the signs of the other two: $\\begin{pmatrix} 3 & -1 \\\\ -5 & 2 \\end{pmatrix}$. Check: $\\begin{pmatrix} 2 & 1 \\\\ 5 & 3 \\end{pmatrix}\\begin{pmatrix} 3 & -1 \\\\ -5 & 2 \\end{pmatrix}=\\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix}$."
+    },
+    {
+      "topic": "calculus",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Find the gradient of the curve $y=x^3-4x^2+5x$ at the point where $x=2$.",
+      "options": [
+        {
+          "label": "A",
+          "body": "$2$"
+        },
+        {
+          "label": "B",
+          "body": "$5$"
+        },
+        {
+          "label": "C",
+          "body": "$-1$"
+        },
+        {
+          "label": "D",
+          "body": "$1$"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Differentiating, $\\frac{dy}{dx}=3x^2-8x+5$. At $x=2$: $3(4)-8(2)+5=12-16+5=1$. The value $2$ is the $y$-coordinate of the point, $8-16+10$, not the gradient."
+    },
+    {
+      "topic": "calculus",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Evaluate $\\int_0^2 (3x^2+2x)\\,dx$.",
+      "options": [
+        {
+          "label": "A",
+          "body": "$16$"
+        },
+        {
+          "label": "B",
+          "body": "$12$"
+        },
+        {
+          "label": "C",
+          "body": "$10$"
+        },
+        {
+          "label": "D",
+          "body": "$14$"
+        }
+      ],
+      "answer": "B",
+      "explanation": "$\\int (3x^2+2x)\\,dx=x^3+x^2+C$. Evaluating between the limits: $\\left[x^3+x^2\\right]_0^2=(8+4)-(0+0)=12$. The value $16$ is obtained by merely substituting $x=2$ into the integrand without integrating."
+    },
+    {
+      "topic": "vectors-and-mechanics",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Given that $\\mathbf{a}=3\\mathbf{i}+4\\mathbf{j}$ and $\\mathbf{b}=2\\mathbf{i}-\\mathbf{j}$, find the scalar product $\\mathbf{a}\\cdot\\mathbf{b}$.",
+      "options": [
+        {
+          "label": "A",
+          "body": "$10$"
+        },
+        {
+          "label": "B",
+          "body": "$5$"
+        },
+        {
+          "label": "C",
+          "body": "$2$"
+        },
+        {
+          "label": "D",
+          "body": "$-2$"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The scalar product is found by multiplying corresponding components and adding: $\\mathbf{a}\\cdot\\mathbf{b}=(3)(2)+(4)(-1)=6-4=2$. The value $10$ treats the $\\mathbf{j}$-component of $\\mathbf{b}$ as $+1$, and $5$ is the magnitude of $\\mathbf{a}$."
+    },
+    {
+      "topic": "vectors-and-mechanics",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A ball is thrown vertically upwards with a speed of $30\\ \\mathrm{m\\,s^{-1}}$. Neglecting air resistance, find the greatest height it reaches. [$g=10\\ \\mathrm{m\\,s^{-2}}$]",
+      "options": [
+        {
+          "label": "A",
+          "body": "90 m"
+        },
+        {
+          "label": "B",
+          "body": "45 m"
+        },
+        {
+          "label": "C",
+          "body": "30 m"
+        },
+        {
+          "label": "D",
+          "body": "3 m"
+        }
+      ],
+      "answer": "B",
+      "explanation": "At the greatest height the velocity is zero. Using $v^2=u^2-2gh$: $0=30^2-2(10)h$, so $h=\\frac{900}{20}=45$ m. The value 3 is the time in seconds taken to reach that height ($t=\\frac{u}{g}$), and 90 m comes from dividing by $g$ instead of $2g$."
+    },
+    {
+      "topic": "statistics-and-probability",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A committee of 3 is to be chosen from 5 men and 4 women. In how many ways can the committee be chosen if it must contain **exactly** 2 women?",
+      "options": [
+        {
+          "label": "A",
+          "body": "$84$"
+        },
+        {
+          "label": "B",
+          "body": "$40$"
+        },
+        {
+          "label": "C",
+          "body": "$60$"
+        },
+        {
+          "label": "D",
+          "body": "$30$"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Choose 2 women from 4 and 1 man from 5: $\\binom{4}{2}\\times\\binom{5}{1}=6\\times 5=30$. The value $84$ is $\\binom{9}{3}$, the number of committees with no restriction, and $40$ is $\\binom{5}{2}\\times\\binom{4}{1}$, the number with exactly 2 men."
+    }
+  ]
+}

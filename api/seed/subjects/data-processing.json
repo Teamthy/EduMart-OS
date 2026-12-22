@@ -1,0 +1,309 @@
+{
+  "subject": "data-processing",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "data-and-information",
+      "name": "Data, information and the data processing cycle"
+    },
+    {
+      "slug": "computer-fundamentals",
+      "name": "Computer hardware and number systems"
+    },
+    {
+      "slug": "application-packages",
+      "name": "Spreadsheet and other application packages"
+    },
+    {
+      "slug": "database-management",
+      "name": "Database management"
+    },
+    {
+      "slug": "networking-and-security",
+      "name": "Networking, the Internet and computer security"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "data-and-information",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which statement correctly distinguishes data from information?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Data is always numeric, while information is always text."
+        },
+        {
+          "label": "B",
+          "body": "Data consists of raw facts, while information is data that has been processed to be meaningful."
+        },
+        {
+          "label": "C",
+          "body": "Data is stored on paper, while information is stored on a computer."
+        },
+        {
+          "label": "D",
+          "body": "Data and information mean exactly the same thing."
+        }
+      ],
+      "answer": "B",
+      "explanation": "Data are raw, unorganised facts and figures, such as individual test scores. When data are processed, for example sorted, totalled or averaged, the meaningful result is information. The difference has nothing to do with whether the items are numbers or text, or where they are stored."
+    },
+    {
+      "topic": "data-and-information",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following shows the stages of the data processing cycle in the correct order?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Output → input → processing"
+        },
+        {
+          "label": "B",
+          "body": "Processing → output → input"
+        },
+        {
+          "label": "C",
+          "body": "Input → output → processing"
+        },
+        {
+          "label": "D",
+          "body": "Input → processing → output"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Data must first be collected and entered (input), then manipulated by the computer (processing), and finally the results are presented (output). Results cannot be produced before the data has been entered and processed."
+    },
+    {
+      "topic": "application-packages",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In a spreadsheet, cells A1 to A4 contain the values 12, 8, 20 and 10 respectively. What value is returned by the formula `=AVERAGE(A1:A4)`?",
+      "options": [
+        {
+          "label": "A",
+          "body": "10"
+        },
+        {
+          "label": "B",
+          "body": "12"
+        },
+        {
+          "label": "C",
+          "body": "12.5"
+        },
+        {
+          "label": "D",
+          "body": "50"
+        }
+      ],
+      "answer": "C",
+      "explanation": "AVERAGE adds the values in the range and divides by how many there are. Sum = 12 + 8 + 20 + 10 = 50, and 50 ÷ 4 = 12.5. The value 50 would be returned by `=SUM(A1:A4)`."
+    },
+    {
+      "topic": "application-packages",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Cell D2 of a spreadsheet contains the formula `=B2*$C$1`. If this formula is copied down to cell D3, what formula will D3 contain?",
+      "options": [
+        {
+          "label": "A",
+          "body": "`=B3*$C$1`"
+        },
+        {
+          "label": "B",
+          "body": "`=B3*$C$2`"
+        },
+        {
+          "label": "C",
+          "body": "`=B2*$C$1`"
+        },
+        {
+          "label": "D",
+          "body": "`=C3*$D$1`"
+        }
+      ],
+      "answer": "A",
+      "explanation": "`B2` is a relative reference, so it changes to `B3` when the formula is copied one row down. `$C$1` is an absolute reference because of the dollar signs, so it stays fixed on cell C1 wherever the formula is copied."
+    },
+    {
+      "topic": "database-management",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In a database table, the field that uniquely identifies each record is called the",
+      "options": [
+        {
+          "label": "A",
+          "body": "foreign key."
+        },
+        {
+          "label": "B",
+          "body": "query."
+        },
+        {
+          "label": "C",
+          "body": "primary key."
+        },
+        {
+          "label": "D",
+          "body": "report."
+        }
+      ],
+      "answer": "C",
+      "explanation": "A primary key holds a value that is different for every record and is never empty, for example a student's admission number. A foreign key is a field that links to the primary key of another table, while queries and reports are tools for retrieving and presenting data."
+    },
+    {
+      "topic": "database-management",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In a relational database table, each column is known as a",
+      "options": [
+        {
+          "label": "A",
+          "body": "field."
+        },
+        {
+          "label": "B",
+          "body": "record."
+        },
+        {
+          "label": "C",
+          "body": "file."
+        },
+        {
+          "label": "D",
+          "body": "form."
+        }
+      ],
+      "answer": "A",
+      "explanation": "A column holds one kind of detail about every entry, such as Surname or Date of Birth, and is called a field (or attribute). A row, which holds all the details of one entry, is a record."
+    },
+    {
+      "topic": "computer-fundamentals",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "What is the binary equivalent of the decimal number 13?",
+      "options": [
+        {
+          "label": "A",
+          "body": "1011"
+        },
+        {
+          "label": "B",
+          "body": "1110"
+        },
+        {
+          "label": "C",
+          "body": "1100"
+        },
+        {
+          "label": "D",
+          "body": "1101"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Divide repeatedly by 2 and note the remainders: 13 ÷ 2 = 6 r 1, 6 ÷ 2 = 3 r 0, 3 ÷ 2 = 1 r 1, 1 ÷ 2 = 0 r 1. Reading the remainders from last to first gives 1101. Check: 8 + 4 + 0 + 1 = 13, whereas 1011 = 11, 1110 = 14 and 1100 = 12."
+    },
+    {
+      "topic": "networking-and-security",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which device forwards data packets between different networks, for example between a school's local area network and the Internet?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Scanner"
+        },
+        {
+          "label": "B",
+          "body": "Router"
+        },
+        {
+          "label": "C",
+          "body": "Plotter"
+        },
+        {
+          "label": "D",
+          "body": "Uninterruptible power supply"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A router connects two or more networks and directs each packet towards its destination network. A scanner and a plotter are input and output devices, and a UPS only supplies backup power."
+    },
+    {
+      "topic": "computer-fundamentals",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following is a volatile memory that loses its contents when the computer is switched off?",
+      "options": [
+        {
+          "label": "A",
+          "body": "RAM"
+        },
+        {
+          "label": "B",
+          "body": "ROM"
+        },
+        {
+          "label": "C",
+          "body": "Hard disk"
+        },
+        {
+          "label": "D",
+          "body": "Flash drive"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Random Access Memory (RAM) holds the programs and data currently in use, and it needs power to keep them, so its contents disappear when the computer is switched off. ROM, hard disks and flash drives are non-volatile and keep their contents without power."
+    },
+    {
+      "topic": "networking-and-security",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Tunde receives an e-mail that appears to come from his bank, asking him to click a link and enter his ATM card number and PIN. This is an example of",
+      "options": [
+        {
+          "label": "A",
+          "body": "data backup."
+        },
+        {
+          "label": "B",
+          "body": "encryption."
+        },
+        {
+          "label": "C",
+          "body": "defragmentation."
+        },
+        {
+          "label": "D",
+          "body": "phishing."
+        }
+      ],
+      "answer": "D",
+      "explanation": "Phishing is a fraud in which a criminal pretends to be a trusted organisation in order to trick people into revealing confidential details such as passwords and PINs. Genuine banks do not ask customers for their PIN by e-mail. Backup and encryption are measures that protect data rather than attacks."
+    }
+  ]
+}

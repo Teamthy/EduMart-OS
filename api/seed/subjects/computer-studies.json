@@ -1,0 +1,309 @@
+{
+  "subject": "computer-studies",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "computer-hardware-and-software",
+      "name": "Computer Hardware and Software"
+    },
+    {
+      "slug": "number-systems-and-logic",
+      "name": "Number Systems and Logic"
+    },
+    {
+      "slug": "programming-and-algorithms",
+      "name": "Programming and Algorithms"
+    },
+    {
+      "slug": "networking-and-the-internet",
+      "name": "Networking and the Internet"
+    },
+    {
+      "slug": "application-packages",
+      "name": "Application Packages"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "computer-hardware-and-software",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following is an input device?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Scanner"
+        },
+        {
+          "label": "B",
+          "body": "Monitor"
+        },
+        {
+          "label": "C",
+          "body": "Printer"
+        },
+        {
+          "label": "D",
+          "body": "Speaker"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A scanner captures an image or document and sends it into the computer, so it is an input device. The monitor, printer and speaker all present results from the computer to the user, so they are output devices."
+    },
+    {
+      "topic": "computer-hardware-and-software",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which type of memory loses its contents when the computer is switched off?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Read-only memory (ROM)"
+        },
+        {
+          "label": "B",
+          "body": "Hard disk"
+        },
+        {
+          "label": "C",
+          "body": "Random-access memory (RAM)"
+        },
+        {
+          "label": "D",
+          "body": "Flash drive"
+        }
+      ],
+      "answer": "C",
+      "explanation": "RAM is volatile: it holds the programs and data currently in use and is cleared when power is removed. ROM, hard disks and flash drives are non-volatile, so they keep their contents without power."
+    },
+    {
+      "topic": "number-systems-and-logic",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Convert $101101_2$ to a number in base ten.",
+      "options": [
+        {
+          "label": "A",
+          "body": "37"
+        },
+        {
+          "label": "B",
+          "body": "45"
+        },
+        {
+          "label": "C",
+          "body": "53"
+        },
+        {
+          "label": "D",
+          "body": "90"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Using place values: $101101_2=(1\\times 2^5)+(0\\times 2^4)+(1\\times 2^3)+(1\\times 2^2)+(0\\times 2^1)+(1\\times 2^0)=32+8+4+1=45$. Note that 90 is $1011010_2$, the result of shifting every digit one place to the left."
+    },
+    {
+      "topic": "number-systems-and-logic",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "What is the binary equivalent of the hexadecimal number $2F_{16}$?",
+      "options": [
+        {
+          "label": "A",
+          "body": "$100111_2$"
+        },
+        {
+          "label": "B",
+          "body": "$111101_2$"
+        },
+        {
+          "label": "C",
+          "body": "$110111_2$"
+        },
+        {
+          "label": "D",
+          "body": "$101111_2$"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Each hexadecimal digit is replaced by four binary digits: $2=0010$ and $F=15=1111$. So $2F_{16}=0010\\,1111_2=101111_2$. As a check, $2F_{16}=(2\\times 16)+15=47$ and $101111_2=32+8+4+2+1=47$."
+    },
+    {
+      "topic": "programming-and-algorithms",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "What is printed when the following BASIC program is run?\n\n```\n10 LET S = 0\n20 FOR I = 1 TO 5\n30 LET S = S + 2 * I\n40 NEXT I\n50 PRINT S\n60 END\n```",
+      "options": [
+        {
+          "label": "A",
+          "body": "10"
+        },
+        {
+          "label": "B",
+          "body": "15"
+        },
+        {
+          "label": "C",
+          "body": "30"
+        },
+        {
+          "label": "D",
+          "body": "32"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The loop runs for $I=1,2,3,4,5$ and adds $2\\times I$ to S each time. So $S=2+4+6+8+10=30$. The value 15 would be printed if the statement were S = S + I, and 10 is only the last amount added, not the total."
+    },
+    {
+      "topic": "programming-and-algorithms",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In a flowchart, which symbol is used to represent a decision?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Rectangle"
+        },
+        {
+          "label": "B",
+          "body": "Diamond"
+        },
+        {
+          "label": "C",
+          "body": "Oval"
+        },
+        {
+          "label": "D",
+          "body": "Parallelogram"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A diamond represents a decision, where a condition is tested and the flow branches (for example Yes/No). A rectangle represents a process, an oval marks the start or stop, and a parallelogram represents input or output."
+    },
+    {
+      "topic": "number-systems-and-logic",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Given the inputs A = 1, B = 0 and C = 1, find X and Y where\n\nX = A AND B\n\nY = (A OR B) AND (NOT C)",
+      "options": [
+        {
+          "label": "A",
+          "body": "X = 1, Y = 0"
+        },
+        {
+          "label": "B",
+          "body": "X = 0, Y = 1"
+        },
+        {
+          "label": "C",
+          "body": "X = 1, Y = 1"
+        },
+        {
+          "label": "D",
+          "body": "X = 0, Y = 0"
+        }
+      ],
+      "answer": "D",
+      "explanation": "X = 1 AND 0 = 0, because an AND gate gives 1 only when both inputs are 1. For Y: A OR B = 1 OR 0 = 1, and NOT C = NOT 1 = 0, so Y = 1 AND 0 = 0. Both outputs are therefore 0."
+    },
+    {
+      "topic": "networking-and-the-internet",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A network that connects the computers in a single school computer laboratory is best described as a",
+      "options": [
+        {
+          "label": "A",
+          "body": "local area network (LAN)"
+        },
+        {
+          "label": "B",
+          "body": "wide area network (WAN)"
+        },
+        {
+          "label": "C",
+          "body": "metropolitan area network (MAN)"
+        },
+        {
+          "label": "D",
+          "body": "global network"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A LAN covers a small area such as a room, a building or a school compound. A MAN covers a town or city, and a WAN covers a very large area such as a country or several countries; the Internet is the largest example of a WAN."
+    },
+    {
+      "topic": "networking-and-the-internet",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which protocol is used to transfer web pages between a web server and a browser over an encrypted connection?",
+      "options": [
+        {
+          "label": "A",
+          "body": "FTP"
+        },
+        {
+          "label": "B",
+          "body": "SMTP"
+        },
+        {
+          "label": "C",
+          "body": "POP3"
+        },
+        {
+          "label": "D",
+          "body": "HTTPS"
+        }
+      ],
+      "answer": "D",
+      "explanation": "HTTPS (Hypertext Transfer Protocol Secure) carries web pages with encryption, which protects data such as passwords. FTP is for transferring files, SMTP is for sending e-mail and POP3 is for retrieving e-mail from a mail server."
+    },
+    {
+      "topic": "application-packages",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Part of a spreadsheet is shown below.\n\n| | A | B |\n|---|---|---|\n| **2** | Ada | 10 |\n| **3** | Bello | 20 |\n| **4** | Chika | 30 |\n| **5** | Dayo | 40 |\n\nWhat value is returned by the formula `=AVERAGE(B2:B5)`?",
+      "options": [
+        {
+          "label": "A",
+          "body": "100"
+        },
+        {
+          "label": "B",
+          "body": "25"
+        },
+        {
+          "label": "C",
+          "body": "4"
+        },
+        {
+          "label": "D",
+          "body": "40"
+        }
+      ],
+      "answer": "B",
+      "explanation": "AVERAGE adds the values in the range and divides by how many there are: $\\frac{10+20+30+40}{4}=\\frac{100}{4}=25$. The value 100 would be returned by SUM, 4 by COUNT and 40 by MAX on the same range."
+    }
+  ]
+}

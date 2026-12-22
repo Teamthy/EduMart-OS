@@ -1,0 +1,309 @@
+{
+  "subject": "welding-and-fabrication",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "workshop-safety",
+      "name": "Workshop Safety"
+    },
+    {
+      "slug": "gas-welding",
+      "name": "Oxy-Acetylene Welding and Cutting"
+    },
+    {
+      "slug": "arc-welding",
+      "name": "Manual Metal Arc Welding"
+    },
+    {
+      "slug": "metals-and-materials",
+      "name": "Metals and Their Properties"
+    },
+    {
+      "slug": "joints-and-fabrication",
+      "name": "Welded Joints and Fabrication"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "workshop-safety",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Why must the valves and fittings of an oxygen cylinder be kept completely free of oil and grease?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Oil and grease make the regulator gauges difficult to read"
+        },
+        {
+          "label": "B",
+          "body": "Oil and grease can ignite violently in contact with high-pressure oxygen"
+        },
+        {
+          "label": "C",
+          "body": "Oil and grease cause the oxygen to lose its pressure"
+        },
+        {
+          "label": "D",
+          "body": "Oil and grease turn the welding flame into a carburising flame"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Oxygen itself does not burn, but it supports combustion very strongly. Oil or grease in contact with oxygen under high pressure can ignite spontaneously and cause an explosion or fire. For this reason oxygen fittings are never lubricated and are handled with clean hands and gloves."
+    },
+    {
+      "topic": "gas-welding",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In oxy-acetylene welding, the flame produced when the torch supplies approximately equal volumes of oxygen and acetylene is called the",
+      "options": [
+        {
+          "label": "A",
+          "body": "oxidising flame"
+        },
+        {
+          "label": "B",
+          "body": "carburising flame"
+        },
+        {
+          "label": "C",
+          "body": "neutral flame"
+        },
+        {
+          "label": "D",
+          "body": "reducing flame"
+        }
+      ],
+      "answer": "C",
+      "explanation": "A neutral flame is obtained when the blowpipe delivers roughly equal volumes of oxygen and acetylene. It has a clearly defined inner cone and neither adds carbon to the weld nor oxidises it, so it is used for most welding of mild steel. An oxidising flame has excess oxygen, while a carburising (reducing) flame has excess acetylene."
+    },
+    {
+      "topic": "gas-welding",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A welder at a workshop in Aba notices a whitish 'feather' between the inner cone and the outer envelope of the oxy-acetylene flame. This shows that the flame has",
+      "options": [
+        {
+          "label": "A",
+          "body": "excess acetylene"
+        },
+        {
+          "label": "B",
+          "body": "excess oxygen"
+        },
+        {
+          "label": "C",
+          "body": "equal volumes of oxygen and acetylene"
+        },
+        {
+          "label": "D",
+          "body": "too little gas pressure at both regulators"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The intermediate feather is the sign of a carburising flame, which contains more acetylene than can be burnt by the oxygen supplied through the torch. A neutral flame shows only a sharp inner cone and an outer envelope. An oxidising flame has a shorter, more pointed inner cone and burns with a hissing sound, with no feather."
+    },
+    {
+      "topic": "arc-welding",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The main purpose of the flux coating on a manual metal arc welding electrode is to",
+      "options": [
+        {
+          "label": "A",
+          "body": "increase the electrical resistance of the core wire"
+        },
+        {
+          "label": "B",
+          "body": "cool the electrode holder during welding"
+        },
+        {
+          "label": "C",
+          "body": "make the electrode easier to grip in the holder"
+        },
+        {
+          "label": "D",
+          "body": "shield the molten weld pool from the atmosphere with gas and slag"
+        }
+      ],
+      "answer": "D",
+      "explanation": "As the coating burns in the arc it produces a gas shield and a layer of slag over the weld. These keep oxygen and nitrogen in the air away from the molten metal, which would otherwise make the weld porous and brittle. The coating also helps to stabilise the arc, but it does not cool the holder or improve grip."
+    },
+    {
+      "topic": "workshop-safety",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The painful eye condition known as 'arc eye', suffered by people who look at a welding arc without proper protection, is caused mainly by",
+      "options": [
+        {
+          "label": "A",
+          "body": "hot slag particles entering the eye"
+        },
+        {
+          "label": "B",
+          "body": "ultraviolet radiation from the arc"
+        },
+        {
+          "label": "C",
+          "body": "fumes given off by the electrode coating"
+        },
+        {
+          "label": "D",
+          "body": "the noise produced by the arc"
+        }
+      ],
+      "answer": "B",
+      "explanation": "An electric arc gives off intense ultraviolet radiation, which burns the surface of the eye and produces the gritty, painful feeling called arc eye. This is why a welding shield with the correct grade of filter lens must be used, and why screens are placed around welding bays. Flying slag can injure the eye, but that injury is not arc eye."
+    },
+    {
+      "topic": "metals-and-materials",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following is a ferrous metal?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Mild steel"
+        },
+        {
+          "label": "B",
+          "body": "Copper"
+        },
+        {
+          "label": "C",
+          "body": "Aluminium"
+        },
+        {
+          "label": "D",
+          "body": "Brass"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Ferrous metals are those that contain iron as their main constituent. Mild steel is an alloy of iron with a small amount of carbon, so it is ferrous. Copper and aluminium are non-ferrous metals, and brass is a non-ferrous alloy of copper and zinc."
+    },
+    {
+      "topic": "metals-and-materials",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "High-carbon steel is usually preheated before it is welded. The main reason for this is to",
+      "options": [
+        {
+          "label": "A",
+          "body": "burn off the carbon in the steel before welding starts"
+        },
+        {
+          "label": "B",
+          "body": "increase the melting point of the steel"
+        },
+        {
+          "label": "C",
+          "body": "slow the rate of cooling so that a hard, brittle structure and cracking are avoided"
+        },
+        {
+          "label": "D",
+          "body": "remove the need for a filler rod or electrode"
+        }
+      ],
+      "answer": "C",
+      "explanation": "When high-carbon steel cools quickly from welding temperature, the heat-affected zone becomes very hard and brittle and may crack. Preheating reduces the temperature difference between the weld and the surrounding metal, so the joint cools more slowly. It does not burn off the carbon or change the melting point of the steel."
+    },
+    {
+      "topic": "joints-and-fabrication",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Two steel plates lying in the same plane are welded together edge to edge. This type of joint is called a",
+      "options": [
+        {
+          "label": "A",
+          "body": "lap joint"
+        },
+        {
+          "label": "B",
+          "body": "tee joint"
+        },
+        {
+          "label": "C",
+          "body": "corner joint"
+        },
+        {
+          "label": "D",
+          "body": "butt joint"
+        }
+      ],
+      "answer": "D",
+      "explanation": "In a butt joint the two parts lie in the same plane and are joined along their meeting edges. In a lap joint the plates overlap each other, in a tee joint one plate stands at right angles on the surface of the other, and in a corner joint the plates meet at their edges to form an L shape."
+    },
+    {
+      "topic": "joints-and-fabrication",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A fabricator welds the end of a vertical plate onto the surface of a horizontal plate to form a tee joint. The type of weld normally deposited in the two corners of this joint is a",
+      "options": [
+        {
+          "label": "A",
+          "body": "plug weld"
+        },
+        {
+          "label": "B",
+          "body": "spot weld"
+        },
+        {
+          "label": "C",
+          "body": "fillet weld"
+        },
+        {
+          "label": "D",
+          "body": "seam weld"
+        }
+      ],
+      "answer": "C",
+      "explanation": "A fillet weld has a roughly triangular cross-section and is laid in the corner between two surfaces that meet at about a right angle, as in tee and lap joints. Plug welds fill a hole made in one of two overlapping plates, while spot and seam welds are resistance welds used on overlapping sheet metal."
+    },
+    {
+      "topic": "arc-welding",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "After arc welding, a groove is found melted into the parent metal along the toe of the weld and left unfilled by weld metal. This defect, and a common cause of it, are",
+      "options": [
+        {
+          "label": "A",
+          "body": "undercut, caused by excessive welding current"
+        },
+        {
+          "label": "B",
+          "body": "porosity, caused by damp electrodes"
+        },
+        {
+          "label": "C",
+          "body": "slag inclusion, caused by poor cleaning between runs"
+        },
+        {
+          "label": "D",
+          "body": "lack of penetration, caused by welding current that is too low"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Undercut is a groove or channel melted into the parent metal at the edge (toe) of the weld that the weld metal fails to fill. It is commonly caused by too high a current, too long an arc or too fast a travel speed. Porosity is gas holes within the weld, slag inclusion is trapped slag, and lack of penetration is failure of the weld to reach the root of the joint."
+    }
+  ]
+}

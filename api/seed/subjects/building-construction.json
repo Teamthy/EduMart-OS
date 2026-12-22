@@ -1,0 +1,309 @@
+{
+  "subject": "building-construction",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "site-preparation-and-setting-out",
+      "name": "Site Preparation and Setting Out"
+    },
+    {
+      "slug": "foundations",
+      "name": "Foundations"
+    },
+    {
+      "slug": "walls-and-openings",
+      "name": "Walls, Damp-proofing and Openings"
+    },
+    {
+      "slug": "concrete-and-materials",
+      "name": "Concrete and Building Materials"
+    },
+    {
+      "slug": "roofs",
+      "name": "Roofs"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "site-preparation-and-setting-out",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A builder in Ibadan uses a tape to set out a right angle at the corner of a building. He marks 6 m along one wall line and 8 m along the other. What must the diagonal between the two marks measure for the corner to be square?",
+      "options": [
+        {
+          "label": "A",
+          "body": "9 m"
+        },
+        {
+          "label": "B",
+          "body": "10 m"
+        },
+        {
+          "label": "C",
+          "body": "12 m"
+        },
+        {
+          "label": "D",
+          "body": "14 m"
+        }
+      ],
+      "answer": "B",
+      "explanation": "This is the 3:4:5 method, which relies on Pythagoras' theorem. Working: $\\sqrt{6^2 + 8^2} = \\sqrt{36 + 64} = \\sqrt{100} = 10$ m. 14 m is simply 6 + 8 and would mean the two lines lie in a straight line, not at a right angle."
+    },
+    {
+      "topic": "site-preparation-and-setting-out",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "What is the main purpose of profile boards erected at the corners of a building during setting out?",
+      "options": [
+        {
+          "label": "A",
+          "body": "To support the formwork for the ground-floor slab"
+        },
+        {
+          "label": "B",
+          "body": "To prevent the sides of the trenches from collapsing"
+        },
+        {
+          "label": "C",
+          "body": "To keep rainwater out of the excavation"
+        },
+        {
+          "label": "D",
+          "body": "To hold the building lines so that trench and wall positions can be re-established after excavation"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Profile boards are set up clear of the excavation and carry nails or saw-cuts marking the trench and wall widths. Lines stretched between them can be removed for digging and replaced accurately afterwards. Supporting trench sides is the job of timbering (planking and strutting), not profile boards."
+    },
+    {
+      "topic": "foundations",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A two-storey building is to be erected on soft soil of low bearing capacity that extends over the whole site. Which type of foundation spreads the load of the entire building over the largest area of ground?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Raft foundation"
+        },
+        {
+          "label": "B",
+          "body": "Narrow strip foundation"
+        },
+        {
+          "label": "C",
+          "body": "Isolated pad foundation"
+        },
+        {
+          "label": "D",
+          "body": "Stepped foundation"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A raft foundation is a reinforced concrete slab covering the whole plan area of the building, so the load per square metre on the soil is kept low. Strip and pad foundations bear on much smaller areas and are suited to firmer ground. A stepped foundation is a strip foundation adapted to sloping sites."
+    },
+    {
+      "topic": "foundations",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following is the primary function of a foundation?",
+      "options": [
+        {
+          "label": "A",
+          "body": "To prevent termites from entering the building"
+        },
+        {
+          "label": "B",
+          "body": "To raise the floor above the level of flood water"
+        },
+        {
+          "label": "C",
+          "body": "To transmit the loads of the building safely to the subsoil"
+        },
+        {
+          "label": "D",
+          "body": "To provide a level surface for laying floor tiles"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The foundation receives the dead, imposed and wind loads from the structure and spreads them onto the ground so that the soil is not overstressed and settlement is limited. The other options describe side benefits or the work of other elements such as the floor screed or anti-termite treatment, not the primary function."
+    },
+    {
+      "topic": "walls-and-openings",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A damp-proof course (DPC) is placed in a wall a little above ground level mainly to",
+      "options": [
+        {
+          "label": "A",
+          "body": "prevent moisture rising from the ground through the wall"
+        },
+        {
+          "label": "B",
+          "body": "increase the load-bearing strength of the wall"
+        },
+        {
+          "label": "C",
+          "body": "bond the blockwork to the foundation"
+        },
+        {
+          "label": "D",
+          "body": "stop heat escaping from the building"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Blocks and mortar are porous, so ground moisture can rise through them by capillary action. A DPC is an impervious layer that stops this rising damp. It adds nothing to the strength of the wall and is not an insulating material."
+    },
+    {
+      "topic": "walls-and-openings",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The horizontal structural member placed over a door or window opening to carry the wall above it is called a",
+      "options": [
+        {
+          "label": "A",
+          "body": "sill"
+        },
+        {
+          "label": "B",
+          "body": "jamb"
+        },
+        {
+          "label": "C",
+          "body": "threshold"
+        },
+        {
+          "label": "D",
+          "body": "lintel"
+        }
+      ],
+      "answer": "D",
+      "explanation": "A lintel spans the top of an opening and transfers the load of the walling above to the walls on either side. The sill is at the bottom of a window opening, the jambs are the vertical sides, and the threshold is at the bottom of a door opening."
+    },
+    {
+      "topic": "concrete-and-materials",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A concrete mix is specified as 1:2:4 by volume (cement : sand : granite). If a batch uses 3 head-pans of cement, how many head-pans of sand and granite are required?",
+      "options": [
+        {
+          "label": "A",
+          "body": "2 of sand and 4 of granite"
+        },
+        {
+          "label": "B",
+          "body": "3 of sand and 6 of granite"
+        },
+        {
+          "label": "C",
+          "body": "6 of sand and 12 of granite"
+        },
+        {
+          "label": "D",
+          "body": "5 of sand and 7 of granite"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Each part in the ratio is multiplied by the same factor. Cement is 1 part = 3 head-pans, so sand = 2 × 3 = 6 head-pans and granite = 4 × 3 = 12 head-pans. Option D wrongly adds 3 to each figure instead of multiplying."
+    },
+    {
+      "topic": "concrete-and-materials",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The slump test carried out on fresh concrete on site is used to check its",
+      "options": [
+        {
+          "label": "A",
+          "body": "compressive strength"
+        },
+        {
+          "label": "B",
+          "body": "workability"
+        },
+        {
+          "label": "C",
+          "body": "setting time"
+        },
+        {
+          "label": "D",
+          "body": "density"
+        }
+      ],
+      "answer": "B",
+      "explanation": "In the slump test a cone is filled with fresh concrete and lifted off; the amount by which the concrete subsides indicates how workable (consistent) the mix is. Compressive strength is found by crushing hardened cubes, usually at 7 and 28 days, not by the slump test."
+    },
+    {
+      "topic": "concrete-and-materials",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Steel reinforcement is placed near the bottom of a simply supported concrete beam mainly because",
+      "options": [
+        {
+          "label": "A",
+          "body": "steel protects the concrete from rusting"
+        },
+        {
+          "label": "B",
+          "body": "concrete is weak in compression at the bottom of the beam"
+        },
+        {
+          "label": "C",
+          "body": "the bars make the concrete set faster"
+        },
+        {
+          "label": "D",
+          "body": "concrete is weak in tension and the bottom of the beam is in tension"
+        }
+      ],
+      "answer": "D",
+      "explanation": "When a simply supported beam bends under load, its top fibres are compressed and its bottom fibres are stretched. Concrete is strong in compression but weak in tension, so steel bars are placed in the tension zone near the bottom. Concrete is not weak in compression, and steel has no effect on the setting of cement."
+    },
+    {
+      "topic": "roofs",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In a traditional timber pitched roof, the member bedded along the top of the wall to receive the feet of the rafters and spread the roof load onto the wall is the",
+      "options": [
+        {
+          "label": "A",
+          "body": "purlin"
+        },
+        {
+          "label": "B",
+          "body": "ridge board"
+        },
+        {
+          "label": "C",
+          "body": "wall plate"
+        },
+        {
+          "label": "D",
+          "body": "fascia board"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The wall plate lies on top of the wall; the rafters are fixed to it and it distributes their load evenly along the wall. A purlin supports rafters at mid-span, the ridge board is at the apex where rafters meet, and the fascia is fixed to the rafter ends at the eaves."
+    }
+  ]
+}

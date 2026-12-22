@@ -1,0 +1,309 @@
+{
+  "subject": "visual-art",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "elements-and-principles",
+      "name": "Elements and Principles of Art and Design"
+    },
+    {
+      "slug": "colour-theory",
+      "name": "Colour Theory"
+    },
+    {
+      "slug": "nigerian-traditional-art",
+      "name": "Nigerian Traditional and Modern Art"
+    },
+    {
+      "slug": "drawing-and-painting",
+      "name": "Drawing and Painting"
+    },
+    {
+      "slug": "crafts",
+      "name": "Crafts: Textiles and Ceramics"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "colour-theory",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In the pigment colour wheel used in the art studio, which of the following is a secondary colour?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Red"
+        },
+        {
+          "label": "B",
+          "body": "Green"
+        },
+        {
+          "label": "C",
+          "body": "Blue"
+        },
+        {
+          "label": "D",
+          "body": "Yellow"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Secondary colours are obtained by mixing two primary colours in equal amounts. Green is produced by mixing blue and yellow, so it is a secondary colour. Red, blue and yellow are the three primary pigment colours and cannot be made by mixing other colours."
+    },
+    {
+      "topic": "nigerian-traditional-art",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The Nok culture of central Nigeria is best known for sculptures made of",
+      "options": [
+        {
+          "label": "A",
+          "body": "carved ivory"
+        },
+        {
+          "label": "B",
+          "body": "cast brass"
+        },
+        {
+          "label": "C",
+          "body": "terracotta"
+        },
+        {
+          "label": "D",
+          "body": "woven raffia"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Nok art, among the oldest known sculpture traditions in West Africa, consists mainly of fired clay (terracotta) heads and figures. Cast brass is associated with Ife and Benin, and carved ivory with Benin, not with Nok."
+    },
+    {
+      "topic": "nigerian-traditional-art",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The *cire perdue* (lost-wax) technique is most closely associated with which Nigerian art tradition?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Bronze and brass casting of Ife and Benin"
+        },
+        {
+          "label": "B",
+          "body": "Adire cloth dyeing of Abeokuta"
+        },
+        {
+          "label": "C",
+          "body": "Calabash carving of Oyo"
+        },
+        {
+          "label": "D",
+          "body": "Leatherwork of Kano"
+        }
+      ],
+      "answer": "A",
+      "explanation": "In the lost-wax method a wax model is covered with clay, the wax is melted out and molten metal is poured into the space left behind. This is the method used for the famous brass and bronze heads and plaques of Ife and Benin. The other options are crafts that do not involve metal casting."
+    },
+    {
+      "topic": "elements-and-principles",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following is a principle of design rather than an element of art?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Line"
+        },
+        {
+          "label": "B",
+          "body": "Texture"
+        },
+        {
+          "label": "C",
+          "body": "Shape"
+        },
+        {
+          "label": "D",
+          "body": "Balance"
+        }
+      ],
+      "answer": "D",
+      "explanation": "The elements of art are the basic visual ingredients: line, shape, form, colour, texture, value and space. The principles of design describe how those elements are organised, and they include balance, rhythm, proportion, emphasis, unity and variety. Balance is therefore a principle, while line, texture and shape are elements."
+    },
+    {
+      "topic": "colour-theory",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "On the traditional colour wheel, the complementary colour of yellow is",
+      "options": [
+        {
+          "label": "A",
+          "body": "orange"
+        },
+        {
+          "label": "B",
+          "body": "violet"
+        },
+        {
+          "label": "C",
+          "body": "green"
+        },
+        {
+          "label": "D",
+          "body": "red"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Complementary colours lie directly opposite each other on the colour wheel. The complement of a primary colour is the secondary colour made from the other two primaries; red and blue give violet (purple), which is therefore opposite yellow. Orange and green are neighbours of yellow, not its opposite."
+    },
+    {
+      "topic": "drawing-and-painting",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A student draws a straight road so that its two edges appear to meet at a single point on the horizon. The system of drawing being used is",
+      "options": [
+        {
+          "label": "A",
+          "body": "one-point linear perspective"
+        },
+        {
+          "label": "B",
+          "body": "aerial perspective"
+        },
+        {
+          "label": "C",
+          "body": "contour drawing"
+        },
+        {
+          "label": "D",
+          "body": "cross-hatching"
+        }
+      ],
+      "answer": "A",
+      "explanation": "In one-point linear perspective, parallel lines that move away from the viewer are drawn converging on one vanishing point on the horizon line. Aerial (atmospheric) perspective suggests distance through paler colour and less detail, not converging lines. Contour drawing and cross-hatching are ways of describing outline and tone."
+    },
+    {
+      "topic": "crafts",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "*Adire* cloth, traditionally produced in towns such as Abeokuta and Osogbo, is decorated mainly by",
+      "options": [
+        {
+          "label": "A",
+          "body": "embroidery with metallic thread"
+        },
+        {
+          "label": "B",
+          "body": "appliqué of cut leather"
+        },
+        {
+          "label": "C",
+          "body": "screen printing with oil paint"
+        },
+        {
+          "label": "D",
+          "body": "resist dyeing with indigo"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Adire is a Yoruba resist-dyed cloth. Parts of the fabric are tied, stitched or painted with cassava starch paste so that they resist the indigo dye, leaving patterns when the resist is removed. It is not an embroidery, appliqué or oil-paint printing technique."
+    },
+    {
+      "topic": "crafts",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In ceramics, the first firing given to dried, unglazed clay ware is called",
+      "options": [
+        {
+          "label": "A",
+          "body": "glost firing"
+        },
+        {
+          "label": "B",
+          "body": "wedging"
+        },
+        {
+          "label": "C",
+          "body": "biscuit firing"
+        },
+        {
+          "label": "D",
+          "body": "throwing"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Biscuit (bisque) firing is the first firing, which turns dry clay into hard, porous ware that can be glazed. Glost firing is the later firing that melts the glaze. Wedging is kneading clay to remove air, and throwing is shaping clay on the wheel; neither is a firing."
+    },
+    {
+      "topic": "drawing-and-painting",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A painter applies oil paint so thickly that the brush and knife marks stand out from the surface. This technique is known as",
+      "options": [
+        {
+          "label": "A",
+          "body": "wash"
+        },
+        {
+          "label": "B",
+          "body": "glazing"
+        },
+        {
+          "label": "C",
+          "body": "sfumato"
+        },
+        {
+          "label": "D",
+          "body": "impasto"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Impasto is the application of thick paint so that the texture of the strokes remains visible and raised. A wash and a glaze are both thin, transparent layers, the opposite of thick paint. Sfumato is the soft, smoky blending of tones with no visible strokes."
+    },
+    {
+      "topic": "nigerian-traditional-art",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which artist is generally regarded as the pioneer of modern art and formal art teaching in Nigeria, having taught art in Lagos schools in the 1920s?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Aina Onabolu"
+        },
+        {
+          "label": "B",
+          "body": "Ben Enwonwu"
+        },
+        {
+          "label": "C",
+          "body": "Bruce Onobrakpeya"
+        },
+        {
+          "label": "D",
+          "body": "Uche Okeke"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Aina Onabolu, a portrait painter, campaigned for art to be taught in Nigerian schools and taught it himself in Lagos in the 1920s, which is why he is called the father of modern Nigerian art. Ben Enwonwu, Uche Okeke and Bruce Onobrakpeya are important later artists who built on that foundation."
+    }
+  ]
+}

@@ -1,0 +1,309 @@
+{
+  "subject": "edo",
+  "placeholder": true,
+  "topics": [
+    {
+      "slug": "language-background",
+      "name": "Language Background"
+    },
+    {
+      "slug": "orthography",
+      "name": "Alphabet and Orthography"
+    },
+    {
+      "slug": "sound-system",
+      "name": "Sound System"
+    },
+    {
+      "slug": "culture",
+      "name": "Culture and Festivals"
+    },
+    {
+      "slug": "history-and-art",
+      "name": "History and Art of Benin"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "language-background",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The Edo (Bini) language is spoken mainly in and around which city?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Benin City"
+        },
+        {
+          "label": "B",
+          "body": "Calabar"
+        },
+        {
+          "label": "C",
+          "body": "Sokoto"
+        },
+        {
+          "label": "D",
+          "body": "Abeokuta"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Edo, also called Bini, is the language of the Benin Kingdom and is spoken mainly in and around Benin City in Edo State. Calabar is the home of Efik, Sokoto of Hausa and Abeokuta of Yoruba."
+    },
+    {
+      "topic": "language-background",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Edo is the best-known member of which group of languages within the Niger-Congo family?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Chadic"
+        },
+        {
+          "label": "B",
+          "body": "Ijoid"
+        },
+        {
+          "label": "C",
+          "body": "Edoid"
+        },
+        {
+          "label": "D",
+          "body": "Bantu"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The Edoid group is named after Edo and includes related languages of Edo and Delta States. Chadic languages such as Hausa are not Niger-Congo at all, Ijoid covers the Ijaw languages of the Niger Delta, and Bantu languages are spoken in central, eastern and southern Africa."
+    },
+    {
+      "topic": "language-background",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following languages belongs to the same Edoid group as Edo?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Efik"
+        },
+        {
+          "label": "B",
+          "body": "Esan"
+        },
+        {
+          "label": "C",
+          "body": "Kanuri"
+        },
+        {
+          "label": "D",
+          "body": "Tiv"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Esan, spoken in Edo State, is an Edoid language closely related to Edo; Urhobo and Isoko are other members of the group. Efik is a Lower Cross language, Kanuri is Nilo-Saharan and Tiv is a separate Benue-Congo language of the Benue valley."
+    },
+    {
+      "topic": "orthography",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which pair of subdotted vowel letters is used in writing Edo?",
+      "options": [
+        {
+          "label": "A",
+          "body": "ɓ and ɗ"
+        },
+        {
+          "label": "B",
+          "body": "ä and ü"
+        },
+        {
+          "label": "C",
+          "body": "ƙ and ƴ"
+        },
+        {
+          "label": "D",
+          "body": "ẹ and ọ"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Edo, like Yoruba, uses a dot under e and o to write the open vowels ẹ and ọ. The letters ɓ, ɗ, ƙ and ƴ are hooked consonants of Hausa, not vowels, and ä and ü are not used in Nigerian orthographies."
+    },
+    {
+      "topic": "sound-system",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Edo is described as a tone language. This means that",
+      "options": [
+        {
+          "label": "A",
+          "body": "every word must end in a vowel"
+        },
+        {
+          "label": "B",
+          "body": "a change in the pitch of a syllable can change the meaning of a word"
+        },
+        {
+          "label": "C",
+          "body": "words are written without any vowels"
+        },
+        {
+          "label": "D",
+          "body": "loud speech is considered more polite than quiet speech"
+        }
+      ],
+      "answer": "B",
+      "explanation": "In a tone language, the relative pitch (high or low) on a syllable is part of the word, so two words with the same consonants and vowels can differ in meaning through tone alone. Tone has nothing to do with spelling without vowels or with loudness."
+    },
+    {
+      "topic": "orthography",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Edo spelling uses combinations such as **gb**, **kp** and **vb**. In the study of writing systems, a pair of letters that stands for a single sound is called",
+      "options": [
+        {
+          "label": "A",
+          "body": "a digraph"
+        },
+        {
+          "label": "B",
+          "body": "a diphthong"
+        },
+        {
+          "label": "C",
+          "body": "a syllable"
+        },
+        {
+          "label": "D",
+          "body": "a prefix"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A digraph is two letters written together to represent one sound, as with gb, kp and vb in Edo. A diphthong is a glide between two vowel sounds within a syllable, which is a matter of pronunciation, not spelling. A syllable and a prefix are different kinds of unit altogether."
+    },
+    {
+      "topic": "culture",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The traditional ruler of the Benin Kingdom bears the title",
+      "options": [
+        {
+          "label": "A",
+          "body": "Obi"
+        },
+        {
+          "label": "B",
+          "body": "Emir"
+        },
+        {
+          "label": "C",
+          "body": "Oba"
+        },
+        {
+          "label": "D",
+          "body": "Obong"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The king of Benin is the Oba of Benin, whose palace is in Benin City. Obi is a title used in some Igbo communities such as Onitsha, Emir is used in the northern emirates, and Obong is the title of the ruler of Calabar."
+    },
+    {
+      "topic": "culture",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The Igue festival is an annual celebration of which people?",
+      "options": [
+        {
+          "label": "A",
+          "body": "The Tiv of the Benue valley"
+        },
+        {
+          "label": "B",
+          "body": "The Kanuri of Borno"
+        },
+        {
+          "label": "C",
+          "body": "The Efik of Calabar"
+        },
+        {
+          "label": "D",
+          "body": "The Edo of the Benin Kingdom"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Igue is the major annual festival of the Benin Kingdom, held towards the end of the year, in which the Oba and the Edo people give thanks and seek blessings for the coming year. It is not a festival of the Tiv, Kanuri or Efik."
+    },
+    {
+      "topic": "history-and-art",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The court art of the Benin Kingdom is world-famous chiefly for",
+      "options": [
+        {
+          "label": "A",
+          "body": "brass and bronze castings made by the lost-wax method"
+        },
+        {
+          "label": "B",
+          "body": "indigo resist-dyed cloth"
+        },
+        {
+          "label": "C",
+          "body": "terracotta figures of the Nok type"
+        },
+        {
+          "label": "D",
+          "body": "decorated leather cushions"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Benin is renowned for its brass and bronze heads and plaques, cast by the royal guild of casters using the lost-wax method, as well as for ivory carving. Indigo resist dyeing is a Yoruba craft, Nok terracottas come from central Nigeria and decorated leatherwork is typical of the north."
+    },
+    {
+      "topic": "history-and-art",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "According to Benin tradition, the rulers of the first dynasty, who reigned before the Obas, were known as the",
+      "options": [
+        {
+          "label": "A",
+          "body": "Alaafin"
+        },
+        {
+          "label": "B",
+          "body": "Ogiso"
+        },
+        {
+          "label": "C",
+          "body": "Attah"
+        },
+        {
+          "label": "D",
+          "body": "Etsu"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Benin tradition says the kingdom was first ruled by the Ogiso before the present dynasty of Obas was established. Alaafin is the title of the ruler of Oyo, Attah of the Igala and Etsu of the Nupe."
+    }
+  ]
+}
