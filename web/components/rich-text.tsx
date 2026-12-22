@@ -79,7 +79,7 @@ function block(b: Block, i: number): ReactNode {
             <thead>
               <tr>
                 {b.header.map((cell, j) => (
-                  <th key={j} scope="col" className="border border-muted bg-brand-50 px-3 py-1.5 text-start font-semibold">
+                  <th key={j} scope="col" className="border border-border bg-lavender-tint px-3 py-1.5 text-start font-semibold">
                     {inline(cell)}
                   </th>
                 ))}
@@ -89,7 +89,7 @@ function block(b: Block, i: number): ReactNode {
               {b.rows.map((row, j) => (
                 <tr key={j}>
                   {row.map((cell, k) => (
-                    <td key={k} className="border border-muted px-3 py-1.5">
+                    <td key={k} className="border border-border bg-white px-3 py-1.5">
                       {inline(cell)}
                     </td>
                   ))}

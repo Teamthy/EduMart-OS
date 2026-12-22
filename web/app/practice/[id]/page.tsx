@@ -39,15 +39,16 @@ export default function PracticeSetPage() {
 
   if (state.status === "loading") {
     return (
-      <p className="page py-10 text-muted" role="status">
+      <p className="page flex items-center gap-3 py-10 text-muted" role="status">
+        <span aria-hidden className="spinner" />
         Loading your questions…
       </p>
     );
   }
   if (state.status === "error") {
     return (
-      <main id="main" className="page py-10" role="alert">
-        <p className="font-semibold">{state.message}</p>
+      <main id="main" className="mx-auto w-full max-w-md px-5 py-10" role="alert">
+        <p className="text-15 font-semibold">{state.message}</p>
         <Link href="/" className="btn-primary mt-4">
           Go to the home page
         </Link>

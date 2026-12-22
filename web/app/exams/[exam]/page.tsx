@@ -31,15 +31,15 @@ export default async function ExamPage({ params }: Props) {
   return (
     <>
       <SiteHeader />
-      <main id="main" className="page py-6">
-        <nav aria-label="Breadcrumb" className="text-sm text-muted">
-          <Link href="/" className="underline">
+      <main id="main" className="page pt-2 pb-6">
+        <nav aria-label="Breadcrumb" className="text-13 text-muted">
+          <Link href="/" className="inline-flex min-h-11 items-center font-semibold text-violet">
             Home
           </Link>{" "}
           / {data.exam.name}
         </nav>
-        <h1 className="mt-2 text-2xl font-extrabold">{data.exam.name} subjects</h1>
-        <p className="mt-1 text-muted">
+        <h1 className="title-page">{data.exam.name} subjects</h1>
+        <p className="mt-1 text-sm text-muted">
           {data.subjects.length} subjects. Questions are original samples until the full question bank is loaded.
         </p>
         <div className="mt-6">

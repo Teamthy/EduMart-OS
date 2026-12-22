@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Practice setup</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Montserrat:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#5B3FD6}a:hover{color:#3F28A8}
+select{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 360px; height: 800px; box-sizing: border-box; background: #F4F4F1; color: #15141F; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column">
+<div style="flex: 1; padding: 20px 20px 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 700; font-size: 26px; line-height: 1.2">Practice</h1>
+<div style="font-size: 14px; color: #5C5B66">Instant feedback and a worked explanation after every answer.</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div id="exam-label" style="font-size: 13px; font-weight: 600">Exam</div>
+<div role="group" aria-labelledby="exam-label" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; background: #E7E6E1; padding: 4px; border-radius: 999px">
+<sc-for list="{{exams}}" as="exam" hint-placeholder-count="2">
+<button type="button" aria-pressed="{{exam.pressed}}" onClick="{{exam.pick}}" style="min-height: 44px; border: 0; border-radius: 999px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; background: {{exam.bg}}; color: {{exam.fg}}">{{exam.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="subject" style="font-size: 13px; font-weight: 600">Subject</label>
+<select id="subject" style="min-height: 48px; padding: 0 12px; background: #FFFFFF; border: 1px solid #B8B7C0; border-radius: 16px; font-size: 15px; color: #15141F">
+<option>Mathematics</option>
+<option>Use of English</option>
+<option>Physics</option>
+<option>Chemistry</option>
+<option>Yorùbá</option>
+<option>Igbo</option>
+<option>Hausa</option>
+</select>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="topic" style="font-size: 13px; font-weight: 600">Topic</label>
+<select id="topic" style="min-height: 48px; padding: 0 12px; background: #FFFFFF; border: 1px solid #B8B7C0; border-radius: 16px; font-size: 15px; color: #15141F">
+<option>Logarithms</option>
+<option>All topics</option>
+<option>Indices</option>
+<option>Quadratic equations</option>
+</select>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="year" style="font-size: 13px; font-weight: 600">Year</label>
+<select id="year" style="min-height: 48px; padding: 0 12px; background: #FFFFFF; border: 1px solid #B8B7C0; border-radius: 16px; font-size: 15px; color: #15141F">
+<option>Any year</option>
+<option>2024</option>
+<option>2023</option>
+<option>2022</option>
+</select>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div id="count-label" style="font-size: 13px; font-weight: 600">Number of questions</div>
+<div role="group" aria-labelledby="count-label" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{counts}}" as="count" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{count.pressed}}" onClick="{{count.pick}}" style="min-height: 44px; border: 1px solid {{count.border}}; border-radius: 16px; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; background: {{count.bg}}; color: {{count.fg}}">{{count.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 4px">
+<a href="QuestionOpen.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 52px; background: #15141F; color: #FFFFFF; border-radius: 999px; font-size: 16px; font-weight: 600; text-decoration: none">Start practice</a>
+<div style="font-size: 12px; color: #5C5B66; text-align: center">Free plan: [LIMIT] questions per day. <a href="Plans.dc.html" style="font-weight: 600">See plans</a></div>
+</div>
+</div>
+<nav aria-label="Main" style="display: flex; gap: 2px; margin: 0 16px 16px; padding: 6px; background: #15141F; border-radius: 36px"><a href="Main.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 52px; border-radius: 30px; background: transparent; font-size: 10px; font-weight: 700; color: #E3E2EA; text-decoration: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a><a href="PracticeSetup.dc.html" aria-current="page" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 52px; border-radius: 30px; background: #FFFFFF; font-size: 10px; font-weight: 700; color: #15141F; text-decoration: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Practice</a><a href="MockHub.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 52px; border-radius: 30px; background: transparent; font-size: 10px; font-weight: 700; color: #E3E2EA; text-decoration: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Mock</a><a href="Downloads.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 52px; border-radius: 30px; background: transparent; font-size: 10px; font-weight: 700; color: #E3E2EA; text-decoration: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>Offline</a><a href="Account.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 52px; border-radius: 30px; background: transparent; font-size: 10px; font-weight: 700; color: #E3E2EA; text-decoration: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 14.5-4 16 0"/></svg>Account</a></nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":360,"height":800}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const exam = s.exam || 'JAMB';
+const count = s.count || 20;
+return {
+exams: ['JAMB', 'WAEC'].map((label) => ({
+label,
+pressed: label === exam ? 'true' : 'false',
+bg: label === exam ? '#FFFFFF' : 'transparent',
+fg: label === exam ? '#15141F' : '#3A3944',
+pick: () => this.setState({ exam: label })
+})),
+counts: [10, 20, 40, 60].map((n) => ({
+label: String(n),
+pressed: n === count ? 'true' : 'false',
+bg: n === count ? '#15141F' : '#FFFFFF',
+fg: n === count ? '#FFFFFF' : '#15141F',
+border: n === count ? '#15141F' : '#B8B7C0',
+pick: () => this.setState({ count: n })
+}))
+};
+}
+}
+</script>
+</body>
+</html>

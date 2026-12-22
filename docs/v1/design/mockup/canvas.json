@@ -1,0 +1,1272 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 800,
+      "title": "1 Home"
+    },
+    "PracticeSetup.dc.html": {
+      "x": 440,
+      "y": 0,
+      "w": 360,
+      "h": 800,
+      "title": "2 Practice setup",
+      "is_interactive": true
+    },
+    "PracticeQuestion.dc.html": {
+      "x": 880,
+      "y": 0,
+      "w": 360,
+      "h": 800,
+      "title": "3 Practice question"
+    },
+    "MockExam.dc.html": {
+      "x": 1320,
+      "y": 0,
+      "w": 360,
+      "h": 800,
+      "title": "4 JAMB mock exam",
+      "is_interactive": true
+    },
+    "Results.dc.html": {
+      "x": 1760,
+      "y": 0,
+      "w": 360,
+      "h": 800,
+      "title": "5 Results"
+    },
+    "Downloads.dc.html": {
+      "x": 2200,
+      "y": 0,
+      "w": 360,
+      "h": 800,
+      "title": "6 Offline downloads"
+    },
+    "Plans.dc.html": {
+      "x": 2640,
+      "y": 0,
+      "w": 360,
+      "h": 800,
+      "title": "7 Plans"
+    },
+    "Splash.dc.html": {
+      "x": 0,
+      "y": 1200,
+      "w": 360,
+      "h": 800,
+      "title": "8 Splash"
+    },
+    "Landing.dc.html": {
+      "x": 440,
+      "y": 1200,
+      "w": 360,
+      "h": 800,
+      "title": "9 Home page for visitors"
+    },
+    "SignUpRole.dc.html": {
+      "x": 880,
+      "y": 1200,
+      "w": 360,
+      "h": 800,
+      "title": "10 Sign up step 1, role",
+      "is_interactive": true
+    },
+    "SignUp.dc.html": {
+      "x": 1320,
+      "y": 1200,
+      "w": 360,
+      "h": 800,
+      "title": "11 Sign up step 2, details"
+    },
+    "VerifyCode.dc.html": {
+      "x": 1760,
+      "y": 1200,
+      "w": 360,
+      "h": 800,
+      "title": "12 Sign up step 3, verify"
+    },
+    "OnbExam.dc.html": {
+      "x": 2200,
+      "y": 1200,
+      "w": 360,
+      "h": 800,
+      "title": "13 Sign up step 4, exam goals"
+    },
+    "OnbSubjects.dc.html": {
+      "x": 2640,
+      "y": 1200,
+      "w": 360,
+      "h": 800,
+      "title": "14 Sign up step 5, subjects"
+    },
+    "SignIn.dc.html": {
+      "x": 3080,
+      "y": 1200,
+      "w": 360,
+      "h": 800,
+      "title": "15 Sign in"
+    },
+    "ForgotPassword.dc.html": {
+      "x": 3520,
+      "y": 1200,
+      "w": 360,
+      "h": 800,
+      "title": "16 Forgot password"
+    },
+    "NewPassword.dc.html": {
+      "x": 3960,
+      "y": 1200,
+      "w": 360,
+      "h": 800,
+      "title": "17 New password"
+    },
+    "ParentConsent.dc.html": {
+      "x": 4400,
+      "y": 1200,
+      "w": 360,
+      "h": 800,
+      "title": "18 Parent or guardian consent"
+    },
+    "GuestGate.dc.html": {
+      "x": 4840,
+      "y": 1200,
+      "w": 360,
+      "h": 800,
+      "title": "19 Guest set finished"
+    },
+    "Subjects.dc.html": {
+      "x": 0,
+      "y": 2400,
+      "w": 360,
+      "h": 800,
+      "title": "20 Subjects"
+    },
+    "Topics.dc.html": {
+      "x": 440,
+      "y": 2400,
+      "w": 360,
+      "h": 800,
+      "title": "21 Topics in a subject"
+    },
+    "QuestionOpen.dc.html": {
+      "x": 880,
+      "y": 2400,
+      "w": 360,
+      "h": 800,
+      "title": "22 Practice question, not answered"
+    },
+    "QuestionPassage.dc.html": {
+      "x": 1320,
+      "y": 2400,
+      "w": 360,
+      "h": 800,
+      "title": "23 Comprehension passage question"
+    },
+    "QuestionDiagram.dc.html": {
+      "x": 1760,
+      "y": 2400,
+      "w": 360,
+      "h": 800,
+      "title": "24 Question with a diagram"
+    },
+    "QuestionArabic.dc.html": {
+      "x": 2200,
+      "y": 2400,
+      "w": 360,
+      "h": 800,
+      "title": "25 Arabic question, right to left"
+    },
+    "QuestionYoruba.dc.html": {
+      "x": 2640,
+      "y": 2400,
+      "w": 360,
+      "h": 800,
+      "title": "26 Yoruba question with diacritics"
+    },
+    "QuestionAudio.dc.html": {
+      "x": 3080,
+      "y": 2400,
+      "w": 360,
+      "h": 800,
+      "title": "27 Oral English audio question"
+    },
+    "ReportSheet.dc.html": {
+      "x": 3520,
+      "y": 2400,
+      "w": 360,
+      "h": 800,
+      "title": "28 Report a question"
+    },
+    "PracticeSummary.dc.html": {
+      "x": 3960,
+      "y": 2400,
+      "w": 360,
+      "h": 800,
+      "title": "29 Practice set summary"
+    },
+    "DailyLimit.dc.html": {
+      "x": 4400,
+      "y": 2400,
+      "w": 360,
+      "h": 800,
+      "title": "30 Daily free limit reached"
+    },
+    "MockHub.dc.html": {
+      "x": 0,
+      "y": 3600,
+      "w": 360,
+      "h": 800,
+      "title": "31 Mock exams"
+    },
+    "MockSubjects.dc.html": {
+      "x": 440,
+      "y": 3600,
+      "w": 360,
+      "h": 800,
+      "title": "32 JAMB subject combination"
+    },
+    "MockInstructions.dc.html": {
+      "x": 880,
+      "y": 3600,
+      "w": 360,
+      "h": 800,
+      "title": "33 Mock exam instructions"
+    },
+    "MockSubmit.dc.html": {
+      "x": 1320,
+      "y": 3600,
+      "w": 360,
+      "h": 800,
+      "title": "34 Submit exam confirmation"
+    },
+    "MockReconnect.dc.html": {
+      "x": 1760,
+      "y": 3600,
+      "w": 360,
+      "h": 800,
+      "title": "35 Connection lost during exam"
+    },
+    "WaecPaper.dc.html": {
+      "x": 2200,
+      "y": 3600,
+      "w": 360,
+      "h": 800,
+      "title": "36 WAEC paper"
+    },
+    "WaecTheory.dc.html": {
+      "x": 2640,
+      "y": 3600,
+      "w": 360,
+      "h": 800,
+      "title": "37 WAEC theory self-marking"
+    },
+    "ReviewList.dc.html": {
+      "x": 3080,
+      "y": 3600,
+      "w": 360,
+      "h": 800,
+      "title": "38 Review all questions"
+    },
+    "ReviewQuestion.dc.html": {
+      "x": 3520,
+      "y": 3600,
+      "w": 360,
+      "h": 800,
+      "title": "39 Review one question"
+    },
+    "PastPapers.dc.html": {
+      "x": 0,
+      "y": 4800,
+      "w": 360,
+      "h": 800,
+      "title": "40 Past questions by year"
+    },
+    "PaperDetail.dc.html": {
+      "x": 440,
+      "y": 4800,
+      "w": 360,
+      "h": 800,
+      "title": "41 One year paper"
+    },
+    "Progress.dc.html": {
+      "x": 880,
+      "y": 4800,
+      "w": 360,
+      "h": 800,
+      "title": "42 Progress dashboard"
+    },
+    "Account.dc.html": {
+      "x": 0,
+      "y": 6000,
+      "w": 360,
+      "h": 800,
+      "title": "43 Account"
+    },
+    "Settings.dc.html": {
+      "x": 440,
+      "y": 6000,
+      "w": 360,
+      "h": 800,
+      "title": "44 Settings"
+    },
+    "PayTransfer.dc.html": {
+      "x": 880,
+      "y": 6000,
+      "w": 360,
+      "h": 800,
+      "title": "45 Pay by bank transfer"
+    },
+    "PaySuccess.dc.html": {
+      "x": 1320,
+      "y": 6000,
+      "w": 360,
+      "h": 800,
+      "title": "46 Payment confirmed"
+    },
+    "DownloadSheet.dc.html": {
+      "x": 1760,
+      "y": 6000,
+      "w": 360,
+      "h": 800,
+      "title": "47 Download size confirmation"
+    },
+    "Privacy.dc.html": {
+      "x": 2200,
+      "y": 6000,
+      "w": 360,
+      "h": 800,
+      "title": "48 Privacy and data"
+    },
+    "DeleteAccount.dc.html": {
+      "x": 2640,
+      "y": 6000,
+      "w": 360,
+      "h": 800,
+      "title": "49 Delete account"
+    },
+    "Rewards.dc.html": {
+      "x": 3080,
+      "y": 6000,
+      "w": 360,
+      "h": 800,
+      "title": "50 Rewards and referrals"
+    },
+    "Library.dc.html": {
+      "x": 3520,
+      "y": 6000,
+      "w": 360,
+      "h": 800,
+      "title": "51 Library"
+    },
+    "Classes.dc.html": {
+      "x": 3960,
+      "y": 6000,
+      "w": 360,
+      "h": 800,
+      "title": "52 Classes and assigned tests"
+    },
+    "TeacherHome.dc.html": {
+      "x": 0,
+      "y": 7200,
+      "w": 360,
+      "h": 800,
+      "title": "53 Teacher home"
+    },
+    "TeacherClasses.dc.html": {
+      "x": 440,
+      "y": 7200,
+      "w": 360,
+      "h": 800,
+      "title": "54 Teacher classes"
+    },
+    "TeacherClassNew.dc.html": {
+      "x": 880,
+      "y": 7200,
+      "w": 360,
+      "h": 800,
+      "title": "55 Create a class"
+    },
+    "TeacherInvite.dc.html": {
+      "x": 1320,
+      "y": 7200,
+      "w": 360,
+      "h": 800,
+      "title": "56 Invite learners"
+    },
+    "TeacherClassDetail.dc.html": {
+      "x": 1760,
+      "y": 7200,
+      "w": 360,
+      "h": 800,
+      "title": "57 Class detail"
+    },
+    "TeacherTestNew.dc.html": {
+      "x": 2200,
+      "y": 7200,
+      "w": 360,
+      "h": 800,
+      "title": "58 Create an assessment"
+    },
+    "TeacherTestSchedule.dc.html": {
+      "x": 2640,
+      "y": 7200,
+      "w": 360,
+      "h": 800,
+      "title": "59 Schedule an assessment"
+    },
+    "TeacherTestResults.dc.html": {
+      "x": 3080,
+      "y": 7200,
+      "w": 360,
+      "h": 800,
+      "title": "60 Assessment results"
+    },
+    "TeacherLearner.dc.html": {
+      "x": 3520,
+      "y": 7200,
+      "w": 360,
+      "h": 800,
+      "title": "61 One learner"
+    },
+    "InstOnboard.dc.html": {
+      "x": 0,
+      "y": 8400,
+      "w": 360,
+      "h": 800,
+      "title": "62 Institution setup"
+    },
+    "InstHome.dc.html": {
+      "x": 440,
+      "y": 8400,
+      "w": 360,
+      "h": 800,
+      "title": "63 Institution home"
+    },
+    "InstStaff.dc.html": {
+      "x": 880,
+      "y": 8400,
+      "w": 360,
+      "h": 800,
+      "title": "64 Staff and roles"
+    },
+    "InstStaffInvite.dc.html": {
+      "x": 1320,
+      "y": 8400,
+      "w": 360,
+      "h": 800,
+      "title": "65 Invite staff"
+    },
+    "InstCohorts.dc.html": {
+      "x": 1760,
+      "y": 8400,
+      "w": 360,
+      "h": 800,
+      "title": "66 Cohorts"
+    },
+    "InstBulk.dc.html": {
+      "x": 2200,
+      "y": 8400,
+      "w": 360,
+      "h": 800,
+      "title": "67 Bulk add learners"
+    },
+    "InstReports.dc.html": {
+      "x": 2640,
+      "y": 8400,
+      "w": 360,
+      "h": 800,
+      "title": "68 Institution reports"
+    },
+    "InstPlan.dc.html": {
+      "x": 3080,
+      "y": 8400,
+      "w": 360,
+      "h": 800,
+      "title": "69 Institution plan and billing"
+    },
+    "InstAudit.dc.html": {
+      "x": 3520,
+      "y": 8400,
+      "w": 360,
+      "h": 800,
+      "title": "70 Activity log"
+    },
+    "DLanding.dc.html": {
+      "x": 0,
+      "y": 9600,
+      "w": 1280,
+      "h": 880,
+      "title": "71 Desktop home page for visitors",
+      "expand": "fill"
+    },
+    "DSignIn.dc.html": {
+      "x": 1360,
+      "y": 9600,
+      "w": 1280,
+      "h": 720,
+      "title": "72 Desktop sign in",
+      "expand": "fill"
+    },
+    "DHome.dc.html": {
+      "x": 2720,
+      "y": 9600,
+      "w": 1280,
+      "h": 760,
+      "title": "73 Desktop student home",
+      "expand": "fill"
+    },
+    "DPractice.dc.html": {
+      "x": 4080,
+      "y": 9600,
+      "w": 1280,
+      "h": 600,
+      "title": "74 Desktop practice question",
+      "expand": "fill"
+    },
+    "DMock.dc.html": {
+      "x": 5440,
+      "y": 9600,
+      "w": 1280,
+      "h": 680,
+      "title": "75 Desktop JAMB mock exam",
+      "expand": "fill"
+    },
+    "DResults.dc.html": {
+      "x": 6800,
+      "y": 9600,
+      "w": 1280,
+      "h": 800,
+      "title": "76 Desktop mock result",
+      "expand": "fill"
+    },
+    "DPastPapers.dc.html": {
+      "x": 8160,
+      "y": 9600,
+      "w": 1280,
+      "h": 700,
+      "title": "77 Desktop past questions",
+      "expand": "fill"
+    },
+    "DTeacherHome.dc.html": {
+      "x": 0,
+      "y": 10880,
+      "w": 1280,
+      "h": 720,
+      "title": "78 Desktop teacher home",
+      "expand": "fill"
+    },
+    "DTeacherClass.dc.html": {
+      "x": 1360,
+      "y": 10880,
+      "w": 1280,
+      "h": 720,
+      "title": "79 Desktop class detail",
+      "expand": "fill"
+    },
+    "DTeacherResults.dc.html": {
+      "x": 2720,
+      "y": 10880,
+      "w": 1280,
+      "h": 660,
+      "title": "80 Desktop test results",
+      "expand": "fill"
+    },
+    "DInstHome.dc.html": {
+      "x": 0,
+      "y": 12000,
+      "w": 1280,
+      "h": 700,
+      "title": "81 Desktop institution home",
+      "expand": "fill"
+    },
+    "DInstStaff.dc.html": {
+      "x": 1360,
+      "y": 12000,
+      "w": 1280,
+      "h": 640,
+      "title": "82 Desktop staff and roles",
+      "expand": "fill"
+    },
+    "RouteMap.dc.html": {
+      "x": 0,
+      "y": 13100,
+      "w": 1280,
+      "h": 4760,
+      "title": "83 Route map",
+      "expand": "fill"
+    },
+    "FlowMap.dc.html": {
+      "x": 1360,
+      "y": 13100,
+      "w": 2168,
+      "h": 1596,
+      "title": "84 Screen flow"
+    },
+    "CompFoundations.dc.html": {
+      "x": 0,
+      "y": 18260,
+      "w": 1280,
+      "h": 1980,
+      "title": "85 Foundations"
+    },
+    "CompControls.dc.html": {
+      "x": 1360,
+      "y": 18260,
+      "w": 1280,
+      "h": 1540,
+      "title": "86 Components: actions and inputs"
+    },
+    "CompContent.dc.html": {
+      "x": 2720,
+      "y": 18260,
+      "w": 1280,
+      "h": 1800,
+      "title": "87 Components: content and navigation"
+    },
+    "CompExam.dc.html": {
+      "x": 4080,
+      "y": 18260,
+      "w": 1280,
+      "h": 1300,
+      "title": "88 Components: questions and exams"
+    },
+    "CompShell.dc.html": {
+      "x": 5440,
+      "y": 18260,
+      "w": 1280,
+      "h": 2260,
+      "title": "89 Components: loaders and layout shells"
+    },
+    "AdminHome.dc.html": {
+      "x": 0,
+      "y": 20920,
+      "w": 1280,
+      "h": 760,
+      "title": "90 Admin overview",
+      "expand": "fill"
+    },
+    "AdminQuestions.dc.html": {
+      "x": 1360,
+      "y": 20920,
+      "w": 1280,
+      "h": 780,
+      "title": "91 Question bank",
+      "expand": "fill"
+    },
+    "AdminQuestionEdit.dc.html": {
+      "x": 2720,
+      "y": 20920,
+      "w": 1280,
+      "h": 940,
+      "title": "92 Question editor",
+      "expand": "fill"
+    },
+    "AdminImport.dc.html": {
+      "x": 4080,
+      "y": 20920,
+      "w": 1280,
+      "h": 800,
+      "title": "93 Import questions",
+      "expand": "fill"
+    },
+    "AdminImportPreview.dc.html": {
+      "x": 5440,
+      "y": 20920,
+      "w": 1280,
+      "h": 800,
+      "title": "94 Import preview",
+      "expand": "fill"
+    },
+    "AdminImportJobs.dc.html": {
+      "x": 6800,
+      "y": 20920,
+      "w": 1280,
+      "h": 620,
+      "title": "95 Import jobs",
+      "expand": "fill"
+    },
+    "AdminReview.dc.html": {
+      "x": 8160,
+      "y": 20920,
+      "w": 1280,
+      "h": 920,
+      "title": "96 Review queue",
+      "expand": "fill"
+    },
+    "AdminReports.dc.html": {
+      "x": 9520,
+      "y": 20920,
+      "w": 1280,
+      "h": 760,
+      "title": "97 Reported questions",
+      "expand": "fill"
+    },
+    "AdminFormats.dc.html": {
+      "x": 10880,
+      "y": 20920,
+      "w": 1280,
+      "h": 680,
+      "title": "98 Exam formats",
+      "expand": "fill"
+    },
+    "AdminPeople.dc.html": {
+      "x": 12240,
+      "y": 20920,
+      "w": 1280,
+      "h": 600,
+      "title": "99 Admin people and roles",
+      "expand": "fill"
+    },
+    "AdminRoutes.dc.html": {
+      "x": 13600,
+      "y": 20920,
+      "w": 1280,
+      "h": 760,
+      "title": "100 Admin routes",
+      "expand": "fill"
+    },
+    "EmptyHome.dc.html": {
+      "x": 0,
+      "y": 22260,
+      "w": 360,
+      "h": 800,
+      "title": "101 Home, first day"
+    },
+    "EmptyProgress.dc.html": {
+      "x": 440,
+      "y": 22260,
+      "w": 360,
+      "h": 800,
+      "title": "102 Progress, nothing yet"
+    },
+    "EmptyDownloads.dc.html": {
+      "x": 880,
+      "y": 22260,
+      "w": 360,
+      "h": 800,
+      "title": "103 Offline, free plan"
+    },
+    "EmptyClasses.dc.html": {
+      "x": 1320,
+      "y": 22260,
+      "w": 360,
+      "h": 800,
+      "title": "104 Classes, none joined"
+    },
+    "EmptySearch.dc.html": {
+      "x": 1760,
+      "y": 22260,
+      "w": 360,
+      "h": 800,
+      "title": "105 Search, no results"
+    },
+    "ErrSignIn.dc.html": {
+      "x": 2200,
+      "y": 22260,
+      "w": 360,
+      "h": 800,
+      "title": "106 Sign in, wrong details"
+    },
+    "ErrCode.dc.html": {
+      "x": 2640,
+      "y": 22260,
+      "w": 360,
+      "h": 800,
+      "title": "107 Verify, wrong or expired code"
+    },
+    "ErrPayment.dc.html": {
+      "x": 3080,
+      "y": 22260,
+      "w": 360,
+      "h": 800,
+      "title": "108 Payment not confirmed"
+    },
+    "ErrOffline.dc.html": {
+      "x": 3520,
+      "y": 22260,
+      "w": 360,
+      "h": 800,
+      "title": "109 No connection"
+    },
+    "Err404.dc.html": {
+      "x": 3960,
+      "y": 22260,
+      "w": 360,
+      "h": 800,
+      "title": "110 Page not found"
+    },
+    "Err500.dc.html": {
+      "x": 4400,
+      "y": 22260,
+      "w": 360,
+      "h": 800,
+      "title": "111 Something went wrong"
+    },
+    "ErrSession.dc.html": {
+      "x": 4840,
+      "y": 22260,
+      "w": 360,
+      "h": 800,
+      "title": "112 Signed out, sign in again"
+    },
+    "SignUpTeacher.dc.html": {
+      "x": 5280,
+      "y": 22260,
+      "w": 360,
+      "h": 800,
+      "title": "113 Sign up, teacher details"
+    },
+    "IconSheet.dc.html": {
+      "x": 0,
+      "y": 23460,
+      "w": 1280,
+      "h": 880,
+      "title": "114 App icon sheet"
+    },
+    "Icon512.dc.html": {
+      "x": 1360,
+      "y": 23460,
+      "w": 512,
+      "h": 512,
+      "title": "115 App icon 512"
+    },
+    "IconMaskable512.dc.html": {
+      "x": 1952,
+      "y": 23460,
+      "w": 512,
+      "h": 512,
+      "title": "116 Maskable icon 512"
+    },
+    "InstallPrompt.dc.html": {
+      "x": 2544,
+      "y": 23460,
+      "w": 360,
+      "h": 800,
+      "title": "117 Install prompt",
+      "is_interactive": false
+    },
+    "StoreFeature.dc.html": {
+      "x": 2984,
+      "y": 23460,
+      "w": 1024,
+      "h": 500,
+      "title": "118 Play Store feature graphic"
+    },
+    "StoreShot1.dc.html": {
+      "x": 4088,
+      "y": 23460,
+      "w": 1080,
+      "h": 1920,
+      "title": "119 Play Store screenshot 1"
+    },
+    "StoreShot2.dc.html": {
+      "x": 5248,
+      "y": 23460,
+      "w": 1080,
+      "h": 1920,
+      "title": "120 Play Store screenshot 2"
+    },
+    "StoreShot3.dc.html": {
+      "x": 6408,
+      "y": 23460,
+      "w": 1080,
+      "h": 1920,
+      "title": "121 Play Store screenshot 3"
+    },
+    "StoreShot4.dc.html": {
+      "x": 7568,
+      "y": 23460,
+      "w": 1080,
+      "h": 1920,
+      "title": "122 Play Store screenshot 4"
+    },
+    "StoreShot5.dc.html": {
+      "x": 8728,
+      "y": 23460,
+      "w": 1080,
+      "h": 1920,
+      "title": "123 Play Store screenshot 5"
+    },
+    "StoreListing.dc.html": {
+      "x": 9888,
+      "y": 23460,
+      "w": 1280,
+      "h": 920,
+      "title": "124 Store listing and install settings"
+    },
+    "Notifications.dc.html": {
+      "x": 0,
+      "y": 25780,
+      "w": 360,
+      "h": 800,
+      "title": "125 Notifications"
+    },
+    "Search.dc.html": {
+      "x": 440,
+      "y": 25780,
+      "w": 360,
+      "h": 800,
+      "title": "126 Search results"
+    },
+    "AiTutor.dc.html": {
+      "x": 880,
+      "y": 25780,
+      "w": 360,
+      "h": 800,
+      "title": "127 AI tutor"
+    },
+    "PlannerSetup.dc.html": {
+      "x": 1320,
+      "y": 25780,
+      "w": 360,
+      "h": 800,
+      "title": "128 Study planner setup"
+    },
+    "Planner.dc.html": {
+      "x": 1760,
+      "y": 25780,
+      "w": 360,
+      "h": 800,
+      "title": "129 Study planner"
+    },
+    "Communities.dc.html": {
+      "x": 2200,
+      "y": 25780,
+      "w": 360,
+      "h": 800,
+      "title": "130 Communities"
+    },
+    "CommunityThread.dc.html": {
+      "x": 2640,
+      "y": 25780,
+      "w": 360,
+      "h": 800,
+      "title": "131 Community question"
+    },
+    "GuardianLink.dc.html": {
+      "x": 3080,
+      "y": 25780,
+      "w": 360,
+      "h": 800,
+      "title": "132 Invite a parent or guardian"
+    },
+    "GuardianView.dc.html": {
+      "x": 3520,
+      "y": 25780,
+      "w": 360,
+      "h": 800,
+      "title": "133 Guardian view"
+    },
+    "Scholarships.dc.html": {
+      "x": 3960,
+      "y": 25780,
+      "w": 360,
+      "h": 800,
+      "title": "134 Scholarships and sponsorships"
+    },
+    "ScholarshipDetail.dc.html": {
+      "x": 4400,
+      "y": 25780,
+      "w": 360,
+      "h": 800,
+      "title": "135 Scholarship detail"
+    },
+    "PublisherHome.dc.html": {
+      "x": 4840,
+      "y": 25780,
+      "w": 360,
+      "h": 800,
+      "title": "136 Publisher home"
+    },
+    "PublisherUpload.dc.html": {
+      "x": 5280,
+      "y": 25780,
+      "w": 360,
+      "h": 800,
+      "title": "137 Publisher, add a title"
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-22T05:20:09.036Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "note-p7pmxs": {
+      "bold": false,
+      "kind": "title1",
+      "size": 28,
+      "text": "",
+      "w": 240,
+      "x": 1246,
+      "y": 1068
+    },
+    "edumart-title": {
+      "kind": "title1",
+      "x": 0,
+      "y": -300,
+      "text": "Edumart: student app, 360 px",
+      "maxW": 3000
+    },
+    "edumart-row-1": {
+      "kind": "title1",
+      "x": 0,
+      "y": 900,
+      "text": "Onboarding and sign-in",
+      "maxW": 5200
+    },
+    "edumart-row-2": {
+      "kind": "title1",
+      "x": 0,
+      "y": 2100,
+      "text": "Practice",
+      "maxW": 4760
+    },
+    "edumart-row-3": {
+      "kind": "title1",
+      "x": 0,
+      "y": 3300,
+      "text": "Mock exams and review",
+      "maxW": 3880
+    },
+    "edumart-row-4": {
+      "kind": "title1",
+      "x": 0,
+      "y": 4500,
+      "text": "Past questions and progress",
+      "maxW": 1680
+    },
+    "edumart-row-5": {
+      "kind": "title1",
+      "x": 0,
+      "y": 5700,
+      "text": "Account, payments, rewards, library and classes",
+      "maxW": 4320
+    },
+    "edumart-row-6": {
+      "kind": "title1",
+      "x": 0,
+      "y": 6900,
+      "text": "Teachers",
+      "maxW": 3880
+    },
+    "edumart-row-7": {
+      "kind": "title1",
+      "x": 0,
+      "y": 8100,
+      "text": "Schools and institutions",
+      "maxW": 3880
+    },
+    "edumart-row-8": {
+      "kind": "title1",
+      "x": 0,
+      "y": 9300,
+      "text": "Desktop: student",
+      "maxW": 9440
+    },
+    "edumart-row-9": {
+      "kind": "title1",
+      "x": 0,
+      "y": 10580,
+      "text": "Desktop: teacher",
+      "maxW": 4000
+    },
+    "edumart-row-10": {
+      "kind": "title1",
+      "x": 0,
+      "y": 11700,
+      "text": "Desktop: school",
+      "maxW": 2640
+    },
+    "edumart-row-11": {
+      "kind": "title1",
+      "x": 0,
+      "y": 12800,
+      "text": "Routing and screen map",
+      "maxW": 3400
+    },
+    "edumart-row-12": {
+      "kind": "title1",
+      "x": 0,
+      "y": 17960,
+      "text": "Shared components",
+      "maxW": 5360
+    },
+    "edumart-row-13": {
+      "kind": "title1",
+      "x": 0,
+      "y": 20620,
+      "text": "Admin and content panel (desktop)",
+      "maxW": 14880
+    },
+    "edumart-row-14": {
+      "kind": "title1",
+      "x": 0,
+      "y": 21960,
+      "text": "Empty and error states, and the teacher sign-up step",
+      "maxW": 5640
+    },
+    "edumart-row-15": {
+      "kind": "title1",
+      "x": 0,
+      "y": 23160,
+      "text": "App icon, install and Play Store assets",
+      "maxW": 11168
+    },
+    "edumart-row-16": {
+      "kind": "title1",
+      "x": 0,
+      "y": 25480,
+      "text": "Later modules (concepts)",
+      "maxW": 5640
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "PracticeSetup.dc.html",
+    "PracticeQuestion.dc.html",
+    "MockExam.dc.html",
+    "Results.dc.html",
+    "Downloads.dc.html",
+    "Plans.dc.html",
+    "Splash.dc.html",
+    "Landing.dc.html",
+    "SignUpRole.dc.html",
+    "SignUp.dc.html",
+    "VerifyCode.dc.html",
+    "OnbExam.dc.html",
+    "OnbSubjects.dc.html",
+    "SignIn.dc.html",
+    "ForgotPassword.dc.html",
+    "NewPassword.dc.html",
+    "ParentConsent.dc.html",
+    "GuestGate.dc.html",
+    "Subjects.dc.html",
+    "Topics.dc.html",
+    "QuestionOpen.dc.html",
+    "QuestionPassage.dc.html",
+    "QuestionDiagram.dc.html",
+    "QuestionArabic.dc.html",
+    "QuestionYoruba.dc.html",
+    "QuestionAudio.dc.html",
+    "ReportSheet.dc.html",
+    "PracticeSummary.dc.html",
+    "DailyLimit.dc.html",
+    "MockHub.dc.html",
+    "MockSubjects.dc.html",
+    "MockInstructions.dc.html",
+    "MockSubmit.dc.html",
+    "MockReconnect.dc.html",
+    "WaecPaper.dc.html",
+    "WaecTheory.dc.html",
+    "ReviewList.dc.html",
+    "ReviewQuestion.dc.html",
+    "PastPapers.dc.html",
+    "PaperDetail.dc.html",
+    "Progress.dc.html",
+    "Account.dc.html",
+    "Settings.dc.html",
+    "PayTransfer.dc.html",
+    "PaySuccess.dc.html",
+    "DownloadSheet.dc.html",
+    "Privacy.dc.html",
+    "DeleteAccount.dc.html",
+    "Rewards.dc.html",
+    "Library.dc.html",
+    "Classes.dc.html",
+    "TeacherHome.dc.html",
+    "TeacherClasses.dc.html",
+    "TeacherClassNew.dc.html",
+    "TeacherInvite.dc.html",
+    "TeacherClassDetail.dc.html",
+    "TeacherTestNew.dc.html",
+    "TeacherTestSchedule.dc.html",
+    "TeacherTestResults.dc.html",
+    "TeacherLearner.dc.html",
+    "InstOnboard.dc.html",
+    "InstHome.dc.html",
+    "InstStaff.dc.html",
+    "InstStaffInvite.dc.html",
+    "InstCohorts.dc.html",
+    "InstBulk.dc.html",
+    "InstReports.dc.html",
+    "InstPlan.dc.html",
+    "InstAudit.dc.html",
+    "DLanding.dc.html",
+    "DSignIn.dc.html",
+    "DHome.dc.html",
+    "DPractice.dc.html",
+    "DMock.dc.html",
+    "DResults.dc.html",
+    "DPastPapers.dc.html",
+    "DTeacherHome.dc.html",
+    "DTeacherClass.dc.html",
+    "DTeacherResults.dc.html",
+    "DInstHome.dc.html",
+    "DInstStaff.dc.html",
+    "RouteMap.dc.html",
+    "FlowMap.dc.html",
+    "CompFoundations.dc.html",
+    "CompControls.dc.html",
+    "CompContent.dc.html",
+    "CompExam.dc.html",
+    "CompShell.dc.html",
+    "AdminHome.dc.html",
+    "AdminQuestions.dc.html",
+    "AdminQuestionEdit.dc.html",
+    "AdminImport.dc.html",
+    "AdminImportPreview.dc.html",
+    "AdminImportJobs.dc.html",
+    "AdminReview.dc.html",
+    "AdminReports.dc.html",
+    "AdminFormats.dc.html",
+    "AdminPeople.dc.html",
+    "AdminRoutes.dc.html",
+    "EmptyHome.dc.html",
+    "EmptyProgress.dc.html",
+    "EmptyDownloads.dc.html",
+    "EmptyClasses.dc.html",
+    "EmptySearch.dc.html",
+    "ErrSignIn.dc.html",
+    "ErrCode.dc.html",
+    "ErrPayment.dc.html",
+    "ErrOffline.dc.html",
+    "Err404.dc.html",
+    "Err500.dc.html",
+    "ErrSession.dc.html",
+    "SignUpTeacher.dc.html",
+    "IconSheet.dc.html",
+    "Icon512.dc.html",
+    "IconMaskable512.dc.html",
+    "InstallPrompt.dc.html",
+    "StoreFeature.dc.html",
+    "StoreShot1.dc.html",
+    "StoreShot2.dc.html",
+    "StoreShot3.dc.html",
+    "StoreShot4.dc.html",
+    "StoreShot5.dc.html",
+    "StoreListing.dc.html",
+    "Notifications.dc.html",
+    "Search.dc.html",
+    "AiTutor.dc.html",
+    "PlannerSetup.dc.html",
+    "Planner.dc.html",
+    "Communities.dc.html",
+    "CommunityThread.dc.html",
+    "GuardianLink.dc.html",
+    "GuardianView.dc.html",
+    "Scholarships.dc.html",
+    "ScholarshipDetail.dc.html",
+    "PublisherHome.dc.html",
+    "PublisherUpload.dc.html"
+  ],
+  "pages": [],
+  "title": "Design"
+}

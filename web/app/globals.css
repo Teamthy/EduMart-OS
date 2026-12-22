@@ -1,23 +1,49 @@
 @import "tailwindcss";
 
+/* Tokens from the design reference (docs/v1/design). */
+@theme inline {
+  --font-sans: var(--font-inter), var(--font-inter-ext), var(--font-inter-viet), system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-montserrat), var(--font-montserrat-ext), var(--font-montserrat-viet), var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
 @theme {
-  --color-brand-50: #f1edff;
-  --color-brand-100: #e2d9ff;
-  --color-brand-600: #6d4fd6;
-  --color-brand-700: #5236b8;
-  --color-brand-800: #3b2590;
-  --color-ink: #14121f;
-  --color-muted: #55506a;
-  --color-line: #dedbea;
-  --color-surface: #f5f4fa;
-  --color-danger: #b3261e;
-  /* Card colours. Ink text on each of these passes WCAG AAA contrast. */
-  --color-lilac: #b9a5ff;
-  --color-amber: #ffbd59;
-  --color-sky: #a9cbff;
-  --color-pink: #ffa5f5;
-  --color-mint: #a5e6c4;
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  --color-ink: #15141f;
+  --color-ink-soft: #2b2a33; /* secondary text on a colour block */
+  --color-ink-mid: #3a3944;
+  --color-ground: #f4f4f1;
+  --color-surface: #ffffff;
+  --color-muted: #5c5b66;
+  --color-line: #e4e3de;
+  --color-track: #e7e6e1;
+  --color-border: #b8b7c0;
+  --color-violet: #5b3fd6;
+  --color-violet-deep: #3f28a8;
+  --color-lavender: #b9a5ff;
+  --color-lavender-tint: #e9e3ff;
+  /* Colour blocks. Ink text on each passes WCAG AAA contrast. */
+  --color-orange: #ffbe5c;
+  --color-sky: #a9ccff;
+  --color-pink: #ffa6f6;
+  --color-mint: #b8e8c8;
+  --color-correct: #0a6b3b;
+  --color-correct-tint: #ddf3e4;
+  --color-wrong: #b3261e;
+  --color-wrong-tint: #fbe9e7;
+  --color-notice: #6b3d00;
+  --color-notice-tint: #ffe9bf;
+  --color-nav-idle: #e3e2ea;
+
+  /* Type scale of the mock-ups, in rem so the text-size setting scales it. */
+  --text-2xs: 0.6875rem;
+  --text-13: 0.8125rem;
+  --text-15: 0.9375rem;
+  --text-17: 1.0625rem;
+  --text-22: 1.375rem;
+  --text-26: 1.625rem;
+
+  --radius-row: 1.125rem; /* 18: rows, options, cards */
+  --radius-field: 1rem; /* 16 */
+  --radius-hero: 1.5rem; /* 24 */
 }
 
 /* The student's text-size setting scales everything, because all sizes are in rem. */
@@ -27,15 +53,33 @@ html {
 }
 
 body {
-  background: var(--color-surface);
+  background: var(--color-ground);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.45;
   min-height: 100dvh;
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-brand-700);
+  outline: 3px solid var(--color-violet);
   outline-offset: 2px;
+}
+/* An option row whose real input is visually hidden shows the focus ring itself. */
+label:has(input.sr-only:focus-visible) {
+  outline: 3px solid var(--color-violet);
+  outline-offset: 2px;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--color-violet);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -45,21 +89,57 @@ body {
   }
 }
 
+/* Buttons: pills, 52 high. `btn-sm` is the 44-high button used inside hero cards. */
 @utility btn-primary {
-  @apply inline-flex min-h-12 items-center justify-center rounded-full bg-ink px-6 text-base font-semibold text-white active:bg-brand-800 disabled:opacity-60;
+  @apply inline-flex min-h-13 items-center justify-center gap-2 rounded-full border border-ink bg-ink px-6 text-center text-base font-semibold text-white no-underline active:bg-ink-soft disabled:cursor-not-allowed disabled:opacity-55;
 }
 @utility btn-secondary {
-  @apply inline-flex min-h-12 items-center justify-center rounded-full border border-line bg-white px-6 text-base font-semibold text-ink active:bg-brand-50;
+  @apply inline-flex min-h-13 items-center justify-center gap-2 rounded-full border border-border bg-white px-6 text-center text-base font-semibold text-ink no-underline active:bg-lavender-tint disabled:cursor-not-allowed disabled:opacity-55;
 }
+@utility btn-ghost {
+  @apply inline-flex min-h-13 items-center justify-center gap-2 rounded-full border border-transparent bg-transparent px-6 text-center text-base font-semibold text-violet no-underline active:bg-lavender-tint;
+}
+@utility btn-sm {
+  @apply min-h-11! px-[1.125rem]! text-sm!;
+}
+/* White row or box on the ground colour. */
 @utility card {
-  @apply rounded-3xl border border-line bg-white p-4;
+  @apply rounded-row bg-white p-4;
+}
+@utility row {
+  @apply flex min-h-14 items-center gap-3 rounded-row bg-white px-4 py-2 text-ink no-underline;
 }
 @utility field {
-  @apply block min-h-12 w-full rounded-xl border border-muted bg-white px-4 text-base text-ink;
+  @apply block min-h-[3.125rem] w-full rounded-field border border-border bg-white px-4 text-15 text-ink;
 }
 @utility label {
-  @apply mb-1 block text-sm font-semibold text-ink;
+  @apply mb-1.5 block text-13 font-semibold text-ink;
 }
 @utility page {
-  @apply mx-auto w-full max-w-3xl px-4;
+  @apply mx-auto w-full max-w-3xl px-5 lg:max-w-[70rem] lg:px-6;
+}
+@utility title-page {
+  @apply font-display text-26 leading-tight font-bold text-ink lg:text-3xl;
+}
+@utility title-section {
+  @apply font-display text-17 leading-snug font-bold text-ink;
+}
+/* A row the student picks with a radio button or tick box inside it. */
+@utility choice {
+  @apply flex min-h-14 cursor-pointer items-center gap-3 rounded-row border border-border bg-white px-4 py-2 has-checked:border-violet has-checked:bg-lavender-tint has-checked:ring-1 has-checked:ring-violet;
+}
+@utility tag {
+  @apply inline-block rounded-full bg-track px-2.5 py-1 text-xs font-bold whitespace-nowrap text-ink;
+}
+@utility badge {
+  @apply inline-block rounded-full bg-notice-tint px-2.5 py-[0.3125rem] text-2xs font-bold tracking-[0.04em] whitespace-nowrap text-notice uppercase;
+}
+@utility alert-error {
+  @apply rounded-field bg-wrong-tint p-3 text-sm font-semibold text-wrong;
+}
+@utility alert-info {
+  @apply rounded-field bg-lavender-tint p-3 text-sm font-semibold text-violet-deep;
+}
+@utility spinner {
+  @apply inline-block size-5 shrink-0 animate-[spin_0.8s_linear_infinite] rounded-full border-[3px] border-line border-t-ink;
 }

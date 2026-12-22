@@ -158,6 +158,14 @@ original numbering; this table is the current one.
     and every table has row-level security with no policies, so the browser cannot read the
     database even with the project's public key.
 
+47. **The look follows the owner's design canvas** (`docs/v1/design/`): its colours, type,
+    radii and components. This replaces decision on system fonts: Montserrat (titles, numbers)
+    and Inter (everything read) are bundled with the app and served from our own origin, with
+    system fonts shown until they load. No request goes to a font service.
+48. **Only screens the app has are restyled.** The canvas also shows features outside v1 or
+    in later phases (search, streaks, plans, downloads, classes, and more). They are not drawn
+    with placeholder data; each arrives with its phase.
+
 ### Not yet decided / deferred
 - Hosting region (proposal: Frankfurt) — decided when the first cloud resource is requested.
 - Service worker and offline: Phase 7. Phase 1 ships the installable shell (manifest, icons) only.

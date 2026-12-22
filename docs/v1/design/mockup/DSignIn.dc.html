@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Desktop sign in</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Montserrat:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#5B3FD6}a:hover{color:#3F28A8}
+input,select,textarea{font-family:inherit}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+</style>
+</helmet>
+<div style="box-sizing: border-box; min-height: 100vh; background: #F4F4F1; color: #15141F; font-family: Inter, system-ui, sans-serif; font-size: 15px; display: flex; flex-wrap: wrap; gap: 16px; padding: 16px"><div style="flex: 1 1 380px; box-sizing: border-box; background: #B9A5FF; border-radius: 32px; padding: 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px"><div style="font-family: Montserrat, sans-serif; font-weight: 700; font-size: 22px">Edumart</div><div style="display: flex; flex-direction: column; gap: 12px"><h1 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 700; font-size: 40px; line-height: 1.2; color: #15141F">Pick up where you stopped</h1><div style="font-size: 16px; line-height: 1.5; color: #2B2A33; max-width: 420px">Your streak, weak topics and unfinished mock exams are waiting.</div></div><div style="display: flex; gap: 12px"><div style="width: 72px; height: 72px; border-radius: 24px; background: #FFBE5C"></div><div style="width: 72px; height: 72px; border-radius: 50%; background: #FFA6F6"></div><div style="width: 72px; height: 72px; border-radius: 24px; background: #A9CCFF"></div></div></div><div style="flex: 1 1 380px; min-width: 0; display: flex; align-items: center; justify-content: center; padding: 24px"><div style="width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 16px"><h1 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 700; font-size: 30px; line-height: 1.2; color: #15141F">Welcome back</h1><div style="display: flex; flex-direction: column; gap: 6px"><label for="ds-id" style="font-size: 13px; font-weight: 600">Email or phone number</label><input id="ds-id" type="text" placeholder="you@example.com" style="min-height: 50px; box-sizing: border-box; padding: 0 16px; background: #FFFFFF; border: 1px solid #B8B7C0; border-radius: 16px; font-size: 15px; color: #15141F"></div><div style="display: flex; flex-direction: column; gap: 6px"><label for="ds-pass" style="font-size: 13px; font-weight: 600">Password</label><input id="ds-pass" type="password" style="min-height: 50px; box-sizing: border-box; padding: 0 16px; background: #FFFFFF; border: 1px solid #B8B7C0; border-radius: 16px; font-size: 15px; color: #15141F"></div><div style="display: flex; justify-content: flex-end; margin-top: -8px"><a href="ForgotPassword.dc.html" style="display: flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600">Forgot password?</a></div><a href="DHome.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; box-sizing: border-box; border-radius: 999px; font-size: 16px; font-weight: 600; text-decoration: none; background: #15141F; color: #FFFFFF; border: 1px solid #15141F">Sign in</a><div style="display: flex; align-items: center; gap: 12px; font-size: 12px; color: #5C5B66"><div style="flex: 1; height: 1px; background: #E4E3DE"></div>or<div style="flex: 1; height: 1px; background: #E4E3DE"></div></div><a href="DHome.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; box-sizing: border-box; border-radius: 999px; font-size: 16px; font-weight: 600; text-decoration: none; background: #FFFFFF; color: #15141F; border: 1px solid #B8B7C0">Continue with Google</a><div style="font-size: 14px; text-align: center; color: #5C5B66">New to Edumart? <a href="SignUpRole.dc.html" style="font-weight: 600">Create account</a></div></div></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
