@@ -1,0 +1,313 @@
+{
+  "subject": "accounting",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "double-entry-book-keeping",
+      "name": "Double Entry Book-keeping"
+    },
+    {
+      "slug": "final-accounts",
+      "name": "Final Accounts of a Sole Trader"
+    },
+    {
+      "slug": "depreciation",
+      "name": "Depreciation of Fixed Assets"
+    },
+    {
+      "slug": "partnership-accounts",
+      "name": "Partnership Accounts"
+    },
+    {
+      "slug": "control-accounts-and-bank-reconciliation",
+      "name": "Control Accounts and Bank Reconciliation"
+    },
+    {
+      "slug": "interpretation-of-accounts",
+      "name": "Interpretation of Accounts"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "double-entry-book-keeping",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Chinedu started a provision store by paying ₦500,000 of his own money into the business bank account. Which double entry records this transaction?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Debit Capital account; credit Bank account"
+        },
+        {
+          "label": "B",
+          "body": "Debit Bank account; credit Capital account"
+        },
+        {
+          "label": "C",
+          "body": "Debit Cash account; credit Bank account"
+        },
+        {
+          "label": "D",
+          "body": "Debit Bank account; credit Sales account"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The bank balance, an asset, has increased, so the Bank account is debited. The money came from the owner, so the Capital account is credited with ₦500,000. Option A reverses the entry, and option D is wrong because the money is not income from sales."
+    },
+    {
+      "topic": "final-accounts",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The following balances were extracted from the books of Amina Stores for the year ended 31 December.\n\n| Item | ₦ |\n|---|---|\n| Opening stock | 40,000 |\n| Purchases | 260,000 |\n| Closing stock | 50,000 |\n| Sales | 400,000 |\n\nUsing $\\text{Gross profit} = \\text{Sales} - \\text{Cost of goods sold}$, the gross profit for the year is",
+      "options": [
+        {
+          "label": "A",
+          "body": "₦100,000"
+        },
+        {
+          "label": "B",
+          "body": "₦140,000"
+        },
+        {
+          "label": "C",
+          "body": "₦150,000"
+        },
+        {
+          "label": "D",
+          "body": "₦250,000"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Cost of goods sold = opening stock + purchases − closing stock = ₦40,000 + ₦260,000 − ₦50,000 = ₦250,000. Gross profit = ₦400,000 − ₦250,000 = ₦150,000. Option D is the cost of goods sold, not the gross profit."
+    },
+    {
+      "topic": "depreciation",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A machine was bought for ₦800,000. It is expected to last 6 years and then be sold as scrap for ₦80,000. Using the straight-line method, $\\text{Annual depreciation} = \\dfrac{\\text{Cost} - \\text{Residual value}}{\\text{Useful life}}$, the annual depreciation charge is",
+      "options": [
+        {
+          "label": "A",
+          "body": "₦120,000"
+        },
+        {
+          "label": "B",
+          "body": "₦133,333"
+        },
+        {
+          "label": "C",
+          "body": "₦146,667"
+        },
+        {
+          "label": "D",
+          "body": "₦720,000"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Depreciable amount = ₦800,000 − ₦80,000 = ₦720,000. Annual charge = ₦720,000 ÷ 6 = ₦120,000. Option B ignores the residual value, and option D is the total depreciation over the whole life of the machine."
+    },
+    {
+      "topic": "depreciation",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A delivery van costing ₦1,000,000 is depreciated at $20\\%$ per annum by the reducing balance method. What is its net book value at the end of the third year?",
+      "options": [
+        {
+          "label": "A",
+          "body": "₦400,000"
+        },
+        {
+          "label": "B",
+          "body": "₦488,000"
+        },
+        {
+          "label": "C",
+          "body": "₦640,000"
+        },
+        {
+          "label": "D",
+          "body": "₦512,000"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Under the reducing balance method the value at the end of each year is $80\\%$ of the value at the start. Net book value = ₦1,000,000 $\\times 0.8^3$ = ₦1,000,000 $\\times 0.512$ = ₦512,000. Option A wrongly uses the straight-line method, and option B is the accumulated depreciation, not the net book value."
+    },
+    {
+      "topic": "partnership-accounts",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Ada and Bola are partners sharing profits and losses in the ratio $3:2$. The net profit for the year is ₦450,000. Interest on capital totals ₦50,000 and Bola is entitled to a salary of ₦40,000. What is Ada's share of the residual profit?",
+      "options": [
+        {
+          "label": "A",
+          "body": "₦270,000"
+        },
+        {
+          "label": "B",
+          "body": "₦216,000"
+        },
+        {
+          "label": "C",
+          "body": "₦144,000"
+        },
+        {
+          "label": "D",
+          "body": "₦180,000"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Residual profit = ₦450,000 − ₦50,000 − ₦40,000 = ₦360,000. Ada's share = $\\frac{3}{5} \\times$ ₦360,000 = ₦216,000. Option A shares the whole net profit before the appropriations, and option C is Bola's share of the residue."
+    },
+    {
+      "topic": "control-accounts-and-bank-reconciliation",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The cash book of Tunde Enterprises shows a debit bank balance of ₦85,000. Cheques issued but not yet presented total ₦12,000, and lodgements not yet credited by the bank total ₦7,000. What balance appears on the bank statement?",
+      "options": [
+        {
+          "label": "A",
+          "body": "₦80,000"
+        },
+        {
+          "label": "B",
+          "body": "₦66,000"
+        },
+        {
+          "label": "C",
+          "body": "₦90,000"
+        },
+        {
+          "label": "D",
+          "body": "₦104,000"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Unpresented cheques have not yet left the bank, so they are added back; uncredited lodgements have not yet reached the bank, so they are deducted. Bank statement balance = ₦85,000 + ₦12,000 − ₦7,000 = ₦90,000. Option A applies the two adjustments in the wrong direction."
+    },
+    {
+      "topic": "control-accounts-and-bank-reconciliation",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The following relate to the sales ledger of a trader for March.\n\n| Item | ₦ |\n|---|---|\n| Debtors at 1 March | 120,000 |\n| Credit sales | 480,000 |\n| Cash received from debtors | 430,000 |\n| Discounts allowed | 10,000 |\n| Returns inwards | 15,000 |\n\nThe balance of debtors carried down at 31 March is",
+      "options": [
+        {
+          "label": "A",
+          "body": "₦145,000"
+        },
+        {
+          "label": "B",
+          "body": "₦155,000"
+        },
+        {
+          "label": "C",
+          "body": "₦160,000"
+        },
+        {
+          "label": "D",
+          "body": "₦175,000"
+        }
+      ],
+      "answer": "A",
+      "explanation": "In the sales ledger control account the opening debtors and credit sales are debited, while receipts, discounts allowed and returns inwards are credited. Closing debtors = ₦120,000 + ₦480,000 − ₦430,000 − ₦10,000 − ₦15,000 = ₦145,000. Option B omits the discounts allowed and option C omits the returns inwards."
+    },
+    {
+      "topic": "interpretation-of-accounts",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A business has current assets of ₦360,000, which include stock of ₦120,000. Its current liabilities are ₦160,000. Given that $\\text{Acid test ratio} = \\dfrac{\\text{Current assets} - \\text{Stock}}{\\text{Current liabilities}}$, the acid test (quick) ratio is",
+      "options": [
+        {
+          "label": "A",
+          "body": "$2.25:1$"
+        },
+        {
+          "label": "B",
+          "body": "$0.75:1$"
+        },
+        {
+          "label": "C",
+          "body": "$3:1$"
+        },
+        {
+          "label": "D",
+          "body": "$1.5:1$"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Quick assets = ₦360,000 − ₦120,000 = ₦240,000. Acid test ratio = ₦240,000 ÷ ₦160,000 = $1.5:1$. Option A is the current ratio, which does not exclude stock."
+    },
+    {
+      "topic": "double-entry-book-keeping",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following is a book of original entry?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Trial balance"
+        },
+        {
+          "label": "B",
+          "body": "Sales ledger"
+        },
+        {
+          "label": "C",
+          "body": "Sales day book"
+        },
+        {
+          "label": "D",
+          "body": "Balance sheet"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Books of original entry are where transactions are first recorded from source documents before posting to the ledger. The sales day book records credit sales from copies of sales invoices. The sales ledger is a ledger, while the trial balance and balance sheet are statements prepared from ledger balances."
+    },
+    {
+      "topic": "interpretation-of-accounts",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A trader fixes selling prices by adding a mark-up of $25\\%$ on cost. If sales for the year are ₦500,000, what is the gross profit?",
+      "options": [
+        {
+          "label": "A",
+          "body": "₦125,000"
+        },
+        {
+          "label": "B",
+          "body": "₦100,000"
+        },
+        {
+          "label": "C",
+          "body": "₦375,000"
+        },
+        {
+          "label": "D",
+          "body": "₦400,000"
+        }
+      ],
+      "answer": "B",
+      "explanation": "With a mark-up of $25\\%$, sales = $1.25 \\times$ cost, so cost of sales = ₦500,000 ÷ 1.25 = ₦400,000. Gross profit = ₦500,000 − ₦400,000 = ₦100,000. Option A wrongly takes $25\\%$ of sales; a mark-up of $25\\%$ on cost equals a margin of only $20\\%$ on sales."
+    }
+  ]
+}

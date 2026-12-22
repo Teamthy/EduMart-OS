@@ -1,0 +1,309 @@
+{
+  "subject": "basic-electronics",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "semiconductor-materials",
+      "name": "Semiconductor Materials"
+    },
+    {
+      "slug": "diodes-and-power-supplies",
+      "name": "Diodes and Power Supplies"
+    },
+    {
+      "slug": "transistors-and-amplifiers",
+      "name": "Transistors and Amplifiers"
+    },
+    {
+      "slug": "passive-components",
+      "name": "Passive Components"
+    },
+    {
+      "slug": "digital-electronics",
+      "name": "Digital Electronics"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "semiconductor-materials",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Adding a small amount of a pentavalent impurity such as phosphorus to pure silicon produces",
+      "options": [
+        {
+          "label": "A",
+          "body": "an n-type semiconductor"
+        },
+        {
+          "label": "B",
+          "body": "a p-type semiconductor"
+        },
+        {
+          "label": "C",
+          "body": "an insulator"
+        },
+        {
+          "label": "D",
+          "body": "an intrinsic semiconductor"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A pentavalent atom has five valence electrons; four form bonds with neighbouring silicon atoms and the fifth is left free to conduct. Electrons therefore become the majority carriers, giving n-type material. A trivalent impurity such as boron would create holes and give p-type material."
+    },
+    {
+      "topic": "diodes-and-power-supplies",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The forward voltage drop across a conducting silicon diode is approximately",
+      "options": [
+        {
+          "label": "A",
+          "body": "$0.07\\ \\text{V}$"
+        },
+        {
+          "label": "B",
+          "body": "$0.3\\ \\text{V}$"
+        },
+        {
+          "label": "C",
+          "body": "$0.7\\ \\text{V}$"
+        },
+        {
+          "label": "D",
+          "body": "$7\\ \\text{V}$"
+        }
+      ],
+      "answer": "C",
+      "explanation": "A silicon p–n junction needs about $0.6$ to $0.7\\ \\text{V}$ of forward bias before it conducts appreciably. The value of about $0.3\\ \\text{V}$ applies to a germanium diode, which is the tempting wrong answer."
+    },
+    {
+      "topic": "diodes-and-power-supplies",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A full-wave bridge rectifier is fed from a $50\\ \\text{Hz}$ mains supply. What is the frequency of the ripple at its output?",
+      "options": [
+        {
+          "label": "A",
+          "body": "$25\\ \\text{Hz}$"
+        },
+        {
+          "label": "B",
+          "body": "$50\\ \\text{Hz}$"
+        },
+        {
+          "label": "C",
+          "body": "$200\\ \\text{Hz}$"
+        },
+        {
+          "label": "D",
+          "body": "$100\\ \\text{Hz}$"
+        }
+      ],
+      "answer": "D",
+      "explanation": "A full-wave rectifier converts both half-cycles of the input into output pulses, so there are two pulses for every input cycle. The ripple frequency is therefore $2 \\times 50 = 100\\ \\text{Hz}$. A half-wave rectifier would give a ripple of $50\\ \\text{Hz}$."
+    },
+    {
+      "topic": "transistors-and-amplifiers",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A transistor has a current gain $\\beta = 100$ and a base current of $40\\ \\mu\\text{A}$. What is its collector current?",
+      "options": [
+        {
+          "label": "A",
+          "body": "$0.4\\ \\text{mA}$"
+        },
+        {
+          "label": "B",
+          "body": "$4\\ \\text{mA}$"
+        },
+        {
+          "label": "C",
+          "body": "$40\\ \\text{mA}$"
+        },
+        {
+          "label": "D",
+          "body": "$2.5\\ \\text{mA}$"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The collector current is $I_C = \\beta I_B = 100 \\times 40\\ \\mu\\text{A} = 4000\\ \\mu\\text{A} = 4\\ \\text{mA}$. Options A and C come from errors in converting microamperes to milliamperes."
+    },
+    {
+      "topic": "transistors-and-amplifiers",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In a transistor circuit, the collector current is $4.95\\ \\text{mA}$ and the base current is $50\\ \\mu\\text{A}$. What is the common-base current gain $\\alpha$?",
+      "options": [
+        {
+          "label": "A",
+          "body": "$0.99$"
+        },
+        {
+          "label": "B",
+          "body": "$0.01$"
+        },
+        {
+          "label": "C",
+          "body": "$1.01$"
+        },
+        {
+          "label": "D",
+          "body": "$99$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The emitter current is $I_E = I_C + I_B = 4.95 + 0.05 = 5.00\\ \\text{mA}$. Then $\\alpha = \\dfrac{I_C}{I_E} = \\dfrac{4.95}{5.00} = 0.99$. Option D is $\\beta = \\dfrac{I_C}{I_B} = 99$, the common-emitter current gain, not $\\alpha$."
+    },
+    {
+      "topic": "passive-components",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A resistor has three colour bands: yellow, violet and red, in that order. Using the standard colour code, its nominal resistance is",
+      "options": [
+        {
+          "label": "A",
+          "body": "$472\\ \\Omega$"
+        },
+        {
+          "label": "B",
+          "body": "$470\\ \\Omega$"
+        },
+        {
+          "label": "C",
+          "body": "$4.7\\ \\text{k}\\Omega$"
+        },
+        {
+          "label": "D",
+          "body": "$47\\ \\text{k}\\Omega$"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Yellow stands for 4, violet for 7 and red, as the third band, gives a multiplier of $10^2$. The value is $47 \\times 10^2 = 4700\\ \\Omega = 4.7\\ \\text{k}\\Omega$. Option A wrongly reads the third band as a third digit instead of a multiplier."
+    },
+    {
+      "topic": "digital-electronics",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "What is the decimal equivalent of the binary number $1101_2$?",
+      "options": [
+        {
+          "label": "A",
+          "body": "$11$"
+        },
+        {
+          "label": "B",
+          "body": "$12$"
+        },
+        {
+          "label": "C",
+          "body": "$14$"
+        },
+        {
+          "label": "D",
+          "body": "$13$"
+        }
+      ],
+      "answer": "D",
+      "explanation": "$1101_2 = 1 \\times 2^3 + 1 \\times 2^2 + 0 \\times 2^1 + 1 \\times 2^0 = 8 + 4 + 0 + 1 = 13$. Option A is $1011_2$ and option C is $1110_2$."
+    },
+    {
+      "topic": "digital-electronics",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which two-input logic gate gives an output of 0 only when both of its inputs are 1?",
+      "options": [
+        {
+          "label": "A",
+          "body": "AND gate"
+        },
+        {
+          "label": "B",
+          "body": "NAND gate"
+        },
+        {
+          "label": "C",
+          "body": "OR gate"
+        },
+        {
+          "label": "D",
+          "body": "NOR gate"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A NAND gate is an AND gate followed by an inverter, so its output is $\\overline{A \\cdot B}$. The output is 1 for every input combination except $A = B = 1$, when it is 0. A NOR gate also gives 0 for the inputs 1 and 1, but it gives 0 for 0,1 and 1,0 as well, so the word *only* rules it out."
+    },
+    {
+      "topic": "transistors-and-amplifiers",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "An amplifier has a voltage gain of 100. Expressed in decibels, using $G = 20\\log_{10}\\left(\\dfrac{V_{\\text{out}}}{V_{\\text{in}}}\\right)$, this gain is",
+      "options": [
+        {
+          "label": "A",
+          "body": "$20\\ \\text{dB}$"
+        },
+        {
+          "label": "B",
+          "body": "$100\\ \\text{dB}$"
+        },
+        {
+          "label": "C",
+          "body": "$40\\ \\text{dB}$"
+        },
+        {
+          "label": "D",
+          "body": "$2000\\ \\text{dB}$"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Since $\\log_{10} 100 = 2$, the gain is $G = 20 \\times 2 = 40\\ \\text{dB}$. Option A would be the result of using $10\\log_{10}$, which applies to power ratios, not voltage ratios. Option D wrongly multiplies 20 by 100."
+    },
+    {
+      "topic": "diodes-and-power-supplies",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which diode is designed to operate in the reverse breakdown region so as to keep the output voltage of a power supply constant?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Zener diode"
+        },
+        {
+          "label": "B",
+          "body": "Light-emitting diode"
+        },
+        {
+          "label": "C",
+          "body": "Photodiode"
+        },
+        {
+          "label": "D",
+          "body": "Varactor diode"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A Zener diode maintains an almost constant voltage across itself when it is reverse biased beyond its breakdown voltage, so it is used as a voltage regulator. A light-emitting diode gives out light when forward biased, a photodiode responds to light, and a varactor acts as a voltage-controlled capacitor."
+    }
+  ]
+}

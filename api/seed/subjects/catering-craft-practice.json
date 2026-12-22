@@ -1,0 +1,313 @@
+{
+  "subject": "catering-craft-practice",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "kitchen-hygiene-and-safety",
+      "name": "Kitchen hygiene and safety"
+    },
+    {
+      "slug": "methods-of-cooking",
+      "name": "Methods of cooking"
+    },
+    {
+      "slug": "food-commodities",
+      "name": "Food commodities"
+    },
+    {
+      "slug": "menu-planning",
+      "name": "Menu planning"
+    },
+    {
+      "slug": "food-and-beverage-service",
+      "name": "Food and beverage service"
+    },
+    {
+      "slug": "costing-and-portion-control",
+      "name": "Costing and portion control"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "kitchen-hygiene-and-safety",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Food-poisoning bacteria multiply fastest when food is held within the temperature \"danger zone\". Which range best describes it?",
+      "options": [
+        {
+          "label": "A",
+          "body": "$-18^\\circ\\mathrm{C}$ to $0^\\circ\\mathrm{C}$"
+        },
+        {
+          "label": "B",
+          "body": "$5^\\circ\\mathrm{C}$ to $63^\\circ\\mathrm{C}$"
+        },
+        {
+          "label": "C",
+          "body": "$75^\\circ\\mathrm{C}$ to $100^\\circ\\mathrm{C}$"
+        },
+        {
+          "label": "D",
+          "body": "$100^\\circ\\mathrm{C}$ to $120^\\circ\\mathrm{C}$"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The danger zone is roughly $5^\\circ\\mathrm{C}$ to $63^\\circ\\mathrm{C}$, the warm range in which most food-poisoning bacteria grow quickly. Below $5^\\circ\\mathrm{C}$ (refrigeration) growth slows greatly and at freezer temperatures it stops. Above about $63^\\circ\\mathrm{C}$ most bacteria can no longer multiply, and thorough cooking at $75^\\circ\\mathrm{C}$ and above kills them."
+    },
+    {
+      "topic": "methods-of-cooking",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Moi-moi is cooked in the hot vapour rising from boiling water, without the wraps sitting in fast-moving liquid. This method of cooking is called",
+      "options": [
+        {
+          "label": "A",
+          "body": "poaching"
+        },
+        {
+          "label": "B",
+          "body": "stewing"
+        },
+        {
+          "label": "C",
+          "body": "steaming"
+        },
+        {
+          "label": "D",
+          "body": "braising"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Steaming cooks food by the moist heat of water vapour rather than by immersion in liquid. Poaching and stewing both cook food in a liquid, and braising uses a small amount of liquid in a covered pan after browning. Steaming is gentle and keeps more of the water-soluble nutrients in the food."
+    },
+    {
+      "topic": "methods-of-cooking",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following is a dry-heat method of cooking?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Boiling"
+        },
+        {
+          "label": "B",
+          "body": "Stewing"
+        },
+        {
+          "label": "C",
+          "body": "Poaching"
+        },
+        {
+          "label": "D",
+          "body": "Roasting"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Roasting cooks food by dry heat in an oven or over a fire, sometimes with a little fat for basting. Boiling, stewing and poaching all depend on water or stock as the cooking medium, so they are moist-heat methods."
+    },
+    {
+      "topic": "food-commodities",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which protein in wheat flour forms an elastic network when the flour is mixed with water and kneaded, allowing bread dough to stretch and hold gas?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Gluten"
+        },
+        {
+          "label": "B",
+          "body": "Casein"
+        },
+        {
+          "label": "C",
+          "body": "Collagen"
+        },
+        {
+          "label": "D",
+          "body": "Albumin"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Gluten is formed from the wheat proteins glutenin and gliadin when flour is wetted and kneaded. Its elastic network traps the carbon dioxide produced by yeast so the dough rises. Casein is a milk protein, collagen is found in the connective tissue of meat, and albumin is found in egg white."
+    },
+    {
+      "topic": "menu-planning",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A restaurant in Abuja offers a three-course lunch with a limited choice in each course, all for one fixed price. This type of menu is known as",
+      "options": [
+        {
+          "label": "A",
+          "body": "à la carte"
+        },
+        {
+          "label": "B",
+          "body": "table d'hôte"
+        },
+        {
+          "label": "C",
+          "body": "a wine list"
+        },
+        {
+          "label": "D",
+          "body": "a function prospectus"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A table d'hôte menu has a set number of courses with limited choice and is sold at one inclusive price. On an à la carte menu every dish is priced separately and cooked to order, so the guest's bill depends on what is chosen. A wine list covers drinks only."
+    },
+    {
+      "topic": "costing-and-portion-control",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The ingredients for one portion of a dish cost ₦1,200. The kitchen's policy is that food cost must be 40% of the selling price. What should the selling price be?",
+      "options": [
+        {
+          "label": "A",
+          "body": "₦1,680"
+        },
+        {
+          "label": "B",
+          "body": "₦2,000"
+        },
+        {
+          "label": "C",
+          "body": "₦3,000"
+        },
+        {
+          "label": "D",
+          "body": "₦4,800"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Food cost is 40% of the selling price, so selling price $= \\dfrac{1200}{0.40} = 3000$. The dish should sell for ₦3,000. Check: 40% of ₦3,000 is ₦1,200. ₦1,680 is the result of wrongly adding 40% to the cost, which would make food cost about 71% of the price."
+    },
+    {
+      "topic": "kitchen-hygiene-and-safety",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A cook cuts raw chicken on a chopping board and then, without washing the board or knife, slices cucumber for a salad on it. The main hazard created is",
+      "options": [
+        {
+          "label": "A",
+          "body": "cross-contamination"
+        },
+        {
+          "label": "B",
+          "body": "enzymic browning"
+        },
+        {
+          "label": "C",
+          "body": "rancidity"
+        },
+        {
+          "label": "D",
+          "body": "caramelisation"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Cross-contamination is the transfer of harmful bacteria from one food, surface or utensil to another. Raw chicken often carries bacteria such as *Salmonella*, and the cucumber will be eaten without further cooking, so the bacteria are not destroyed. Enzymic browning, rancidity and caramelisation are quality or chemical changes, not transfers of bacteria."
+    },
+    {
+      "topic": "food-and-beverage-service",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In which style of service does the waiter bring food on a serving dish and transfer it to the guest's plate at the table using a service spoon and fork?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Plate service"
+        },
+        {
+          "label": "B",
+          "body": "Cafeteria service"
+        },
+        {
+          "label": "C",
+          "body": "Buffet service"
+        },
+        {
+          "label": "D",
+          "body": "Silver service"
+        }
+      ],
+      "answer": "D",
+      "explanation": "In silver service the food is presented on flats or dishes and the waiter serves it on to the guest's plate with a service spoon and fork. In plate service the food is already plated in the kitchen. In cafeteria and buffet service guests collect or help themselves to the food."
+    },
+    {
+      "topic": "food-commodities",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A commis chef boils a beef stock rapidly instead of letting it simmer gently and skimming it. What fault is most likely in the finished stock?",
+      "options": [
+        {
+          "label": "A",
+          "body": "It turns cloudy"
+        },
+        {
+          "label": "B",
+          "body": "It becomes sweet"
+        },
+        {
+          "label": "C",
+          "body": "It loses all its colour"
+        },
+        {
+          "label": "D",
+          "body": "It sets solid while still hot"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Rapid boiling breaks up fat and scum and disperses them through the liquid, which makes the stock cloudy and greasy. Gentle simmering with regular skimming lets the impurities rise so they can be removed, giving a clear stock. Boiling does not make stock sweet or colourless, and a stock only sets to a jelly when cold."
+    },
+    {
+      "topic": "costing-and-portion-control",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A caterer buys 5 kg of yam. Peeling and trimming waste is 20% of the purchased weight. How many 250 g portions of prepared yam can be served?",
+      "options": [
+        {
+          "label": "A",
+          "body": "20"
+        },
+        {
+          "label": "B",
+          "body": "25"
+        },
+        {
+          "label": "C",
+          "body": "12"
+        },
+        {
+          "label": "D",
+          "body": "16"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Waste is $20\\%$ of 5 kg $= 1$ kg, so the usable weight is $5 - 1 = 4$ kg $= 4000$ g. Number of portions $= \\dfrac{4000}{250} = 16$. The answer 20 ignores the peeling loss altogether."
+    }
+  ]
+}

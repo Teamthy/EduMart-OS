@@ -1,0 +1,309 @@
+{
+  "subject": "keyboarding",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "keyboard-mastery",
+      "name": "Keyboard mastery and touch typing"
+    },
+    {
+      "slug": "keyboard-functions",
+      "name": "Function keys and keyboard shortcuts"
+    },
+    {
+      "slug": "speed-and-accuracy",
+      "name": "Speed and accuracy development"
+    },
+    {
+      "slug": "document-display",
+      "name": "Display and formatting of documents"
+    },
+    {
+      "slug": "posture-and-care",
+      "name": "Posture and care of equipment"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "keyboard-mastery",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which set of keys forms the home row on a standard QWERTY keyboard?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Q W E R and U I O P"
+        },
+        {
+          "label": "B",
+          "body": "Z X C V and M , . /"
+        },
+        {
+          "label": "C",
+          "body": "A S D F and J K L ;"
+        },
+        {
+          "label": "D",
+          "body": "1 2 3 4 and 7 8 9 0"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The home keys are A S D F for the left hand and J K L ; for the right hand. The fingers rest on them and return to them after striking any other key. The Q W E R row is the upper row and the Z X C V row is the bottom row."
+    },
+    {
+      "topic": "keyboard-mastery",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "On most keyboards, small raised marks are found on two keys to help the typist place the index fingers correctly without looking. These keys are",
+      "options": [
+        {
+          "label": "A",
+          "body": "F and J."
+        },
+        {
+          "label": "B",
+          "body": "G and H."
+        },
+        {
+          "label": "C",
+          "body": "D and K."
+        },
+        {
+          "label": "D",
+          "body": "A and ;."
+        }
+      ],
+      "answer": "A",
+      "explanation": "The F and J keys carry small bumps or ridges. The left index finger rests on F and the right index finger on J, so the typist can find the home position by touch alone."
+    },
+    {
+      "topic": "keyboard-mastery",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In touch typing on a QWERTY keyboard, which finger strikes the letter T?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Left middle finger"
+        },
+        {
+          "label": "B",
+          "body": "Left index finger"
+        },
+        {
+          "label": "C",
+          "body": "Right index finger"
+        },
+        {
+          "label": "D",
+          "body": "Right middle finger"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The left index finger rests on F and also controls R, T, G, V and B. T lies just above and to the right of F, so the left index finger reaches up to strike it. The right index finger handles Y, U, H, J, N and M."
+    },
+    {
+      "topic": "speed-and-accuracy",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Ngozi types 1,500 strokes in 5 minutes. Taking five strokes as one standard word, what is her gross typing speed?",
+      "options": [
+        {
+          "label": "A",
+          "body": "30 words per minute"
+        },
+        {
+          "label": "B",
+          "body": "75 words per minute"
+        },
+        {
+          "label": "C",
+          "body": "300 words per minute"
+        },
+        {
+          "label": "D",
+          "body": "60 words per minute"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Number of standard words = 1,500 ÷ 5 = 300 words. Gross speed = 300 words ÷ 5 minutes = 60 words per minute. The figure 300 is the total number of words typed, not the rate per minute."
+    },
+    {
+      "topic": "speed-and-accuracy",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In a 5-minute speed test, a candidate types 250 standard words and makes 10 errors. If one word is deducted for each error, what is the net speed?",
+      "options": [
+        {
+          "label": "A",
+          "body": "40 words per minute"
+        },
+        {
+          "label": "B",
+          "body": "48 words per minute"
+        },
+        {
+          "label": "C",
+          "body": "50 words per minute"
+        },
+        {
+          "label": "D",
+          "body": "52 words per minute"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Net words = 250 − 10 = 240 words. Net speed = 240 ÷ 5 = 48 words per minute. The figure 50 words per minute is the gross speed, before the deduction for errors."
+    },
+    {
+      "topic": "keyboard-functions",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which key is held down while a letter key is pressed in order to type a single capital letter?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Shift"
+        },
+        {
+          "label": "B",
+          "body": "Tab"
+        },
+        {
+          "label": "C",
+          "body": "Esc"
+        },
+        {
+          "label": "D",
+          "body": "Backspace"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Holding Shift while pressing a letter key produces that letter in upper case, and normal typing resumes when Shift is released. Tab moves the cursor to the next tab stop, Esc cancels an operation and Backspace deletes the character to the left of the cursor."
+    },
+    {
+      "topic": "keyboard-functions",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In most word-processing programs on a Windows computer, which keyboard shortcut reverses (undoes) the last action?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Ctrl + S"
+        },
+        {
+          "label": "B",
+          "body": "Ctrl + P"
+        },
+        {
+          "label": "C",
+          "body": "Ctrl + C"
+        },
+        {
+          "label": "D",
+          "body": "Ctrl + Z"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Ctrl + Z is the undo command, which cancels the most recent action. Ctrl + S saves the document, Ctrl + P opens the print dialogue and Ctrl + C copies the selected text."
+    },
+    {
+      "topic": "document-display",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In a fully blocked business letter,",
+      "options": [
+        {
+          "label": "A",
+          "body": "the date and complimentary close are placed at the right margin."
+        },
+        {
+          "label": "B",
+          "body": "the first line of every paragraph is indented."
+        },
+        {
+          "label": "C",
+          "body": "every line begins at the left margin."
+        },
+        {
+          "label": "D",
+          "body": "the body is centred on the page."
+        }
+      ],
+      "answer": "C",
+      "explanation": "In the fully blocked style, every part of the letter, including the date, inside address, salutation, paragraphs and complimentary close, starts at the left margin. Indented paragraphs belong to the indented style, and placing the date and close to the right is typical of the semi-blocked style."
+    },
+    {
+      "topic": "document-display",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Text that is aligned evenly at both the left and the right margins is said to be",
+      "options": [
+        {
+          "label": "A",
+          "body": "justified."
+        },
+        {
+          "label": "B",
+          "body": "centred."
+        },
+        {
+          "label": "C",
+          "body": "left-aligned."
+        },
+        {
+          "label": "D",
+          "body": "right-aligned."
+        }
+      ],
+      "answer": "A",
+      "explanation": "Justified text has extra space distributed between words so that every full line starts at the left margin and ends exactly at the right margin. Left-aligned text is even only on the left, and right-aligned text is even only on the right."
+    },
+    {
+      "topic": "posture-and-care",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following describes correct posture for keyboarding?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Sitting on the edge of the chair and leaning far forward"
+        },
+        {
+          "label": "B",
+          "body": "Sitting upright with the back supported and the feet flat on the floor"
+        },
+        {
+          "label": "C",
+          "body": "Crossing the legs and resting the elbows on the keyboard"
+        },
+        {
+          "label": "D",
+          "body": "Bending the neck sharply down to watch the keys"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Good posture means sitting upright with the back supported by the chair, feet flat on the floor, and the forearms roughly level with the keyboard. This reduces fatigue and strain and allows the fingers to move freely. Slouching, leaning forward or watching the keys leads to tiredness and errors."
+    }
+  ]
+}

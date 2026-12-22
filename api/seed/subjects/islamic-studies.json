@@ -1,0 +1,313 @@
+{
+  "subject": "islamic-studies",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "quran-and-hadith",
+      "name": "The Qur'an and Hadith"
+    },
+    {
+      "slug": "tawhid",
+      "name": "Tawhid and the Articles of Faith"
+    },
+    {
+      "slug": "ibadat",
+      "name": "Ibadat (Acts of Worship)"
+    },
+    {
+      "slug": "sirah-and-history",
+      "name": "Sirah and Islamic History"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "ibadat",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which pillar of Islam is the obligatory giving of a fixed share of one's wealth to those entitled to receive it?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Salah (الصلاة)"
+        },
+        {
+          "label": "B",
+          "body": "Zakah (الزكاة)"
+        },
+        {
+          "label": "C",
+          "body": "Sawm (الصوم)"
+        },
+        {
+          "label": "D",
+          "body": "Hajj (الحج)"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Zakah (الزكاة) is the compulsory giving of a fixed portion of wealth, by Muslims whose wealth reaches the minimum amount called the nisab, to the categories of people named in the Qur'an. Salah is the ritual prayer, Sawm is fasting and Hajj is the pilgrimage to Makkah. Zakah differs from sadaqah, which is voluntary charity."
+    },
+    {
+      "topic": "quran-and-hadith",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "How many surahs (chapters) are there in the Glorious Qur'an?",
+      "options": [
+        {
+          "label": "A",
+          "body": "30"
+        },
+        {
+          "label": "B",
+          "body": "99"
+        },
+        {
+          "label": "C",
+          "body": "114"
+        },
+        {
+          "label": "D",
+          "body": "6,236"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The Qur'an contains 114 surahs, beginning with Surah al-Fatihah and ending with Surah an-Nas. The number 30 refers to the ajza' (parts) into which the Qur'an is divided for ease of recitation. Ninety-nine is the number traditionally given for the Beautiful Names of Allah."
+    },
+    {
+      "topic": "sirah-and-history",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In which cave did the Prophet Muhammad (peace be upon him) receive the first revelation?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Cave Hira"
+        },
+        {
+          "label": "B",
+          "body": "Cave Thawr"
+        },
+        {
+          "label": "C",
+          "body": "Cave Uhud"
+        },
+        {
+          "label": "D",
+          "body": "Cave Safa"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The first revelation, the opening verses of Surah al-'Alaq, came to the Prophet (peace be upon him) through the Angel Jibril while he was in seclusion in the Cave of Hira on Jabal an-Nur, near Makkah. Cave Thawr is where the Prophet and Abu Bakr hid during the Hijrah to Madinah, which is why it is often confused with Hira."
+    },
+    {
+      "topic": "sirah-and-history",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The Hijrah, the migration of the Prophet (peace be upon him) from Makkah to Madinah, took place in the year",
+      "options": [
+        {
+          "label": "A",
+          "body": "570 CE"
+        },
+        {
+          "label": "B",
+          "body": "610 CE"
+        },
+        {
+          "label": "C",
+          "body": "632 CE"
+        },
+        {
+          "label": "D",
+          "body": "622 CE"
+        }
+      ],
+      "answer": "D",
+      "explanation": "The Hijrah took place in 622 CE and marks the beginning of the Islamic (Hijri) calendar. The year 570 CE is the generally accepted year of the Prophet's birth, 610 CE is when the revelation began, and 632 CE is the year of his death."
+    },
+    {
+      "topic": "ibadat",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The obligatory fast, Sawm (الصوم), is observed in the month of Ramadan. Which month of the Islamic calendar is Ramadan?",
+      "options": [
+        {
+          "label": "A",
+          "body": "The first"
+        },
+        {
+          "label": "B",
+          "body": "The seventh"
+        },
+        {
+          "label": "C",
+          "body": "The ninth"
+        },
+        {
+          "label": "D",
+          "body": "The twelfth"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Ramadan is the ninth month of the Islamic lunar calendar, coming after Sha'ban and before Shawwal. The first month is Muharram. The twelfth month is Dhul-Hijjah, in which the Hajj is performed."
+    },
+    {
+      "topic": "tawhid",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Associating partners with Allah in worship, which is the direct opposite of Tawhid (التوحيد), is called",
+      "options": [
+        {
+          "label": "A",
+          "body": "shirk"
+        },
+        {
+          "label": "B",
+          "body": "nifaq"
+        },
+        {
+          "label": "C",
+          "body": "bid'ah"
+        },
+        {
+          "label": "D",
+          "body": "riba"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Tawhid is belief in the absolute oneness of Allah, and shirk is the sin of ascribing partners or equals to Him. Nifaq is hypocrisy, bid'ah is innovation in religious matters and riba is usury or interest. The Qur'an describes shirk as the gravest of sins (Surah an-Nisa' 4:48)."
+    },
+    {
+      "topic": "ibadat",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "What is the total number of obligatory (fard) rak'ahs in the five daily prayers, Salah (الصلاة), on an ordinary day for a person who is not travelling?",
+      "options": [
+        {
+          "label": "A",
+          "body": "15"
+        },
+        {
+          "label": "B",
+          "body": "17"
+        },
+        {
+          "label": "C",
+          "body": "19"
+        },
+        {
+          "label": "D",
+          "body": "20"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The fard rak'ahs are: Subh (Fajr) 2, Zuhr 4, 'Asr 4, Maghrib 3 and 'Isha' 4. Adding them gives $2 + 4 + 4 + 3 + 4 = 17$. The sunnah and nafl prayers offered before or after them are not counted among the obligatory rak'ahs."
+    },
+    {
+      "topic": "quran-and-hadith",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The well-known collection of about forty hadith, widely studied by students, was compiled by",
+      "options": [
+        {
+          "label": "A",
+          "body": "Imam al-Bukhari"
+        },
+        {
+          "label": "B",
+          "body": "Imam Malik"
+        },
+        {
+          "label": "C",
+          "body": "Imam Muslim"
+        },
+        {
+          "label": "D",
+          "body": "Imam an-Nawawi"
+        }
+      ],
+      "answer": "D",
+      "explanation": "*Al-Arba'in an-Nawawiyyah* (the Forty Hadith) was compiled by Imam Yahya ibn Sharaf an-Nawawi; it actually contains forty-two hadith covering the foundations of the religion. Imam al-Bukhari and Imam Muslim compiled the two great Sahih collections. Imam Malik compiled *al-Muwatta'*."
+    },
+    {
+      "topic": "sirah-and-history",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Who became the first Caliph after the death of the Prophet Muhammad (peace be upon him)?",
+      "options": [
+        {
+          "label": "A",
+          "body": "'Umar ibn al-Khattab"
+        },
+        {
+          "label": "B",
+          "body": "'Uthman ibn 'Affan"
+        },
+        {
+          "label": "C",
+          "body": "'Ali ibn Abi Talib"
+        },
+        {
+          "label": "D",
+          "body": "Abu Bakr as-Siddiq"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Abu Bakr as-Siddiq was chosen as the first Caliph in 632 CE and ruled for about two years. He was followed in order by 'Umar ibn al-Khattab, 'Uthman ibn 'Affan and 'Ali ibn Abi Talib. Together these four are known as the Rightly Guided Caliphs (al-Khulafa' ar-Rashidun)."
+    },
+    {
+      "topic": "ibadat",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following is the name of the obligatory prayer whose time begins immediately after sunset?",
+      "options": [
+        {
+          "label": "A",
+          "body": "الفجر",
+          "lang": "ar",
+          "dir": "rtl"
+        },
+        {
+          "label": "B",
+          "body": "المغرب",
+          "lang": "ar",
+          "dir": "rtl"
+        },
+        {
+          "label": "C",
+          "body": "العصر",
+          "lang": "ar",
+          "dir": "rtl"
+        },
+        {
+          "label": "D",
+          "body": "العشاء",
+          "lang": "ar",
+          "dir": "rtl"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The prayer that falls due immediately after sunset is Maghrib (المغرب), which has three fard rak'ahs. Fajr (الفجر) is the dawn prayer, 'Asr (العصر) is the late-afternoon prayer, and 'Isha' (العشاء) is the night prayer, which begins after the twilight has disappeared."
+    }
+  ]
+}

@@ -1,0 +1,309 @@
+{
+  "subject": "animal-husbandry",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "classification-and-breeds-of-farm-animals",
+      "name": "Classification and breeds of farm animals"
+    },
+    {
+      "slug": "animal-reproduction",
+      "name": "Animal reproduction"
+    },
+    {
+      "slug": "animal-nutrition",
+      "name": "Animal nutrition"
+    },
+    {
+      "slug": "animal-health",
+      "name": "Animal health"
+    },
+    {
+      "slug": "livestock-management",
+      "name": "Livestock management"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "classification-and-breeds-of-farm-animals",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of these farm animals is a ruminant?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Pig"
+        },
+        {
+          "label": "B",
+          "body": "Rabbit"
+        },
+        {
+          "label": "C",
+          "body": "Chicken"
+        },
+        {
+          "label": "D",
+          "body": "Goat"
+        }
+      ],
+      "answer": "D",
+      "explanation": "A goat has a four-chambered stomach and chews the cud, so it is a ruminant, like cattle and sheep. Pigs and chickens have simple (monogastric) digestive systems, and the rabbit, although a herbivore, has a simple stomach and digests fibre in its caecum."
+    },
+    {
+      "topic": "classification-and-breeds-of-farm-animals",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which compartment of the ruminant stomach is the \"true stomach\", where gastric juice is secreted?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Rumen"
+        },
+        {
+          "label": "B",
+          "body": "Reticulum"
+        },
+        {
+          "label": "C",
+          "body": "Abomasum"
+        },
+        {
+          "label": "D",
+          "body": "Omasum"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The abomasum secretes hydrochloric acid and digestive enzymes like the stomach of a monogastric animal. The rumen and reticulum are chambers where microbes ferment fibre, and the omasum mainly absorbs water from the digesta."
+    },
+    {
+      "topic": "classification-and-breeds-of-farm-animals",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which breed of cattle is noted for its tolerance of trypanosomiasis and is therefore kept in the humid, tsetse-infested parts of West Africa?",
+      "options": [
+        {
+          "label": "A",
+          "body": "White Fulani"
+        },
+        {
+          "label": "B",
+          "body": "N'Dama"
+        },
+        {
+          "label": "C",
+          "body": "Sokoto Gudali"
+        },
+        {
+          "label": "D",
+          "body": "Red Bororo"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The N'Dama is a small, humpless breed with natural tolerance to trypanosomiasis, as is the Muturu. White Fulani, Sokoto Gudali and Red Bororo are zebu (humped) breeds of the drier north and are susceptible to the disease."
+    },
+    {
+      "topic": "animal-reproduction",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The gestation period of a sow is approximately",
+      "options": [
+        {
+          "label": "A",
+          "body": "114 days"
+        },
+        {
+          "label": "B",
+          "body": "150 days"
+        },
+        {
+          "label": "C",
+          "body": "283 days"
+        },
+        {
+          "label": "D",
+          "body": "31 days"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A sow carries her litter for about 114 days, often remembered as three months, three weeks and three days. About 150 days is the gestation period of a goat or sheep, about 283 days that of a cow, and about 31 days that of a rabbit."
+    },
+    {
+      "topic": "animal-reproduction",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The act of giving birth in pigs is called",
+      "options": [
+        {
+          "label": "A",
+          "body": "kidding"
+        },
+        {
+          "label": "B",
+          "body": "farrowing"
+        },
+        {
+          "label": "C",
+          "body": "lambing"
+        },
+        {
+          "label": "D",
+          "body": "calving"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Parturition in pigs is called farrowing. Kidding refers to goats, lambing to sheep and calving to cattle."
+    },
+    {
+      "topic": "animal-nutrition",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of these feedstuffs is used mainly as a source of protein in livestock rations?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Maize"
+        },
+        {
+          "label": "B",
+          "body": "Cassava peel"
+        },
+        {
+          "label": "C",
+          "body": "Guinea corn"
+        },
+        {
+          "label": "D",
+          "body": "Groundnut cake"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Groundnut cake, the residue left after oil has been extracted from groundnuts, is rich in protein and is a common protein concentrate. Maize, guinea corn and cassava peel are valued mainly for their carbohydrate (energy) content."
+    },
+    {
+      "topic": "animal-nutrition",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A flock of broilers consumed 3,000 kg of feed and gained a total of 1,500 kg in live weight. What is the feed conversion ratio?",
+      "options": [
+        {
+          "label": "A",
+          "body": "2.0"
+        },
+        {
+          "label": "B",
+          "body": "0.5"
+        },
+        {
+          "label": "C",
+          "body": "3.0"
+        },
+        {
+          "label": "D",
+          "body": "1.5"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Feed conversion ratio $= \\dfrac{\\text{feed consumed}}{\\text{weight gained}} = \\dfrac{3000}{1500} = 2.0$. This means 2 kg of feed was needed for every 1 kg of live-weight gain. The value 0.5 results from dividing the wrong way round."
+    },
+    {
+      "topic": "animal-health",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Newcastle disease of poultry is caused by a",
+      "options": [
+        {
+          "label": "A",
+          "body": "bacterium"
+        },
+        {
+          "label": "B",
+          "body": "protozoan"
+        },
+        {
+          "label": "C",
+          "body": "virus"
+        },
+        {
+          "label": "D",
+          "body": "fungus"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Newcastle disease is a highly contagious viral disease of poultry, causing breathing difficulty, twisted necks, greenish diarrhoea and high death rates. Because it is viral it cannot be cured with antibiotics and is controlled by vaccination. Coccidiosis is an example of a protozoan disease of poultry."
+    },
+    {
+      "topic": "animal-health",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Trypanosomiasis (nagana) in cattle is transmitted by the",
+      "options": [
+        {
+          "label": "A",
+          "body": "tsetse fly"
+        },
+        {
+          "label": "B",
+          "body": "tick"
+        },
+        {
+          "label": "C",
+          "body": "housefly"
+        },
+        {
+          "label": "D",
+          "body": "mosquito"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The trypanosome parasites that cause nagana are carried from animal to animal by the bite of the tsetse fly (*Glossina*). Ticks transmit diseases such as redwater and heartwater, and mosquitoes transmit other diseases, not trypanosomiasis."
+    },
+    {
+      "topic": "livestock-management",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In which poultry housing system are birds kept indoors on a floor covered with material such as wood shavings?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Battery cage system"
+        },
+        {
+          "label": "B",
+          "body": "Deep litter system"
+        },
+        {
+          "label": "C",
+          "body": "Free range system"
+        },
+        {
+          "label": "D",
+          "body": "Fold unit system"
+        }
+      ],
+      "answer": "B",
+      "explanation": "In the deep litter system birds are confined in a house whose floor is covered with absorbent litter such as wood shavings. In the battery cage system birds are kept in wire cages, on free range they roam outdoors, and fold units are small movable houses with runs placed on grass."
+    }
+  ]
+}

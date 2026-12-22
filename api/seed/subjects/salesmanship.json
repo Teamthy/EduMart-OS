@@ -1,0 +1,309 @@
+{
+  "subject": "salesmanship",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "introduction-to-salesmanship",
+      "name": "Meaning and importance of salesmanship"
+    },
+    {
+      "slug": "qualities-of-a-salesperson",
+      "name": "Qualities and duties of a salesperson"
+    },
+    {
+      "slug": "selling-process",
+      "name": "The selling process"
+    },
+    {
+      "slug": "customer-relations",
+      "name": "Handling objections and customer service"
+    },
+    {
+      "slug": "sales-management",
+      "name": "Sales targets and remuneration"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "introduction-to-salesmanship",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Salesmanship is best described as the",
+      "options": [
+        {
+          "label": "A",
+          "body": "keeping of records of goods in a warehouse."
+        },
+        {
+          "label": "B",
+          "body": "art of persuading prospective buyers to purchase goods or services that will satisfy their needs."
+        },
+        {
+          "label": "C",
+          "body": "fixing of prices by government."
+        },
+        {
+          "label": "D",
+          "body": "transportation of goods from factory to market."
+        }
+      ],
+      "answer": "B",
+      "explanation": "Salesmanship is the skill of helping and persuading a prospective customer to buy a product or service that meets a need, to the benefit of both buyer and seller. Record keeping, price control and transportation are different business activities."
+    },
+    {
+      "topic": "selling-process",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The step in the selling process in which a salesperson searches for and identifies potential customers is called",
+      "options": [
+        {
+          "label": "A",
+          "body": "prospecting."
+        },
+        {
+          "label": "B",
+          "body": "closing."
+        },
+        {
+          "label": "C",
+          "body": "follow-up."
+        },
+        {
+          "label": "D",
+          "body": "demonstration."
+        }
+      ],
+      "answer": "A",
+      "explanation": "Prospecting is the first step: the salesperson looks for people or organisations that have a need for the product and the means to buy it. Closing is asking for the order, and follow-up comes after the sale."
+    },
+    {
+      "topic": "selling-process",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In the AIDA model used in selling and advertising, the letters stand for",
+      "options": [
+        {
+          "label": "A",
+          "body": "Approach, Inform, Deliver, Account."
+        },
+        {
+          "label": "B",
+          "body": "Attention, Inquiry, Discount, Agreement."
+        },
+        {
+          "label": "C",
+          "body": "Awareness, Interview, Demand, Advice."
+        },
+        {
+          "label": "D",
+          "body": "Attention, Interest, Desire, Action."
+        }
+      ],
+      "answer": "D",
+      "explanation": "AIDA describes the stages a buyer is led through: first gaining Attention, then building Interest, creating Desire for the product, and finally prompting Action, that is, the purchase."
+    },
+    {
+      "topic": "customer-relations",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A customer tells a salesperson, \"This blender is too expensive.\" Which response is the most appropriate way of handling the objection?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Tell the customer that she clearly cannot afford quality goods."
+        },
+        {
+          "label": "B",
+          "body": "Ignore the remark and continue talking about other things."
+        },
+        {
+          "label": "C",
+          "body": "Acknowledge the concern and explain the benefits and durability that justify the price."
+        },
+        {
+          "label": "D",
+          "body": "End the conversation and attend to another customer."
+        }
+      ],
+      "answer": "C",
+      "explanation": "An objection is a request for more information, so the salesperson should listen, acknowledge it politely and then show the value the customer gets for the price. Insulting, ignoring or abandoning the customer loses the sale and damages goodwill."
+    },
+    {
+      "topic": "selling-process",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A salesperson asks a prospect, \"Would you prefer the red one or the blue one?\" without first asking whether the prospect wants to buy at all. Which closing technique is this?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Alternative-choice close"
+        },
+        {
+          "label": "B",
+          "body": "Summary close"
+        },
+        {
+          "label": "C",
+          "body": "Trial-order close"
+        },
+        {
+          "label": "D",
+          "body": "Special-concession close"
+        }
+      ],
+      "answer": "A",
+      "explanation": "In the alternative-choice close the salesperson offers a choice between two options, both of which amount to a purchase, so the prospect decides *which* to buy rather than *whether* to buy. A summary close restates the benefits before asking for the order, and a special-concession close offers an extra incentive."
+    },
+    {
+      "topic": "sales-management",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Mr Danladi, a sales representative, earns a basic salary of ₦60,000 a month plus a commission of 5% on his sales. If his sales for March are ₦800,000, what are his total earnings for the month?",
+      "options": [
+        {
+          "label": "A",
+          "body": "₦64,000"
+        },
+        {
+          "label": "B",
+          "body": "₦40,000"
+        },
+        {
+          "label": "C",
+          "body": "₦100,000"
+        },
+        {
+          "label": "D",
+          "body": "₦140,000"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Commission = 5% of ₦800,000 = 0.05 × 800,000 = ₦40,000. Total earnings = basic salary + commission = ₦60,000 + ₦40,000 = ₦100,000. The option ₦40,000 is the commission alone."
+    },
+    {
+      "topic": "qualities-of-a-salesperson",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A salesperson who is able to see a situation from the customer's point of view and understand the customer's feelings is showing",
+      "options": [
+        {
+          "label": "A",
+          "body": "aggressiveness."
+        },
+        {
+          "label": "B",
+          "body": "empathy."
+        },
+        {
+          "label": "C",
+          "body": "punctuality."
+        },
+        {
+          "label": "D",
+          "body": "numeracy."
+        }
+      ],
+      "answer": "B",
+      "explanation": "Empathy is the ability to put oneself in the customer's position and understand their needs and feelings. It helps the salesperson recommend suitable products and build trust. Punctuality and numeracy are useful qualities, but they do not describe this ability."
+    },
+    {
+      "topic": "selling-process",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Before visiting the purchasing manager of a hospital in Enugu, a sales representative gathers information about the hospital's needs, its present suppliers and the manager's background. This stage is known as the",
+      "options": [
+        {
+          "label": "A",
+          "body": "close."
+        },
+        {
+          "label": "B",
+          "body": "follow-up."
+        },
+        {
+          "label": "C",
+          "body": "presentation."
+        },
+        {
+          "label": "D",
+          "body": "pre-approach."
+        }
+      ],
+      "answer": "D",
+      "explanation": "The pre-approach is the planning stage that comes after prospecting and before meeting the prospect. The salesperson collects information about the prospect so that the approach and presentation can be tailored to them."
+    },
+    {
+      "topic": "customer-relations",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following is an example of after-sales service?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Displaying goods attractively in the shop window"
+        },
+        {
+          "label": "B",
+          "body": "Advertising a new product on radio"
+        },
+        {
+          "label": "C",
+          "body": "Installing and servicing a generator at the buyer's home after purchase"
+        },
+        {
+          "label": "D",
+          "body": "Giving a price list to a passer-by"
+        }
+      ],
+      "answer": "C",
+      "explanation": "After-sales service is support given to the customer once the sale has been made, such as delivery, installation, repairs and maintenance. Window display, advertising and giving out price lists all take place before a sale."
+    },
+    {
+      "topic": "sales-management",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A sales quota is",
+      "options": [
+        {
+          "label": "A",
+          "body": "a sales target assigned to a salesperson or territory for a stated period."
+        },
+        {
+          "label": "B",
+          "body": "a tax paid on goods sold."
+        },
+        {
+          "label": "C",
+          "body": "the discount given to customers who pay cash."
+        },
+        {
+          "label": "D",
+          "body": "a list of customers who owe the firm money."
+        }
+      ],
+      "answer": "A",
+      "explanation": "A sales quota is the volume or value of sales that a salesperson, team or territory is expected to achieve within a given period, such as a month or a year. It is used to motivate salespeople and to measure performance."
+    }
+  ]
+}

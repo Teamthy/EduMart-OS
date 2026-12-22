@@ -1,0 +1,309 @@
+{
+  "subject": "garment-making",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "sewing-tools-and-equipment",
+      "name": "Sewing tools and equipment"
+    },
+    {
+      "slug": "fibres-and-fabrics",
+      "name": "Fibres and fabrics"
+    },
+    {
+      "slug": "stitches-and-seams",
+      "name": "Stitches and seams"
+    },
+    {
+      "slug": "measurement-pattern-drafting-and-layout",
+      "name": "Measurement, pattern drafting and layout"
+    },
+    {
+      "slug": "garment-construction-processes",
+      "name": "Garment construction processes"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "sewing-tools-and-equipment",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which tool is run over dressmaker's carbon paper to transfer pattern markings such as darts on to fabric?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Seam ripper"
+        },
+        {
+          "label": "B",
+          "body": "Tracing wheel"
+        },
+        {
+          "label": "C",
+          "body": "Thimble"
+        },
+        {
+          "label": "D",
+          "body": "Pinking shears"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A tracing wheel has a small serrated or smooth wheel that presses the colour from dressmaker's carbon paper on to the fabric along pattern lines. A seam ripper removes stitches, a thimble protects the finger during hand sewing, and pinking shears cut a zigzag edge to reduce fraying."
+    },
+    {
+      "topic": "fibres-and-fabrics",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of these is a natural cellulosic (plant) fibre?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Nylon"
+        },
+        {
+          "label": "B",
+          "body": "Polyester"
+        },
+        {
+          "label": "C",
+          "body": "Cotton"
+        },
+        {
+          "label": "D",
+          "body": "Acrylic"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Cotton comes from the seed hairs of the cotton plant and is made of cellulose, so it is a natural plant fibre. Nylon, polyester and acrylic are all synthetic fibres manufactured from chemicals."
+    },
+    {
+      "topic": "stitches-and-seams",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Long, loose stitches made to hold two pieces of fabric together for fitting, and removed after the permanent stitching is done, are called",
+      "options": [
+        {
+          "label": "A",
+          "body": "tacking stitches"
+        },
+        {
+          "label": "B",
+          "body": "back stitches"
+        },
+        {
+          "label": "C",
+          "body": "hemming stitches"
+        },
+        {
+          "label": "D",
+          "body": "buttonhole stitches"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Tacking (basting) is a temporary stitch used to hold fabric in position for fitting or machining, and it is pulled out afterwards. Back stitch is a strong permanent joining stitch, hemming holds a folded edge permanently, and buttonhole stitch neatens the cut edges of a buttonhole."
+    },
+    {
+      "topic": "stitches-and-seams",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which seam encloses the raw edges completely inside the seam and is therefore well suited to sheer, lightweight fabrics such as chiffon?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Plain open seam"
+        },
+        {
+          "label": "B",
+          "body": "Lapped seam"
+        },
+        {
+          "label": "C",
+          "body": "Overlaid seam"
+        },
+        {
+          "label": "D",
+          "body": "French seam"
+        }
+      ],
+      "answer": "D",
+      "explanation": "A French seam is stitched twice: first with wrong sides together, then with right sides together so that the raw edges are trapped inside. No raw edge shows through, which matters on transparent fabrics and on fabrics that fray. A plain open seam leaves raw edges visible unless they are neatened separately."
+    },
+    {
+      "topic": "measurement-pattern-drafting-and-layout",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A tailor in Aba needs 2.5 m of fabric for each of 6 school uniforms. If the fabric costs ₦1,800 per metre, what is the total cost of the fabric?",
+      "options": [
+        {
+          "label": "A",
+          "body": "₦10,800"
+        },
+        {
+          "label": "B",
+          "body": "₦27,000"
+        },
+        {
+          "label": "C",
+          "body": "₦4,500"
+        },
+        {
+          "label": "D",
+          "body": "₦15,000"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Total length $= 2.5 \\times 6 = 15$ m. Cost $= 15 \\times 1800 = 27\\,000$, that is ₦27,000. ₦10,800 is the cost of only 6 m, and ₦4,500 is the cost of fabric for a single uniform."
+    },
+    {
+      "topic": "measurement-pattern-drafting-and-layout",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "When laying a pattern piece on woven fabric, the straight grain line marked on the pattern should be placed",
+      "options": [
+        {
+          "label": "A",
+          "body": "at right angles to the selvedge"
+        },
+        {
+          "label": "B",
+          "body": "diagonally across the fabric"
+        },
+        {
+          "label": "C",
+          "body": "along the cut edge of the fabric"
+        },
+        {
+          "label": "D",
+          "body": "parallel to the selvedge"
+        }
+      ],
+      "answer": "D",
+      "explanation": "The grain line arrow is placed parallel to the selvedge so that the piece lies on the lengthwise (warp) grain. Garments cut on the straight grain hang properly and do not twist. Placing a piece diagonally cuts it on the bias, which is done only when a pattern specifically asks for it."
+    },
+    {
+      "topic": "garment-construction-processes",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "What is the main purpose of a dart in a garment?",
+      "options": [
+        {
+          "label": "A",
+          "body": "To decorate the hemline"
+        },
+        {
+          "label": "B",
+          "body": "To strengthen a buttonhole"
+        },
+        {
+          "label": "C",
+          "body": "To shape flat fabric to fit the curves of the body"
+        },
+        {
+          "label": "D",
+          "body": "To join the sleeve to the armhole"
+        }
+      ],
+      "answer": "C",
+      "explanation": "A dart is a stitched, tapering fold that takes in fullness so that flat fabric fits body curves such as the bust, waist and hips. It is a method of controlling fullness, not a decoration or a fastening process."
+    },
+    {
+      "topic": "sewing-tools-and-equipment",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A sewing machine keeps skipping stitches although it is correctly threaded. Which is the most likely cause?",
+      "options": [
+        {
+          "label": "A",
+          "body": "A bent, blunt or wrongly inserted needle"
+        },
+        {
+          "label": "B",
+          "body": "A bobbin that is fully wound"
+        },
+        {
+          "label": "C",
+          "body": "A reel of thread that is nearly full"
+        },
+        {
+          "label": "D",
+          "body": "A clean, oiled machine"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Skipped stitches usually happen when the needle is bent, blunt, the wrong size or not set correctly, so the hook fails to catch the thread loop. Replacing or re-inserting the needle normally cures the fault. A fully wound bobbin, a full reel and a clean machine are normal conditions and do not cause skipping."
+    },
+    {
+      "topic": "fibres-and-fabrics",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In a burning test, a yarn burns slowly, smells like burning hair, goes out when taken from the flame and leaves a dark ash that crushes easily. The fibre is most likely",
+      "options": [
+        {
+          "label": "A",
+          "body": "cotton"
+        },
+        {
+          "label": "B",
+          "body": "polyester"
+        },
+        {
+          "label": "C",
+          "body": "wool"
+        },
+        {
+          "label": "D",
+          "body": "linen"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Wool is a protein fibre, so it smells of burning hair, burns slowly, tends to go out by itself and leaves a crushable dark ash. Cotton and linen are cellulosic: they burn quickly with a smell of burning paper and leave a light grey ash. Polyester melts and shrinks from the flame, leaving a hard bead."
+    },
+    {
+      "topic": "garment-construction-processes",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which material is placed between the outer fabric and the facing of a collar or cuff to give it body and help it keep its shape?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Lining"
+        },
+        {
+          "label": "B",
+          "body": "Interfacing"
+        },
+        {
+          "label": "C",
+          "body": "Binding"
+        },
+        {
+          "label": "D",
+          "body": "Piping"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Interfacing is a layer of woven or non-woven material put between the garment fabric and its facing to stiffen and support parts such as collars, cuffs and front openings. Lining covers the inside of a whole garment, while binding and piping are edge finishes and trims."
+    }
+  ]
+}

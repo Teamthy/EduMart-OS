@@ -1,0 +1,309 @@
+{
+  "subject": "igbo",
+  "placeholder": true,
+  "topics": [
+    {
+      "slug": "language-background",
+      "name": "Language Background"
+    },
+    {
+      "slug": "orthography",
+      "name": "Alphabet and Orthography"
+    },
+    {
+      "slug": "sound-system",
+      "name": "Sound System"
+    },
+    {
+      "slug": "culture",
+      "name": "Culture and Customs"
+    },
+    {
+      "slug": "literature",
+      "name": "Literature"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "language-background",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Igbo belongs to which major African language family?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Niger-Congo"
+        },
+        {
+          "label": "B",
+          "body": "Afroasiatic"
+        },
+        {
+          "label": "C",
+          "body": "Nilo-Saharan"
+        },
+        {
+          "label": "D",
+          "body": "Indo-European"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Igbo is a Niger-Congo language, like Yoruba, Edo and Efik. Afroasiatic includes Hausa and Arabic, and Nilo-Saharan includes Kanuri. Indo-European is the family of English and French."
+    },
+    {
+      "topic": "orthography",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "How many vowel letters are there in the standard Igbo alphabet?",
+      "options": [
+        {
+          "label": "A",
+          "body": "5"
+        },
+        {
+          "label": "B",
+          "body": "7"
+        },
+        {
+          "label": "C",
+          "body": "8"
+        },
+        {
+          "label": "D",
+          "body": "9"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Standard Igbo has eight vowels: a, e, i, ị, o, ọ, u and ụ. The three dotted vowels ị, ọ and ụ are separate letters, which is why the total is more than the five vowel letters of English."
+    },
+    {
+      "topic": "orthography",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following sets contains the three dotted vowel letters of Igbo?",
+      "options": [
+        {
+          "label": "A",
+          "body": "ɓ, ɗ, ƙ"
+        },
+        {
+          "label": "B",
+          "body": "ị, ọ, ụ"
+        },
+        {
+          "label": "C",
+          "body": "ä, ö, ü"
+        },
+        {
+          "label": "D",
+          "body": "ã, õ, ũ"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The Igbo alphabet uses a dot below the letter to write the vowels ị, ọ and ụ. The hooked letters ɓ, ɗ, ƙ are Hausa consonants, and the letters with two dots above or a tilde are not part of the Igbo alphabet."
+    },
+    {
+      "topic": "sound-system",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The Igbo letter ṅ represents",
+      "options": [
+        {
+          "label": "A",
+          "body": "a vowel pronounced with low tone"
+        },
+        {
+          "label": "B",
+          "body": "the same sound as the letter n"
+        },
+        {
+          "label": "C",
+          "body": "a sound like \"ny\" in \"canyon\""
+        },
+        {
+          "label": "D",
+          "body": "a velar nasal, like \"ng\" in the English word \"sing\""
+        }
+      ],
+      "answer": "D",
+      "explanation": "ṅ stands for the velar nasal, made with the back of the tongue against the soft palate, as at the end of \"sing\". It is a different letter from plain n, and the palatal nasal is written with the digraph ny. It is a consonant, not a vowel."
+    },
+    {
+      "topic": "orthography",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The official orthography in which standard Igbo has been written since 1961 is known as the",
+      "options": [
+        {
+          "label": "A",
+          "body": "Ọnwụ orthography"
+        },
+        {
+          "label": "B",
+          "body": "Boko orthography"
+        },
+        {
+          "label": "C",
+          "body": "Ajami orthography"
+        },
+        {
+          "label": "D",
+          "body": "Lepsius orthography"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The Ọnwụ orthography, recommended in 1961 by a committee chaired by Dr S. E. Ọnwụ, settled the long dispute about how to write Igbo and is still the standard. The Lepsius orthography was an earlier system that it replaced, and Boko and Ajami are ways of writing Hausa."
+    },
+    {
+      "topic": "sound-system",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Igbo vowels fall into two harmony sets, and the vowels of a simple word are normally drawn from one set. Which vowel belongs to the same set as **a**?",
+      "options": [
+        {
+          "label": "A",
+          "body": "e"
+        },
+        {
+          "label": "B",
+          "body": "i"
+        },
+        {
+          "label": "C",
+          "body": "ọ"
+        },
+        {
+          "label": "D",
+          "body": "u"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The two vowel harmony sets are a, ị, ọ, ụ and e, i, o, u. The vowel ọ is therefore in the same set as a. The vowels e, i and u all belong to the other set."
+    },
+    {
+      "topic": "orthography",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following is a digraph (two letters standing for one consonant sound) in the Igbo alphabet?",
+      "options": [
+        {
+          "label": "A",
+          "body": "kp"
+        },
+        {
+          "label": "B",
+          "body": "tr"
+        },
+        {
+          "label": "C",
+          "body": "bl"
+        },
+        {
+          "label": "D",
+          "body": "st"
+        }
+      ],
+      "answer": "A",
+      "explanation": "kp is one of the Igbo digraphs, along with others such as gb, gw, kw, nw and ny; each counts as a single letter of the alphabet and a single sound. The combinations tr, bl and st are English consonant clusters and are not letters of the Igbo alphabet."
+    },
+    {
+      "topic": "culture",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "How many market days make up the traditional Igbo week?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Three"
+        },
+        {
+          "label": "B",
+          "body": "Four"
+        },
+        {
+          "label": "C",
+          "body": "Five"
+        },
+        {
+          "label": "D",
+          "body": "Seven"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The traditional Igbo week (izu) has four market days: Eke, Orie, Afọ and Nkwọ. The seven-day week used today came with the modern calendar and is not the traditional count."
+    },
+    {
+      "topic": "literature",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "*Omenụkọ*, published in 1933 and widely regarded as the first novel written in Igbo, was written by",
+      "options": [
+        {
+          "label": "A",
+          "body": "Chinua Achebe"
+        },
+        {
+          "label": "B",
+          "body": "Cyprian Ekwensi"
+        },
+        {
+          "label": "C",
+          "body": "Flora Nwapa"
+        },
+        {
+          "label": "D",
+          "body": "Pita Nwana"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Omenụkọ was written by Pita Nwana and is generally accepted as the first Igbo-language novel. Chinua Achebe, Cyprian Ekwensi and Flora Nwapa are famous Igbo authors, but their well-known novels were written in English."
+    },
+    {
+      "topic": "culture",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which festival is celebrated in Igbo communities to mark the harvest of the first yams of the season?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Durbar"
+        },
+        {
+          "label": "B",
+          "body": "Argungu Fishing Festival"
+        },
+        {
+          "label": "C",
+          "body": "New Yam Festival"
+        },
+        {
+          "label": "D",
+          "body": "Eyo Festival"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The New Yam Festival (known by names such as Iri ji or Iwa ji) celebrates the yam harvest and gives thanks before the new yams are eaten. Durbar and the Argungu Fishing Festival belong to northern Nigeria, and the Eyo Festival is held in Lagos."
+    }
+  ]
+}

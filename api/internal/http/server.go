@@ -1,0 +1,182 @@
+package http
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"log/slog"
+	"net/http"
+	"strings"
+
+	"github.com/getkin/kin-openapi/openapi3"
+	"github.com/getkin/kin-openapi/openapi3filter"
+	"github.com/go-chi/chi/v5"
+	chimw "github.com/go-chi/chi/v5/middleware"
+	"github.com/go-chi/cors"
+	nethttpmw "github.com/oapi-codegen/nethttp-middleware"
+	"go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp"
+
+	"github.com/teamthy/edumart/api/internal/http/api"
+	"github.com/teamthy/edumart/api/internal/service"
+)
+
+// Deps is everything the router needs. Each dependency is an interface defined in this package.
+type Deps struct {
+	Log             *slog.Logger
+	Version         string
+	Catalogue       CatalogueService
+	Profiles        ProfileService
+	Practice        PracticeService
+	Media           MediaService
+	Verifier        TokenVerifier
+	Limiter         Limiter
+	Readiness       []ReadinessCheck
+	AllowedOrigins  []string
+	TrustProxy      bool
+	RateLimitPerMin int
+	HSTS            bool
+}
+
+// maxBodyBytes bounds every request body. Nothing in the API accepts a large JSON document;
+// file imports will get their own route and limit.
+const maxBodyBytes = 1 << 20
+
+// NewRouter builds the whole HTTP surface from the OpenAPI document: routes come from the
+// generated code, request validation and the auth requirement come from the spec itself.
+func NewRouter(d Deps) (http.Handler, error) {
+	spec, err := api.GetSpec()
+	if err != nil {
+		return nil, fmt.Errorf("load embedded openapi spec: %w", err)
+	}
+	// The server list is documentation; validating the Host header against it would break
+	// every deployment.
+	spec.Servers = nil
+	secured := securedOperations(spec)
+
+	h := &handlers{version: d.Version, catalogue: d.Catalogue, profiles: d.Profiles, practice: d.Practice, media: d.Media, checks: d.Readiness}
+	strict := api.NewStrictHandlerWithOptions(h, nil, api.StrictHTTPServerOptions{
+		RequestErrorHandlerFunc: func(w http.ResponseWriter, r *http.Request, _ error) {
+			writeError(w, r, &service.Error{Code: service.CodeBadRequest, Message: "The request could not be read."})
+		},
+		ResponseErrorHandlerFunc: func(w http.ResponseWriter, r *http.Request, err error) {
+			var se *service.Error
+			if !errors.As(err, &se) {
+				d.Log.ErrorContext(r.Context(), "request failed", "request_id", RequestID(r.Context()), "error", err.Error())
+			}
+			writeError(w, r, err)
+		},
+	})
+
+	validator := nethttpmw.OapiRequestValidatorWithOptions(spec, &nethttpmw.Options{
+		Options: openapi3filter.Options{
+			// Authentication is enforced by our own middleware, which runs first.
+			AuthenticationFunc: openapi3filter.NoopAuthenticationFunc,
+		},
+		ErrorHandlerWithOpts: func(_ context.Context, err error, w http.ResponseWriter, r *http.Request, _ nethttpmw.ErrorHandlerOpts) {
+			writeError(w, r, &service.Error{Code: service.CodeValidation, Message: validationMessage(err)})
+		},
+	})
+
+	r := chi.NewRouter()
+	r.Use(requestID)
+	r.Use(recoverer(d.Log))
+	r.Use(accessLog(d.Log))
+	r.Use(secureHeaders(d.HSTS))
+	r.Use(cors.Handler(cors.Options{
+		AllowedOrigins:   d.AllowedOrigins,
+		AllowedMethods:   []string{"GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"},
+		AllowedHeaders:   []string{"Authorization", "Content-Type", "If-None-Match", "Idempotency-Key", "X-Request-Id", "X-Guest-Token"},
+		ExposedHeaders:   []string{"ETag", "X-Request-Id", "Retry-After"},
+		AllowCredentials: false,
+		MaxAge:           600,
+	}))
+	r.Use(chimw.Compress(5, "application/json"))
+	r.Use(func(next http.Handler) http.Handler {
+		return http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
+			req.Body = http.MaxBytesReader(w, req.Body, maxBodyBytes)
+			next.ServeHTTP(w, req)
+		})
+	})
+	r.NotFound(func(w http.ResponseWriter, req *http.Request) {
+		writeError(w, req, service.NotFound("That address"))
+	})
+	r.MethodNotAllowed(func(w http.ResponseWriter, req *http.Request) {
+		writeError(w, req, &service.Error{Code: service.CodeBadRequest, Message: "That method is not supported here."})
+	})
+
+	// Per-route middleware. The generated wrapper applies these last-to-first, so the order a
+	// request sees is: rate limit, authenticate, validate.
+	routeMW := []api.MiddlewareFunc{
+		validator,
+		authenticate(d.Verifier, secured, d.Log),
+		func(next http.Handler) http.Handler {
+			limited := rateLimit(d.Limiter, d.Log, d.RateLimitPerMin, d.TrustProxy)(next)
+			return http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
+				// Probes are called by the platform every few seconds and must never be limited.
+				if !strings.HasPrefix(req.URL.Path, "/v1/") {
+					next.ServeHTTP(w, req)
+					return
+				}
+				limited.ServeHTTP(w, req)
+			})
+		},
+	}
+	api.HandlerWithOptions(strict, api.ChiServerOptions{
+		BaseRouter:  r,
+		Middlewares: routeMW,
+		ErrorHandlerFunc: func(w http.ResponseWriter, req *http.Request, _ error) {
+			writeError(w, req, &service.Error{Code: service.CodeBadRequest, Message: "The request could not be read."})
+		},
+	})
+
+	return otelhttp.NewHandler(r, "http.server", otelhttp.WithSpanNameFormatter(func(_ string, req *http.Request) string {
+		return req.Method + " " + req.URL.Path
+	})), nil
+}
+
+// access is what an operation's security requirement allows.
+type access struct {
+	bearer bool // a signed-in student
+	guest  bool // a guest trial token, as an alternative
+}
+
+// securedOperations maps "METHOD /path" to what each operation requires. An operation
+// inherits the document's security unless it declares its own; one with no requirement is
+// public and absent from the map.
+func securedOperations(spec *openapi3.T) map[string]access {
+	out := map[string]access{}
+	for path, item := range spec.Paths.Map() {
+		for method, op := range item.Operations() {
+			req := spec.Security
+			if op.Security != nil {
+				req = *op.Security
+			}
+			var a access
+			for _, alternative := range req {
+				if _, ok := alternative["bearerAuth"]; ok {
+					a.bearer = true
+				}
+				if _, ok := alternative["guestToken"]; ok {
+					a.guest = true
+				}
+			}
+			if a.bearer || a.guest {
+				out[method+" "+path] = a
+			}
+		}
+	}
+	return out
+}
+
+// validationMessage keeps the first line of the validator's explanation, which names the
+// field and the rule, and drops the schema dump that follows it.
+func validationMessage(err error) string {
+	msg := err.Error()
+	if i := strings.IndexByte(msg, '\n'); i >= 0 {
+		msg = msg[:i]
+	}
+	if len(msg) > 300 {
+		msg = msg[:300]
+	}
+	return msg
+}

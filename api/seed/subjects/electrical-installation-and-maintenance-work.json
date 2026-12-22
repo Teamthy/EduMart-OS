@@ -1,0 +1,309 @@
+{
+  "subject": "electrical-installation-and-maintenance-work",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "basic-circuit-theory",
+      "name": "Basic Circuit Theory and Calculations"
+    },
+    {
+      "slug": "wiring-systems-and-accessories",
+      "name": "Wiring Systems and Accessories"
+    },
+    {
+      "slug": "protection-and-earthing",
+      "name": "Protective Devices and Earthing"
+    },
+    {
+      "slug": "electrical-machines",
+      "name": "Electrical Machines"
+    },
+    {
+      "slug": "inspection-and-testing",
+      "name": "Inspection and Testing of Installations"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "basic-circuit-theory",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A heating element of resistance $12\\ \\Omega$ is connected to a $240\\ \\mathrm{V}$ supply. What current flows through the element?",
+      "options": [
+        {
+          "label": "A",
+          "body": "$2\\ \\mathrm{A}$"
+        },
+        {
+          "label": "B",
+          "body": "$20\\ \\mathrm{A}$"
+        },
+        {
+          "label": "C",
+          "body": "$228\\ \\mathrm{A}$"
+        },
+        {
+          "label": "D",
+          "body": "$2880\\ \\mathrm{A}$"
+        }
+      ],
+      "answer": "B",
+      "explanation": "By Ohm's law, $I = \\frac{V}{R} = \\frac{240}{12} = 20\\ \\mathrm{A}$. The value $2880$ comes from wrongly multiplying the voltage by the resistance, and $228$ from subtracting them."
+    },
+    {
+      "topic": "basic-circuit-theory",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Three resistors of $6\\ \\Omega$, $3\\ \\Omega$ and $2\\ \\Omega$ are connected in parallel. What is their combined resistance?",
+      "options": [
+        {
+          "label": "A",
+          "body": "$1\\ \\Omega$"
+        },
+        {
+          "label": "B",
+          "body": "$2\\ \\Omega$"
+        },
+        {
+          "label": "C",
+          "body": "$3.7\\ \\Omega$"
+        },
+        {
+          "label": "D",
+          "body": "$11\\ \\Omega$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "For resistors in parallel, $\\frac{1}{R} = \\frac{1}{6} + \\frac{1}{3} + \\frac{1}{2} = \\frac{1 + 2 + 3}{6} = 1$, so $R = 1\\ \\Omega$. The combined resistance of a parallel group is always less than the smallest resistor in it. $11\\ \\Omega$ is the result for a series connection."
+    },
+    {
+      "topic": "basic-circuit-theory",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "An air conditioner rated $1.5\\ \\mathrm{kW}$ runs for 8 hours every day. If electricity costs ₦70 per kWh, what is the cost of running it for 30 days?",
+      "options": [
+        {
+          "label": "A",
+          "body": "₦840"
+        },
+        {
+          "label": "B",
+          "body": "₦2,520"
+        },
+        {
+          "label": "C",
+          "body": "₦25,200"
+        },
+        {
+          "label": "D",
+          "body": "₦252,000"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Energy used $= 1.5\\ \\mathrm{kW} \\times 8\\ \\mathrm{h} \\times 30 = 360\\ \\mathrm{kWh}$. Cost $= 360 \\times 70 =$ ₦25,200. ₦840 is the cost for only one day ($12\\ \\mathrm{kWh} \\times 70$)."
+    },
+    {
+      "topic": "protection-and-earthing",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A fuse protects a circuit because its element",
+      "options": [
+        {
+          "label": "A",
+          "body": "increases the supply voltage when the load is heavy"
+        },
+        {
+          "label": "B",
+          "body": "stores energy and releases it during a fault"
+        },
+        {
+          "label": "C",
+          "body": "reduces the resistance of the circuit conductors"
+        },
+        {
+          "label": "D",
+          "body": "melts and breaks the circuit when excessive current flows"
+        }
+      ],
+      "answer": "D",
+      "explanation": "A fuse is a deliberately weak link made of wire or strip with a low melting point. When the current exceeds the fuse rating for long enough, the element heats up, melts and opens the circuit before the cables or equipment are damaged. It does not change the supply voltage or store energy."
+    },
+    {
+      "topic": "protection-and-earthing",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The metal casing of an electric cooker is connected to earth mainly so that",
+      "options": [
+        {
+          "label": "A",
+          "body": "the cooker uses less energy"
+        },
+        {
+          "label": "B",
+          "body": "a fault current has a low-resistance path that operates the protective device and prevents electric shock"
+        },
+        {
+          "label": "C",
+          "body": "the supply voltage at the cooker stays constant"
+        },
+        {
+          "label": "D",
+          "body": "the neutral conductor is no longer needed"
+        }
+      ],
+      "answer": "B",
+      "explanation": "If a live conductor touches the metal casing, the earth connection provides a low-resistance path for the fault current. The large current that flows blows the fuse or trips the circuit breaker, so the casing does not remain live and a person touching it is protected. Earthing has nothing to do with saving energy or replacing the neutral."
+    },
+    {
+      "topic": "wiring-systems-and-accessories",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A lamp on a staircase is to be switched on or off from either the bottom or the top of the stairs. Which arrangement is required?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Two one-way switches connected in series"
+        },
+        {
+          "label": "B",
+          "body": "Two one-way switches connected in parallel"
+        },
+        {
+          "label": "C",
+          "body": "Two two-way switches linked by strapping wires"
+        },
+        {
+          "label": "D",
+          "body": "One double-pole switch at the bottom of the stairs"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Control of one lamp from two positions needs two two-way switches joined by a pair of strapping wires, so that operating either switch changes the state of the lamp. With two one-way switches in series both must be on for the lamp to light, and in parallel the lamp cannot be switched off at one position if the other is on."
+    },
+    {
+      "topic": "wiring-systems-and-accessories",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A single-pole switch controlling a lighting point must be connected in the live (phase) conductor and not in the neutral. The reason is that",
+      "options": [
+        {
+          "label": "A",
+          "body": "the lampholder is then disconnected from the live supply when the switch is off"
+        },
+        {
+          "label": "B",
+          "body": "the lamp glows more brightly"
+        },
+        {
+          "label": "C",
+          "body": "the neutral conductor cannot carry current"
+        },
+        {
+          "label": "D",
+          "body": "less cable is needed for the circuit"
+        }
+      ],
+      "answer": "A",
+      "explanation": "With the switch in the live conductor, opening the switch isolates the lampholder from the live supply, so the lamp can be changed more safely. If the switch were placed in the neutral, the lamp would still go off, but the lampholder would remain live and could give a shock. The neutral does carry the return current, and brightness is not affected."
+    },
+    {
+      "topic": "electrical-machines",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A transformer has 1200 turns on its primary winding and 60 turns on its secondary winding. If the primary is connected to a $240\\ \\mathrm{V}$ a.c. supply, what is the secondary voltage? (Assume an ideal transformer.)",
+      "options": [
+        {
+          "label": "A",
+          "body": "$4800\\ \\mathrm{V}$"
+        },
+        {
+          "label": "B",
+          "body": "$120\\ \\mathrm{V}$"
+        },
+        {
+          "label": "C",
+          "body": "$20\\ \\mathrm{V}$"
+        },
+        {
+          "label": "D",
+          "body": "$12\\ \\mathrm{V}$"
+        }
+      ],
+      "answer": "D",
+      "explanation": "For an ideal transformer $\\frac{V_s}{V_p} = \\frac{N_s}{N_p}$, so $V_s = 240 \\times \\frac{60}{1200} = 12\\ \\mathrm{V}$. It is a step-down transformer because the secondary has fewer turns. $4800\\ \\mathrm{V}$ results from inverting the turns ratio."
+    },
+    {
+      "topic": "inspection-and-testing",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which instrument is used to measure the insulation resistance between the conductors of a newly completed installation?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Clamp-on ammeter"
+        },
+        {
+          "label": "B",
+          "body": "Insulation resistance tester (megger)"
+        },
+        {
+          "label": "C",
+          "body": "Wattmeter"
+        },
+        {
+          "label": "D",
+          "body": "Tachometer"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Insulation resistance is very high, normally in megohms, and is measured with an insulation resistance tester, often called a megger, which applies a high d.c. test voltage. A clamp-on ammeter measures current, a wattmeter measures power and a tachometer measures rotational speed."
+    },
+    {
+      "topic": "electrical-machines",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A 4-pole, three-phase induction motor is connected to a $50\\ \\mathrm{Hz}$ supply and runs with a slip of 4%. What is the speed of the rotor?",
+      "options": [
+        {
+          "label": "A",
+          "body": "$1560\\ \\mathrm{rev/min}$"
+        },
+        {
+          "label": "B",
+          "body": "$1500\\ \\mathrm{rev/min}$"
+        },
+        {
+          "label": "C",
+          "body": "$1440\\ \\mathrm{rev/min}$"
+        },
+        {
+          "label": "D",
+          "body": "$720\\ \\mathrm{rev/min}$"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Synchronous speed $N_s = \\frac{120f}{p} = \\frac{120 \\times 50}{4} = 1500\\ \\mathrm{rev/min}$. Rotor speed $N_r = N_s(1 - s) = 1500 \\times (1 - 0.04) = 1440\\ \\mathrm{rev/min}$. The rotor of an induction motor always runs slightly slower than the synchronous speed, so $1500$ and $1560$ cannot be correct."
+    }
+  ]
+}

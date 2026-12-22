@@ -1,0 +1,313 @@
+{
+  "subject": "auto-electrical-work",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "basic-electrical-principles",
+      "name": "Basic Electrical Principles"
+    },
+    {
+      "slug": "battery",
+      "name": "The Battery"
+    },
+    {
+      "slug": "charging-system",
+      "name": "Charging System"
+    },
+    {
+      "slug": "starting-system",
+      "name": "Starting System"
+    },
+    {
+      "slug": "ignition-system",
+      "name": "Ignition System"
+    },
+    {
+      "slug": "lighting-and-accessories",
+      "name": "Lighting and Accessories"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "basic-electrical-principles",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A bulb connected across a 12 V car battery draws a current of 3 A. What is the resistance of the bulb when lit?",
+      "options": [
+        {
+          "label": "A",
+          "body": "0.25 Ω"
+        },
+        {
+          "label": "B",
+          "body": "9 Ω"
+        },
+        {
+          "label": "C",
+          "body": "36 Ω"
+        },
+        {
+          "label": "D",
+          "body": "4 Ω"
+        }
+      ],
+      "answer": "D",
+      "explanation": "From Ohm's law, $R = \\frac{V}{I} = \\frac{12}{3} = 4\\ \\Omega$. 36 comes from multiplying voltage by current, which gives the power in watts (36 W), not the resistance."
+    },
+    {
+      "topic": "basic-electrical-principles",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "How is a fuse connected in a vehicle circuit, and what does it protect against?",
+      "options": [
+        {
+          "label": "A",
+          "body": "In series with the load, against excessive current"
+        },
+        {
+          "label": "B",
+          "body": "In parallel with the load, against excessive current"
+        },
+        {
+          "label": "C",
+          "body": "In series with the load, against low voltage"
+        },
+        {
+          "label": "D",
+          "body": "In parallel with the battery, against reverse polarity"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A fuse is a thin conductor that melts when the current exceeds its rating, so it must carry the whole circuit current and is therefore wired in series. When it blows it opens the circuit and protects the cable and components from overheating. A fuse in parallel would not interrupt the current through the load."
+    },
+    {
+      "topic": "battery",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which instrument is used to check the specific gravity (relative density) of the electrolyte in a lead-acid battery?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Voltmeter"
+        },
+        {
+          "label": "B",
+          "body": "Hydrometer"
+        },
+        {
+          "label": "C",
+          "body": "Ammeter"
+        },
+        {
+          "label": "D",
+          "body": "Feeler gauge"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A hydrometer draws up a sample of electrolyte and a float shows its relative density, which indicates the state of charge (about 1.28 when fully charged, falling as the battery discharges). A voltmeter measures voltage and an ammeter measures current; neither measures density."
+    },
+    {
+      "topic": "battery",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Two 12 V, 60 Ah batteries are connected in series on a lorry. What are the voltage and capacity of the combination?",
+      "options": [
+        {
+          "label": "A",
+          "body": "12 V, 120 Ah"
+        },
+        {
+          "label": "B",
+          "body": "24 V, 120 Ah"
+        },
+        {
+          "label": "C",
+          "body": "24 V, 60 Ah"
+        },
+        {
+          "label": "D",
+          "body": "12 V, 60 Ah"
+        }
+      ],
+      "answer": "C",
+      "explanation": "In series the voltages add (12 + 12 = 24 V) but the same current flows through both batteries, so the ampere-hour capacity stays at 60 Ah. Connecting them in parallel would instead give 12 V and 120 Ah."
+    },
+    {
+      "topic": "battery",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A fully charged 60 Ah battery supplies a steady current of 5 A to the parking lights with the engine switched off. Ideally, for how long can it supply this current?",
+      "options": [
+        {
+          "label": "A",
+          "body": "5 hours"
+        },
+        {
+          "label": "B",
+          "body": "6 hours"
+        },
+        {
+          "label": "C",
+          "body": "55 hours"
+        },
+        {
+          "label": "D",
+          "body": "12 hours"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Capacity (Ah) = current (A) × time (h), so time = $\\frac{60}{5} = 12$ hours. In practice the usable time is somewhat less, but the ideal figure from the rating is 12 hours."
+    },
+    {
+      "topic": "charging-system",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "An alternator generates alternating current in its stator windings. Which component converts this to direct current for charging the battery?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Voltage regulator"
+        },
+        {
+          "label": "B",
+          "body": "Slip rings"
+        },
+        {
+          "label": "C",
+          "body": "Rectifier (diode pack)"
+        },
+        {
+          "label": "D",
+          "body": "Rotor"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Diodes allow current to flow in one direction only, so the rectifier's diode pack changes the alternator's three-phase a.c. output into d.c. The regulator only limits the output voltage, the slip rings feed current to the rotor field winding, and the rotor provides the rotating magnetic field."
+    },
+    {
+      "topic": "charging-system",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The voltage regulator keeps the alternator output at a safe level (about 14 V on a 12 V system) by controlling the",
+      "options": [
+        {
+          "label": "A",
+          "body": "current in the rotor field winding"
+        },
+        {
+          "label": "B",
+          "body": "speed of the engine"
+        },
+        {
+          "label": "C",
+          "body": "number of diodes in use"
+        },
+        {
+          "label": "D",
+          "body": "tension of the drive belt"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Alternator output depends on the strength of the rotor's magnetic field and on speed. Since engine speed keeps changing, the regulator varies the field (rotor) current: reducing it when the voltage rises too high and increasing it when the voltage falls. It has no control over engine speed or belt tension."
+    },
+    {
+      "topic": "starting-system",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In a pre-engaged starter motor, the solenoid performs two jobs. These are to",
+      "options": [
+        {
+          "label": "A",
+          "body": "charge the battery and cool the motor"
+        },
+        {
+          "label": "B",
+          "body": "move the pinion into mesh with the flywheel ring gear and close the heavy-current contacts to the motor"
+        },
+        {
+          "label": "C",
+          "body": "reduce the battery voltage and filter the current"
+        },
+        {
+          "label": "D",
+          "body": "disconnect the alternator and advance the ignition"
+        }
+      ],
+      "answer": "B",
+      "explanation": "When the ignition key is turned to the start position, the solenoid plunger pulls a lever that slides the pinion into mesh with the flywheel ring gear. At the end of its travel it bridges two heavy contacts, connecting the battery directly to the starter motor. It plays no part in charging or ignition timing."
+    },
+    {
+      "topic": "ignition-system",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In a contact-breaker coil ignition system, the capacitor (condenser) is connected across the contact points in order to",
+      "options": [
+        {
+          "label": "A",
+          "body": "increase the battery voltage to the coil"
+        },
+        {
+          "label": "B",
+          "body": "store current for the spark plugs"
+        },
+        {
+          "label": "C",
+          "body": "advance the ignition timing at high speed"
+        },
+        {
+          "label": "D",
+          "body": "reduce arcing at the points and help the magnetic field collapse quickly"
+        }
+      ],
+      "answer": "D",
+      "explanation": "When the points open, the capacitor absorbs the surge of primary current, which prevents arcing and burning of the points. This makes the primary current stop sharply, so the magnetic field in the coil collapses rapidly and a high voltage is induced in the secondary winding. Timing advance is handled by the centrifugal and vacuum mechanisms."
+    },
+    {
+      "topic": "lighting-and-accessories",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Two 60 W headlamp bulbs are connected in parallel across a 12 V supply. What total current do they draw?",
+      "options": [
+        {
+          "label": "A",
+          "body": "5 A"
+        },
+        {
+          "label": "B",
+          "body": "10 A"
+        },
+        {
+          "label": "C",
+          "body": "2.5 A"
+        },
+        {
+          "label": "D",
+          "body": "20 A"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Current in one bulb: $I = \\frac{P}{V} = \\frac{60}{12} = 5$ A. In parallel the currents add, so total current = 5 + 5 = 10 A. Equivalently, total power 120 W ÷ 12 V = 10 A; 5 A is the current for one bulb only."
+    }
+  ]
+}

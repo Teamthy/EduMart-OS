@@ -1,0 +1,305 @@
+{
+  "subject": "painting-and-decorating",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "paint-materials",
+      "name": "Paint Composition and Materials"
+    },
+    {
+      "slug": "colour-theory",
+      "name": "Colour Theory"
+    },
+    {
+      "slug": "surface-preparation",
+      "name": "Surface Preparation"
+    },
+    {
+      "slug": "application-and-defects",
+      "name": "Paint Application, Estimating and Defects"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "paint-materials",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which constituent of paint gives it its colour and hiding power (opacity)?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Binder"
+        },
+        {
+          "label": "B",
+          "body": "Pigment"
+        },
+        {
+          "label": "C",
+          "body": "Thinner"
+        },
+        {
+          "label": "D",
+          "body": "Drier"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Pigments are fine solid particles that give paint its colour and its ability to hide the surface underneath. The binder forms the film and holds the pigment to the surface, the thinner adjusts the consistency for application, and driers speed up the drying of oil-based paints."
+    },
+    {
+      "topic": "paint-materials",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The function of the binder (medium) in a paint is to",
+      "options": [
+        {
+          "label": "A",
+          "body": "make the paint dry more slowly in hot weather"
+        },
+        {
+          "label": "B",
+          "body": "give the paint its colour"
+        },
+        {
+          "label": "C",
+          "body": "evaporate so that the paint becomes thinner"
+        },
+        {
+          "label": "D",
+          "body": "hold the pigment particles together and bond the paint film to the surface"
+        }
+      ],
+      "answer": "D",
+      "explanation": "The binder is the film-forming part of the paint. As the paint dries, it binds the pigment particles into a continuous film and makes that film stick to the surface. Colour comes from the pigment, and it is the solvent or thinner that evaporates, not the binder."
+    },
+    {
+      "topic": "paint-materials",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of these is the correct thinner for emulsion paint?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Water"
+        },
+        {
+          "label": "B",
+          "body": "White spirit"
+        },
+        {
+          "label": "C",
+          "body": "Kerosene"
+        },
+        {
+          "label": "D",
+          "body": "Linseed oil"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Emulsion paint is water-based, so it is thinned with clean water and brushes used with it are washed in water. White spirit (or turpentine substitute) is the thinner for oil-based paints such as gloss. Kerosene and linseed oil are not suitable thinners for emulsion."
+    },
+    {
+      "topic": "colour-theory",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In the painter's (pigment) colour system, the three primary colours are",
+      "options": [
+        {
+          "label": "A",
+          "body": "orange, green and violet"
+        },
+        {
+          "label": "B",
+          "body": "red, green and blue"
+        },
+        {
+          "label": "C",
+          "body": "red, yellow and blue"
+        },
+        {
+          "label": "D",
+          "body": "black, white and grey"
+        }
+      ],
+      "answer": "C",
+      "explanation": "In the traditional pigment colour wheel used by painters and decorators, red, yellow and blue are the primary colours because they cannot be made by mixing other pigments. Orange, green and violet are secondary colours made from pairs of primaries. Red, green and blue are the primaries for coloured light, not for pigments."
+    },
+    {
+      "topic": "colour-theory",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A decorator mixes equal amounts of blue and yellow paint. The secondary colour obtained is",
+      "options": [
+        {
+          "label": "A",
+          "body": "green"
+        },
+        {
+          "label": "B",
+          "body": "orange"
+        },
+        {
+          "label": "C",
+          "body": "violet"
+        },
+        {
+          "label": "D",
+          "body": "brown"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Mixing two pigment primaries gives a secondary colour: blue and yellow give green. Red and yellow give orange, and red and blue give violet (purple). Brown results from mixing all three primaries."
+    },
+    {
+      "topic": "colour-theory",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "On the painter's colour wheel, which colour is the complementary of red?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Orange"
+        },
+        {
+          "label": "B",
+          "body": "Yellow"
+        },
+        {
+          "label": "C",
+          "body": "Violet"
+        },
+        {
+          "label": "D",
+          "body": "Green"
+        }
+      ],
+      "answer": "D",
+      "explanation": "A complementary colour lies directly opposite a colour on the wheel and is made from the other two primaries. The primaries are red, yellow and blue; yellow and blue together make green, so green is the complementary of red. Orange and violet both contain red, so they are next to red rather than opposite it."
+    },
+    {
+      "topic": "surface-preparation",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The main reason for applying a primer to new, bare wood before other coats of paint is to",
+      "options": [
+        {
+          "label": "A",
+          "body": "give the wood its final glossy finish"
+        },
+        {
+          "label": "B",
+          "body": "seal the porous surface and provide good adhesion for the following coats"
+        },
+        {
+          "label": "C",
+          "body": "hide the grain so that no undercoat is needed"
+        },
+        {
+          "label": "D",
+          "body": "make the wood resistant to fire"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Bare wood is porous and would absorb the binder from paint applied directly to it, leaving a weak film. A primer penetrates and seals the surface and gives a firm key for the undercoat and finishing coats. The final gloss comes from the finishing coat, not from the primer."
+    },
+    {
+      "topic": "surface-preparation",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Before new softwood is primed, knotting solution is brushed over the knots. This is done to",
+      "options": [
+        {
+          "label": "A",
+          "body": "fill the holes left by loose knots"
+        },
+        {
+          "label": "B",
+          "body": "make the knots the same colour as the rest of the wood"
+        },
+        {
+          "label": "C",
+          "body": "stop resin from the knots bleeding through and staining the paint"
+        },
+        {
+          "label": "D",
+          "body": "soften the knots so that they can be sanded flat"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Knots contain resin which can seep out, especially when warmed by the sun, and discolour or lift the paint film. Knotting is a shellac-based sealer that forms a barrier over the knots so that the resin cannot bleed through. Holes and cracks are filled with stopper or filler, not with knotting."
+    },
+    {
+      "topic": "application-and-defects",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A room is $5\\ \\mathrm{m}$ long, $4\\ \\mathrm{m}$ wide and $3\\ \\mathrm{m}$ high. The doors and windows take up $6\\ \\mathrm{m^2}$ of the walls. If one litre of emulsion covers $12\\ \\mathrm{m^2}$, how many litres are needed to give the walls two coats?",
+      "options": [
+        {
+          "label": "A",
+          "body": "4 litres"
+        },
+        {
+          "label": "B",
+          "body": "6 litres"
+        },
+        {
+          "label": "C",
+          "body": "8 litres"
+        },
+        {
+          "label": "D",
+          "body": "9 litres"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Total wall area $= 2 \\times (5 + 4) \\times 3 = 54\\ \\mathrm{m^2}$. Area to be painted $= 54 - 6 = 48\\ \\mathrm{m^2}$. For two coats the area covered is $2 \\times 48 = 96\\ \\mathrm{m^2}$, so paint needed $= \\frac{96}{12} = 8$ litres. Four litres would be enough for one coat only, and 9 litres results from forgetting to deduct the openings."
+    },
+    {
+      "topic": "application-and-defects",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Some weeks after a wall in a house in Port Harcourt was painted, dome-shaped swellings appeared in the paint film because moisture was trapped beneath it. This defect is called",
+      "options": [
+        {
+          "label": "A",
+          "body": "blistering"
+        },
+        {
+          "label": "B",
+          "body": "chalking"
+        },
+        {
+          "label": "C",
+          "body": "bleeding"
+        },
+        {
+          "label": "D",
+          "body": "cissing"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Blistering is the formation of bubbles or swellings in the paint film, usually caused by moisture or resin trapped under the film expanding when heated. Chalking is a powdery surface on old paint, bleeding is staining from a substance in the surface below, and cissing is wet paint drawing back from a greasy surface to leave bare patches."
+    }
+  ]
+}

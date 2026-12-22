@@ -1,0 +1,309 @@
+{
+  "subject": "photography",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "camera-and-accessories",
+      "name": "The camera and accessories"
+    },
+    {
+      "slug": "exposure",
+      "name": "Exposure"
+    },
+    {
+      "slug": "lenses-and-depth-of-field",
+      "name": "Lenses and depth of field"
+    },
+    {
+      "slug": "composition",
+      "name": "Composition"
+    },
+    {
+      "slug": "digital-imaging",
+      "name": "Digital imaging"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "camera-and-accessories",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which part of a camera controls the length of time for which light reaches the film or sensor?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Viewfinder"
+        },
+        {
+          "label": "B",
+          "body": "Shutter"
+        },
+        {
+          "label": "C",
+          "body": "Lens hood"
+        },
+        {
+          "label": "D",
+          "body": "Tripod socket"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The shutter opens and closes to let light reach the sensor for a set time, such as 1/125 s. The viewfinder is for framing, a lens hood blocks stray light, and the tripod socket is only a mounting point."
+    },
+    {
+      "topic": "exposure",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of these aperture settings admits the most light through the lens?",
+      "options": [
+        {
+          "label": "A",
+          "body": "f/16"
+        },
+        {
+          "label": "B",
+          "body": "f/8"
+        },
+        {
+          "label": "C",
+          "body": "f/5.6"
+        },
+        {
+          "label": "D",
+          "body": "f/2.8"
+        }
+      ],
+      "answer": "D",
+      "explanation": "The f-number is the focal length divided by the diameter of the aperture, so a smaller f-number means a wider opening. f/2.8 is the widest aperture in the list and admits the most light; f/16 is the narrowest."
+    },
+    {
+      "topic": "exposure",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A correct exposure is obtained at f/8 with a shutter speed of 1/125 s. If the aperture is opened to f/5.6 and the ISO is unchanged, which shutter speed gives the same exposure?",
+      "options": [
+        {
+          "label": "A",
+          "body": "1/250 s"
+        },
+        {
+          "label": "B",
+          "body": "1/60 s"
+        },
+        {
+          "label": "C",
+          "body": "1/125 s"
+        },
+        {
+          "label": "D",
+          "body": "1/500 s"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Opening the aperture from f/8 to f/5.6 is one full stop, which doubles the light entering. To keep the exposure the same, the exposure time must be halved: $\\dfrac{1}{125} \\div 2 = \\dfrac{1}{250}$ s. Choosing 1/60 s would double the light again and overexpose by two stops."
+    },
+    {
+      "topic": "exposure",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A photographer covering a wedding reception in a dim hall raises the ISO from 100 to 3200. The most likely result is that",
+      "options": [
+        {
+          "label": "A",
+          "body": "the lens focal length becomes longer"
+        },
+        {
+          "label": "B",
+          "body": "the pictures need a much slower shutter speed"
+        },
+        {
+          "label": "C",
+          "body": "a faster shutter speed can be used but the images show more noise"
+        },
+        {
+          "label": "D",
+          "body": "the depth of field becomes shallower"
+        }
+      ],
+      "answer": "C",
+      "explanation": "A higher ISO makes the sensor's output more sensitive to light, so a faster shutter speed or smaller aperture can be used in dim conditions. The cost is more visible noise (grain) in the image. ISO does not alter focal length, and depth of field depends on aperture, focal length and distance."
+    },
+    {
+      "topic": "lenses-and-depth-of-field",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "For a portrait with the subject sharp and the background strongly blurred, the photographer should choose",
+      "options": [
+        {
+          "label": "A",
+          "body": "a narrow aperture such as f/22"
+        },
+        {
+          "label": "B",
+          "body": "a wide aperture such as f/2"
+        },
+        {
+          "label": "C",
+          "body": "a very high ISO"
+        },
+        {
+          "label": "D",
+          "body": "a slow shutter speed"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A wide aperture (small f-number) gives a shallow depth of field, so only the subject's plane is sharp and the background is thrown out of focus. A narrow aperture such as f/22 does the opposite and keeps most of the scene sharp. ISO and shutter speed do not control depth of field."
+    },
+    {
+      "topic": "lenses-and-depth-of-field",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "On a full-frame (35 mm format) camera, which focal length gives the widest angle of view?",
+      "options": [
+        {
+          "label": "A",
+          "body": "200 mm"
+        },
+        {
+          "label": "B",
+          "body": "85 mm"
+        },
+        {
+          "label": "C",
+          "body": "50 mm"
+        },
+        {
+          "label": "D",
+          "body": "24 mm"
+        }
+      ],
+      "answer": "D",
+      "explanation": "The shorter the focal length, the wider the angle of view. 24 mm is a wide-angle lens, 50 mm is the standard lens, and 85 mm and 200 mm are telephoto lengths with progressively narrower views."
+    },
+    {
+      "topic": "composition",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Imagining the frame divided into nine equal parts by two horizontal and two vertical lines, and placing the main subject where the lines cross, applies the",
+      "options": [
+        {
+          "label": "A",
+          "body": "rule of odds"
+        },
+        {
+          "label": "B",
+          "body": "golden hour"
+        },
+        {
+          "label": "C",
+          "body": "rule of thirds"
+        },
+        {
+          "label": "D",
+          "body": "inverse square law"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The rule of thirds places points of interest on the grid lines or their intersections rather than in the centre, which usually gives a more balanced picture. The golden hour is a time of day with soft light, and the inverse square law describes how light intensity falls with distance."
+    },
+    {
+      "topic": "digital-imaging",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which file format stores the unprocessed data from the camera sensor and so gives the greatest freedom for later editing?",
+      "options": [
+        {
+          "label": "A",
+          "body": "RAW"
+        },
+        {
+          "label": "B",
+          "body": "JPEG"
+        },
+        {
+          "label": "C",
+          "body": "GIF"
+        },
+        {
+          "label": "D",
+          "body": "PDF"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A RAW file keeps the full, minimally processed sensor data, so exposure and white balance can be adjusted later with little loss of quality. JPEG is processed and compressed in the camera, discarding data. GIF and PDF are not camera capture formats."
+    },
+    {
+      "topic": "digital-imaging",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A camera produces images measuring 6000 pixels by 4000 pixels. What is the resolution of each image in megapixels?",
+      "options": [
+        {
+          "label": "A",
+          "body": "10 megapixels"
+        },
+        {
+          "label": "B",
+          "body": "24 megapixels"
+        },
+        {
+          "label": "C",
+          "body": "2.4 megapixels"
+        },
+        {
+          "label": "D",
+          "body": "240 megapixels"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Total pixels $= 6000 \\times 4000 = 24\\,000\\,000$. One megapixel is one million pixels, so the resolution is $\\dfrac{24\\,000\\,000}{1\\,000\\,000} = 24$ megapixels. Adding the two sides to get 10 thousand is a common mistake; the sides must be multiplied."
+    },
+    {
+      "topic": "camera-and-accessories",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "What is the main reason for mounting a camera on a tripod when photographing a street scene in Lagos at night?",
+      "options": [
+        {
+          "label": "A",
+          "body": "To make the flash brighter"
+        },
+        {
+          "label": "B",
+          "body": "To increase the number of megapixels"
+        },
+        {
+          "label": "C",
+          "body": "To keep the camera steady during a long exposure"
+        },
+        {
+          "label": "D",
+          "body": "To widen the angle of view"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Night scenes need slow shutter speeds, and any movement of a hand-held camera during the exposure blurs the picture. A tripod holds the camera still so long exposures stay sharp. It has no effect on flash power, resolution or angle of view."
+    }
+  ]
+}

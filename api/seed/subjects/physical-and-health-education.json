@@ -1,0 +1,309 @@
+{
+  "subject": "physical-and-health-education",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "games-and-sports",
+      "name": "Games and Sports"
+    },
+    {
+      "slug": "physical-fitness",
+      "name": "Physical Fitness"
+    },
+    {
+      "slug": "human-body",
+      "name": "Body Systems and Posture"
+    },
+    {
+      "slug": "nutrition-and-health",
+      "name": "Food, Nutrition and Health"
+    },
+    {
+      "slug": "safety-and-disease-prevention",
+      "name": "Safety, First Aid and Disease Prevention"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "games-and-sports",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In which game do players use rackets to hit a shuttlecock over a net?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Badminton"
+        },
+        {
+          "label": "B",
+          "body": "Table tennis"
+        },
+        {
+          "label": "C",
+          "body": "Squash"
+        },
+        {
+          "label": "D",
+          "body": "Hockey"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Badminton is played with light rackets and a shuttlecock, which must be hit over a high net without touching the ground. Table tennis and squash use small balls, and hockey is played with sticks and a ball. The shuttlecock is unique to badminton."
+    },
+    {
+      "topic": "games-and-sports",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following athletics events is a jump?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Shot put"
+        },
+        {
+          "label": "B",
+          "body": "Discus"
+        },
+        {
+          "label": "C",
+          "body": "Javelin"
+        },
+        {
+          "label": "D",
+          "body": "High jump"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Field events are divided into jumps and throws. The high jump is a jumping event in which the athlete clears a horizontal bar. Shot put, discus and javelin are all throwing events, in which an implement is thrown for distance."
+    },
+    {
+      "topic": "nutrition-and-health",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which class of food is the body's main source of energy?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Vitamins"
+        },
+        {
+          "label": "B",
+          "body": "Carbohydrates"
+        },
+        {
+          "label": "C",
+          "body": "Mineral salts"
+        },
+        {
+          "label": "D",
+          "body": "Water"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Carbohydrates, found in foods such as yam, rice, garri and bread, are the body's chief source of energy. Vitamins and mineral salts protect the body and regulate its processes but supply no energy. Water is essential for transport and temperature control but also provides no energy."
+    },
+    {
+      "topic": "human-body",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A postural defect in which the upper back is excessively rounded, giving a hunched appearance, is called",
+      "options": [
+        {
+          "label": "A",
+          "body": "lordosis"
+        },
+        {
+          "label": "B",
+          "body": "scoliosis"
+        },
+        {
+          "label": "C",
+          "body": "kyphosis"
+        },
+        {
+          "label": "D",
+          "body": "flat foot"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Kyphosis is an exaggerated outward curve of the upper (thoracic) spine, which gives a rounded or hunched back. Lordosis is an exaggerated inward curve of the lower back, and scoliosis is a sideways curve of the spine. Flat foot is a defect of the arch of the foot, not of the spine."
+    },
+    {
+      "topic": "nutrition-and-health",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A lack of iron in the diet most commonly leads to",
+      "options": [
+        {
+          "label": "A",
+          "body": "goitre"
+        },
+        {
+          "label": "B",
+          "body": "anaemia"
+        },
+        {
+          "label": "C",
+          "body": "rickets"
+        },
+        {
+          "label": "D",
+          "body": "night blindness"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Iron is needed to make haemoglobin, the red pigment that carries oxygen in the blood. Without enough iron the blood cannot carry enough oxygen, a condition called anaemia, which causes tiredness and pale skin. Goitre results from a lack of iodine, rickets from a lack of vitamin D or calcium, and night blindness from a lack of vitamin A."
+    },
+    {
+      "topic": "physical-fitness",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The component of physical fitness that describes the range of movement possible at a joint is",
+      "options": [
+        {
+          "label": "A",
+          "body": "flexibility"
+        },
+        {
+          "label": "B",
+          "body": "power"
+        },
+        {
+          "label": "C",
+          "body": "speed"
+        },
+        {
+          "label": "D",
+          "body": "balance"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Flexibility is the ability to move a joint through its full range of movement, and it is improved by stretching exercises. Power combines strength and speed, speed is the ability to cover a distance in a short time, and balance is the ability to keep the body steady."
+    },
+    {
+      "topic": "safety-and-disease-prevention",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Ngozi scalds her hand with hot water while cooking. What should she do first?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Rub palm oil or butter on the burn"
+        },
+        {
+          "label": "B",
+          "body": "Burst any blisters with a clean needle"
+        },
+        {
+          "label": "C",
+          "body": "Cover the burn tightly with cotton wool"
+        },
+        {
+          "label": "D",
+          "body": "Hold the hand under cool running water for several minutes"
+        }
+      ],
+      "answer": "D",
+      "explanation": "The first step for a minor burn or scald is to cool it under clean, cool running water for several minutes, which removes heat from the skin and reduces pain and tissue damage. Oil or butter traps the heat and may cause infection. Blisters should not be burst, and fluffy cotton wool sticks to the wound."
+    },
+    {
+      "topic": "human-body",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "What is the main function of the red blood cells?",
+      "options": [
+        {
+          "label": "A",
+          "body": "To fight germs that enter the body"
+        },
+        {
+          "label": "B",
+          "body": "To help the blood to clot"
+        },
+        {
+          "label": "C",
+          "body": "To carry oxygen round the body"
+        },
+        {
+          "label": "D",
+          "body": "To digest food in the blood"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Red blood cells contain haemoglobin, which picks up oxygen in the lungs and carries it to all parts of the body. Fighting germs is the work of the white blood cells, and clotting is the work of the platelets. Food is digested in the alimentary canal, not in the blood."
+    },
+    {
+      "topic": "safety-and-disease-prevention",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Through which of the following can HIV **not** be passed from one person to another?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Shaking hands with an infected person"
+        },
+        {
+          "label": "B",
+          "body": "Transfusion of unscreened blood"
+        },
+        {
+          "label": "C",
+          "body": "Sharing unsterilised needles or razor blades"
+        },
+        {
+          "label": "D",
+          "body": "Unprotected sexual intercourse"
+        }
+      ],
+      "answer": "A",
+      "explanation": "HIV is passed on through certain body fluids, mainly blood, semen, vaginal fluid and breast milk. Unscreened blood, shared sharp objects and unprotected sex all allow these fluids to enter another person's body. Ordinary social contact such as shaking hands, hugging or eating together does not transmit the virus."
+    },
+    {
+      "topic": "nutrition-and-health",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "One gram of carbohydrate or of protein supplies about 4 kcal of energy, and one gram of fat supplies about 9 kcal. A snack contains 20 g of carbohydrate, 5 g of protein and 10 g of fat. About how much energy does it supply?",
+      "options": [
+        {
+          "label": "A",
+          "body": "140 kcal"
+        },
+        {
+          "label": "B",
+          "body": "175 kcal"
+        },
+        {
+          "label": "C",
+          "body": "315 kcal"
+        },
+        {
+          "label": "D",
+          "body": "190 kcal"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Energy $= (20 \\times 4) + (5 \\times 4) + (10 \\times 9) = 80 + 20 + 90 = 190$ kcal. The answer 140 kcal comes from wrongly treating all 35 g as if each gram supplied 4 kcal, and 315 kcal from treating all 35 g as fat. Fat supplies more than twice as much energy per gram as carbohydrate or protein."
+    }
+  ]
+}

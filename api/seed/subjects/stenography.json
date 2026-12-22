@@ -1,0 +1,309 @@
+{
+  "subject": "stenography",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "principles-of-shorthand",
+      "name": "Principles and history of shorthand"
+    },
+    {
+      "slug": "consonants-and-vowels",
+      "name": "Consonant strokes and vowel signs"
+    },
+    {
+      "slug": "short-forms-and-phrasing",
+      "name": "Short forms and phrasing"
+    },
+    {
+      "slug": "dictation-and-speed",
+      "name": "Dictation and speed development"
+    },
+    {
+      "slug": "transcription",
+      "name": "Transcription"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "principles-of-shorthand",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Stenography is best defined as the",
+      "options": [
+        {
+          "label": "A",
+          "body": "art of drawing building plans."
+        },
+        {
+          "label": "B",
+          "body": "skill of writing in shorthand and transcribing the notes."
+        },
+        {
+          "label": "C",
+          "body": "science of repairing typewriters."
+        },
+        {
+          "label": "D",
+          "body": "study of ancient handwriting."
+        }
+      ],
+      "answer": "B",
+      "explanation": "Stenography is the practice of taking down spoken words quickly in shorthand and later transcribing them into ordinary writing or type. A person who does this work is called a stenographer."
+    },
+    {
+      "topic": "principles-of-shorthand",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The shorthand system most widely taught in Nigerian schools and colleges was devised by",
+      "options": [
+        {
+          "label": "A",
+          "body": "John Robert Gregg."
+        },
+        {
+          "label": "B",
+          "body": "Christopher Latham Sholes."
+        },
+        {
+          "label": "C",
+          "body": "Sir Isaac Pitman."
+        },
+        {
+          "label": "D",
+          "body": "Louis Braille."
+        }
+      ],
+      "answer": "C",
+      "explanation": "Pitman's shorthand, first published by Sir Isaac Pitman in 1837, is the system traditionally taught in Nigeria and other Commonwealth countries. Gregg devised a different shorthand system used mainly in the United States, Sholes is associated with the typewriter and its QWERTY keyboard, and Braille devised a reading system for the blind."
+    },
+    {
+      "topic": "principles-of-shorthand",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Pitman's shorthand is described as a phonetic system because words are written according to their",
+      "options": [
+        {
+          "label": "A",
+          "body": "sound."
+        },
+        {
+          "label": "B",
+          "body": "longhand spelling."
+        },
+        {
+          "label": "C",
+          "body": "number of letters."
+        },
+        {
+          "label": "D",
+          "body": "position in the dictionary."
+        }
+      ],
+      "answer": "A",
+      "explanation": "In a phonetic system the writer records the sounds heard, not the letters used in ordinary spelling. For example, silent letters are not written, and words that sound alike can be written with the same outline."
+    },
+    {
+      "topic": "consonants-and-vowels",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In Pitman's shorthand, the strokes for a pair of related consonants such as P and B have the same shape and direction. How are the two distinguished?",
+      "options": [
+        {
+          "label": "A",
+          "body": "By writing one in red ink"
+        },
+        {
+          "label": "B",
+          "body": "By writing one twice as long as the other"
+        },
+        {
+          "label": "C",
+          "body": "By placing a dot inside one of them"
+        },
+        {
+          "label": "D",
+          "body": "By writing one stroke light and the other heavy"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Related consonants are paired: the voiceless sound, such as P, is written with a light stroke, and the voiced sound, such as B, with a heavy (thick) stroke of the same shape. This is why Pitman's shorthand was traditionally written with a flexible nib or a soft pencil."
+    },
+    {
+      "topic": "consonants-and-vowels",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In Pitman's shorthand, vowel sounds are represented mainly by",
+      "options": [
+        {
+          "label": "A",
+          "body": "dots and dashes placed beside the consonant strokes."
+        },
+        {
+          "label": "B",
+          "body": "capital letters written above the line."
+        },
+        {
+          "label": "C",
+          "body": "numbers written below the outline."
+        },
+        {
+          "label": "D",
+          "body": "circles drawn around the whole outline."
+        }
+      ],
+      "answer": "A",
+      "explanation": "The consonant strokes form the outline of a word, and vowels are shown by light or heavy dots and dashes placed at the beginning, middle or end of a stroke. In fast writing many vowel signs are left out because the outline and its position usually make the word clear."
+    },
+    {
+      "topic": "short-forms-and-phrasing",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In shorthand, a short form is",
+      "options": [
+        {
+          "label": "A",
+          "body": "a note written in longhand in the margin."
+        },
+        {
+          "label": "B",
+          "body": "a full outline with every vowel inserted."
+        },
+        {
+          "label": "C",
+          "body": "a brief, specially abbreviated outline for a very common word."
+        },
+        {
+          "label": "D",
+          "body": "a punctuation mark."
+        }
+      ],
+      "answer": "C",
+      "explanation": "Words that occur very frequently, such as common prepositions and pronouns, are given short, abbreviated outlines that must be memorised. Because these words make up a large part of ordinary speech, short forms greatly increase writing speed."
+    },
+    {
+      "topic": "short-forms-and-phrasing",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Joining the outlines of two or more words together without lifting the pen is known as",
+      "options": [
+        {
+          "label": "A",
+          "body": "transcription."
+        },
+        {
+          "label": "B",
+          "body": "phrasing."
+        },
+        {
+          "label": "C",
+          "body": "vocalisation."
+        },
+        {
+          "label": "D",
+          "body": "drilling."
+        }
+      ],
+      "answer": "B",
+      "explanation": "Phrasing saves the time taken to lift the pen between words, so common groups of words are written as one joined outline. Vocalisation means inserting vowel signs, and transcription is the writing out of shorthand notes in longhand or type."
+    },
+    {
+      "topic": "dictation-and-speed",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A passage of 480 words is dictated evenly in 6 minutes. At what speed, in words per minute, was the passage dictated?",
+      "options": [
+        {
+          "label": "A",
+          "body": "60"
+        },
+        {
+          "label": "B",
+          "body": "70"
+        },
+        {
+          "label": "C",
+          "body": "90"
+        },
+        {
+          "label": "D",
+          "body": "80"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Dictation speed = number of words ÷ time in minutes = 480 ÷ 6 = 80 words per minute. Check: 80 × 6 = 480."
+    },
+    {
+      "topic": "transcription",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Transcription in stenography means",
+      "options": [
+        {
+          "label": "A",
+          "body": "converting shorthand notes into longhand or typewritten form."
+        },
+        {
+          "label": "B",
+          "body": "dictating a letter to a secretary."
+        },
+        {
+          "label": "C",
+          "body": "sharpening pencils before dictation."
+        },
+        {
+          "label": "D",
+          "body": "filing copies of outgoing letters."
+        }
+      ],
+      "answer": "A",
+      "explanation": "After taking dictation, the stenographer reads the shorthand notes and writes or types them out in ordinary language; this is transcription. Accuracy in spelling, punctuation and layout is as important at this stage as speed is during dictation."
+    },
+    {
+      "topic": "dictation-and-speed",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A lecturer dictates at 100 words per minute for 3 minutes and then at 80 words per minute for a further 2 minutes. How many words were dictated altogether?",
+      "options": [
+        {
+          "label": "A",
+          "body": "180"
+        },
+        {
+          "label": "B",
+          "body": "360"
+        },
+        {
+          "label": "C",
+          "body": "460"
+        },
+        {
+          "label": "D",
+          "body": "900"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Words in the first part = 100 × 3 = 300. Words in the second part = 80 × 2 = 160. Total = 300 + 160 = 460 words. Simply adding the two speeds gives 180, which ignores the time spent at each speed."
+    }
+  ]
+}

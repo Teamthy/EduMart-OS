@@ -1,0 +1,309 @@
+{
+  "subject": "chemistry",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "atomic-structure-and-bonding",
+      "name": "Atomic Structure and Chemical Bonding"
+    },
+    {
+      "slug": "stoichiometry-and-the-mole",
+      "name": "Stoichiometry and the Mole Concept"
+    },
+    {
+      "slug": "acids-bases-and-salts",
+      "name": "Acids, Bases and Salts"
+    },
+    {
+      "slug": "redox-and-electrochemistry",
+      "name": "Redox Reactions and Electrochemistry"
+    },
+    {
+      "slug": "organic-chemistry",
+      "name": "Organic Chemistry"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "atomic-structure-and-bonding",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "An atom of chlorine has an atomic number of 17 and a mass number of 35. How many neutrons are in its nucleus?",
+      "options": [
+        {
+          "label": "A",
+          "body": "17"
+        },
+        {
+          "label": "B",
+          "body": "18"
+        },
+        {
+          "label": "C",
+          "body": "35"
+        },
+        {
+          "label": "D",
+          "body": "52"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Number of neutrons $=$ mass number $-$ atomic number $=35-17=18$. The value 17 is the number of protons (and of electrons in the neutral atom), and 52 comes from adding the two numbers instead of subtracting."
+    },
+    {
+      "topic": "atomic-structure-and-bonding",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "What is the electronic configuration of the calcium ion, $\\mathrm{Ca^{2+}}$? [Atomic number of Ca $=20$]",
+      "options": [
+        {
+          "label": "A",
+          "body": "$1s^2\\,2s^2\\,2p^6\\,3s^2\\,3p^6\\,4s^2$"
+        },
+        {
+          "label": "B",
+          "body": "$1s^2\\,2s^2\\,2p^6\\,3s^2\\,3p^6\\,4s^2\\,3d^2$"
+        },
+        {
+          "label": "C",
+          "body": "$1s^2\\,2s^2\\,2p^6\\,3s^2\\,3p^6$"
+        },
+        {
+          "label": "D",
+          "body": "$1s^2\\,2s^2\\,2p^6\\,3s^2\\,3p^4$"
+        }
+      ],
+      "answer": "C",
+      "explanation": "A neutral calcium atom has 20 electrons: $1s^2\\,2s^2\\,2p^6\\,3s^2\\,3p^6\\,4s^2$. To form $\\mathrm{Ca^{2+}}$ it loses the two $4s$ electrons, leaving 18 electrons: $1s^2\\,2s^2\\,2p^6\\,3s^2\\,3p^6$, the same as argon. Option A is the neutral atom, and option B has 22 electrons, which would be a gain rather than a loss."
+    },
+    {
+      "topic": "atomic-structure-and-bonding",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following compounds is predominantly ionic?",
+      "options": [
+        {
+          "label": "A",
+          "body": "$\\mathrm{CH_4}$"
+        },
+        {
+          "label": "B",
+          "body": "$\\mathrm{HCl}$ gas"
+        },
+        {
+          "label": "C",
+          "body": "$\\mathrm{CO_2}$"
+        },
+        {
+          "label": "D",
+          "body": "$\\mathrm{MgO}$"
+        }
+      ],
+      "answer": "D",
+      "explanation": "$\\mathrm{MgO}$ is formed when magnesium, a metal, transfers two electrons to oxygen, a non-metal, giving $\\mathrm{Mg^{2+}}$ and $\\mathrm{O^{2-}}$ ions held by electrostatic attraction. $\\mathrm{CH_4}$, gaseous $\\mathrm{HCl}$ and $\\mathrm{CO_2}$ are all made from non-metals sharing electrons, so they are covalent."
+    },
+    {
+      "topic": "stoichiometry-and-the-mole",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "What is the mass of 0.25 mol of calcium trioxocarbonate(IV), $\\mathrm{CaCO_3}$? [Ca $=40$, C $=12$, O $=16$]",
+      "options": [
+        {
+          "label": "A",
+          "body": "25 g"
+        },
+        {
+          "label": "B",
+          "body": "40 g"
+        },
+        {
+          "label": "C",
+          "body": "100 g"
+        },
+        {
+          "label": "D",
+          "body": "400 g"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Molar mass of $\\mathrm{CaCO_3}=40+12+(3\\times 16)=100\\ \\mathrm{g\\,mol^{-1}}$. Mass $=$ amount $\\times$ molar mass $=0.25\\times 100=25$ g. Dividing 100 by 0.25 instead of multiplying gives 400 g, which is wrong."
+    },
+    {
+      "topic": "stoichiometry-and-the-mole",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Sodium hydrogentrioxocarbonate(IV) decomposes on heating according to the equation\n\n$$2\\mathrm{NaHCO_3} \\rightarrow \\mathrm{Na_2CO_3} + \\mathrm{H_2O} + \\mathrm{CO_2}$$\n\nWhat volume of carbon(IV) oxide, measured at s.t.p., is produced when 21 g of $\\mathrm{NaHCO_3}$ decomposes completely? [Na $=23$, H $=1$, C $=12$, O $=16$; molar volume of a gas at s.t.p. $=22.4\\ \\mathrm{dm^3}$]",
+      "options": [
+        {
+          "label": "A",
+          "body": "$5.6\\ \\mathrm{dm^3}$"
+        },
+        {
+          "label": "B",
+          "body": "$2.8\\ \\mathrm{dm^3}$"
+        },
+        {
+          "label": "C",
+          "body": "$11.2\\ \\mathrm{dm^3}$"
+        },
+        {
+          "label": "D",
+          "body": "$1.4\\ \\mathrm{dm^3}$"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Molar mass of $\\mathrm{NaHCO_3}=23+1+12+48=84\\ \\mathrm{g\\,mol^{-1}}$, so 21 g is $\\frac{21}{84}=0.25$ mol. From the equation, 2 mol of $\\mathrm{NaHCO_3}$ give 1 mol of $\\mathrm{CO_2}$, so 0.25 mol gives 0.125 mol. Volume $=0.125\\times 22.4=2.8\\ \\mathrm{dm^3}$. The answer $5.6\\ \\mathrm{dm^3}$ ignores the 2 : 1 mole ratio."
+    },
+    {
+      "topic": "acids-bases-and-salts",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "What is the pH of a $0.01\\ \\mathrm{mol\\,dm^{-3}}$ solution of hydrochloric acid?",
+      "options": [
+        {
+          "label": "A",
+          "body": "1"
+        },
+        {
+          "label": "B",
+          "body": "12"
+        },
+        {
+          "label": "C",
+          "body": "2"
+        },
+        {
+          "label": "D",
+          "body": "0.01"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Hydrochloric acid is a strong acid and ionises completely, so $[\\mathrm{H^+}]=0.01=10^{-2}\\ \\mathrm{mol\\,dm^{-3}}$. Then $\\mathrm{pH}=-\\log_{10}[\\mathrm{H^+}]=-\\log_{10}10^{-2}=2$. The value 12 would be the pH of a $0.01\\ \\mathrm{mol\\,dm^{-3}}$ solution of a strong alkali such as $\\mathrm{NaOH}$."
+    },
+    {
+      "topic": "acids-bases-and-salts",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In a titration, $25.0\\ \\mathrm{cm^3}$ of sodium hydroxide solution was exactly neutralised by $20.0\\ \\mathrm{cm^3}$ of $0.10\\ \\mathrm{mol\\,dm^{-3}}$ $\\mathrm{H_2SO_4}$. What is the concentration of the sodium hydroxide solution?",
+      "options": [
+        {
+          "label": "A",
+          "body": "$0.16\\ \\mathrm{mol\\,dm^{-3}}$"
+        },
+        {
+          "label": "B",
+          "body": "$0.08\\ \\mathrm{mol\\,dm^{-3}}$"
+        },
+        {
+          "label": "C",
+          "body": "$0.04\\ \\mathrm{mol\\,dm^{-3}}$"
+        },
+        {
+          "label": "D",
+          "body": "$0.25\\ \\mathrm{mol\\,dm^{-3}}$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The equation is $\\mathrm{H_2SO_4}+2\\mathrm{NaOH}\\rightarrow\\mathrm{Na_2SO_4}+2\\mathrm{H_2O}$. Moles of acid $=0.10\\times\\frac{20.0}{1000}=0.002$ mol, so moles of $\\mathrm{NaOH}=2\\times 0.002=0.004$ mol. Concentration $=\\frac{0.004}{0.025}=0.16\\ \\mathrm{mol\\,dm^{-3}}$. The answer $0.08\\ \\mathrm{mol\\,dm^{-3}}$ forgets that the acid is dibasic and needs 2 mol of alkali per mole."
+    },
+    {
+      "topic": "redox-and-electrochemistry",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "What is the oxidation number of manganese in $\\mathrm{KMnO_4}$?",
+      "options": [
+        {
+          "label": "A",
+          "body": "$+2$"
+        },
+        {
+          "label": "B",
+          "body": "$+4$"
+        },
+        {
+          "label": "C",
+          "body": "$+6$"
+        },
+        {
+          "label": "D",
+          "body": "$+7$"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Let the oxidation number of Mn be $x$. Potassium is $+1$ and each oxygen is $-2$, and the compound is neutral: $(+1)+x+4(-2)=0$, so $x=+7$. This is why the compound is named potassium tetraoxomanganate(VII). $+6$ is the value in the manganate(VI) ion, $\\mathrm{MnO_4^{2-}}$."
+    },
+    {
+      "topic": "redox-and-electrochemistry",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A current of 2 A is passed for 965 s through a solution of copper(II) tetraoxosulphate(VI). What mass of copper is deposited at the cathode? [Cu $=64$; $1\\ \\mathrm{F}=96\\,500\\ \\mathrm{C\\,mol^{-1}}$]",
+      "options": [
+        {
+          "label": "A",
+          "body": "0.32 g"
+        },
+        {
+          "label": "B",
+          "body": "1.28 g"
+        },
+        {
+          "label": "C",
+          "body": "0.64 g"
+        },
+        {
+          "label": "D",
+          "body": "6.40 g"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Quantity of electricity $Q=It=2\\times 965=1930$ C, which is $\\frac{1930}{96\\,500}=0.02$ mol of electrons. Since $\\mathrm{Cu^{2+}}+2e^-\\rightarrow\\mathrm{Cu}$, 2 mol of electrons deposit 1 mol of copper, so 0.02 mol deposits 0.01 mol. Mass $=0.01\\times 64=0.64$ g. The answer 1.28 g wrongly assumes one electron per copper ion."
+    },
+    {
+      "topic": "organic-chemistry",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "What is the IUPAC name of the compound $\\mathrm{CH_3CH(CH_3)CH_2CH_3}$?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Pentane"
+        },
+        {
+          "label": "B",
+          "body": "2-Methylbutane"
+        },
+        {
+          "label": "C",
+          "body": "3-Methylbutane"
+        },
+        {
+          "label": "D",
+          "body": "2-Ethylpropane"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The longest continuous carbon chain has four carbon atoms, so the parent name is butane. A methyl group is attached to the second carbon when the chain is numbered from the end nearer the branch, giving 2-methylbutane. \"3-Methylbutane\" numbers the chain from the wrong end, and pentane is the unbranched isomer with the same molecular formula."
+    }
+  ]
+}

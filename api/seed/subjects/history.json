@@ -1,0 +1,309 @@
+{
+  "subject": "history",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "pre-colonial-states",
+      "name": "Pre-colonial States and Societies"
+    },
+    {
+      "slug": "nineteenth-century-nigeria",
+      "name": "Nigeria in the Nineteenth Century"
+    },
+    {
+      "slug": "colonial-rule",
+      "name": "British Conquest and Colonial Rule"
+    },
+    {
+      "slug": "nationalism-and-independence",
+      "name": "Nationalism and the Road to Independence"
+    },
+    {
+      "slug": "post-independence-nigeria",
+      "name": "Nigeria since Independence"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "nineteenth-century-nigeria",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The jihad that began in Hausaland in 1804 and led to the founding of the Sokoto Caliphate was led by",
+      "options": [
+        {
+          "label": "A",
+          "body": "Muhammad al-Kanemi"
+        },
+        {
+          "label": "B",
+          "body": "Usman dan Fodio"
+        },
+        {
+          "label": "C",
+          "body": "Mai Idris Alooma"
+        },
+        {
+          "label": "D",
+          "body": "Queen Amina"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Usman dan Fodio, a Fulani scholar and preacher, launched the jihad in 1804 against the Hausa rulers, and it resulted in the creation of the Sokoto Caliphate. Al-Kanemi was the Borno leader who resisted the jihadists. Idris Alooma was a sixteenth-century ruler of Borno, and Queen Amina was a much earlier ruler of Zazzau."
+    },
+    {
+      "topic": "colonial-rule",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The Northern and Southern Protectorates of Nigeria were amalgamated in",
+      "options": [
+        {
+          "label": "A",
+          "body": "1900"
+        },
+        {
+          "label": "B",
+          "body": "1906"
+        },
+        {
+          "label": "C",
+          "body": "1914"
+        },
+        {
+          "label": "D",
+          "body": "1922"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Sir Frederick Lugard amalgamated the Northern and Southern Protectorates on 1 January 1914 to form the Colony and Protectorate of Nigeria. In 1900 the two protectorates were proclaimed separately, and in 1906 the Colony of Lagos was merged with the Protectorate of Southern Nigeria. The year 1922 is that of the Clifford Constitution."
+    },
+    {
+      "topic": "pre-colonial-states",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The ancient Nok culture of central Nigeria is best known for its",
+      "options": [
+        {
+          "label": "A",
+          "body": "terracotta sculptures"
+        },
+        {
+          "label": "B",
+          "body": "bronze plaques"
+        },
+        {
+          "label": "C",
+          "body": "stone palaces"
+        },
+        {
+          "label": "D",
+          "body": "woven raffia cloth"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The Nok culture, named after a village in present-day Kaduna State, is famous for its terracotta (baked clay) figures, especially human heads, and for early evidence of iron working. Bronze and brass plaques are associated with Benin, not Nok. The Nok finds are among the oldest known sculptures in West Africa."
+    },
+    {
+      "topic": "pre-colonial-states",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In the Old Oyo Empire, the head of the Oyo Mesi, the council of state that checked the powers of the Alaafin, bore the title",
+      "options": [
+        {
+          "label": "A",
+          "body": "Aare Ona Kakanfo"
+        },
+        {
+          "label": "B",
+          "body": "Aremo"
+        },
+        {
+          "label": "C",
+          "body": "Oluwo"
+        },
+        {
+          "label": "D",
+          "body": "Bashorun"
+        }
+      ],
+      "answer": "D",
+      "explanation": "The Bashorun was the leader of the Oyo Mesi, the seven-member council of state, and acted as a kind of prime minister. The Aare Ona Kakanfo was the commander of the army, and the Aremo was the Alaafin's eldest son. The Oluwo headed the Ogboni society, which in turn checked the Oyo Mesi."
+    },
+    {
+      "topic": "colonial-rule",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The Aba Women's Riot of 1929 was mainly a protest against",
+      "options": [
+        {
+          "label": "A",
+          "body": "the amalgamation of the Northern and Southern Protectorates"
+        },
+        {
+          "label": "B",
+          "body": "the banning of the trade in palm oil"
+        },
+        {
+          "label": "C",
+          "body": "the feared taxation of women and the abuses of the warrant chiefs"
+        },
+        {
+          "label": "D",
+          "body": "the building of the railway through Igboland"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The disturbances began when women in Owerri Province believed that a head count by the warrant chiefs was a step towards taxing women directly. The women also resented the corruption and high-handedness of the warrant chiefs, whom the British had appointed under indirect rule. The protest forced the colonial government to review the warrant chief system in the Eastern provinces."
+    },
+    {
+      "topic": "post-independence-nigeria",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Nigeria's first military coup d'état took place on",
+      "options": [
+        {
+          "label": "A",
+          "body": "15 January 1966"
+        },
+        {
+          "label": "B",
+          "body": "29 July 1966"
+        },
+        {
+          "label": "C",
+          "body": "29 July 1975"
+        },
+        {
+          "label": "D",
+          "body": "13 February 1976"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The first military coup occurred on 15 January 1966 and ended the First Republic; the Prime Minister, Sir Abubakar Tafawa Balewa, was among those killed. A counter-coup followed on 29 July 1966, bringing Lt-Col Yakubu Gowon to power. The coups of 1975 and 1976 came much later."
+    },
+    {
+      "topic": "post-independence-nigeria",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The Nigerian Civil War was fought between",
+      "options": [
+        {
+          "label": "A",
+          "body": "1960 and 1963"
+        },
+        {
+          "label": "B",
+          "body": "1967 and 1970"
+        },
+        {
+          "label": "C",
+          "body": "1966 and 1967"
+        },
+        {
+          "label": "D",
+          "body": "1970 and 1975"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The civil war began in July 1967, after the Eastern Region declared itself the Republic of Biafra in May of that year, and it ended in January 1970 with Biafra's surrender. The Gowon government then announced a policy of \"no victor, no vanquished\" and a programme of reconciliation, rehabilitation and reconstruction."
+    },
+    {
+      "topic": "nationalism-and-independence",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The motion in the House of Representatives in 1953 calling for self-government for Nigeria in 1956 was moved by",
+      "options": [
+        {
+          "label": "A",
+          "body": "Nnamdi Azikiwe"
+        },
+        {
+          "label": "B",
+          "body": "Ahmadu Bello"
+        },
+        {
+          "label": "C",
+          "body": "Herbert Macaulay"
+        },
+        {
+          "label": "D",
+          "body": "Anthony Enahoro"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Anthony Enahoro of the Action Group moved the motion in 1953 asking for self-government in 1956. Northern members, led by Ahmadu Bello, proposed that the words \"as soon as practicable\" replace \"in 1956\", and the disagreement led to a serious political crisis. Herbert Macaulay had died in 1946, so he could not have moved it."
+    },
+    {
+      "topic": "colonial-rule",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "After the British expedition against Benin in 1897, Oba Ovonramwen was sent into exile in",
+      "options": [
+        {
+          "label": "A",
+          "body": "Lokoja"
+        },
+        {
+          "label": "B",
+          "body": "Calabar"
+        },
+        {
+          "label": "C",
+          "body": "Accra"
+        },
+        {
+          "label": "D",
+          "body": "Freetown"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Following the British punitive expedition of 1897, in which Benin City was captured and many of its artworks were carried away, Oba Ovonramwen was tried and deported to Calabar. He remained there until his death in 1914. His removal brought the independence of the Benin Kingdom to an end."
+    },
+    {
+      "topic": "nineteenth-century-nigeria",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Lagos was formally annexed as a British colony in",
+      "options": [
+        {
+          "label": "A",
+          "body": "1851"
+        },
+        {
+          "label": "B",
+          "body": "1885"
+        },
+        {
+          "label": "C",
+          "body": "1900"
+        },
+        {
+          "label": "D",
+          "body": "1861"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Britain annexed Lagos in 1861, when Oba Dosunmu (Docemo) signed the treaty of cession. The year 1851 is when the British bombarded Lagos and replaced Oba Kosoko with Akitoye, but the town was not yet a colony. The Berlin Conference ended in 1885, and 1900 is when the protectorates of Northern and Southern Nigeria were proclaimed."
+    }
+  ]
+}

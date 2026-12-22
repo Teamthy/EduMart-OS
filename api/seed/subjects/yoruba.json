@@ -1,0 +1,309 @@
+{
+  "subject": "yoruba",
+  "placeholder": true,
+  "topics": [
+    {
+      "slug": "alphabet-and-orthography",
+      "name": "Alphabet and Orthography"
+    },
+    {
+      "slug": "tone",
+      "name": "Tone and Tone Marks"
+    },
+    {
+      "slug": "sound-system",
+      "name": "Sound System"
+    },
+    {
+      "slug": "literature",
+      "name": "Written Literature"
+    },
+    {
+      "slug": "oral-literature",
+      "name": "Oral Literature and Culture"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "alphabet-and-orthography",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "How many letters are there in the standard Yoruba alphabet?",
+      "options": [
+        {
+          "label": "A",
+          "body": "21"
+        },
+        {
+          "label": "B",
+          "body": "24"
+        },
+        {
+          "label": "C",
+          "body": "25"
+        },
+        {
+          "label": "D",
+          "body": "26"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The Yoruba alphabet has 25 letters. It leaves out the English letters c, q, v, x and z, and adds ẹ, ọ, ṣ and gb, which is how the total comes to 25 rather than 26."
+    },
+    {
+      "topic": "alphabet-and-orthography",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following is NOT a letter of the Yoruba alphabet?",
+      "options": [
+        {
+          "label": "A",
+          "body": "v"
+        },
+        {
+          "label": "B",
+          "body": "gb"
+        },
+        {
+          "label": "C",
+          "body": "ṣ"
+        },
+        {
+          "label": "D",
+          "body": "ọ"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The letter v does not occur in the Yoruba alphabet, and neither do c, q, x and z. The letters gb, ṣ and ọ are all members of the alphabet, each standing for its own sound."
+    },
+    {
+      "topic": "tone",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "How many basic tones does Yoruba have?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Two"
+        },
+        {
+          "label": "B",
+          "body": "Three"
+        },
+        {
+          "label": "C",
+          "body": "Four"
+        },
+        {
+          "label": "D",
+          "body": "Five"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Yoruba has three basic tones: high, mid and low. The high tone is written with an acute accent (á), the low tone with a grave accent (à), and the mid tone is normally left unmarked."
+    },
+    {
+      "topic": "tone",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following vowels is written with a low tone mark?",
+      "options": [
+        {
+          "label": "A",
+          "body": "á"
+        },
+        {
+          "label": "B",
+          "body": "ẹ́"
+        },
+        {
+          "label": "C",
+          "body": "ọ́"
+        },
+        {
+          "label": "D",
+          "body": "ẹ̀"
+        }
+      ],
+      "answer": "D",
+      "explanation": "The low tone is shown by a grave accent, which slopes downwards from left to right, as in ẹ̀. The vowels á, ẹ́ and ọ́ all carry the acute accent, which marks the high tone. The dot under ẹ and ọ shows vowel quality, not tone."
+    },
+    {
+      "topic": "tone",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Yoruba teachers often describe the three tones with the solfa notes *do*, *re* and *mi*. Which note stands for the high tone (as in á, ẹ́, ọ́, ń)?",
+      "options": [
+        {
+          "label": "A",
+          "body": "do"
+        },
+        {
+          "label": "B",
+          "body": "re"
+        },
+        {
+          "label": "C",
+          "body": "mi"
+        },
+        {
+          "label": "D",
+          "body": "fa"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The low tone is called *do* (à), the mid tone *re* (a, unmarked) and the high tone *mi* (á). The high tone therefore corresponds to *mi*. The note *fa* is not used because Yoruba has only three tones."
+    },
+    {
+      "topic": "sound-system",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The Yoruba letter ṣ is pronounced like which English spelling?",
+      "options": [
+        {
+          "label": "A",
+          "body": "s as in \"sun\""
+        },
+        {
+          "label": "B",
+          "body": "sh as in \"ship\""
+        },
+        {
+          "label": "C",
+          "body": "ch as in \"chair\""
+        },
+        {
+          "label": "D",
+          "body": "z as in \"zoo\""
+        }
+      ],
+      "answer": "B",
+      "explanation": "The dot under ṣ changes the sound from \"s\" to \"sh\", as in \"ship\". Plain s is a separate Yoruba letter with the sound in \"sun\". Yoruba has no letters for the sounds \"ch\" and \"z\"."
+    },
+    {
+      "topic": "sound-system",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In Yoruba a nasal consonant can form a syllable by itself and carry its own tone. Which of the following shows such a syllabic nasal with a high tone?",
+      "options": [
+        {
+          "label": "A",
+          "body": "ń"
+        },
+        {
+          "label": "B",
+          "body": "ǹ"
+        },
+        {
+          "label": "C",
+          "body": "ọ́"
+        },
+        {
+          "label": "D",
+          "body": "gb"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A syllabic nasal is written n or m with a tone mark; ń carries the acute accent, which marks the high tone. ǹ is a syllabic nasal with a low tone, ọ́ is a vowel with a high tone, and gb is an ordinary consonant that cannot carry a tone."
+    },
+    {
+      "topic": "alphabet-and-orthography",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In the Yoruba alphabet, **gb** is best described as",
+      "options": [
+        {
+          "label": "A",
+          "body": "two separate consonants pronounced one after the other"
+        },
+        {
+          "label": "B",
+          "body": "a vowel written with two letters"
+        },
+        {
+          "label": "C",
+          "body": "a tone mark placed before a vowel"
+        },
+        {
+          "label": "D",
+          "body": "a single consonant letter standing for one sound"
+        }
+      ],
+      "answer": "D",
+      "explanation": "gb is a digraph that counts as one letter of the Yoruba alphabet, placed after g. It stands for a single consonant in which the g and b closures are made at the same time, not one after the other. It is neither a vowel nor a tone mark."
+    },
+    {
+      "topic": "literature",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Who wrote the pioneering Yoruba novel *Ògbójú Ọdẹ nínú Igbó Irúnmọlẹ̀*, first published in 1938?",
+      "options": [
+        {
+          "label": "A",
+          "body": "D. O. Fagunwa"
+        },
+        {
+          "label": "B",
+          "body": "Wole Soyinka"
+        },
+        {
+          "label": "C",
+          "body": "Amos Tutuola"
+        },
+        {
+          "label": "D",
+          "body": "Duro Ladipo"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The novel was written by D. O. Fagunwa and is regarded as the first full-length novel in Yoruba. Wole Soyinka later translated it into English as The Forest of a Thousand Daemons, which is why his name is a tempting wrong answer. Amos Tutuola wrote in English and Duro Ladipo was a dramatist."
+    },
+    {
+      "topic": "oral-literature",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In Yoruba oral literature, *oríkì* is best described as",
+      "options": [
+        {
+          "label": "A",
+          "body": "a riddle told to children in the evening"
+        },
+        {
+          "label": "B",
+          "body": "praise poetry recited for a person, lineage, town or deity"
+        },
+        {
+          "label": "C",
+          "body": "a funeral dirge sung only for kings"
+        },
+        {
+          "label": "D",
+          "body": "a folk tale about the tortoise"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Oríkì is praise poetry: chains of descriptive names and attributes chanted in honour of individuals, families, towns and deities. Riddles and folk tales are separate genres of Yoruba oral literature, and oríkì is not limited to funerals or to kings."
+    }
+  ]
+}

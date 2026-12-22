@@ -1,0 +1,309 @@
+{
+  "subject": "civic-education",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "citizenship",
+      "name": "Citizenship"
+    },
+    {
+      "slug": "democracy-and-governance",
+      "name": "Democracy and Governance"
+    },
+    {
+      "slug": "human-rights",
+      "name": "Human Rights"
+    },
+    {
+      "slug": "rule-of-law-and-constitution",
+      "name": "Rule of Law and the Constitution"
+    },
+    {
+      "slug": "national-values-and-social-issues",
+      "name": "National Values and Social Issues"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "citizenship",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following is **not** a way of acquiring Nigerian citizenship under the 1999 Constitution?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Birth"
+        },
+        {
+          "label": "B",
+          "body": "Registration"
+        },
+        {
+          "label": "C",
+          "body": "Naturalisation"
+        },
+        {
+          "label": "D",
+          "body": "Conquest"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Chapter III of the 1999 Constitution provides for citizenship by birth, by registration and by naturalisation. Conquest is not a constitutional means of becoming a citizen of Nigeria, so it is the odd one out."
+    },
+    {
+      "topic": "democracy-and-governance",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which organ of government is primarily responsible for making laws?",
+      "options": [
+        {
+          "label": "A",
+          "body": "The legislature"
+        },
+        {
+          "label": "B",
+          "body": "The executive"
+        },
+        {
+          "label": "C",
+          "body": "The judiciary"
+        },
+        {
+          "label": "D",
+          "body": "The civil service"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The legislature (in Nigeria, the National Assembly and the State Houses of Assembly) makes laws. The executive implements the laws and the judiciary interprets them. The civil service is part of the executive and helps to carry out government policy."
+    },
+    {
+      "topic": "democracy-and-governance",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which body is responsible for conducting presidential, governorship and National Assembly elections in Nigeria?",
+      "options": [
+        {
+          "label": "A",
+          "body": "National Orientation Agency (NOA)"
+        },
+        {
+          "label": "B",
+          "body": "Independent National Electoral Commission (INEC)"
+        },
+        {
+          "label": "C",
+          "body": "National Judicial Council (NJC)"
+        },
+        {
+          "label": "D",
+          "body": "Federal Civil Service Commission (FCSC)"
+        }
+      ],
+      "answer": "B",
+      "explanation": "INEC is the body established by the 1999 Constitution to organise and supervise federal and state elections and to register political parties and voters. The NOA carries out public enlightenment, the NJC deals with judicial officers and the FCSC handles appointments in the federal civil service."
+    },
+    {
+      "topic": "human-rights",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The Universal Declaration of Human Rights was adopted by the United Nations General Assembly in",
+      "options": [
+        {
+          "label": "A",
+          "body": "1945"
+        },
+        {
+          "label": "B",
+          "body": "1960"
+        },
+        {
+          "label": "C",
+          "body": "1948"
+        },
+        {
+          "label": "D",
+          "body": "1999"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The Universal Declaration of Human Rights was adopted on 10 December 1948. The year 1945 is when the United Nations itself was founded, 1960 is the year of Nigeria's independence and 1999 is the year the present Nigerian Constitution came into force."
+    },
+    {
+      "topic": "human-rights",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In which chapter of the 1999 Constitution of the Federal Republic of Nigeria are the fundamental rights of citizens set out?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Chapter II"
+        },
+        {
+          "label": "B",
+          "body": "Chapter IV"
+        },
+        {
+          "label": "C",
+          "body": "Chapter VI"
+        },
+        {
+          "label": "D",
+          "body": "Chapter VIII"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Chapter IV of the 1999 Constitution contains the fundamental rights, such as the right to life, the right to fair hearing and freedom of expression. Chapter II is a tempting option, but it contains the Fundamental Objectives and Directive Principles of State Policy, which are not enforceable rights in the same way."
+    },
+    {
+      "topic": "rule-of-law-and-constitution",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A state governor's convoy is stopped and fined for breaking the same traffic law that applies to ordinary motorists. This situation best illustrates",
+      "options": [
+        {
+          "label": "A",
+          "body": "equality before the law"
+        },
+        {
+          "label": "B",
+          "body": "separation of powers"
+        },
+        {
+          "label": "C",
+          "body": "federal character"
+        },
+        {
+          "label": "D",
+          "body": "judicial precedent"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Equality before the law, a key principle of the rule of law, means that the same laws apply to everyone regardless of position or wealth. Separation of powers is about dividing government functions among the three organs, which is not what the example describes."
+    },
+    {
+      "topic": "rule-of-law-and-constitution",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The doctrine of separation of powers among the legislature, executive and judiciary is most closely associated with",
+      "options": [
+        {
+          "label": "A",
+          "body": "A. V. Dicey"
+        },
+        {
+          "label": "B",
+          "body": "John Locke"
+        },
+        {
+          "label": "C",
+          "body": "Karl Marx"
+        },
+        {
+          "label": "D",
+          "body": "Baron de Montesquieu"
+        }
+      ],
+      "answer": "D",
+      "explanation": "The French thinker Montesquieu set out the doctrine of separation of powers among the three organs of government in *The Spirit of the Laws* (1748). A. V. Dicey is the scholar associated with the rule of law, which makes option A a common wrong choice."
+    },
+    {
+      "topic": "national-values-and-social-issues",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following is a civic **responsibility** of a citizen rather than a right?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Freedom of movement"
+        },
+        {
+          "label": "B",
+          "body": "Fair hearing in court"
+        },
+        {
+          "label": "C",
+          "body": "Payment of taxes"
+        },
+        {
+          "label": "D",
+          "body": "Freedom of religion"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Paying taxes is a duty that citizens owe to the state so that government can provide services. Freedom of movement, fair hearing and freedom of religion are rights that citizens enjoy, not obligations they perform."
+    },
+    {
+      "topic": "national-values-and-social-issues",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which Nigerian agency is primarily responsible for arresting and prosecuting persons who traffic in hard drugs such as cocaine?",
+      "options": [
+        {
+          "label": "A",
+          "body": "National Drug Law Enforcement Agency (NDLEA)"
+        },
+        {
+          "label": "B",
+          "body": "National Agency for Food and Drug Administration and Control (NAFDAC)"
+        },
+        {
+          "label": "C",
+          "body": "Economic and Financial Crimes Commission (EFCC)"
+        },
+        {
+          "label": "D",
+          "body": "Federal Road Safety Corps (FRSC)"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The NDLEA was set up to fight the cultivation, trafficking and abuse of illegal drugs. NAFDAC is a tempting option, but its work is to regulate and control the quality of food, medicines and related products. The EFCC handles financial crimes and the FRSC handles road safety."
+    },
+    {
+      "topic": "democracy-and-governance",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which feature distinguishes representative democracy from direct democracy?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Laws are made without any elections."
+        },
+        {
+          "label": "B",
+          "body": "Only one political party is allowed to exist."
+        },
+        {
+          "label": "C",
+          "body": "Every citizen votes personally on every law."
+        },
+        {
+          "label": "D",
+          "body": "Citizens elect people who take decisions on their behalf."
+        }
+      ],
+      "answer": "D",
+      "explanation": "In a representative democracy, citizens choose representatives through periodic elections, and those representatives make laws and decisions for them. In a direct democracy, the citizens themselves vote on the laws, as described in option C. A one-party system without free choice is not a feature of either."
+    }
+  ]
+}

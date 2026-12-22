@@ -1,0 +1,309 @@
+{
+  "subject": "auto-parts-merchandising",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "parts-identification",
+      "name": "Identification of Auto Parts"
+    },
+    {
+      "slug": "stock-control-and-storage",
+      "name": "Stock Control and Storage"
+    },
+    {
+      "slug": "pricing-and-profit",
+      "name": "Pricing and Profit"
+    },
+    {
+      "slug": "sales-documents",
+      "name": "Sales Documents"
+    },
+    {
+      "slug": "customer-service",
+      "name": "Customer Service and Warranty"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "parts-identification",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A customer asks for brake pads. Under which vehicle system should the shop attendant look for this part?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Cooling system"
+        },
+        {
+          "label": "B",
+          "body": "Braking system"
+        },
+        {
+          "label": "C",
+          "body": "Ignition system"
+        },
+        {
+          "label": "D",
+          "body": "Steering system"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Brake pads are the friction material pressed against the brake disc by the caliper to slow the wheel, so they belong to the braking system. Classifying stock by vehicle system makes parts easy to locate."
+    },
+    {
+      "topic": "parts-identification",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In the auto parts trade, the abbreviation OEM stands for",
+      "options": [
+        {
+          "label": "A",
+          "body": "Original Equipment Manufacturer"
+        },
+        {
+          "label": "B",
+          "body": "Official Engine Mechanic"
+        },
+        {
+          "label": "C",
+          "body": "Overseas Export Merchandise"
+        },
+        {
+          "label": "D",
+          "body": "Original Engine Model"
+        }
+      ],
+      "answer": "A",
+      "explanation": "OEM means Original Equipment Manufacturer. An OEM part is made by, or to the specification of, the company that supplied the part fitted to the vehicle when it was built. Parts from other makers are called aftermarket parts."
+    },
+    {
+      "topic": "parts-identification",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The main reason manufacturers give every spare part a part number is to",
+      "options": [
+        {
+          "label": "A",
+          "body": "show the price of the part"
+        },
+        {
+          "label": "B",
+          "body": "show the date the part was sold"
+        },
+        {
+          "label": "C",
+          "body": "indicate the name of the dealer"
+        },
+        {
+          "label": "D",
+          "body": "identify the exact part so that the correct one is supplied"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Many parts look alike but differ slightly between models and years. A unique part number identifies one specific part, so it can be ordered, stored and supplied without mistakes. The number does not itself state the price or the dealer."
+    },
+    {
+      "topic": "stock-control-and-storage",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A shop in Ladipo Market always sells its oldest stock of oil filters before the newer deliveries. This method of stock rotation is called",
+      "options": [
+        {
+          "label": "A",
+          "body": "LIFO"
+        },
+        {
+          "label": "B",
+          "body": "JIT"
+        },
+        {
+          "label": "C",
+          "body": "FIFO"
+        },
+        {
+          "label": "D",
+          "body": "COD"
+        }
+      ],
+      "answer": "C",
+      "explanation": "FIFO means first in, first out: goods received first are issued or sold first, so items do not deteriorate or become obsolete on the shelf. LIFO (last in, first out) is the reverse. JIT is just-in-time ordering and COD is cash on delivery."
+    },
+    {
+      "topic": "stock-control-and-storage",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A dealer sells an average of 6 fan belts a day. It takes 5 days for a new order to arrive, and he keeps a safety stock of 10 belts. At what stock level should he place a new order?",
+      "options": [
+        {
+          "label": "A",
+          "body": "30 belts"
+        },
+        {
+          "label": "B",
+          "body": "21 belts"
+        },
+        {
+          "label": "C",
+          "body": "50 belts"
+        },
+        {
+          "label": "D",
+          "body": "40 belts"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Re-order level = (daily usage × lead time) + safety stock = (6 × 5) + 10 = 30 + 10 = 40 belts. Ordering at 30 would leave no safety margin if delivery is delayed or sales increase."
+    },
+    {
+      "topic": "stock-control-and-storage",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which record, kept at the storage location of an item, shows the quantity received, the quantity issued and the balance in stock?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Bin card"
+        },
+        {
+          "label": "B",
+          "body": "Cash book"
+        },
+        {
+          "label": "C",
+          "body": "Delivery note"
+        },
+        {
+          "label": "D",
+          "body": "Price list"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A bin card is attached to or kept near the bin or shelf holding an item and is updated at each receipt and issue, so the balance on hand is always known. A cash book records money, a delivery note accompanies goods delivered, and a price list shows selling prices."
+    },
+    {
+      "topic": "pricing-and-profit",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A shock absorber costs a dealer ₦8,000. If he adds a mark-up of 25% on cost, what is the selling price?",
+      "options": [
+        {
+          "label": "A",
+          "body": "₦8,250"
+        },
+        {
+          "label": "B",
+          "body": "₦10,000"
+        },
+        {
+          "label": "C",
+          "body": "₦10,500"
+        },
+        {
+          "label": "D",
+          "body": "₦12,000"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Mark-up = 25% of ₦8,000 = 0.25 × 8,000 = ₦2,000. Selling price = cost + mark-up = ₦8,000 + ₦2,000 = ₦10,000. ₦8,250 wrongly adds 250 instead of 25% of the cost."
+    },
+    {
+      "topic": "pricing-and-profit",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A dealer buys a car battery for ₦12,000 and sells it for ₦15,000. What is his profit as a percentage of the selling price (profit margin)?",
+      "options": [
+        {
+          "label": "A",
+          "body": "25%"
+        },
+        {
+          "label": "B",
+          "body": "30%"
+        },
+        {
+          "label": "C",
+          "body": "20%"
+        },
+        {
+          "label": "D",
+          "body": "15%"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Profit = ₦15,000 − ₦12,000 = ₦3,000. Margin = profit ÷ selling price × 100 = 3,000 ÷ 15,000 × 100 = 20%. 25% is the mark-up, which is profit as a percentage of cost (3,000 ÷ 12,000 × 100), not of selling price."
+    },
+    {
+      "topic": "sales-documents",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which document does a seller issue to a customer as evidence that payment has been received?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Quotation"
+        },
+        {
+          "label": "B",
+          "body": "Purchase order"
+        },
+        {
+          "label": "C",
+          "body": "Invoice"
+        },
+        {
+          "label": "D",
+          "body": "Receipt"
+        }
+      ],
+      "answer": "D",
+      "explanation": "A receipt acknowledges that money has been paid. An invoice lists the goods supplied and the amount due and is a request for payment, a quotation states the price before the sale, and a purchase order is sent by the buyer to request goods."
+    },
+    {
+      "topic": "customer-service",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A written promise by a manufacturer or seller to repair or replace a part if it fails within a stated period is known as a",
+      "options": [
+        {
+          "label": "A",
+          "body": "discount"
+        },
+        {
+          "label": "B",
+          "body": "warranty"
+        },
+        {
+          "label": "C",
+          "body": "commission"
+        },
+        {
+          "label": "D",
+          "body": "catalogue"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A warranty (or guarantee) assures the buyer that a defective part will be repaired or replaced within a given time or mileage, provided it was correctly fitted and used. A discount is a reduction in price, a commission is a payment to a salesperson, and a catalogue lists parts and their numbers."
+    }
+  ]
+}

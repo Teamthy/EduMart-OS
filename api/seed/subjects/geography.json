@@ -1,0 +1,309 @@
+{
+  "subject": "geography",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "map-reading",
+      "name": "Map Reading and Interpretation"
+    },
+    {
+      "slug": "earth-and-the-solar-system",
+      "name": "The Earth and the Solar System"
+    },
+    {
+      "slug": "physical-geography",
+      "name": "Physical Geography"
+    },
+    {
+      "slug": "human-and-economic-geography",
+      "name": "Human and Economic Geography"
+    },
+    {
+      "slug": "geography-of-nigeria",
+      "name": "Geography of Nigeria"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "map-reading",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "On a map drawn to a scale of $1:50\\,000$, two towns are 6 cm apart. What is the actual distance between the towns?",
+      "options": [
+        {
+          "label": "A",
+          "body": "0.3 km"
+        },
+        {
+          "label": "B",
+          "body": "30 km"
+        },
+        {
+          "label": "C",
+          "body": "12 km"
+        },
+        {
+          "label": "D",
+          "body": "3 km"
+        }
+      ],
+      "answer": "D",
+      "explanation": "A scale of $1:50\\,000$ means 1 cm on the map represents $50\\,000$ cm, which is 0.5 km, on the ground. So 6 cm represents $6\\times 0.5=3$ km. The answer 30 km comes from a wrong conversion; there are $100\\,000$ cm in 1 km, not $10\\,000$."
+    },
+    {
+      "topic": "map-reading",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Lines drawn on a map to join places of equal height above sea level are called",
+      "options": [
+        {
+          "label": "A",
+          "body": "isobars"
+        },
+        {
+          "label": "B",
+          "body": "contours"
+        },
+        {
+          "label": "C",
+          "body": "isotherms"
+        },
+        {
+          "label": "D",
+          "body": "isohyets"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Contours join places of the same height above sea level and are used to show relief. Isobars join places of equal atmospheric pressure, isotherms join places of equal temperature and isohyets join places of equal rainfall."
+    },
+    {
+      "topic": "earth-and-the-solar-system",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "When it is 12:00 noon on the Greenwich Meridian ($0^\\circ$), what is the local time at a town on longitude $45^\\circ\\mathrm{E}$?",
+      "options": [
+        {
+          "label": "A",
+          "body": "3:00 p.m."
+        },
+        {
+          "label": "B",
+          "body": "9:00 a.m."
+        },
+        {
+          "label": "C",
+          "body": "12:45 p.m."
+        },
+        {
+          "label": "D",
+          "body": "4:30 p.m."
+        }
+      ],
+      "answer": "A",
+      "explanation": "The Earth rotates through $360^\\circ$ in 24 hours, that is $15^\\circ$ every hour. A difference of $45^\\circ$ is therefore $\\frac{45}{15}=3$ hours. Places east of Greenwich are ahead in time, so the local time is 3:00 p.m. The answer 9:00 a.m. would be correct for $45^\\circ\\mathrm{W}$."
+    },
+    {
+      "topic": "earth-and-the-solar-system",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The rotation of the Earth on its axis is responsible for",
+      "options": [
+        {
+          "label": "A",
+          "body": "the four seasons of the year"
+        },
+        {
+          "label": "B",
+          "body": "the varying lengths of day and night during the year"
+        },
+        {
+          "label": "C",
+          "body": "the alternation of day and night"
+        },
+        {
+          "label": "D",
+          "body": "the phases of the Moon"
+        }
+      ],
+      "answer": "C",
+      "explanation": "As the Earth rotates once on its axis in about 24 hours, each place faces the Sun (day) and then turns away from it (night). The seasons and the changing lengths of day and night result from the Earth's revolution round the Sun together with the tilt of its axis, not from rotation alone."
+    },
+    {
+      "topic": "physical-geography",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Granite, the rock that forms many inselbergs in Nigeria, is an example of",
+      "options": [
+        {
+          "label": "A",
+          "body": "a sedimentary rock"
+        },
+        {
+          "label": "B",
+          "body": "a plutonic (intrusive) igneous rock"
+        },
+        {
+          "label": "C",
+          "body": "a metamorphic rock"
+        },
+        {
+          "label": "D",
+          "body": "a volcanic (extrusive) igneous rock"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Granite forms when magma cools slowly deep within the Earth's crust, giving large crystals; it is therefore a plutonic or intrusive igneous rock. Volcanic rocks such as basalt cool quickly at the surface and have fine crystals. Granite is exposed at the surface only after the rocks above it have been worn away."
+    },
+    {
+      "topic": "physical-geography",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Rainfall that occurs when moist air is forced to rise over a mountain or highland is known as",
+      "options": [
+        {
+          "label": "A",
+          "body": "orographic rainfall"
+        },
+        {
+          "label": "B",
+          "body": "convectional rainfall"
+        },
+        {
+          "label": "C",
+          "body": "frontal rainfall"
+        },
+        {
+          "label": "D",
+          "body": "hail"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Orographic (relief) rainfall occurs when moist air is forced up a highland, cools, condenses and gives rain on the windward side, leaving the leeward side in a rain shadow. Convectional rainfall results from intense heating of the ground, and frontal rainfall occurs where warm and cold air masses meet."
+    },
+    {
+      "topic": "human-and-economic-geography",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A local government area has a population of $240\\,000$ and a land area of $800\\ \\mathrm{km^2}$. What is its population density?",
+      "options": [
+        {
+          "label": "A",
+          "body": "30 persons per $\\mathrm{km^2}$"
+        },
+        {
+          "label": "B",
+          "body": "3,000 persons per $\\mathrm{km^2}$"
+        },
+        {
+          "label": "C",
+          "body": "300 persons per $\\mathrm{km^2}$"
+        },
+        {
+          "label": "D",
+          "body": "192 persons per $\\mathrm{km^2}$"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Population density $=\\frac{\\text{population}}{\\text{land area}}=\\frac{240\\,000}{800}=300$ persons per $\\mathrm{km^2}$. Check the place value carefully: $800\\times 300=240\\,000$, so 30 and 3,000 are both out by a factor of ten."
+    },
+    {
+      "topic": "human-and-economic-geography",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following is a primary economic activity?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Banking"
+        },
+        {
+          "label": "B",
+          "body": "Textile manufacturing"
+        },
+        {
+          "label": "C",
+          "body": "Teaching"
+        },
+        {
+          "label": "D",
+          "body": "Fishing"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Primary activities take raw materials directly from nature, as in fishing, farming, mining and lumbering. Textile manufacturing is a secondary activity because it processes raw materials into goods, while banking and teaching are tertiary activities because they provide services."
+    },
+    {
+      "topic": "geography-of-nigeria",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "At which town do the River Niger and the River Benue meet?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Lokoja"
+        },
+        {
+          "label": "B",
+          "body": "Onitsha"
+        },
+        {
+          "label": "C",
+          "body": "Jebba"
+        },
+        {
+          "label": "D",
+          "body": "Makurdi"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The Niger and the Benue meet at Lokoja in Kogi State, which is why the area is called the confluence. Onitsha and Jebba are on the Niger and Makurdi is on the Benue, but none of them is at the meeting point of the two rivers."
+    },
+    {
+      "topic": "geography-of-nigeria",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which vegetation belt is found in the extreme north-east of Nigeria, around the Lake Chad area?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Guinea savanna"
+        },
+        {
+          "label": "B",
+          "body": "Mangrove swamp forest"
+        },
+        {
+          "label": "C",
+          "body": "Sahel savanna"
+        },
+        {
+          "label": "D",
+          "body": "Tropical rainforest"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The Sahel savanna occupies the extreme north-east, where rainfall is lowest and the dry season longest; it has short, scattered grasses and thorny trees such as acacia. Guinea savanna lies much further south in the middle belt, and the rainforest and mangrove swamps are found in the wet south."
+    }
+  ]
+}

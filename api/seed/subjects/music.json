@@ -1,0 +1,309 @@
+{
+  "subject": "music",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "notation-and-rhythm",
+      "name": "Notation, Rhythm and Time"
+    },
+    {
+      "slug": "scales-keys-and-intervals",
+      "name": "Scales, Keys and Intervals"
+    },
+    {
+      "slug": "harmony",
+      "name": "Elementary Harmony"
+    },
+    {
+      "slug": "history-of-western-music",
+      "name": "History and Literature of Western Music"
+    },
+    {
+      "slug": "african-music",
+      "name": "African Music"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "notation-and-rhythm",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which note is written on the second line (counting from the bottom) of the treble stave?",
+      "options": [
+        {
+          "label": "A",
+          "body": "E"
+        },
+        {
+          "label": "B",
+          "body": "G"
+        },
+        {
+          "label": "C",
+          "body": "B"
+        },
+        {
+          "label": "D",
+          "body": "D"
+        }
+      ],
+      "answer": "B",
+      "explanation": "From the bottom upwards, the lines of the treble stave are E, G, B, D and F. The second line is therefore G, which is why the treble clef, which curls around that line, is also called the G clef. E is on the first line and B on the third."
+    },
+    {
+      "topic": "notation-and-rhythm",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "How many quavers are equal in value to one minim?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Two"
+        },
+        {
+          "label": "B",
+          "body": "Three"
+        },
+        {
+          "label": "C",
+          "body": "Four"
+        },
+        {
+          "label": "D",
+          "body": "Eight"
+        }
+      ],
+      "answer": "C",
+      "explanation": "A minim (half note) is worth two crotchets, and each crotchet is worth two quavers. One minim therefore equals $2 \\times 2 = 4$ quavers. Eight quavers make a semibreve, and two quavers make only a crotchet."
+    },
+    {
+      "topic": "notation-and-rhythm",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A piece of music has the time signature $\\frac{3}{4}$. This means that each bar contains",
+      "options": [
+        {
+          "label": "A",
+          "body": "three crotchet beats"
+        },
+        {
+          "label": "B",
+          "body": "four crotchet beats"
+        },
+        {
+          "label": "C",
+          "body": "three quaver beats"
+        },
+        {
+          "label": "D",
+          "body": "four dotted-minim beats"
+        }
+      ],
+      "answer": "A",
+      "explanation": "In a simple time signature the upper figure gives the number of beats in a bar and the lower figure gives the kind of note that counts as one beat. The 3 means three beats and the 4 stands for a crotchet (quarter note), so there are three crotchet beats in each bar. Three quaver beats would be written $\\frac{3}{8}$."
+    },
+    {
+      "topic": "scales-keys-and-intervals",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which major key has a key signature of one sharp?",
+      "options": [
+        {
+          "label": "A",
+          "body": "C major"
+        },
+        {
+          "label": "B",
+          "body": "D major"
+        },
+        {
+          "label": "C",
+          "body": "F major"
+        },
+        {
+          "label": "D",
+          "body": "G major"
+        }
+      ],
+      "answer": "D",
+      "explanation": "G major has one sharp, F♯, which is needed to keep the pattern tone–tone–semitone–tone–tone–tone–semitone. C major has no sharps or flats, D major has two sharps (F♯ and C♯), and F major has one flat (B♭)."
+    },
+    {
+      "topic": "scales-keys-and-intervals",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "What is the relative minor of C major?",
+      "options": [
+        {
+          "label": "A",
+          "body": "A minor"
+        },
+        {
+          "label": "B",
+          "body": "E minor"
+        },
+        {
+          "label": "C",
+          "body": "D minor"
+        },
+        {
+          "label": "D",
+          "body": "C minor"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The relative minor shares the key signature of its major key and begins on the sixth degree of the major scale, a minor third below the tonic. The sixth note of C major is A, so the relative minor is A minor, which also has no sharps or flats. C minor is the tonic (parallel) minor, not the relative minor, and it has three flats."
+    },
+    {
+      "topic": "harmony",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A cadence formed by the chord progression V–I is called",
+      "options": [
+        {
+          "label": "A",
+          "body": "a plagal cadence"
+        },
+        {
+          "label": "B",
+          "body": "a perfect cadence"
+        },
+        {
+          "label": "C",
+          "body": "an imperfect cadence"
+        },
+        {
+          "label": "D",
+          "body": "an interrupted cadence"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A perfect (authentic) cadence moves from the dominant chord (V) to the tonic chord (I) and gives a strong sense of finality. A plagal cadence is IV–I, the familiar \"Amen\" ending. An imperfect cadence ends on chord V, and an interrupted cadence moves from V to an unexpected chord, usually vi."
+    },
+    {
+      "topic": "history-of-western-music",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following composers belongs to the Baroque period?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Wolfgang Amadeus Mozart"
+        },
+        {
+          "label": "B",
+          "body": "Frédéric Chopin"
+        },
+        {
+          "label": "C",
+          "body": "Johann Sebastian Bach"
+        },
+        {
+          "label": "D",
+          "body": "Claude Debussy"
+        }
+      ],
+      "answer": "C",
+      "explanation": "J. S. Bach (1685–1750) is one of the greatest composers of the Baroque period, which is usually dated from about 1600 to 1750. Mozart belongs to the Classical period and Chopin to the Romantic period. Debussy is associated with Impressionism at the turn of the twentieth century."
+    },
+    {
+      "topic": "african-music",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The Yoruba dùndún (hourglass \"talking drum\") produces its sound from a stretched skin. To which class of instruments does it belong?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Idiophones"
+        },
+        {
+          "label": "B",
+          "body": "Aerophones"
+        },
+        {
+          "label": "C",
+          "body": "Chordophones"
+        },
+        {
+          "label": "D",
+          "body": "Membranophones"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Membranophones produce sound from the vibration of a stretched membrane or skin, as all drums do. Idiophones, such as the agogo (bell) and ṣẹ̀kẹ̀rẹ̀ (beaded gourd rattle), sound through the vibration of their own bodies. Aerophones are wind instruments and chordophones are stringed instruments."
+    },
+    {
+      "topic": "african-music",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which Nigerian musician is widely regarded as the pioneer of Afrobeat?",
+      "options": [
+        {
+          "label": "A",
+          "body": "King Sunny Adé"
+        },
+        {
+          "label": "B",
+          "body": "Fela Anikulapo-Kuti"
+        },
+        {
+          "label": "C",
+          "body": "Chief Osita Osadebe"
+        },
+        {
+          "label": "D",
+          "body": "Ebenezer Obey"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Fela Anikulapo-Kuti created Afrobeat in the late 1960s and 1970s by blending highlife, jazz, funk and traditional Yoruba rhythms with politically outspoken lyrics. King Sunny Adé and Ebenezer Obey are leading jùjú musicians. Chief Osita Osadebe was a famous highlife musician."
+    },
+    {
+      "topic": "scales-keys-and-intervals",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "What is the interval from D up to the B immediately above it?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Major 6th"
+        },
+        {
+          "label": "B",
+          "body": "Minor 6th"
+        },
+        {
+          "label": "C",
+          "body": "Perfect 5th"
+        },
+        {
+          "label": "D",
+          "body": "Major 7th"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Counting letter names from D gives D, E, F, G, A, B, which is six notes, so the interval is some kind of 6th. B natural is the sixth note of the D major scale (D, E, F♯, G, A, B, C♯), so the interval is a major 6th, spanning nine semitones. A minor 6th above D would be B♭."
+    }
+  ]
+}

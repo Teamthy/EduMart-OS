@@ -1,0 +1,1662 @@
+{
+ "_note": "Proposed lists, not yet confirmed against the official JAMB and WAEC syllabuses. See docs/v1/PHASE_0_PLAN.md section 4.",
+ "exams": [
+  {
+   "code": "utme",
+   "name": "JAMB UTME",
+   "body": "Joint Admissions and Matriculation Board"
+  },
+  {
+   "code": "wassce",
+   "name": "WAEC WASSCE",
+   "body": "West African Examinations Council"
+  }
+ ],
+ "subjects": [
+  {
+   "slug": "english-language",
+   "name": "English Language",
+   "group": "core",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "mathematics",
+   "name": "Mathematics",
+   "group": "core",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "civic-education",
+   "name": "Civic Education",
+   "group": "core",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "physics",
+   "name": "Physics",
+   "group": "science",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "chemistry",
+   "name": "Chemistry",
+   "group": "science",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "biology",
+   "name": "Biology",
+   "group": "science",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "agricultural-science",
+   "name": "Agricultural Science",
+   "group": "science",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "computer-studies",
+   "name": "Computer Studies",
+   "group": "science",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "geography",
+   "name": "Geography",
+   "group": "science",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "further-mathematics",
+   "name": "Further Mathematics",
+   "group": "science",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "health-education",
+   "name": "Health Education",
+   "group": "science",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "physical-education",
+   "name": "Physical Education",
+   "group": "science",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "physical-and-health-education",
+   "name": "Physical and Health Education",
+   "group": "science",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "literature-in-english",
+   "name": "Literature in English",
+   "group": "humanities",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "government",
+   "name": "Government",
+   "group": "humanities",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "history",
+   "name": "History",
+   "group": "humanities",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "economics",
+   "name": "Economics",
+   "group": "humanities",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "christian-religious-studies",
+   "name": "Christian Religious Studies",
+   "group": "humanities",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "islamic-studies",
+   "name": "Islamic Studies",
+   "group": "humanities",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "music",
+   "name": "Music",
+   "group": "humanities",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "visual-art",
+   "name": "Visual Art",
+   "group": "humanities",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "french",
+   "name": "French",
+   "group": "languages",
+   "lang": "fr",
+   "dir": "ltr"
+  },
+  {
+   "slug": "arabic",
+   "name": "Arabic",
+   "group": "languages",
+   "lang": "ar",
+   "dir": "rtl"
+  },
+  {
+   "slug": "hausa",
+   "name": "Hausa",
+   "group": "languages",
+   "lang": "ha",
+   "dir": "ltr"
+  },
+  {
+   "slug": "igbo",
+   "name": "Igbo",
+   "group": "languages",
+   "lang": "ig",
+   "dir": "ltr"
+  },
+  {
+   "slug": "yoruba",
+   "name": "Yoruba",
+   "group": "languages",
+   "lang": "yo",
+   "dir": "ltr"
+  },
+  {
+   "slug": "edo",
+   "name": "Edo",
+   "group": "languages",
+   "lang": "bin",
+   "dir": "ltr"
+  },
+  {
+   "slug": "efik",
+   "name": "Efik",
+   "group": "languages",
+   "lang": "efi",
+   "dir": "ltr"
+  },
+  {
+   "slug": "ibibio",
+   "name": "Ibibio",
+   "group": "languages",
+   "lang": "ibb",
+   "dir": "ltr"
+  },
+  {
+   "slug": "commerce",
+   "name": "Commerce",
+   "group": "business",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "accounting",
+   "name": "Accounting",
+   "group": "business",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "office-practice",
+   "name": "Office Practice",
+   "group": "business",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "insurance",
+   "name": "Insurance",
+   "group": "business",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "store-management",
+   "name": "Store Management",
+   "group": "business",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "technical-drawing",
+   "name": "Technical Drawing",
+   "group": "technical",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "general-metalwork",
+   "name": "General Metalwork",
+   "group": "technical",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "woodwork",
+   "name": "Woodwork",
+   "group": "technical",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "basic-electricity",
+   "name": "Basic Electricity",
+   "group": "technical",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "basic-electronics",
+   "name": "Basic Electronics",
+   "group": "technical",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "auto-mechanics",
+   "name": "Auto Mechanics",
+   "group": "technical",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "building-construction",
+   "name": "Building Construction",
+   "group": "technical",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "home-economics",
+   "name": "Home Economics",
+   "group": "home-economics",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "foods-and-nutrition",
+   "name": "Foods and Nutrition",
+   "group": "home-economics",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "home-management",
+   "name": "Home Management",
+   "group": "home-economics",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "clothing-and-textiles",
+   "name": "Clothing and Textiles",
+   "group": "home-economics",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "auto-body-repair-and-spray-painting",
+   "name": "Auto Body Repair and Spray Painting",
+   "group": "trade",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "auto-electrical-work",
+   "name": "Auto Electrical Work",
+   "group": "trade",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "auto-mechanical-work",
+   "name": "Auto Mechanical Work",
+   "group": "trade",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "auto-parts-merchandising",
+   "name": "Auto Parts Merchandising",
+   "group": "trade",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "air-conditioning-and-refrigeration",
+   "name": "Air Conditioning and Refrigeration",
+   "group": "trade",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "welding-and-fabrication",
+   "name": "Welding and Fabrication",
+   "group": "trade",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "electrical-installation-and-maintenance-work",
+   "name": "Electrical Installation and Maintenance Work",
+   "group": "trade",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "radio-tv-and-electronics-work",
+   "name": "Radio, TV and Electronics Work",
+   "group": "trade",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "block-laying-brick-laying-and-concrete-work",
+   "name": "Block Laying, Brick Laying and Concrete Work",
+   "group": "trade",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "painting-and-decorating",
+   "name": "Painting and Decorating",
+   "group": "trade",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "plumbing-and-pipe-fitting",
+   "name": "Plumbing and Pipe Fitting",
+   "group": "trade",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "machine-woodworking",
+   "name": "Machine Woodworking",
+   "group": "trade",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "carpentry-and-joinery",
+   "name": "Carpentry and Joinery",
+   "group": "trade",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "furniture-making",
+   "name": "Furniture Making",
+   "group": "trade",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "upholstery",
+   "name": "Upholstery",
+   "group": "trade",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "catering-craft-practice",
+   "name": "Catering Craft Practice",
+   "group": "trade",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "garment-making",
+   "name": "Garment Making",
+   "group": "trade",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "dyeing-and-bleaching",
+   "name": "Dyeing and Bleaching",
+   "group": "trade",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "printing-craft-practice",
+   "name": "Printing Craft Practice",
+   "group": "trade",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "cosmetology",
+   "name": "Cosmetology",
+   "group": "trade",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "leather-goods-manufacturing-and-repair",
+   "name": "Leather Goods Manufacturing and Repair",
+   "group": "trade",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "photography",
+   "name": "Photography",
+   "group": "trade",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "mining",
+   "name": "Mining",
+   "group": "trade",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "tourism",
+   "name": "Tourism",
+   "group": "trade",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "animal-husbandry",
+   "name": "Animal Husbandry",
+   "group": "trade",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "fisheries",
+   "name": "Fisheries",
+   "group": "trade",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "marketing",
+   "name": "Marketing",
+   "group": "trade",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "salesmanship",
+   "name": "Salesmanship",
+   "group": "trade",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "data-processing",
+   "name": "Data Processing",
+   "group": "trade",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "book-keeping",
+   "name": "Book Keeping",
+   "group": "trade",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "store-keeping",
+   "name": "Store Keeping",
+   "group": "trade",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "stenography",
+   "name": "Stenography",
+   "group": "trade",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "gsm-maintenance-and-repairs",
+   "name": "GSM Maintenance and Repairs",
+   "group": "trade",
+   "lang": "en",
+   "dir": "ltr"
+  },
+  {
+   "slug": "keyboarding",
+   "name": "Keyboarding",
+   "group": "trade",
+   "lang": "en",
+   "dir": "ltr"
+  }
+ ],
+ "exam_subjects": [
+  {
+   "exam": "utme",
+   "subject": "english-language",
+   "name": "Use of English",
+   "compulsory": true,
+   "sort": 1
+  },
+  {
+   "exam": "utme",
+   "subject": "mathematics",
+   "name": "Mathematics",
+   "compulsory": false,
+   "sort": 2
+  },
+  {
+   "exam": "utme",
+   "subject": "physics",
+   "name": "Physics",
+   "compulsory": false,
+   "sort": 3
+  },
+  {
+   "exam": "utme",
+   "subject": "chemistry",
+   "name": "Chemistry",
+   "compulsory": false,
+   "sort": 4
+  },
+  {
+   "exam": "utme",
+   "subject": "biology",
+   "name": "Biology",
+   "compulsory": false,
+   "sort": 5
+  },
+  {
+   "exam": "utme",
+   "subject": "agricultural-science",
+   "name": "Agricultural Science",
+   "compulsory": false,
+   "sort": 6
+  },
+  {
+   "exam": "utme",
+   "subject": "computer-studies",
+   "name": "Computer Studies",
+   "compulsory": false,
+   "sort": 7
+  },
+  {
+   "exam": "utme",
+   "subject": "geography",
+   "name": "Geography",
+   "compulsory": false,
+   "sort": 8
+  },
+  {
+   "exam": "utme",
+   "subject": "physical-and-health-education",
+   "name": "Physical and Health Education",
+   "compulsory": false,
+   "sort": 9
+  },
+  {
+   "exam": "utme",
+   "subject": "literature-in-english",
+   "name": "Literature in English",
+   "compulsory": false,
+   "sort": 10
+  },
+  {
+   "exam": "utme",
+   "subject": "government",
+   "name": "Government",
+   "compulsory": false,
+   "sort": 11
+  },
+  {
+   "exam": "utme",
+   "subject": "history",
+   "name": "History",
+   "compulsory": false,
+   "sort": 12
+  },
+  {
+   "exam": "utme",
+   "subject": "economics",
+   "name": "Economics",
+   "compulsory": false,
+   "sort": 13
+  },
+  {
+   "exam": "utme",
+   "subject": "christian-religious-studies",
+   "name": "Christian Religious Studies",
+   "compulsory": false,
+   "sort": 14
+  },
+  {
+   "exam": "utme",
+   "subject": "islamic-studies",
+   "name": "Islamic Studies",
+   "compulsory": false,
+   "sort": 15
+  },
+  {
+   "exam": "utme",
+   "subject": "music",
+   "name": "Music",
+   "compulsory": false,
+   "sort": 16
+  },
+  {
+   "exam": "utme",
+   "subject": "visual-art",
+   "name": "Art",
+   "compulsory": false,
+   "sort": 17
+  },
+  {
+   "exam": "utme",
+   "subject": "french",
+   "name": "French",
+   "compulsory": false,
+   "sort": 18
+  },
+  {
+   "exam": "utme",
+   "subject": "arabic",
+   "name": "Arabic",
+   "compulsory": false,
+   "sort": 19
+  },
+  {
+   "exam": "utme",
+   "subject": "hausa",
+   "name": "Hausa",
+   "compulsory": false,
+   "sort": 20
+  },
+  {
+   "exam": "utme",
+   "subject": "igbo",
+   "name": "Igbo",
+   "compulsory": false,
+   "sort": 21
+  },
+  {
+   "exam": "utme",
+   "subject": "yoruba",
+   "name": "Yoruba",
+   "compulsory": false,
+   "sort": 22
+  },
+  {
+   "exam": "utme",
+   "subject": "commerce",
+   "name": "Commerce",
+   "compulsory": false,
+   "sort": 23
+  },
+  {
+   "exam": "utme",
+   "subject": "accounting",
+   "name": "Principles of Accounts",
+   "compulsory": false,
+   "sort": 24
+  },
+  {
+   "exam": "utme",
+   "subject": "home-economics",
+   "name": "Home Economics",
+   "compulsory": false,
+   "sort": 25
+  },
+  {
+   "exam": "wassce",
+   "subject": "english-language",
+   "name": "English Language",
+   "compulsory": true,
+   "sort": 1
+  },
+  {
+   "exam": "wassce",
+   "subject": "mathematics",
+   "name": "General Mathematics",
+   "compulsory": true,
+   "sort": 2
+  },
+  {
+   "exam": "wassce",
+   "subject": "civic-education",
+   "name": "Civic Education",
+   "compulsory": false,
+   "sort": 3
+  },
+  {
+   "exam": "wassce",
+   "subject": "physics",
+   "name": "Physics",
+   "compulsory": false,
+   "sort": 4
+  },
+  {
+   "exam": "wassce",
+   "subject": "chemistry",
+   "name": "Chemistry",
+   "compulsory": false,
+   "sort": 5
+  },
+  {
+   "exam": "wassce",
+   "subject": "biology",
+   "name": "Biology",
+   "compulsory": false,
+   "sort": 6
+  },
+  {
+   "exam": "wassce",
+   "subject": "agricultural-science",
+   "name": "Agricultural Science",
+   "compulsory": false,
+   "sort": 7
+  },
+  {
+   "exam": "wassce",
+   "subject": "computer-studies",
+   "name": "Computer Studies",
+   "compulsory": false,
+   "sort": 8
+  },
+  {
+   "exam": "wassce",
+   "subject": "geography",
+   "name": "Geography",
+   "compulsory": false,
+   "sort": 9
+  },
+  {
+   "exam": "wassce",
+   "subject": "further-mathematics",
+   "name": "Further Mathematics",
+   "compulsory": false,
+   "sort": 10
+  },
+  {
+   "exam": "wassce",
+   "subject": "health-education",
+   "name": "Health Education",
+   "compulsory": false,
+   "sort": 11
+  },
+  {
+   "exam": "wassce",
+   "subject": "physical-education",
+   "name": "Physical Education",
+   "compulsory": false,
+   "sort": 12
+  },
+  {
+   "exam": "wassce",
+   "subject": "literature-in-english",
+   "name": "Literature-in-English",
+   "compulsory": false,
+   "sort": 13
+  },
+  {
+   "exam": "wassce",
+   "subject": "government",
+   "name": "Government",
+   "compulsory": false,
+   "sort": 14
+  },
+  {
+   "exam": "wassce",
+   "subject": "history",
+   "name": "History",
+   "compulsory": false,
+   "sort": 15
+  },
+  {
+   "exam": "wassce",
+   "subject": "economics",
+   "name": "Economics",
+   "compulsory": false,
+   "sort": 16
+  },
+  {
+   "exam": "wassce",
+   "subject": "christian-religious-studies",
+   "name": "Christian Religious Studies",
+   "compulsory": false,
+   "sort": 17
+  },
+  {
+   "exam": "wassce",
+   "subject": "islamic-studies",
+   "name": "Islamic Studies",
+   "compulsory": false,
+   "sort": 18
+  },
+  {
+   "exam": "wassce",
+   "subject": "music",
+   "name": "Music",
+   "compulsory": false,
+   "sort": 19
+  },
+  {
+   "exam": "wassce",
+   "subject": "visual-art",
+   "name": "Visual Art",
+   "compulsory": false,
+   "sort": 20
+  },
+  {
+   "exam": "wassce",
+   "subject": "french",
+   "name": "French",
+   "compulsory": false,
+   "sort": 21
+  },
+  {
+   "exam": "wassce",
+   "subject": "arabic",
+   "name": "Arabic",
+   "compulsory": false,
+   "sort": 22
+  },
+  {
+   "exam": "wassce",
+   "subject": "hausa",
+   "name": "Hausa",
+   "compulsory": false,
+   "sort": 23
+  },
+  {
+   "exam": "wassce",
+   "subject": "igbo",
+   "name": "Igbo",
+   "compulsory": false,
+   "sort": 24
+  },
+  {
+   "exam": "wassce",
+   "subject": "yoruba",
+   "name": "Yoruba",
+   "compulsory": false,
+   "sort": 25
+  },
+  {
+   "exam": "wassce",
+   "subject": "edo",
+   "name": "Edo",
+   "compulsory": false,
+   "sort": 26
+  },
+  {
+   "exam": "wassce",
+   "subject": "efik",
+   "name": "Efik",
+   "compulsory": false,
+   "sort": 27
+  },
+  {
+   "exam": "wassce",
+   "subject": "ibibio",
+   "name": "Ibibio",
+   "compulsory": false,
+   "sort": 28
+  },
+  {
+   "exam": "wassce",
+   "subject": "commerce",
+   "name": "Commerce",
+   "compulsory": false,
+   "sort": 29
+  },
+  {
+   "exam": "wassce",
+   "subject": "accounting",
+   "name": "Financial Accounting",
+   "compulsory": false,
+   "sort": 30
+  },
+  {
+   "exam": "wassce",
+   "subject": "office-practice",
+   "name": "Office Practice",
+   "compulsory": false,
+   "sort": 31
+  },
+  {
+   "exam": "wassce",
+   "subject": "insurance",
+   "name": "Insurance",
+   "compulsory": false,
+   "sort": 32
+  },
+  {
+   "exam": "wassce",
+   "subject": "store-management",
+   "name": "Store Management",
+   "compulsory": false,
+   "sort": 33
+  },
+  {
+   "exam": "wassce",
+   "subject": "technical-drawing",
+   "name": "Technical Drawing",
+   "compulsory": false,
+   "sort": 34
+  },
+  {
+   "exam": "wassce",
+   "subject": "general-metalwork",
+   "name": "General Metalwork",
+   "compulsory": false,
+   "sort": 35
+  },
+  {
+   "exam": "wassce",
+   "subject": "woodwork",
+   "name": "Woodwork",
+   "compulsory": false,
+   "sort": 36
+  },
+  {
+   "exam": "wassce",
+   "subject": "basic-electricity",
+   "name": "Basic Electricity",
+   "compulsory": false,
+   "sort": 37
+  },
+  {
+   "exam": "wassce",
+   "subject": "basic-electronics",
+   "name": "Basic Electronics",
+   "compulsory": false,
+   "sort": 38
+  },
+  {
+   "exam": "wassce",
+   "subject": "auto-mechanics",
+   "name": "Auto Mechanics",
+   "compulsory": false,
+   "sort": 39
+  },
+  {
+   "exam": "wassce",
+   "subject": "building-construction",
+   "name": "Building Construction",
+   "compulsory": false,
+   "sort": 40
+  },
+  {
+   "exam": "wassce",
+   "subject": "foods-and-nutrition",
+   "name": "Foods and Nutrition",
+   "compulsory": false,
+   "sort": 41
+  },
+  {
+   "exam": "wassce",
+   "subject": "home-management",
+   "name": "Home Management",
+   "compulsory": false,
+   "sort": 42
+  },
+  {
+   "exam": "wassce",
+   "subject": "clothing-and-textiles",
+   "name": "Clothing and Textiles",
+   "compulsory": false,
+   "sort": 43
+  },
+  {
+   "exam": "wassce",
+   "subject": "auto-body-repair-and-spray-painting",
+   "name": "Auto Body Repair and Spray Painting",
+   "compulsory": false,
+   "sort": 44
+  },
+  {
+   "exam": "wassce",
+   "subject": "auto-electrical-work",
+   "name": "Auto Electrical Work",
+   "compulsory": false,
+   "sort": 45
+  },
+  {
+   "exam": "wassce",
+   "subject": "auto-mechanical-work",
+   "name": "Auto Mechanical Work",
+   "compulsory": false,
+   "sort": 46
+  },
+  {
+   "exam": "wassce",
+   "subject": "auto-parts-merchandising",
+   "name": "Auto Parts Merchandising",
+   "compulsory": false,
+   "sort": 47
+  },
+  {
+   "exam": "wassce",
+   "subject": "air-conditioning-and-refrigeration",
+   "name": "Air Conditioning and Refrigeration",
+   "compulsory": false,
+   "sort": 48
+  },
+  {
+   "exam": "wassce",
+   "subject": "welding-and-fabrication",
+   "name": "Welding and Fabrication",
+   "compulsory": false,
+   "sort": 49
+  },
+  {
+   "exam": "wassce",
+   "subject": "electrical-installation-and-maintenance-work",
+   "name": "Electrical Installation and Maintenance Work",
+   "compulsory": false,
+   "sort": 50
+  },
+  {
+   "exam": "wassce",
+   "subject": "radio-tv-and-electronics-work",
+   "name": "Radio, TV and Electronics Work",
+   "compulsory": false,
+   "sort": 51
+  },
+  {
+   "exam": "wassce",
+   "subject": "block-laying-brick-laying-and-concrete-work",
+   "name": "Block Laying, Brick Laying and Concrete Work",
+   "compulsory": false,
+   "sort": 52
+  },
+  {
+   "exam": "wassce",
+   "subject": "painting-and-decorating",
+   "name": "Painting and Decorating",
+   "compulsory": false,
+   "sort": 53
+  },
+  {
+   "exam": "wassce",
+   "subject": "plumbing-and-pipe-fitting",
+   "name": "Plumbing and Pipe Fitting",
+   "compulsory": false,
+   "sort": 54
+  },
+  {
+   "exam": "wassce",
+   "subject": "machine-woodworking",
+   "name": "Machine Woodworking",
+   "compulsory": false,
+   "sort": 55
+  },
+  {
+   "exam": "wassce",
+   "subject": "carpentry-and-joinery",
+   "name": "Carpentry and Joinery",
+   "compulsory": false,
+   "sort": 56
+  },
+  {
+   "exam": "wassce",
+   "subject": "furniture-making",
+   "name": "Furniture Making",
+   "compulsory": false,
+   "sort": 57
+  },
+  {
+   "exam": "wassce",
+   "subject": "upholstery",
+   "name": "Upholstery",
+   "compulsory": false,
+   "sort": 58
+  },
+  {
+   "exam": "wassce",
+   "subject": "catering-craft-practice",
+   "name": "Catering Craft Practice",
+   "compulsory": false,
+   "sort": 59
+  },
+  {
+   "exam": "wassce",
+   "subject": "garment-making",
+   "name": "Garment Making",
+   "compulsory": false,
+   "sort": 60
+  },
+  {
+   "exam": "wassce",
+   "subject": "dyeing-and-bleaching",
+   "name": "Dyeing and Bleaching",
+   "compulsory": false,
+   "sort": 61
+  },
+  {
+   "exam": "wassce",
+   "subject": "printing-craft-practice",
+   "name": "Printing Craft Practice",
+   "compulsory": false,
+   "sort": 62
+  },
+  {
+   "exam": "wassce",
+   "subject": "cosmetology",
+   "name": "Cosmetology",
+   "compulsory": false,
+   "sort": 63
+  },
+  {
+   "exam": "wassce",
+   "subject": "leather-goods-manufacturing-and-repair",
+   "name": "Leather Goods Manufacturing and Repair",
+   "compulsory": false,
+   "sort": 64
+  },
+  {
+   "exam": "wassce",
+   "subject": "photography",
+   "name": "Photography",
+   "compulsory": false,
+   "sort": 65
+  },
+  {
+   "exam": "wassce",
+   "subject": "mining",
+   "name": "Mining",
+   "compulsory": false,
+   "sort": 66
+  },
+  {
+   "exam": "wassce",
+   "subject": "tourism",
+   "name": "Tourism",
+   "compulsory": false,
+   "sort": 67
+  },
+  {
+   "exam": "wassce",
+   "subject": "animal-husbandry",
+   "name": "Animal Husbandry",
+   "compulsory": false,
+   "sort": 68
+  },
+  {
+   "exam": "wassce",
+   "subject": "fisheries",
+   "name": "Fisheries",
+   "compulsory": false,
+   "sort": 69
+  },
+  {
+   "exam": "wassce",
+   "subject": "marketing",
+   "name": "Marketing",
+   "compulsory": false,
+   "sort": 70
+  },
+  {
+   "exam": "wassce",
+   "subject": "salesmanship",
+   "name": "Salesmanship",
+   "compulsory": false,
+   "sort": 71
+  },
+  {
+   "exam": "wassce",
+   "subject": "data-processing",
+   "name": "Data Processing",
+   "compulsory": false,
+   "sort": 72
+  },
+  {
+   "exam": "wassce",
+   "subject": "book-keeping",
+   "name": "Book Keeping",
+   "compulsory": false,
+   "sort": 73
+  },
+  {
+   "exam": "wassce",
+   "subject": "store-keeping",
+   "name": "Store Keeping",
+   "compulsory": false,
+   "sort": 74
+  },
+  {
+   "exam": "wassce",
+   "subject": "stenography",
+   "name": "Stenography",
+   "compulsory": false,
+   "sort": 75
+  },
+  {
+   "exam": "wassce",
+   "subject": "gsm-maintenance-and-repairs",
+   "name": "GSM Maintenance and Repairs",
+   "compulsory": false,
+   "sort": 76
+  },
+  {
+   "exam": "wassce",
+   "subject": "keyboarding",
+   "name": "Keyboarding",
+   "compulsory": false,
+   "sort": 77
+  }
+ ],
+ "exam_configs": [
+  {
+   "exam": "utme",
+   "subject": null,
+   "question_count": 180,
+   "duration_seconds": 7200,
+   "duration_scope": "sitting",
+   "scoring": {
+    "per_subject_max": 100,
+    "total_max": 400,
+    "negative_marking": false
+   },
+   "notes": "Structure from public descriptions of the UTME; to be confirmed against the current JAMB brochure. Scoring is an assumption: JAMB does not publish its method."
+  },
+  {
+   "exam": "utme",
+   "subject": "english-language",
+   "question_count": 60,
+   "duration_seconds": 7200,
+   "duration_scope": "sitting",
+   "scoring": {
+    "per_subject_max": 100,
+    "total_max": 400,
+    "negative_marking": false
+   },
+   "notes": "Structure from public descriptions of the UTME; to be confirmed against the current JAMB brochure. Scoring is an assumption: JAMB does not publish its method."
+  },
+  {
+   "exam": "utme",
+   "subject": "mathematics",
+   "question_count": 40,
+   "duration_seconds": 7200,
+   "duration_scope": "sitting",
+   "scoring": {
+    "per_subject_max": 100,
+    "total_max": 400,
+    "negative_marking": false
+   },
+   "notes": "Structure from public descriptions of the UTME; to be confirmed against the current JAMB brochure. Scoring is an assumption: JAMB does not publish its method."
+  },
+  {
+   "exam": "utme",
+   "subject": "physics",
+   "question_count": 40,
+   "duration_seconds": 7200,
+   "duration_scope": "sitting",
+   "scoring": {
+    "per_subject_max": 100,
+    "total_max": 400,
+    "negative_marking": false
+   },
+   "notes": "Structure from public descriptions of the UTME; to be confirmed against the current JAMB brochure. Scoring is an assumption: JAMB does not publish its method."
+  },
+  {
+   "exam": "utme",
+   "subject": "chemistry",
+   "question_count": 40,
+   "duration_seconds": 7200,
+   "duration_scope": "sitting",
+   "scoring": {
+    "per_subject_max": 100,
+    "total_max": 400,
+    "negative_marking": false
+   },
+   "notes": "Structure from public descriptions of the UTME; to be confirmed against the current JAMB brochure. Scoring is an assumption: JAMB does not publish its method."
+  },
+  {
+   "exam": "utme",
+   "subject": "biology",
+   "question_count": 40,
+   "duration_seconds": 7200,
+   "duration_scope": "sitting",
+   "scoring": {
+    "per_subject_max": 100,
+    "total_max": 400,
+    "negative_marking": false
+   },
+   "notes": "Structure from public descriptions of the UTME; to be confirmed against the current JAMB brochure. Scoring is an assumption: JAMB does not publish its method."
+  },
+  {
+   "exam": "utme",
+   "subject": "agricultural-science",
+   "question_count": 40,
+   "duration_seconds": 7200,
+   "duration_scope": "sitting",
+   "scoring": {
+    "per_subject_max": 100,
+    "total_max": 400,
+    "negative_marking": false
+   },
+   "notes": "Structure from public descriptions of the UTME; to be confirmed against the current JAMB brochure. Scoring is an assumption: JAMB does not publish its method."
+  },
+  {
+   "exam": "utme",
+   "subject": "computer-studies",
+   "question_count": 40,
+   "duration_seconds": 7200,
+   "duration_scope": "sitting",
+   "scoring": {
+    "per_subject_max": 100,
+    "total_max": 400,
+    "negative_marking": false
+   },
+   "notes": "Structure from public descriptions of the UTME; to be confirmed against the current JAMB brochure. Scoring is an assumption: JAMB does not publish its method."
+  },
+  {
+   "exam": "utme",
+   "subject": "geography",
+   "question_count": 40,
+   "duration_seconds": 7200,
+   "duration_scope": "sitting",
+   "scoring": {
+    "per_subject_max": 100,
+    "total_max": 400,
+    "negative_marking": false
+   },
+   "notes": "Structure from public descriptions of the UTME; to be confirmed against the current JAMB brochure. Scoring is an assumption: JAMB does not publish its method."
+  },
+  {
+   "exam": "utme",
+   "subject": "physical-and-health-education",
+   "question_count": 40,
+   "duration_seconds": 7200,
+   "duration_scope": "sitting",
+   "scoring": {
+    "per_subject_max": 100,
+    "total_max": 400,
+    "negative_marking": false
+   },
+   "notes": "Structure from public descriptions of the UTME; to be confirmed against the current JAMB brochure. Scoring is an assumption: JAMB does not publish its method."
+  },
+  {
+   "exam": "utme",
+   "subject": "literature-in-english",
+   "question_count": 40,
+   "duration_seconds": 7200,
+   "duration_scope": "sitting",
+   "scoring": {
+    "per_subject_max": 100,
+    "total_max": 400,
+    "negative_marking": false
+   },
+   "notes": "Structure from public descriptions of the UTME; to be confirmed against the current JAMB brochure. Scoring is an assumption: JAMB does not publish its method."
+  },
+  {
+   "exam": "utme",
+   "subject": "government",
+   "question_count": 40,
+   "duration_seconds": 7200,
+   "duration_scope": "sitting",
+   "scoring": {
+    "per_subject_max": 100,
+    "total_max": 400,
+    "negative_marking": false
+   },
+   "notes": "Structure from public descriptions of the UTME; to be confirmed against the current JAMB brochure. Scoring is an assumption: JAMB does not publish its method."
+  },
+  {
+   "exam": "utme",
+   "subject": "history",
+   "question_count": 40,
+   "duration_seconds": 7200,
+   "duration_scope": "sitting",
+   "scoring": {
+    "per_subject_max": 100,
+    "total_max": 400,
+    "negative_marking": false
+   },
+   "notes": "Structure from public descriptions of the UTME; to be confirmed against the current JAMB brochure. Scoring is an assumption: JAMB does not publish its method."
+  },
+  {
+   "exam": "utme",
+   "subject": "economics",
+   "question_count": 40,
+   "duration_seconds": 7200,
+   "duration_scope": "sitting",
+   "scoring": {
+    "per_subject_max": 100,
+    "total_max": 400,
+    "negative_marking": false
+   },
+   "notes": "Structure from public descriptions of the UTME; to be confirmed against the current JAMB brochure. Scoring is an assumption: JAMB does not publish its method."
+  },
+  {
+   "exam": "utme",
+   "subject": "christian-religious-studies",
+   "question_count": 40,
+   "duration_seconds": 7200,
+   "duration_scope": "sitting",
+   "scoring": {
+    "per_subject_max": 100,
+    "total_max": 400,
+    "negative_marking": false
+   },
+   "notes": "Structure from public descriptions of the UTME; to be confirmed against the current JAMB brochure. Scoring is an assumption: JAMB does not publish its method."
+  },
+  {
+   "exam": "utme",
+   "subject": "islamic-studies",
+   "question_count": 40,
+   "duration_seconds": 7200,
+   "duration_scope": "sitting",
+   "scoring": {
+    "per_subject_max": 100,
+    "total_max": 400,
+    "negative_marking": false
+   },
+   "notes": "Structure from public descriptions of the UTME; to be confirmed against the current JAMB brochure. Scoring is an assumption: JAMB does not publish its method."
+  },
+  {
+   "exam": "utme",
+   "subject": "music",
+   "question_count": 40,
+   "duration_seconds": 7200,
+   "duration_scope": "sitting",
+   "scoring": {
+    "per_subject_max": 100,
+    "total_max": 400,
+    "negative_marking": false
+   },
+   "notes": "Structure from public descriptions of the UTME; to be confirmed against the current JAMB brochure. Scoring is an assumption: JAMB does not publish its method."
+  },
+  {
+   "exam": "utme",
+   "subject": "visual-art",
+   "question_count": 40,
+   "duration_seconds": 7200,
+   "duration_scope": "sitting",
+   "scoring": {
+    "per_subject_max": 100,
+    "total_max": 400,
+    "negative_marking": false
+   },
+   "notes": "Structure from public descriptions of the UTME; to be confirmed against the current JAMB brochure. Scoring is an assumption: JAMB does not publish its method."
+  },
+  {
+   "exam": "utme",
+   "subject": "french",
+   "question_count": 40,
+   "duration_seconds": 7200,
+   "duration_scope": "sitting",
+   "scoring": {
+    "per_subject_max": 100,
+    "total_max": 400,
+    "negative_marking": false
+   },
+   "notes": "Structure from public descriptions of the UTME; to be confirmed against the current JAMB brochure. Scoring is an assumption: JAMB does not publish its method."
+  },
+  {
+   "exam": "utme",
+   "subject": "arabic",
+   "question_count": 40,
+   "duration_seconds": 7200,
+   "duration_scope": "sitting",
+   "scoring": {
+    "per_subject_max": 100,
+    "total_max": 400,
+    "negative_marking": false
+   },
+   "notes": "Structure from public descriptions of the UTME; to be confirmed against the current JAMB brochure. Scoring is an assumption: JAMB does not publish its method."
+  },
+  {
+   "exam": "utme",
+   "subject": "hausa",
+   "question_count": 40,
+   "duration_seconds": 7200,
+   "duration_scope": "sitting",
+   "scoring": {
+    "per_subject_max": 100,
+    "total_max": 400,
+    "negative_marking": false
+   },
+   "notes": "Structure from public descriptions of the UTME; to be confirmed against the current JAMB brochure. Scoring is an assumption: JAMB does not publish its method."
+  },
+  {
+   "exam": "utme",
+   "subject": "igbo",
+   "question_count": 40,
+   "duration_seconds": 7200,
+   "duration_scope": "sitting",
+   "scoring": {
+    "per_subject_max": 100,
+    "total_max": 400,
+    "negative_marking": false
+   },
+   "notes": "Structure from public descriptions of the UTME; to be confirmed against the current JAMB brochure. Scoring is an assumption: JAMB does not publish its method."
+  },
+  {
+   "exam": "utme",
+   "subject": "yoruba",
+   "question_count": 40,
+   "duration_seconds": 7200,
+   "duration_scope": "sitting",
+   "scoring": {
+    "per_subject_max": 100,
+    "total_max": 400,
+    "negative_marking": false
+   },
+   "notes": "Structure from public descriptions of the UTME; to be confirmed against the current JAMB brochure. Scoring is an assumption: JAMB does not publish its method."
+  },
+  {
+   "exam": "utme",
+   "subject": "commerce",
+   "question_count": 40,
+   "duration_seconds": 7200,
+   "duration_scope": "sitting",
+   "scoring": {
+    "per_subject_max": 100,
+    "total_max": 400,
+    "negative_marking": false
+   },
+   "notes": "Structure from public descriptions of the UTME; to be confirmed against the current JAMB brochure. Scoring is an assumption: JAMB does not publish its method."
+  },
+  {
+   "exam": "utme",
+   "subject": "accounting",
+   "question_count": 40,
+   "duration_seconds": 7200,
+   "duration_scope": "sitting",
+   "scoring": {
+    "per_subject_max": 100,
+    "total_max": 400,
+    "negative_marking": false
+   },
+   "notes": "Structure from public descriptions of the UTME; to be confirmed against the current JAMB brochure. Scoring is an assumption: JAMB does not publish its method."
+  },
+  {
+   "exam": "utme",
+   "subject": "home-economics",
+   "question_count": 40,
+   "duration_seconds": 7200,
+   "duration_scope": "sitting",
+   "scoring": {
+    "per_subject_max": 100,
+    "total_max": 400,
+    "negative_marking": false
+   },
+   "notes": "Structure from public descriptions of the UTME; to be confirmed against the current JAMB brochure. Scoring is an assumption: JAMB does not publish its method."
+  },
+  {
+   "exam": "wassce",
+   "subject": null,
+   "question_count": 50,
+   "duration_seconds": 3600,
+   "duration_scope": "paper",
+   "scoring": {
+    "marks_per_question": 1,
+    "negative_marking": false
+   },
+   "notes": "Placeholder default. Objective paper lengths differ by subject and are not yet confirmed against WAEC timetables and papers."
+  },
+  {
+   "exam": "wassce",
+   "subject": "mathematics",
+   "question_count": 50,
+   "duration_seconds": 5400,
+   "duration_scope": "paper",
+   "scoring": {
+    "marks_per_question": 1,
+    "negative_marking": false
+   },
+   "notes": "Duration of 1 h 30 min seen on 2026 WAEC timetables; question count not confirmed."
+  },
+  {
+   "exam": "wassce",
+   "subject": "biology",
+   "question_count": 50,
+   "duration_seconds": 3000,
+   "duration_scope": "paper",
+   "scoring": {
+    "marks_per_question": 1,
+    "negative_marking": false
+   },
+   "notes": "50 questions in 50 minutes per a 2026 WAEC timetable and third-party sources; to be confirmed."
+  }
+ ]
+}

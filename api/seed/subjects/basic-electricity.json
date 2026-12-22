@@ -1,0 +1,313 @@
+{
+  "subject": "basic-electricity",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "ohms-law-and-resistance",
+      "name": "Ohm's Law and Resistance"
+    },
+    {
+      "slug": "dc-circuits",
+      "name": "Direct Current Circuits"
+    },
+    {
+      "slug": "electrical-power-and-energy",
+      "name": "Electrical Power and Energy"
+    },
+    {
+      "slug": "capacitance",
+      "name": "Capacitors and Capacitance"
+    },
+    {
+      "slug": "magnetism-and-electromagnetism",
+      "name": "Magnetism and Electromagnetism"
+    },
+    {
+      "slug": "ac-circuits",
+      "name": "Alternating Current Circuits"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "ohms-law-and-resistance",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A potential difference of $12\\ \\text{V}$ is applied across a resistor of $4\\ \\Omega$. What current flows through the resistor?",
+      "options": [
+        {
+          "label": "A",
+          "body": "$0.33\\ \\text{A}$"
+        },
+        {
+          "label": "B",
+          "body": "$3\\ \\text{A}$"
+        },
+        {
+          "label": "C",
+          "body": "$8\\ \\text{A}$"
+        },
+        {
+          "label": "D",
+          "body": "$48\\ \\text{A}$"
+        }
+      ],
+      "answer": "B",
+      "explanation": "From Ohm's law, $I = \\dfrac{V}{R} = \\dfrac{12}{4} = 3\\ \\text{A}$. Option A inverts the ratio and option D multiplies the two quantities instead of dividing."
+    },
+    {
+      "topic": "dc-circuits",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Resistors of $6\\ \\Omega$ and $3\\ \\Omega$ are connected in parallel, and the combination is connected in series with a $4\\ \\Omega$ resistor. What is the total resistance of the circuit?",
+      "options": [
+        {
+          "label": "A",
+          "body": "$13\\ \\Omega$"
+        },
+        {
+          "label": "B",
+          "body": "$8.5\\ \\Omega$"
+        },
+        {
+          "label": "C",
+          "body": "$6\\ \\Omega$"
+        },
+        {
+          "label": "D",
+          "body": "$2\\ \\Omega$"
+        }
+      ],
+      "answer": "C",
+      "explanation": "For the parallel pair, $R_p = \\dfrac{6 \\times 3}{6 + 3} = \\dfrac{18}{9} = 2\\ \\Omega$. Adding the series resistor gives $R_T = 2 + 4 = 6\\ \\Omega$. Option A wrongly treats all three resistors as being in series."
+    },
+    {
+      "topic": "electrical-power-and-energy",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "An electric heater draws a current of $5\\ \\text{A}$ from a $240\\ \\text{V}$ supply. How much energy does it consume in 3 hours?",
+      "options": [
+        {
+          "label": "A",
+          "body": "$3.6\\ \\text{kWh}$"
+        },
+        {
+          "label": "B",
+          "body": "$1.2\\ \\text{kWh}$"
+        },
+        {
+          "label": "C",
+          "body": "$0.4\\ \\text{kWh}$"
+        },
+        {
+          "label": "D",
+          "body": "$144\\ \\text{kWh}$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Power $P = VI = 240 \\times 5 = 1200\\ \\text{W} = 1.2\\ \\text{kW}$. Energy $= Pt = 1.2\\ \\text{kW} \\times 3\\ \\text{h} = 3.6\\ \\text{kWh}$. Option B is the power in kilowatts, not the energy used in 3 hours."
+    },
+    {
+      "topic": "ohms-law-and-resistance",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A uniform wire has resistance $R$. Another wire of the same material is twice as long and has half the cross-sectional area. What is the resistance of the second wire?",
+      "options": [
+        {
+          "label": "A",
+          "body": "$\\frac{1}{4}R$"
+        },
+        {
+          "label": "B",
+          "body": "$R$"
+        },
+        {
+          "label": "C",
+          "body": "$2R$"
+        },
+        {
+          "label": "D",
+          "body": "$4R$"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Resistance is given by $R = \\dfrac{\\rho L}{A}$. For the second wire, $R' = \\dfrac{\\rho (2L)}{A/2} = 4\\dfrac{\\rho L}{A} = 4R$. Doubling the length doubles the resistance, and halving the area doubles it again."
+    },
+    {
+      "topic": "capacitance",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Capacitors of $6\\ \\mu\\text{F}$ and $3\\ \\mu\\text{F}$ are connected in series. What is their equivalent capacitance?",
+      "options": [
+        {
+          "label": "A",
+          "body": "$2\\ \\mu\\text{F}$"
+        },
+        {
+          "label": "B",
+          "body": "$4.5\\ \\mu\\text{F}$"
+        },
+        {
+          "label": "C",
+          "body": "$9\\ \\mu\\text{F}$"
+        },
+        {
+          "label": "D",
+          "body": "$18\\ \\mu\\text{F}$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "For capacitors in series, $\\dfrac{1}{C} = \\dfrac{1}{6} + \\dfrac{1}{3} = \\dfrac{3}{6}$, so $C = 2\\ \\mu\\text{F}$. Option C would be correct for a parallel connection, where capacitances add directly. The series value is always smaller than the smallest capacitor."
+    },
+    {
+      "topic": "magnetism-and-electromagnetism",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The SI unit of magnetic flux is the",
+      "options": [
+        {
+          "label": "A",
+          "body": "tesla"
+        },
+        {
+          "label": "B",
+          "body": "henry"
+        },
+        {
+          "label": "C",
+          "body": "weber"
+        },
+        {
+          "label": "D",
+          "body": "ampere-turn"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Magnetic flux $\\Phi$ is measured in webers (Wb). The tesla is the unit of magnetic flux density, which is flux per unit area ($1\\ \\text{T} = 1\\ \\text{Wb/m}^2$). The henry is the unit of inductance and the ampere-turn is the unit of magnetomotive force."
+    },
+    {
+      "topic": "magnetism-and-electromagnetism",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "An ideal transformer has 1000 turns on its primary winding and 50 turns on its secondary winding. If the primary is connected to a $240\\ \\text{V}$ a.c. supply, what is the secondary voltage?",
+      "options": [
+        {
+          "label": "A",
+          "body": "$4800\\ \\text{V}$"
+        },
+        {
+          "label": "B",
+          "body": "$12\\ \\text{V}$"
+        },
+        {
+          "label": "C",
+          "body": "$20\\ \\text{V}$"
+        },
+        {
+          "label": "D",
+          "body": "$4.8\\ \\text{V}$"
+        }
+      ],
+      "answer": "B",
+      "explanation": "For an ideal transformer, $\\dfrac{V_s}{V_p} = \\dfrac{N_s}{N_p}$. Therefore $V_s = 240 \\times \\dfrac{50}{1000} = 12\\ \\text{V}$. Option A inverts the turns ratio, which would describe a step-up transformer."
+    },
+    {
+      "topic": "ac-circuits",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A sinusoidal alternating voltage has a peak value of $340\\ \\text{V}$. Its root mean square (r.m.s.) value is approximately",
+      "options": [
+        {
+          "label": "A",
+          "body": "$170\\ \\text{V}$"
+        },
+        {
+          "label": "B",
+          "body": "$216\\ \\text{V}$"
+        },
+        {
+          "label": "C",
+          "body": "$481\\ \\text{V}$"
+        },
+        {
+          "label": "D",
+          "body": "$240\\ \\text{V}$"
+        }
+      ],
+      "answer": "D",
+      "explanation": "For a sine wave, $V_{\\text{rms}} = \\dfrac{V_{\\text{peak}}}{\\sqrt{2}} = 0.707 \\times 340 \\approx 240\\ \\text{V}$. Option B uses the factor 0.637, which gives the average value over half a cycle, not the r.m.s. value. Option C multiplies by $\\sqrt{2}$ instead of dividing."
+    },
+    {
+      "topic": "ac-circuits",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A coil of resistance $30\\ \\Omega$ and inductive reactance $40\\ \\Omega$ is connected to a $100\\ \\text{V}$ a.c. supply. What current flows in the coil?",
+      "options": [
+        {
+          "label": "A",
+          "body": "$1.43\\ \\text{A}$"
+        },
+        {
+          "label": "B",
+          "body": "$3.33\\ \\text{A}$"
+        },
+        {
+          "label": "C",
+          "body": "$2\\ \\text{A}$"
+        },
+        {
+          "label": "D",
+          "body": "$2.5\\ \\text{A}$"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The impedance is $Z = \\sqrt{R^2 + X_L^2} = \\sqrt{30^2 + 40^2} = \\sqrt{2500} = 50\\ \\Omega$. Current $I = \\dfrac{V}{Z} = \\dfrac{100}{50} = 2\\ \\text{A}$. Option A wrongly adds resistance and reactance arithmetically to get $70\\ \\Omega$; they must be added as phasors."
+    },
+    {
+      "topic": "dc-circuits",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Three dry cells, each of e.m.f. $1.5\\ \\text{V}$, are connected in series aiding in a torch. What is the total e.m.f. of the battery?",
+      "options": [
+        {
+          "label": "A",
+          "body": "$0.5\\ \\text{V}$"
+        },
+        {
+          "label": "B",
+          "body": "$1.5\\ \\text{V}$"
+        },
+        {
+          "label": "C",
+          "body": "$3.0\\ \\text{V}$"
+        },
+        {
+          "label": "D",
+          "body": "$4.5\\ \\text{V}$"
+        }
+      ],
+      "answer": "D",
+      "explanation": "When cells are connected in series aiding, their e.m.f.s add: $E = 3 \\times 1.5 = 4.5\\ \\text{V}$. Option B would be the e.m.f. if the three identical cells were connected in parallel."
+    }
+  ]
+}

@@ -1,0 +1,309 @@
+{
+  "subject": "mining",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "minerals-and-their-occurrence",
+      "name": "Minerals and their occurrence in Nigeria"
+    },
+    {
+      "slug": "mineral-exploration",
+      "name": "Mineral exploration"
+    },
+    {
+      "slug": "mining-methods",
+      "name": "Mining methods"
+    },
+    {
+      "slug": "mineral-processing",
+      "name": "Mineral processing"
+    },
+    {
+      "slug": "mine-safety-and-environment",
+      "name": "Mine safety and environment"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "minerals-and-their-occurrence",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Enugu earned the nickname \"Coal City\" because of the historical mining of which mineral there?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Tin"
+        },
+        {
+          "label": "B",
+          "body": "Gold"
+        },
+        {
+          "label": "C",
+          "body": "Coal"
+        },
+        {
+          "label": "D",
+          "body": "Limestone"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Coal was discovered near Enugu early in the twentieth century and mined there for decades, giving the city its nickname. Tin is associated with the Jos Plateau, and limestone with cement-producing areas such as Ewekoro and Obajana."
+    },
+    {
+      "topic": "minerals-and-their-occurrence",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Cassiterite, mined for many years on the Jos Plateau, is the chief ore of",
+      "options": [
+        {
+          "label": "A",
+          "body": "tin"
+        },
+        {
+          "label": "B",
+          "body": "lead"
+        },
+        {
+          "label": "C",
+          "body": "iron"
+        },
+        {
+          "label": "D",
+          "body": "aluminium"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Cassiterite is tin oxide, $\\mathrm{SnO_2}$, the principal ore of tin. The chief ore of lead is galena, iron is obtained from ores such as haematite, and aluminium from bauxite."
+    },
+    {
+      "topic": "minerals-and-their-occurrence",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which mineral resource is the principal raw material for the manufacture of cement?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Barite"
+        },
+        {
+          "label": "B",
+          "body": "Columbite"
+        },
+        {
+          "label": "C",
+          "body": "Kaolin"
+        },
+        {
+          "label": "D",
+          "body": "Limestone"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Cement is made by heating limestone (mainly calcium carbonate, $\\mathrm{CaCO_3}$) with clay or shale in a kiln to form clinker, which is then ground with a little gypsum. Barite is used mainly in drilling mud, columbite is an ore of niobium, and kaolin is used in ceramics and paper."
+    },
+    {
+      "topic": "mining-methods",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "An ore body lies close to the surface beneath a thin cover of soil. Which mining method is generally the most suitable?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Shaft mining"
+        },
+        {
+          "label": "B",
+          "body": "Open-cast mining"
+        },
+        {
+          "label": "C",
+          "body": "Solution mining"
+        },
+        {
+          "label": "D",
+          "body": "Drift mining"
+        }
+      ],
+      "answer": "B",
+      "explanation": "When a deposit is near the surface it is cheapest and safest to strip off the overburden and dig the ore from an open pit. Shaft and drift mining are underground methods used for deeper deposits, and solution mining is used for soluble minerals such as salt."
+    },
+    {
+      "topic": "mining-methods",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A nearly horizontal passage driven from a hillside into an underground mine to give access to the ore body is called",
+      "options": [
+        {
+          "label": "A",
+          "body": "a shaft"
+        },
+        {
+          "label": "B",
+          "body": "a stope"
+        },
+        {
+          "label": "C",
+          "body": "an adit"
+        },
+        {
+          "label": "D",
+          "body": "a winze"
+        }
+      ],
+      "answer": "C",
+      "explanation": "An adit is a horizontal or gently sloping entrance driven into a hillside. A shaft is a vertical or steeply inclined opening from the surface, a stope is the underground space from which ore is extracted, and a winze is a small shaft sunk downward between levels inside the mine."
+    },
+    {
+      "topic": "mineral-exploration",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which exploration technique brings up a continuous cylindrical sample of rock from depth for examination and assay?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Diamond core drilling"
+        },
+        {
+          "label": "B",
+          "body": "Panning"
+        },
+        {
+          "label": "C",
+          "body": "Aerial photography"
+        },
+        {
+          "label": "D",
+          "body": "Geological mapping"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A diamond core drill cuts a ring-shaped hole and recovers the solid cylinder of rock (the core) left in the middle, showing the rock types and grades at depth. Panning tests loose sediments for heavy minerals, while aerial photography and mapping study the surface only."
+    },
+    {
+      "topic": "mineral-processing",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In which mineral-processing method are finely ground mineral particles made to attach to air bubbles and rise to the surface of a tank, leaving waste particles behind?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Magnetic separation"
+        },
+        {
+          "label": "B",
+          "body": "Jigging"
+        },
+        {
+          "label": "C",
+          "body": "Hand picking"
+        },
+        {
+          "label": "D",
+          "body": "Froth flotation"
+        }
+      ],
+      "answer": "D",
+      "explanation": "In froth flotation, reagents make the wanted mineral particles water-repellent so they cling to air bubbles and are skimmed off in the froth, while the gangue stays wetted and sinks. Magnetic separation relies on magnetism, jigging on differences in density, and hand picking on appearance."
+    },
+    {
+      "topic": "mineral-processing",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A mine treats 500 tonnes of ore containing 2% tin. If the processing plant recovers 80% of the tin in the ore, what mass of tin is recovered?",
+      "options": [
+        {
+          "label": "A",
+          "body": "10 tonnes"
+        },
+        {
+          "label": "B",
+          "body": "8 tonnes"
+        },
+        {
+          "label": "C",
+          "body": "12.5 tonnes"
+        },
+        {
+          "label": "D",
+          "body": "80 tonnes"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Tin in the ore $= \\dfrac{2}{100} \\times 500 = 10$ tonnes. Tin recovered $= \\dfrac{80}{100} \\times 10 = 8$ tonnes. The answer 10 tonnes ignores the fact that only 80% of the metal is recovered."
+    },
+    {
+      "topic": "mine-safety-and-environment",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which gas, released from coal seams, forms an explosive mixture with air and is a major hazard in underground coal mines?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Methane"
+        },
+        {
+          "label": "B",
+          "body": "Nitrogen"
+        },
+        {
+          "label": "C",
+          "body": "Carbon dioxide"
+        },
+        {
+          "label": "D",
+          "body": "Helium"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Methane ($\\mathrm{CH_4}$), known to miners as firedamp, is flammable and explodes when mixed with air in certain proportions and ignited. Carbon dioxide can suffocate miners but does not burn, and nitrogen and helium are not flammable. Good ventilation and gas monitoring are used to control methane."
+    },
+    {
+      "topic": "mine-safety-and-environment",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Backfilling a worked-out pit, replacing the topsoil and planting vegetation so the land can be used again is known as",
+      "options": [
+        {
+          "label": "A",
+          "body": "beneficiation"
+        },
+        {
+          "label": "B",
+          "body": "prospecting"
+        },
+        {
+          "label": "C",
+          "body": "stripping"
+        },
+        {
+          "label": "D",
+          "body": "reclamation"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Reclamation is the restoration of mined land to a safe and useful condition after mining ends. Beneficiation is the upgrading of ore, prospecting is the search for deposits, and stripping is the removal of overburden before mining."
+    }
+  ]
+}

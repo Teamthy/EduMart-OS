@@ -1,0 +1,309 @@
+{
+  "subject": "health-education",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "personal-health",
+      "name": "Personal and Community Health"
+    },
+    {
+      "slug": "food-and-nutrition",
+      "name": "Food and Nutrition"
+    },
+    {
+      "slug": "diseases",
+      "name": "Communicable and Non-communicable Diseases"
+    },
+    {
+      "slug": "first-aid-and-safety",
+      "name": "First Aid and Safety Education"
+    },
+    {
+      "slug": "drug-education",
+      "name": "Drug Use, Misuse and Abuse"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "food-and-nutrition",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Bleeding gums, loose teeth and slow healing of wounds are signs of scurvy. Scurvy results from a lack of which vitamin in the diet?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Vitamin A"
+        },
+        {
+          "label": "B",
+          "body": "Vitamin B₁"
+        },
+        {
+          "label": "C",
+          "body": "Vitamin C"
+        },
+        {
+          "label": "D",
+          "body": "Vitamin D"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Scurvy is caused by a deficiency of vitamin C (ascorbic acid), which the body needs to make collagen for healthy gums, blood vessels and wound healing. Lack of vitamin A leads to night blindness, lack of vitamin B₁ to beriberi, and lack of vitamin D to rickets. Fresh fruits such as oranges and guavas are good sources of vitamin C."
+    },
+    {
+      "topic": "diseases",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Malaria parasites are passed from an infected person to a healthy person by the bite of the",
+      "options": [
+        {
+          "label": "A",
+          "body": "female *Anopheles* mosquito"
+        },
+        {
+          "label": "B",
+          "body": "male *Anopheles* mosquito"
+        },
+        {
+          "label": "C",
+          "body": "tsetse fly"
+        },
+        {
+          "label": "D",
+          "body": "housefly"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The *Plasmodium* parasite that causes malaria is carried by the female *Anopheles* mosquito, which needs a blood meal to develop her eggs. Male mosquitoes feed on plant juices and do not bite people. The tsetse fly transmits sleeping sickness, while the housefly spreads germs that cause diseases such as cholera and dysentery."
+    },
+    {
+      "topic": "diseases",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following is a non-communicable disease?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Tuberculosis"
+        },
+        {
+          "label": "B",
+          "body": "Cholera"
+        },
+        {
+          "label": "C",
+          "body": "Measles"
+        },
+        {
+          "label": "D",
+          "body": "Hypertension"
+        }
+      ],
+      "answer": "D",
+      "explanation": "A non-communicable disease is one that cannot be passed from one person to another. Hypertension (high blood pressure) is linked to factors such as heredity, diet, stress and lack of exercise, not to germs. Tuberculosis and cholera are caused by bacteria and measles by a virus, so all three can spread between people."
+    },
+    {
+      "topic": "first-aid-and-safety",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "During break time at a school in Ibadan, Tunde's nose starts to bleed. What is the correct first aid?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Lay him flat on his back and raise his legs"
+        },
+        {
+          "label": "B",
+          "body": "Sit him down leaning slightly forward and pinch the soft part of his nose"
+        },
+        {
+          "label": "C",
+          "body": "Tilt his head far back and ask him to swallow the blood"
+        },
+        {
+          "label": "D",
+          "body": "Ask him to blow his nose hard several times"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The casualty should sit, lean slightly forward and pinch the soft part of the nose for about ten minutes while breathing through the mouth. Leaning forward lets the blood drain out through the nostrils. Tilting the head back makes the blood run down the throat, where it can cause choking or vomiting, and blowing the nose disturbs the clot that is forming."
+    },
+    {
+      "topic": "food-and-nutrition",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A two-year-old child has a swollen belly, swollen feet, thin reddish hair and peeling skin. The child most likely suffers from kwashiorkor, which is caused mainly by a diet lacking in",
+      "options": [
+        {
+          "label": "A",
+          "body": "fats and oils"
+        },
+        {
+          "label": "B",
+          "body": "protein"
+        },
+        {
+          "label": "C",
+          "body": "water"
+        },
+        {
+          "label": "D",
+          "body": "roughage"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Kwashiorkor is a form of protein-energy malnutrition caused mainly by a severe shortage of protein in the diet, often after a child is weaned onto starchy foods only. The lack of protein in the blood allows fluid to collect in the tissues, producing the swollen feet and belly (oedema). Adding protein-rich foods such as beans, eggs, fish and milk treats and prevents it."
+    },
+    {
+      "topic": "diseases",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Cholera spreads in a community mainly through",
+      "options": [
+        {
+          "label": "A",
+          "body": "food and water contaminated with infected faeces"
+        },
+        {
+          "label": "B",
+          "body": "droplets released when a patient coughs"
+        },
+        {
+          "label": "C",
+          "body": "the bite of an infected mosquito"
+        },
+        {
+          "label": "D",
+          "body": "sharing clothes with a patient"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Cholera is caused by the bacterium *Vibrio cholerae*, which leaves the body in the faeces of an infected person. People catch it by taking in food or water contaminated with those faeces, so it is called a faeco-oral (water-borne) disease. It is not spread by coughing, as tuberculosis is, nor by mosquitoes, as malaria is."
+    },
+    {
+      "topic": "drug-education",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Chidi buys antibiotics from a roadside vendor and takes them for a headache without seeing a health worker. This practice is known as",
+      "options": [
+        {
+          "label": "A",
+          "body": "drug tolerance"
+        },
+        {
+          "label": "B",
+          "body": "drug trafficking"
+        },
+        {
+          "label": "C",
+          "body": "self-medication"
+        },
+        {
+          "label": "D",
+          "body": "drug dependence"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Self-medication means treating oneself with medicines without the advice or prescription of a qualified health worker. It is dangerous because the wrong drug or dose may be taken and the real illness may be hidden. Drug tolerance and dependence describe how the body reacts after repeated use of a drug, and drug trafficking is the illegal trade in drugs."
+    },
+    {
+      "topic": "first-aid-and-safety",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The first aid treatment for a sprained ankle is often remembered by the letters R.I.C.E. What do the letters stand for?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Rub, Ice, Cover, Exercise"
+        },
+        {
+          "label": "B",
+          "body": "Rest, Inspect, Clean, Elevate"
+        },
+        {
+          "label": "C",
+          "body": "Run, Ice, Compress, Exercise"
+        },
+        {
+          "label": "D",
+          "body": "Rest, Ice, Compression, Elevation"
+        }
+      ],
+      "answer": "D",
+      "explanation": "R.I.C.E. stands for Rest, Ice, Compression and Elevation. Resting prevents further damage, ice and a firm bandage reduce swelling and pain, and raising the limb helps fluid drain away from the joint. Rubbing or exercising a freshly sprained joint increases the bleeding and swelling in the tissues."
+    },
+    {
+      "topic": "diseases",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The BCG vaccine given to babies shortly after birth protects them against",
+      "options": [
+        {
+          "label": "A",
+          "body": "tuberculosis"
+        },
+        {
+          "label": "B",
+          "body": "poliomyelitis"
+        },
+        {
+          "label": "C",
+          "body": "measles"
+        },
+        {
+          "label": "D",
+          "body": "tetanus"
+        }
+      ],
+      "answer": "A",
+      "explanation": "BCG (Bacillus Calmette–Guérin) is the vaccine against tuberculosis and is given at birth or soon after. Poliomyelitis is prevented with the polio vaccine, measles with the measles vaccine, and tetanus with tetanus toxoid, which is part of the combined vaccines given later in infancy."
+    },
+    {
+      "topic": "personal-health",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Body mass index (BMI) is body mass in kilograms divided by the square of height in metres. A BMI from 18.5 to 24.9 is classed as normal, 25.0 to 29.9 as overweight, and 30.0 or more as obese. Mr Bello has a mass of 72 kg and a height of 1.60 m. How is he classified?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Underweight"
+        },
+        {
+          "label": "B",
+          "body": "Normal weight"
+        },
+        {
+          "label": "C",
+          "body": "Overweight"
+        },
+        {
+          "label": "D",
+          "body": "Obese"
+        }
+      ],
+      "answer": "C",
+      "explanation": "$\\text{BMI} = \\dfrac{72}{1.60^2} = \\dfrac{72}{2.56} \\approx 28.1\\ \\text{kg/m}^2$. This value lies between 25.0 and 29.9, so Mr Bello is overweight. A common error is to divide by the height without squaring it, which gives 45 and wrongly suggests obesity."
+    }
+  ]
+}

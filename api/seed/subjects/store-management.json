@@ -1,0 +1,313 @@
+{
+  "subject": "store-management",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "purpose-and-organisation-of-stores",
+      "name": "Purpose and Organisation of Stores"
+    },
+    {
+      "slug": "stock-control",
+      "name": "Stock Control"
+    },
+    {
+      "slug": "store-records",
+      "name": "Store Records"
+    },
+    {
+      "slug": "receipt-and-issue-of-goods",
+      "name": "Receipt and Issue of Goods"
+    },
+    {
+      "slug": "stocktaking",
+      "name": "Stocktaking"
+    },
+    {
+      "slug": "safety-and-security",
+      "name": "Safety and Security in the Store"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "purpose-and-organisation-of-stores",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The main purpose of a store in an organisation is to",
+      "options": [
+        {
+          "label": "A",
+          "body": "keep materials safely and in good condition until they are needed"
+        },
+        {
+          "label": "B",
+          "body": "advertise the products of the organisation"
+        },
+        {
+          "label": "C",
+          "body": "prepare the final accounts of the organisation"
+        },
+        {
+          "label": "D",
+          "body": "fix the selling prices of goods"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A store holds materials and goods safely, protects them from damage, theft and deterioration, and makes them available when required. Advertising, accounting and pricing are carried out by the marketing and accounts departments."
+    },
+    {
+      "topic": "stock-control",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A storekeeper in a supermarket in Abuja always issues the oldest cartons of milk before newer deliveries. This method of issuing stock is known as",
+      "options": [
+        {
+          "label": "A",
+          "body": "last in, first out"
+        },
+        {
+          "label": "B",
+          "body": "average cost"
+        },
+        {
+          "label": "C",
+          "body": "first in, first out"
+        },
+        {
+          "label": "D",
+          "body": "just in time"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Under first in, first out (FIFO) the goods received earliest are issued first. It is suitable for perishable items such as milk because it prevents old stock from expiring in the store. Last in, first out would issue the newest deliveries first."
+    },
+    {
+      "topic": "stock-control",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The maximum daily usage of an item is 50 units and the maximum lead time is 6 days. Using $\\text{Re-order level} = \\text{maximum usage} \\times \\text{maximum lead time}$, the re-order level is",
+      "options": [
+        {
+          "label": "A",
+          "body": "56 units"
+        },
+        {
+          "label": "B",
+          "body": "300 units"
+        },
+        {
+          "label": "C",
+          "body": "44 units"
+        },
+        {
+          "label": "D",
+          "body": "600 units"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Re-order level = $50 \\times 6 = 300$ units. When the stock balance falls to 300 units a new order should be placed, so that the stock does not run out before the delivery arrives. Options A and C wrongly add or subtract the two figures instead of multiplying them."
+    },
+    {
+      "topic": "store-records",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which record is kept with each item at its storage location to show the quantities received, issued and the balance in hand?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Invoice"
+        },
+        {
+          "label": "B",
+          "body": "Purchase order"
+        },
+        {
+          "label": "C",
+          "body": "Waybill"
+        },
+        {
+          "label": "D",
+          "body": "Bin card"
+        }
+      ],
+      "answer": "D",
+      "explanation": "A bin card is attached to or kept near the bin, rack or shelf where an item is stored, and it is updated each time goods are received or issued. An invoice and a purchase order are buying documents, and a waybill accompanies goods in transit."
+    },
+    {
+      "topic": "receipt-and-issue-of-goods",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A production supervisor who needs materials from the store must present an authorised",
+      "options": [
+        {
+          "label": "A",
+          "body": "stores requisition note"
+        },
+        {
+          "label": "B",
+          "body": "goods received note"
+        },
+        {
+          "label": "C",
+          "body": "credit note"
+        },
+        {
+          "label": "D",
+          "body": "delivery note"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A stores (materials) requisition note is the signed authority for the storekeeper to issue materials to a department. A goods received note records goods coming into the store, a delivery note comes from the supplier, and a credit note is issued for returns or overcharges."
+    },
+    {
+      "topic": "receipt-and-issue-of-goods",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "After a delivery from a supplier has been inspected and accepted, the storekeeper records the details on a",
+      "options": [
+        {
+          "label": "A",
+          "body": "purchase order"
+        },
+        {
+          "label": "B",
+          "body": "delivery note"
+        },
+        {
+          "label": "C",
+          "body": "goods received note"
+        },
+        {
+          "label": "D",
+          "body": "stores requisition note"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The goods received note (GRN) is prepared by the receiving store to show the description and quantity of goods actually received and accepted. The delivery note is prepared by the supplier, not the storekeeper, and the purchase order is prepared by the buyer before the goods are delivered."
+    },
+    {
+      "topic": "stocktaking",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A bin card for packets of A4 paper shows the following for a month.\n\n| Details | Packets |\n|---|---|\n| Opening balance | 120 |\n| Receipts | 80 |\n| Issues | 150 |\n\nAt stocktaking, 46 packets are physically counted. What does the stocktaking reveal?",
+      "options": [
+        {
+          "label": "A",
+          "body": "A surplus of 4 packets"
+        },
+        {
+          "label": "B",
+          "body": "A shortage of 4 packets"
+        },
+        {
+          "label": "C",
+          "body": "A shortage of 24 packets"
+        },
+        {
+          "label": "D",
+          "body": "No discrepancy"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Book balance = $120 + 80 - 150 = 50$ packets. The physical count is 46 packets, so the store holds $50 - 46 = 4$ packets fewer than the records show. This is a shortage of 4 packets, which must be investigated."
+    },
+    {
+      "topic": "stocktaking",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Under which system are different sections of the store counted in rotation throughout the year, without closing the store?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Annual stocktaking"
+        },
+        {
+          "label": "B",
+          "body": "Periodic stocktaking"
+        },
+        {
+          "label": "C",
+          "body": "Spot checking"
+        },
+        {
+          "label": "D",
+          "body": "Continuous stocktaking"
+        }
+      ],
+      "answer": "D",
+      "explanation": "In continuous stocktaking, a few items are counted each day or week so that every item is checked at least once in the year, and normal store operations go on. Annual and periodic stocktaking count the whole stock at fixed dates, usually with the store closed. A spot check is only a surprise check on a few selected items."
+    },
+    {
+      "topic": "safety-and-security",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Highly flammable goods such as kerosene and paint thinners should be stored",
+      "options": [
+        {
+          "label": "A",
+          "body": "in a cool, well-ventilated place away from naked flames"
+        },
+        {
+          "label": "B",
+          "body": "beside the generator for easy access"
+        },
+        {
+          "label": "C",
+          "body": "in open containers near the entrance"
+        },
+        {
+          "label": "D",
+          "body": "on the highest shelf above food items"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Flammable liquids give off vapour that can catch fire easily, so they must be kept in closed containers in a cool, ventilated area away from flames, sparks and heat. Keeping them near a generator or in open containers creates a serious fire risk."
+    },
+    {
+      "topic": "stock-control",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The re-order level of an item is 300 units. The average usage is 40 units per day and the average lead time is 5 days. Using $\\text{Minimum stock level} = \\text{Re-order level} - (\\text{average usage} \\times \\text{average lead time})$, the minimum stock level is",
+      "options": [
+        {
+          "label": "A",
+          "body": "255 units"
+        },
+        {
+          "label": "B",
+          "body": "200 units"
+        },
+        {
+          "label": "C",
+          "body": "100 units"
+        },
+        {
+          "label": "D",
+          "body": "500 units"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Average usage during the lead time = $40 \\times 5 = 200$ units. Minimum stock level = $300 - 200 = 100$ units. Option B is only the usage during the lead time, and option D wrongly adds it to the re-order level."
+    }
+  ]
+}

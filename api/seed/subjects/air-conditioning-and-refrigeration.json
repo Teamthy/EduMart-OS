@@ -1,0 +1,309 @@
+{
+  "subject": "air-conditioning-and-refrigeration",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "heat-and-temperature",
+      "name": "Heat and Temperature"
+    },
+    {
+      "slug": "refrigeration-cycle",
+      "name": "The Vapour-Compression Refrigeration Cycle"
+    },
+    {
+      "slug": "refrigerants",
+      "name": "Refrigerants"
+    },
+    {
+      "slug": "air-conditioning-systems",
+      "name": "Air-Conditioning Systems"
+    },
+    {
+      "slug": "servicing-tools-and-safety",
+      "name": "Servicing, Tools and Safety"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "heat-and-temperature",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The thermostat of an air conditioner in an office in Abuja is set at 25 °C. What is this temperature on the Fahrenheit scale?",
+      "options": [
+        {
+          "label": "A",
+          "body": "45 °F"
+        },
+        {
+          "label": "B",
+          "body": "57 °F"
+        },
+        {
+          "label": "C",
+          "body": "77 °F"
+        },
+        {
+          "label": "D",
+          "body": "102.6 °F"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Using $F = \\frac{9}{5}C + 32$: $F = \\frac{9}{5} \\times 25 + 32 = 45 + 32 = 77$ °F. 45 is only the first part of the working, before 32 is added."
+    },
+    {
+      "topic": "heat-and-temperature",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The heat that changes a substance from liquid to vapour without changing its temperature is called",
+      "options": [
+        {
+          "label": "A",
+          "body": "latent heat"
+        },
+        {
+          "label": "B",
+          "body": "sensible heat"
+        },
+        {
+          "label": "C",
+          "body": "specific heat"
+        },
+        {
+          "label": "D",
+          "body": "superheat"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Latent (hidden) heat is absorbed or released during a change of state at constant temperature; it is the latent heat of vaporisation that a refrigerant absorbs as it boils in the evaporator. Sensible heat is heat that causes a change in temperature that can be measured with a thermometer."
+    },
+    {
+      "topic": "refrigeration-cycle",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In a vapour-compression system, which is the correct order in which the refrigerant passes through the main components, starting from the compressor?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Compressor → evaporator → condenser → expansion device"
+        },
+        {
+          "label": "B",
+          "body": "Compressor → condenser → expansion device → evaporator"
+        },
+        {
+          "label": "C",
+          "body": "Compressor → expansion device → condenser → evaporator"
+        },
+        {
+          "label": "D",
+          "body": "Compressor → condenser → evaporator → expansion device"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The compressor discharges hot high-pressure vapour to the condenser, where it gives up heat and becomes liquid. The liquid passes through the expansion device (capillary tube or expansion valve), where its pressure drops, and then boils in the evaporator before returning to the compressor as vapour."
+    },
+    {
+      "topic": "refrigeration-cycle",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In which component of a refrigerator does the refrigerant absorb heat from the food compartment?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Condenser"
+        },
+        {
+          "label": "B",
+          "body": "Compressor"
+        },
+        {
+          "label": "C",
+          "body": "Filter-drier"
+        },
+        {
+          "label": "D",
+          "body": "Evaporator"
+        }
+      ],
+      "answer": "D",
+      "explanation": "In the evaporator the low-pressure liquid refrigerant boils, taking the latent heat it needs from the air and food in the cabinet, which are therefore cooled. The condenser does the opposite: it rejects heat to the surrounding air outside the cabinet."
+    },
+    {
+      "topic": "refrigeration-cycle",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In what condition should the refrigerant be as it enters the compressor of a correctly working system?",
+      "options": [
+        {
+          "label": "A",
+          "body": "High-pressure liquid"
+        },
+        {
+          "label": "B",
+          "body": "Low-pressure liquid"
+        },
+        {
+          "label": "C",
+          "body": "Low-pressure vapour"
+        },
+        {
+          "label": "D",
+          "body": "High-pressure vapour"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The refrigerant leaves the evaporator and travels along the suction line as a low-pressure vapour, and the compressor raises its pressure and temperature. Liquid must not enter the compressor because liquids are practically incompressible and can damage the valves. High-pressure vapour is the condition at the compressor outlet, not the inlet."
+    },
+    {
+      "topic": "refrigeration-cycle",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A cold-room plant removes heat at the rate of 6 kW while its compressor takes a power input of 2 kW. What is the coefficient of performance (COP) of the plant?",
+      "options": [
+        {
+          "label": "A",
+          "body": "3"
+        },
+        {
+          "label": "B",
+          "body": "0.33"
+        },
+        {
+          "label": "C",
+          "body": "4"
+        },
+        {
+          "label": "D",
+          "body": "12"
+        }
+      ],
+      "answer": "A",
+      "explanation": "For a refrigerator, $\\text{COP} = \\frac{\\text{refrigerating effect}}{\\text{work input}} = \\frac{6\\ \\text{kW}}{2\\ \\text{kW}} = 3$. The value 0.33 is the ratio inverted, and 12 comes from multiplying instead of dividing."
+    },
+    {
+      "topic": "refrigerants",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which HFC refrigerant was widely adopted to replace R-12 in domestic refrigerators and car air conditioners because it does not deplete the ozone layer?",
+      "options": [
+        {
+          "label": "A",
+          "body": "R-11"
+        },
+        {
+          "label": "B",
+          "body": "R-22"
+        },
+        {
+          "label": "C",
+          "body": "R-502"
+        },
+        {
+          "label": "D",
+          "body": "R-134a"
+        }
+      ],
+      "answer": "D",
+      "explanation": "R-134a is a hydrofluorocarbon (HFC); it contains no chlorine and so has zero ozone-depletion potential, which made it the standard replacement for the CFC R-12. R-11 and R-502 contain CFCs and R-22 is an HCFC; all three contain chlorine and damage the ozone layer."
+    },
+    {
+      "topic": "air-conditioning-systems",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "In a split-type room air conditioner, which components are housed in the outdoor unit?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Evaporator and blower fan"
+        },
+        {
+          "label": "B",
+          "body": "Compressor and condenser"
+        },
+        {
+          "label": "C",
+          "body": "Evaporator and compressor"
+        },
+        {
+          "label": "D",
+          "body": "Air filter and evaporator"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The outdoor unit contains the compressor, the condenser coil and the condenser fan, so that the noise and the rejected heat are kept outside the room. The indoor unit contains the evaporator coil, blower fan and air filter. The two units are joined by refrigerant pipes and cables."
+    },
+    {
+      "topic": "servicing-tools-and-safety",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Before a repaired refrigeration system is charged with refrigerant, it is evacuated with a vacuum pump mainly to",
+      "options": [
+        {
+          "label": "A",
+          "body": "remove air and moisture from the system"
+        },
+        {
+          "label": "B",
+          "body": "test the compressor motor windings"
+        },
+        {
+          "label": "C",
+          "body": "cool the condenser"
+        },
+        {
+          "label": "D",
+          "body": "lubricate the compressor"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Air is a non-condensable gas that raises the condensing pressure, and moisture can freeze at the expansion device and form acids with the refrigerant and oil. Pulling a deep vacuum lowers the boiling point of water so that moisture evaporates and is drawn out together with the air."
+    },
+    {
+      "topic": "servicing-tools-and-safety",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A simple and safe way to locate a suspected refrigerant leak at a flare joint is to",
+      "options": [
+        {
+          "label": "A",
+          "body": "pass a lighted match near the joint"
+        },
+        {
+          "label": "B",
+          "body": "heat the joint with a brazing torch"
+        },
+        {
+          "label": "C",
+          "body": "apply soap solution and watch for bubbles"
+        },
+        {
+          "label": "D",
+          "body": "tighten every joint in the system without testing"
+        }
+      ],
+      "answer": "C",
+      "explanation": "When soap solution is brushed over a joint, escaping gas blows bubbles at the exact point of the leak. A naked flame is dangerous near refrigerant and oil, since some refrigerants are flammable and others form toxic products when heated. Tightening joints without testing does not show where the leak is."
+    }
+  ]
+}

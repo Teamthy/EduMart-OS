@@ -1,0 +1,313 @@
+{
+  "subject": "english-language",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "comprehension",
+      "name": "Comprehension"
+    },
+    {
+      "slug": "lexis-and-structure",
+      "name": "Lexis and Structure"
+    },
+    {
+      "slug": "oral-english",
+      "name": "Oral English"
+    },
+    {
+      "slug": "idioms-and-figurative-usage",
+      "name": "Idioms and Figurative Usage"
+    }
+  ],
+  "passages": [
+    {
+      "key": "p1",
+      "title": "The Patient Farmer",
+      "body": "When the first rains came to Ilesa that year, Mama Tunde did not rush to plant as her neighbours did. She had watched too many seasons to trust a single storm. While others scattered maize across their plots, she mended her fences, cleared the drainage channels and waited. For two weeks the sky stayed stubbornly bright, and the early seedlings withered in the hard soil. Her neighbours, who had laughed at her caution, now came to borrow seed for a second planting. She lent it without a word of reproach. When the rains finally settled, her farm was ready, and by harvest her barn was the fullest in the village. Patience, she liked to say, is not idleness; it is preparation that has not yet been seen.",
+      "lang": "en",
+      "dir": "ltr"
+    }
+  ],
+  "questions": [
+    {
+      "topic": "comprehension",
+      "difficulty": 1,
+      "passage": "p1",
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "According to the passage, why did Mama Tunde not plant when the first rains came?",
+      "options": [
+        {
+          "label": "A",
+          "body": "She had no maize seed left to plant."
+        },
+        {
+          "label": "B",
+          "body": "She did not believe that one storm meant the rainy season had truly begun."
+        },
+        {
+          "label": "C",
+          "body": "Her fences were broken, so she could not reach her farm."
+        },
+        {
+          "label": "D",
+          "body": "Her neighbours had advised her to wait for two weeks."
+        }
+      ],
+      "answer": "B",
+      "explanation": "The passage says she \"had watched too many seasons to trust a single storm\", so her delay came from experience, not from a lack of seed. In fact she later had enough seed to lend to others, which rules out option A. Her neighbours laughed at her caution rather than advising it."
+    },
+    {
+      "topic": "comprehension",
+      "difficulty": 2,
+      "passage": "p1",
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "As used in the passage, the word **stubbornly** is closest in meaning to",
+      "options": [
+        {
+          "label": "A",
+          "body": "angrily"
+        },
+        {
+          "label": "B",
+          "body": "briefly"
+        },
+        {
+          "label": "C",
+          "body": "persistently"
+        },
+        {
+          "label": "D",
+          "body": "faintly"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The sky stayed bright for two whole weeks in spite of the earlier storm, so \"stubbornly\" describes something that continues without giving way, that is, persistently. \"Briefly\" is the opposite of what happened, and the sky is not being described as angry or faint."
+    },
+    {
+      "topic": "comprehension",
+      "difficulty": 3,
+      "passage": "p1",
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The last sentence of the passage suggests that patience is best understood as",
+      "options": [
+        {
+          "label": "A",
+          "body": "a polite name for laziness"
+        },
+        {
+          "label": "B",
+          "body": "a way of avoiding one's neighbours"
+        },
+        {
+          "label": "C",
+          "body": "a matter of good luck"
+        },
+        {
+          "label": "D",
+          "body": "quiet work done in readiness for the right moment"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Mama Tunde says patience \"is not idleness; it is preparation that has not yet been seen\". While she waited she mended fences and cleared drains, so her patience was useful work whose results appeared later. Option A is exactly the view the sentence rejects."
+    },
+    {
+      "topic": "lexis-and-structure",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Choose the option nearest in meaning to the word in bold.\n\nThe principal gave a **candid** assessment of the mock examination results.",
+      "options": [
+        {
+          "label": "A",
+          "body": "frank"
+        },
+        {
+          "label": "B",
+          "body": "hurried"
+        },
+        {
+          "label": "C",
+          "body": "flattering"
+        },
+        {
+          "label": "D",
+          "body": "lengthy"
+        }
+      ],
+      "answer": "A",
+      "explanation": "\"Candid\" means open and honest, saying what one really thinks, so \"frank\" is the nearest in meaning. \"Flattering\" is almost the opposite, because a candid assessment does not hide unpleasant facts."
+    },
+    {
+      "topic": "lexis-and-structure",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Choose the option opposite in meaning to the word in bold.\n\nThe trader was **frugal** with the profit she made at Balogun Market.",
+      "options": [
+        {
+          "label": "A",
+          "body": "careful"
+        },
+        {
+          "label": "B",
+          "body": "honest"
+        },
+        {
+          "label": "C",
+          "body": "thrifty"
+        },
+        {
+          "label": "D",
+          "body": "extravagant"
+        }
+      ],
+      "answer": "D",
+      "explanation": "\"Frugal\" means careful not to waste money. Its opposite is \"extravagant\", which means spending more than is necessary. \"Thrifty\" and \"careful\" are similar in meaning to \"frugal\", so they cannot be the answer."
+    },
+    {
+      "topic": "lexis-and-structure",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Choose the option that best completes the sentence.\n\nNeither the teacher nor the students ______ aware of the change in the timetable yesterday.",
+      "options": [
+        {
+          "label": "A",
+          "body": "were"
+        },
+        {
+          "label": "B",
+          "body": "was"
+        },
+        {
+          "label": "C",
+          "body": "is"
+        },
+        {
+          "label": "D",
+          "body": "has been"
+        }
+      ],
+      "answer": "A",
+      "explanation": "With \"neither ... nor\", the verb agrees with the subject nearer to it. The nearer subject is the plural noun \"students\", and \"yesterday\" requires the past tense, so \"were\" is correct. \"Was\" would be right only if the nearer subject were singular."
+    },
+    {
+      "topic": "lexis-and-structure",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Choose the option that best completes the sentence.\n\nIf Chidi had left the house earlier, he ______ the bus to Enugu.",
+      "options": [
+        {
+          "label": "A",
+          "body": "will catch"
+        },
+        {
+          "label": "B",
+          "body": "would have caught"
+        },
+        {
+          "label": "C",
+          "body": "would catch"
+        },
+        {
+          "label": "D",
+          "body": "had caught"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The clause \"If Chidi had left\" is in the past perfect, which signals an unreal condition in the past (the third conditional). The main clause must therefore take \"would have\" + past participle: \"would have caught\". \"Would catch\" belongs with a simple past if-clause such as \"If Chidi left\"."
+    },
+    {
+      "topic": "oral-english",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Choose the word that has the same vowel sound as the one represented by the letters in bold.\n\ns**ea**t",
+      "options": [
+        {
+          "label": "A",
+          "body": "sit"
+        },
+        {
+          "label": "B",
+          "body": "set"
+        },
+        {
+          "label": "C",
+          "body": "piece"
+        },
+        {
+          "label": "D",
+          "body": "said"
+        }
+      ],
+      "answer": "C",
+      "explanation": "\"Seat\" contains the long vowel /iː/. \"Piece\" is pronounced /piːs/ and has the same vowel. \"Sit\" has the short vowel /ɪ/, while \"set\" and \"said\" both have /e/."
+    },
+    {
+      "topic": "oral-english",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which of the following words is stressed on the **second** syllable?",
+      "options": [
+        {
+          "label": "A",
+          "body": "advantage"
+        },
+        {
+          "label": "B",
+          "body": "educate"
+        },
+        {
+          "label": "C",
+          "body": "calendar"
+        },
+        {
+          "label": "D",
+          "body": "character"
+        }
+      ],
+      "answer": "A",
+      "explanation": "\"Advantage\" is pronounced ad-VAN-tage, with the main stress on the second syllable. \"Educate\", \"calendar\" and \"character\" are all stressed on the first syllable: ED-u-cate, CAL-en-dar, CHAR-ac-ter."
+    },
+    {
+      "topic": "idioms-and-figurative-usage",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Choose the option that best explains the expression in italics.\n\nNgozi *let the cat out of the bag* about her brother's surprise birthday party.",
+      "options": [
+        {
+          "label": "A",
+          "body": "set a pet free"
+        },
+        {
+          "label": "B",
+          "body": "spoiled the food for the party"
+        },
+        {
+          "label": "C",
+          "body": "refused to attend the party"
+        },
+        {
+          "label": "D",
+          "body": "revealed something that was meant to be a secret"
+        }
+      ],
+      "answer": "D",
+      "explanation": "\"To let the cat out of the bag\" is an idiom meaning to reveal a secret, usually by mistake. It has nothing to do with an actual cat, so the literal reading in option A is wrong. A surprise party depends on secrecy, which fits the idiom."
+    }
+  ]
+}

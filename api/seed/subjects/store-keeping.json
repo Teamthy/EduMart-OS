@@ -1,0 +1,309 @@
+{
+  "subject": "store-keeping",
+  "placeholder": false,
+  "topics": [
+    {
+      "slug": "functions-of-the-store",
+      "name": "Functions and organisation of the store"
+    },
+    {
+      "slug": "store-records",
+      "name": "Store records and documents"
+    },
+    {
+      "slug": "stock-control",
+      "name": "Stock control and stocktaking"
+    },
+    {
+      "slug": "storage-and-safety",
+      "name": "Storage, handling and safety"
+    },
+    {
+      "slug": "purchasing",
+      "name": "Purchasing and supply"
+    }
+  ],
+  "passages": [],
+  "questions": [
+    {
+      "topic": "functions-of-the-store",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The basic function of a store in an organisation is to",
+      "options": [
+        {
+          "label": "A",
+          "body": "advertise the firm's products."
+        },
+        {
+          "label": "B",
+          "body": "recruit new members of staff."
+        },
+        {
+          "label": "C",
+          "body": "receive, keep safe and issue materials when they are needed."
+        },
+        {
+          "label": "D",
+          "body": "prepare the firm's final accounts."
+        }
+      ],
+      "answer": "C",
+      "explanation": "A store exists to receive materials, keep them in good condition and issue them to users when required, while keeping records of these movements. Advertising, recruitment and final accounts belong to the marketing, personnel and accounts departments."
+    },
+    {
+      "topic": "store-records",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A bin card is a record that shows the",
+      "options": [
+        {
+          "label": "A",
+          "body": "quantity received, quantity issued and balance of one stock item, kept where the item is stored."
+        },
+        {
+          "label": "B",
+          "body": "salaries paid to store staff each month."
+        },
+        {
+          "label": "C",
+          "body": "names and addresses of all the firm's suppliers."
+        },
+        {
+          "label": "D",
+          "body": "selling prices of all goods in the showroom."
+        }
+      ],
+      "answer": "A",
+      "explanation": "A bin card is attached to or kept near the bin, shelf or rack holding an item. Each receipt and issue is entered on it in quantity only, so the balance on hand can be seen at a glance. It does not record values, salaries or supplier lists."
+    },
+    {
+      "topic": "store-records",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which document authorises the storekeeper to issue materials to a user department?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Goods received note"
+        },
+        {
+          "label": "B",
+          "body": "Delivery note"
+        },
+        {
+          "label": "C",
+          "body": "Purchase order"
+        },
+        {
+          "label": "D",
+          "body": "Stores requisition note"
+        }
+      ],
+      "answer": "D",
+      "explanation": "A stores (materials) requisition note is completed and signed by an authorised person in the user department and presented to the store as authority to issue the items. A goods received note and a delivery note relate to goods coming in from suppliers, and a purchase order is sent to a supplier."
+    },
+    {
+      "topic": "store-records",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A goods received note (GRN) is prepared when",
+      "options": [
+        {
+          "label": "A",
+          "body": "materials are issued to the production department."
+        },
+        {
+          "label": "B",
+          "body": "goods delivered by a supplier have been received and checked in the store."
+        },
+        {
+          "label": "C",
+          "body": "damaged goods are written off."
+        },
+        {
+          "label": "D",
+          "body": "a customer pays for goods bought."
+        }
+      ],
+      "answer": "B",
+      "explanation": "When a supplier delivers goods, they are counted and inspected against the purchase order and delivery note, and a GRN is then raised as evidence of what was actually received. Copies go to the purchasing and accounts departments so that the supplier's invoice can be checked before payment."
+    },
+    {
+      "topic": "stock-control",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The maximum usage of a material is 200 units per week and the maximum lead time for a new delivery is 4 weeks. Using the formula re-order level = maximum usage × maximum lead time, what is the re-order level?",
+      "options": [
+        {
+          "label": "A",
+          "body": "50 units"
+        },
+        {
+          "label": "B",
+          "body": "204 units"
+        },
+        {
+          "label": "C",
+          "body": "400 units"
+        },
+        {
+          "label": "D",
+          "body": "800 units"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Re-order level = maximum usage × maximum lead time = 200 units per week × 4 weeks = 800 units. A new order is placed when the stock falls to this level, so that stock does not run out even if usage and delivery time are both at their highest."
+    },
+    {
+      "topic": "store-records",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "The bin card for exercise books shows an opening balance of 150 packets. During the week, 300 packets were received, 120 and 80 packets were issued on two occasions, and 10 packets were returned to the store by a user department. What is the closing balance?",
+      "options": [
+        {
+          "label": "A",
+          "body": "240 packets"
+        },
+        {
+          "label": "B",
+          "body": "260 packets"
+        },
+        {
+          "label": "C",
+          "body": "250 packets"
+        },
+        {
+          "label": "D",
+          "body": "340 packets"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Closing balance = opening balance + receipts − issues + returns to store = 150 + 300 − 120 − 80 + 10 = 260 packets. Returns from a user department come back into stock, so they are added; leaving them out gives 250, and subtracting them gives 240."
+    },
+    {
+      "topic": "stock-control",
+      "difficulty": 3,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A store received 100 units of an item at ₦50 each on 2 May and 200 units at ₦60 each on 9 May. On 15 May, 150 units were issued. Using the FIFO method, what is the value of the issue?",
+      "options": [
+        {
+          "label": "A",
+          "body": "₦8,000"
+        },
+        {
+          "label": "B",
+          "body": "₦7,500"
+        },
+        {
+          "label": "C",
+          "body": "₦8,500"
+        },
+        {
+          "label": "D",
+          "body": "₦9,000"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Under first-in, first-out, the earliest receipts are issued first. The issue therefore takes all 100 units at ₦50 (₦5,000) and the remaining 50 units at ₦60 (₦3,000), giving ₦5,000 + ₦3,000 = ₦8,000. Pricing all 150 units at ₦60 gives ₦9,000, which would be the LIFO value."
+    },
+    {
+      "topic": "stock-control",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "A storekeeper counts a few stock items every day so that each item is checked at least once during the year, without closing the store. This method is called",
+      "options": [
+        {
+          "label": "A",
+          "body": "periodic stocktaking."
+        },
+        {
+          "label": "B",
+          "body": "spot checking."
+        },
+        {
+          "label": "C",
+          "body": "continuous stocktaking."
+        },
+        {
+          "label": "D",
+          "body": "stock valuation."
+        }
+      ],
+      "answer": "C",
+      "explanation": "In continuous stocktaking a planned selection of items is counted daily or weekly throughout the year, so normal store work is not interrupted. Periodic stocktaking counts all items at one time, usually at the end of the financial year, and often requires the store to close."
+    },
+    {
+      "topic": "storage-and-safety",
+      "difficulty": 1,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which is the safest way to store drums of petrol and other highly flammable liquids?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Beside the store's electricity generator"
+        },
+        {
+          "label": "B",
+          "body": "In a separate, well-ventilated store away from sources of heat and naked flames"
+        },
+        {
+          "label": "C",
+          "body": "On the top shelf above the paper stock"
+        },
+        {
+          "label": "D",
+          "body": "In the staff canteen kitchen"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Flammable liquids give off vapour that can be ignited by sparks, heat or flames, so they must be kept apart from other stock in a cool, well-ventilated place with fire-fighting equipment nearby. A generator and a kitchen are sources of ignition, and storing the drums above paper would help a fire to spread."
+    },
+    {
+      "topic": "purchasing",
+      "difficulty": 2,
+      "passage": null,
+      "lang": "en",
+      "dir": "ltr",
+      "stem": "Which document is sent by a buyer to a supplier as a formal request to supply stated goods at an agreed price?",
+      "options": [
+        {
+          "label": "A",
+          "body": "Purchase order"
+        },
+        {
+          "label": "B",
+          "body": "Invoice"
+        },
+        {
+          "label": "C",
+          "body": "Quotation"
+        },
+        {
+          "label": "D",
+          "body": "Credit note"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A purchase order (often called a local purchase order) is issued by the buyer and states the description, quantity, price and delivery terms of the goods required. A quotation and an invoice are both sent by the supplier, the first offering a price and the second demanding payment, and a credit note is also issued by the supplier."
+    }
+  ]
+}
