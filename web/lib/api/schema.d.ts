@@ -230,6 +230,101 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/mock-exams/plan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** What a mock exam with these subjects would contain. Starts nothing. */
+        post: operations["planMockExam"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/mock-exams": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The student's mock exams, newest first. */
+        get: operations["listMockExams"];
+        put?: never;
+        /**
+         * Set the paper and start the clock. A student has one mock exam running at a time.
+         * @description The deadline is fixed by the server when the exam starts. Sending the same clientRequestId again returns the exam already started, so a retried request is harmless.
+         */
+        post: operations["startMockExam"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/mock-exams/{mockId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A mock exam. Answer keys and explanations are included only once it is submitted.
+         * @description Reading an exam whose time has run out submits it.
+         */
+        get: operations["getMockExam"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/mock-exams/{mockId}/answers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Save one or more answers while the clock is running.
+         * @description Each answer carries a version the device counts up. A save whose version is not newer than the stored one is ignored, so retries and reordered requests are harmless. Nothing about correctness is returned. A save that arrives after time is up is refused with 409 and the exam is submitted.
+         */
+        put: operations["saveMockAnswers"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/mock-exams/{mockId}/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Score the exam on the server and return the result. Calling it again returns the same result. */
+        post: operations["submitMockExam"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/bookmarks/{questionId}": {
         parameters: {
             query?: never;
@@ -529,6 +624,163 @@ export interface components {
             optionId: string;
             timeSpentMs?: number;
         };
+        /**
+         * @description A full sitting of several subjects on one clock, or one subject's paper.
+         * @enum {string}
+         */
+        MockMode: "sitting" | "subject";
+        MockExamCreate: {
+            examCode: string;
+            subjectSlugs: string[];
+            /**
+             * Format: uuid
+             * @description Chosen by the device so a retried start does not start a second exam.
+             */
+            clientRequestId?: string;
+        };
+        MockPlanSubject: {
+            slug: string;
+            name: string;
+            questionCount: number;
+            /** @description What the real format asks for. */
+            fullQuestionCount: number;
+            maxScore: number;
+        };
+        MockPlan: {
+            mode: components["schemas"]["MockMode"];
+            examCode: string;
+            subjects: components["schemas"]["MockPlanSubject"][];
+            questionCount: number;
+            fullQuestionCount: number;
+            durationSeconds: number;
+            fullDurationSeconds: number;
+            maxScore: number;
+            /** @description True when the bank holds fewer questions than the real format; the clock is scaled to match. */
+            shortened: boolean;
+        };
+        /** @enum {string} */
+        MockStatus: "in_progress" | "submitted" | "auto_submitted";
+        MockSubject: {
+            slug: string;
+            name: string;
+            questionCount: number;
+            fullQuestionCount: number;
+            firstPosition: number;
+            answeredCount: number;
+            maxScore: number;
+            /** @description Present once the exam is submitted. */
+            correctCount?: number;
+            /** @description Present once the exam is submitted. */
+            score?: number;
+        };
+        /** @description Present only once the exam is submitted. */
+        MockKey: {
+            /** Format: uuid */
+            correctOptionId: string;
+            isCorrect: boolean;
+            /** @description Markdown with LaTeX. */
+            explanation: string;
+        };
+        MockQuestion: {
+            /** Format: uuid */
+            id: string;
+            position: number;
+            subjectSlug: string;
+            /** Format: uuid */
+            topicId: string;
+            topicName: string;
+            /** @description Markdown with LaTeX. */
+            stem: string;
+            lang: string;
+            dir: components["schemas"]["Direction"];
+            /** Format: uuid */
+            passageId?: string;
+            image?: components["schemas"]["QuestionImage"];
+            isSample: boolean;
+            options: components["schemas"]["PracticeOption"][];
+            /** Format: uuid */
+            selectedOptionId?: string;
+            /** @description The version of the stored answer. */
+            version: number;
+            key?: components["schemas"]["MockKey"];
+        };
+        MockExam: {
+            /** Format: uuid */
+            id: string;
+            status: components["schemas"]["MockStatus"];
+            mode: components["schemas"]["MockMode"];
+            examCode: string;
+            shortened: boolean;
+            durationSeconds: number;
+            fullDurationSeconds: number;
+            /** Format: date-time */
+            startedAt: string;
+            /** Format: date-time */
+            deadlineAt: string;
+            /**
+             * Format: date-time
+             * @description The server's clock when this was read. The device counts down from it.
+             */
+            serverTime: string;
+            remainingSeconds: number;
+            /** Format: date-time */
+            submittedAt?: string;
+            timeUsedSeconds?: number;
+            questionCount: number;
+            answeredCount: number;
+            /** @description Present once the exam is submitted. */
+            correctCount?: number;
+            /** @description Present once the exam is submitted. */
+            score?: number;
+            maxScore: number;
+            subjects: components["schemas"]["MockSubject"][];
+            questions: components["schemas"]["MockQuestion"][];
+            passages: components["schemas"]["Passage"][];
+            /** @description Score by topic. Empty until the exam is submitted. */
+            topics: components["schemas"]["TopicScore"][];
+        };
+        MockExamSummary: {
+            /** Format: uuid */
+            id: string;
+            status: components["schemas"]["MockStatus"];
+            mode: components["schemas"]["MockMode"];
+            examCode: string;
+            subjectNames: string[];
+            questionCount: number;
+            /** Format: date-time */
+            startedAt: string;
+            /** Format: date-time */
+            deadlineAt: string;
+            /** Format: date-time */
+            submittedAt?: string;
+            correctCount?: number;
+            score?: number;
+            maxScore?: number;
+        };
+        MockExamList: {
+            data: components["schemas"]["MockExamSummary"][];
+            nextCursor?: string;
+        };
+        MockAnswer: {
+            /** Format: uuid */
+            questionId: string;
+            /**
+             * Format: uuid
+             * @description Leave out to clear the answer.
+             */
+            optionId?: string;
+            version: number;
+            timeSpentMs?: number;
+        };
+        MockAnswerSave: {
+            answers: components["schemas"]["MockAnswer"][];
+        };
+        MockSaveResult: {
+            answeredCount: number;
+            remainingSeconds: number;
+            /** Format: date-time */
+            serverTime: string;
+        };
         PracticeAnswerResult: {
             /** Format: uuid */
             questionId: string;
@@ -559,6 +811,7 @@ export interface components {
     parameters: {
         ExamCode: string;
         SetId: string;
+        MockId: string;
         IfNoneMatch: string;
     };
     requestBodies: never;
@@ -937,6 +1190,153 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PracticeSet"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    planMockExam: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MockExamCreate"];
+            };
+        };
+        responses: {
+            /** @description The plan. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MockPlan"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    listMockExams: {
+        parameters: {
+            query?: {
+                limit?: number;
+                cursor?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One page of mock exams. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MockExamList"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    startMockExam: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MockExamCreate"];
+            };
+        };
+        responses: {
+            /** @description The exam, without answer keys. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MockExam"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    getMockExam: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                mockId: components["parameters"]["MockId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The exam. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MockExam"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    saveMockAnswers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                mockId: components["parameters"]["MockId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MockAnswerSave"];
+            };
+        };
+        responses: {
+            /** @description Saved. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MockSaveResult"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    submitMockExam: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                mockId: components["parameters"]["MockId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The scored exam, with keys and explanations. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MockExam"];
                 };
             };
             default: components["responses"]["Error"];

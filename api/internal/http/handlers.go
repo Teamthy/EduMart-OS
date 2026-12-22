@@ -40,6 +40,7 @@ type handlers struct {
 	catalogue CatalogueService
 	profiles  ProfileService
 	practice  PracticeService
+	mock      MockService
 	media     MediaService
 	checks    []ReadinessCheck
 }

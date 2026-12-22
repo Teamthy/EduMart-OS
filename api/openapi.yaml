@@ -12,6 +12,8 @@ tags:
   - name: system
   - name: catalogue
   - name: profile
+  - name: practice
+  - name: mock
 paths:
   /healthz:
     get:
@@ -282,6 +284,110 @@ paths:
             application/json:
               schema: { $ref: "#/components/schemas/PracticeSet" }
         default: { $ref: "#/components/responses/Error" }
+  /v1/mock-exams/plan:
+    post:
+      tags: [mock]
+      operationId: planMockExam
+      summary: What a mock exam with these subjects would contain. Starts nothing.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/MockExamCreate" }
+      responses:
+        "200":
+          description: The plan.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MockPlan" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/mock-exams:
+    post:
+      tags: [mock]
+      operationId: startMockExam
+      summary: Set the paper and start the clock. A student has one mock exam running at a time.
+      description: >
+        The deadline is fixed by the server when the exam starts. Sending the same
+        clientRequestId again returns the exam already started, so a retried request is harmless.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/MockExamCreate" }
+      responses:
+        "201":
+          description: The exam, without answer keys.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MockExam" }
+        default: { $ref: "#/components/responses/Error" }
+    get:
+      tags: [mock]
+      operationId: listMockExams
+      summary: The student's mock exams, newest first.
+      parameters:
+        - { name: limit, in: query, required: false, schema: { type: integer, minimum: 1, maximum: 50, default: 20 } }
+        - { name: cursor, in: query, required: false, schema: { type: string, maxLength: 200 } }
+      responses:
+        "200":
+          description: One page of mock exams.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MockExamList" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/mock-exams/{mockId}:
+    get:
+      tags: [mock]
+      operationId: getMockExam
+      summary: A mock exam. Answer keys and explanations are included only once it is submitted.
+      description: Reading an exam whose time has run out submits it.
+      parameters:
+        - $ref: "#/components/parameters/MockId"
+      responses:
+        "200":
+          description: The exam.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MockExam" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/mock-exams/{mockId}/answers:
+    put:
+      tags: [mock]
+      operationId: saveMockAnswers
+      summary: Save one or more answers while the clock is running.
+      description: >
+        Each answer carries a version the device counts up. A save whose version is not newer
+        than the stored one is ignored, so retries and reordered requests are harmless. Nothing
+        about correctness is returned. A save that arrives after time is up is refused with
+        409 and the exam is submitted.
+      parameters:
+        - $ref: "#/components/parameters/MockId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/MockAnswerSave" }
+      responses:
+        "200":
+          description: Saved.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MockSaveResult" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/mock-exams/{mockId}/submit:
+    post:
+      tags: [mock]
+      operationId: submitMockExam
+      summary: Score the exam on the server and return the result. Calling it again returns the same result.
+      parameters:
+        - $ref: "#/components/parameters/MockId"
+      responses:
+        "200":
+          description: The scored exam, with keys and explanations.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MockExam" }
+        default: { $ref: "#/components/responses/Error" }
   /v1/bookmarks/{questionId}:
     parameters:
       - { name: questionId, in: path, required: true, schema: { type: string, format: uuid } }
@@ -340,6 +446,11 @@ components:
       schema: { type: string, pattern: "^[a-z0-9-]+$", maxLength: 40 }
     SetId:
       name: setId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    MockId:
+      name: mockId
       in: path
       required: true
       schema: { type: string, format: uuid }
@@ -719,6 +830,188 @@ components:
         questionId: { type: string, format: uuid }
         optionId: { type: string, format: uuid }
         timeSpentMs: { type: integer, minimum: 0, maximum: 3600000 }
+    MockMode:
+      type: string
+      enum: [sitting, subject]
+      description: A full sitting of several subjects on one clock, or one subject's paper.
+    MockExamCreate:
+      type: object
+      required: [examCode, subjectSlugs]
+      additionalProperties: false
+      properties:
+        examCode: { type: string, pattern: "^[a-z0-9-]+$", maxLength: 40 }
+        subjectSlugs:
+          type: array
+          minItems: 1
+          maxItems: 9
+          items: { type: string, pattern: "^[a-z0-9-]+$", maxLength: 80 }
+        clientRequestId: { type: string, format: uuid, description: Chosen by the device so a retried start does not start a second exam. }
+    MockPlanSubject:
+      type: object
+      required: [slug, name, questionCount, fullQuestionCount, maxScore]
+      additionalProperties: false
+      properties:
+        slug: { type: string }
+        name: { type: string }
+        questionCount: { type: integer }
+        fullQuestionCount: { type: integer, description: What the real format asks for. }
+        maxScore: { type: number }
+    MockPlan:
+      type: object
+      required: [mode, examCode, subjects, questionCount, fullQuestionCount, durationSeconds, fullDurationSeconds, maxScore, shortened]
+      additionalProperties: false
+      properties:
+        mode: { $ref: "#/components/schemas/MockMode" }
+        examCode: { type: string }
+        subjects:
+          type: array
+          items: { $ref: "#/components/schemas/MockPlanSubject" }
+        questionCount: { type: integer }
+        fullQuestionCount: { type: integer }
+        durationSeconds: { type: integer }
+        fullDurationSeconds: { type: integer }
+        maxScore: { type: number }
+        shortened: { type: boolean, description: True when the bank holds fewer questions than the real format; the clock is scaled to match. }
+    MockStatus:
+      type: string
+      enum: [in_progress, submitted, auto_submitted]
+    MockSubject:
+      type: object
+      required: [slug, name, questionCount, fullQuestionCount, firstPosition, answeredCount, maxScore]
+      additionalProperties: false
+      properties:
+        slug: { type: string }
+        name: { type: string }
+        questionCount: { type: integer }
+        fullQuestionCount: { type: integer }
+        firstPosition: { type: integer, minimum: 1 }
+        answeredCount: { type: integer }
+        maxScore: { type: number }
+        correctCount: { type: integer, description: Present once the exam is submitted. }
+        score: { type: number, description: Present once the exam is submitted. }
+    MockKey:
+      type: object
+      required: [correctOptionId, isCorrect, explanation]
+      additionalProperties: false
+      description: Present only once the exam is submitted.
+      properties:
+        correctOptionId: { type: string, format: uuid }
+        isCorrect: { type: boolean }
+        explanation: { type: string, description: Markdown with LaTeX. }
+    MockQuestion:
+      type: object
+      required: [id, position, subjectSlug, topicId, topicName, stem, lang, dir, isSample, options, version]
+      additionalProperties: false
+      properties:
+        id: { type: string, format: uuid }
+        position: { type: integer, minimum: 1 }
+        subjectSlug: { type: string }
+        topicId: { type: string, format: uuid }
+        topicName: { type: string }
+        stem: { type: string, description: Markdown with LaTeX. }
+        lang: { type: string }
+        dir: { $ref: "#/components/schemas/Direction" }
+        passageId: { type: string, format: uuid }
+        image: { $ref: "#/components/schemas/QuestionImage" }
+        isSample: { type: boolean }
+        options:
+          type: array
+          items: { $ref: "#/components/schemas/PracticeOption" }
+        selectedOptionId: { type: string, format: uuid }
+        version: { type: integer, minimum: 0, description: The version of the stored answer. }
+        key: { $ref: "#/components/schemas/MockKey" }
+    MockExam:
+      type: object
+      required: [id, status, mode, examCode, shortened, durationSeconds, fullDurationSeconds, startedAt, deadlineAt,
+                 serverTime, remainingSeconds, questionCount, answeredCount, maxScore, subjects, questions, passages, topics]
+      additionalProperties: false
+      properties:
+        id: { type: string, format: uuid }
+        status: { $ref: "#/components/schemas/MockStatus" }
+        mode: { $ref: "#/components/schemas/MockMode" }
+        examCode: { type: string }
+        shortened: { type: boolean }
+        durationSeconds: { type: integer }
+        fullDurationSeconds: { type: integer }
+        startedAt: { type: string, format: date-time }
+        deadlineAt: { type: string, format: date-time }
+        serverTime: { type: string, format: date-time, description: The server's clock when this was read. The device counts down from it. }
+        remainingSeconds: { type: integer, minimum: 0 }
+        submittedAt: { type: string, format: date-time }
+        timeUsedSeconds: { type: integer }
+        questionCount: { type: integer }
+        answeredCount: { type: integer }
+        correctCount: { type: integer, description: Present once the exam is submitted. }
+        score: { type: number, description: Present once the exam is submitted. }
+        maxScore: { type: number }
+        subjects:
+          type: array
+          items: { $ref: "#/components/schemas/MockSubject" }
+        questions:
+          type: array
+          items: { $ref: "#/components/schemas/MockQuestion" }
+        passages:
+          type: array
+          items: { $ref: "#/components/schemas/Passage" }
+        topics:
+          type: array
+          description: Score by topic. Empty until the exam is submitted.
+          items: { $ref: "#/components/schemas/TopicScore" }
+    MockExamSummary:
+      type: object
+      required: [id, status, mode, examCode, subjectNames, questionCount, startedAt, deadlineAt]
+      additionalProperties: false
+      properties:
+        id: { type: string, format: uuid }
+        status: { $ref: "#/components/schemas/MockStatus" }
+        mode: { $ref: "#/components/schemas/MockMode" }
+        examCode: { type: string }
+        subjectNames:
+          type: array
+          items: { type: string }
+        questionCount: { type: integer }
+        startedAt: { type: string, format: date-time }
+        deadlineAt: { type: string, format: date-time }
+        submittedAt: { type: string, format: date-time }
+        correctCount: { type: integer }
+        score: { type: number }
+        maxScore: { type: number }
+    MockExamList:
+      type: object
+      required: [data]
+      additionalProperties: false
+      properties:
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/MockExamSummary" }
+        nextCursor: { type: string }
+    MockAnswer:
+      type: object
+      required: [questionId, version]
+      additionalProperties: false
+      properties:
+        questionId: { type: string, format: uuid }
+        optionId: { type: string, format: uuid, description: Leave out to clear the answer. }
+        version: { type: integer, minimum: 1, maximum: 1000000 }
+        timeSpentMs: { type: integer, minimum: 0, maximum: 14400000 }
+    MockAnswerSave:
+      type: object
+      required: [answers]
+      additionalProperties: false
+      properties:
+        answers:
+          type: array
+          minItems: 1
+          maxItems: 200
+          items: { $ref: "#/components/schemas/MockAnswer" }
+    MockSaveResult:
+      type: object
+      required: [answeredCount, remainingSeconds, serverTime]
+      additionalProperties: false
+      properties:
+        answeredCount: { type: integer }
+        remainingSeconds: { type: integer, minimum: 0 }
+        serverTime: { type: string, format: date-time }
     PracticeAnswerResult:
       type: object
       required: [questionId, result, answeredCount, correctCount, questionCount]
