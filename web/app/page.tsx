@@ -2,9 +2,7 @@ import { LandingFooter, LandingHeader } from "@/components/landing/chrome";
 import { ForClasses, Plans } from "@/components/landing/classes-plans";
 import { ClosingCall, Questions } from "@/components/landing/faq-cta";
 import { Hero } from "@/components/landing/hero";
-import { MockBand } from "@/components/landing/mock-band";
-import { Offline } from "@/components/landing/offline";
-import { Exams, Features, HowItWorks } from "@/components/landing/product";
+import { Exams, Features, HowItWorks, Reasons } from "@/components/landing/product";
 import { FALLBACK_UTME_SUBJECTS, Subjects, type SubjectChip } from "@/components/landing/subjects";
 import { listExamSubjects } from "@/lib/api/server";
 
@@ -36,16 +34,13 @@ export default async function LandingPage() {
   return (
     <>
       <LandingHeader />
-      <main id="main" className="flex flex-col gap-12 pt-3 pb-12 lg:gap-16 lg:pt-5 lg:pb-16">
+      <main id="main">
         <Hero tryHref={tryHref} />
         <Exams />
         <Features />
-        <div>
-          <HowItWorks />
-          <MockBand />
-        </div>
+        <Reasons />
+        <HowItWorks />
         <Subjects subjects={subjects} />
-        <Offline />
         <ForClasses />
         <Plans />
         <Questions />
