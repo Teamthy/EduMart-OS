@@ -48,20 +48,32 @@ RETURNING id;
 
 -- name: UpsertSampleQuestion :one
 INSERT INTO questions (subject_id, topic_id, stem, lang, dir, passage_id, difficulty, explanation,
-                       status, source, licence, is_sample, external_key, stem_norm, stem_hash, published_at)
-VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'published', $9, $10, true, $11, $12, $13, now())
+                       status, source, licence, is_sample, external_key, stem_norm, stem_hash, published_at, media_id)
+VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'published', $9, $10, true, $11, $12, $13, now(), $14)
 ON CONFLICT (external_key) DO UPDATE SET topic_id = excluded.topic_id, stem = excluded.stem,
   lang = excluded.lang, dir = excluded.dir, passage_id = excluded.passage_id,
   difficulty = excluded.difficulty, explanation = excluded.explanation,
-  stem_norm = excluded.stem_norm, stem_hash = excluded.stem_hash
+  stem_norm = excluded.stem_norm, stem_hash = excluded.stem_hash, media_id = excluded.media_id
 RETURNING id;
 
--- name: DeleteOptionsForQuestion :exec
-DELETE FROM options WHERE question_id = $1;
+-- name: ClearCorrectOption :exec
+-- Run before re-seeding a question's options so the one-correct-option index never sees two.
+UPDATE options SET is_correct = false WHERE question_id = $1;
 
--- name: InsertOption :exec
+-- name: UpsertOption :exec
+-- Options are updated in place: a student's saved answer points at the option row.
 INSERT INTO options (question_id, label, body, lang, dir, is_correct)
-VALUES ($1, $2, $3, $4, $5, $6);
+VALUES ($1, $2, $3, $4, $5, $6)
+ON CONFLICT (question_id, label) DO UPDATE
+SET body = excluded.body, lang = excluded.lang, dir = excluded.dir, is_correct = excluded.is_correct;
+
+-- name: UpsertMediaAsset :one
+INSERT INTO media_assets (kind, storage_path, content_type, byte_size, sha256, width, height, alt_text)
+VALUES ('image', $1, $2, $3, $4, $5, $6, $7)
+ON CONFLICT (storage_path) DO UPDATE
+SET content_type = excluded.content_type, byte_size = excluded.byte_size, sha256 = excluded.sha256,
+    width = excluded.width, height = excluded.height, alt_text = excluded.alt_text
+RETURNING id;
 
 -- name: CountSampleQuestions :one
 SELECT count(*)::int FROM questions WHERE is_sample;

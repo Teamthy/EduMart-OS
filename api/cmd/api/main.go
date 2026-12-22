@@ -20,6 +20,7 @@ import (
 	"github.com/teamthy/edumart/api/internal/platform"
 	"github.com/teamthy/edumart/api/internal/service"
 	"github.com/teamthy/edumart/api/internal/store"
+	seeddata "github.com/teamthy/edumart/api/seed"
 )
 
 func main() {
@@ -68,11 +69,14 @@ func run() error {
 		return err
 	}
 
+	profiles := service.NewProfiles(st)
 	handler, err := edhttp.NewRouter(edhttp.Deps{
 		Log:             log,
 		Version:         cfg.Version,
 		Catalogue:       service.NewCatalogue(st),
-		Profiles:        service.NewProfiles(st),
+		Profiles:        profiles,
+		Practice:        service.NewPractice(st, profiles),
+		Media:           service.NewMedia(st, seeddata.FS),
 		Verifier:        verifier,
 		Limiter:         edhttp.NewRedisLimiter(rdb),
 		AllowedOrigins:  cfg.AllowedOrigins,

@@ -3,8 +3,8 @@
 Exam practice for Nigerian students preparing for JAMB (UTME) and WAEC (WASSCE). A mobile-first,
 installable web app backed by a Go API.
 
-**Status:** Phase 1 (Foundation) is built. Practice, mock exams, payments, offline and the admin
-panel are later phases — see [docs/v1/PHASE_0_PLAN.md](docs/v1/PHASE_0_PLAN.md).
+**Status:** Phases 1 (Foundation) and 2 (Practice mode) are built. Mock exams, payments, offline
+and the admin panel are later phases — see [docs/v1/PHASE_0_PLAN.md](docs/v1/PHASE_0_PLAN.md).
 
 ## Run everything
 
@@ -24,7 +24,7 @@ docker compose up --build
 The first start applies the database migrations and loads the seed data: 2 exams, 79 subjects,
 401 topics and 790 **original sample questions** (10 per subject, each labelled as a sample; none
 is a past examination question). Sign up with any email address — locally, accounts are confirmed
-at once.
+at once. Or open a subject page and choose "Try 10 questions free" to practise as a guest.
 
 ## Layout
 

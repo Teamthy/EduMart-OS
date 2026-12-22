@@ -4,8 +4,10 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { ApiError, createApi, unwrap, type Profile, type ProfileUpdate } from "@/lib/api/client";
 import { accessToken, authClient, signOut as authSignOut } from "@/lib/auth";
 import { publicConfig } from "@/lib/config";
+import { applyFontScale, restoreFontScale } from "@/lib/font-scale";
+import { clearGuestToken, guestToken } from "@/lib/guest";
 
-export const api = createApi(publicConfig.apiUrl, accessToken);
+export const api = createApi(publicConfig.apiUrl, accessToken, undefined, guestToken);
 
 type SessionState =
   | { status: "loading" }
@@ -30,7 +32,14 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       return;
     }
     try {
-      setState({ status: "ready", profile: await unwrap(api.GET("/v1/me")) });
+      const profile = await unwrap(api.GET("/v1/me"));
+      // A practice set done as a guest in this browser session moves into the account.
+      const trial = guestToken();
+      if (trial) {
+        await api.POST("/v1/me/claim-guest", { body: { token: trial } }).catch(() => undefined);
+        clearGuestToken();
+      }
+      setState({ status: "ready", profile });
     } catch (err) {
       if (err instanceof ApiError && err.code === "unauthenticated") {
         await authSignOut();
@@ -49,13 +58,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     return () => data.subscription.unsubscribe();
   }, [reload]);
 
-  // Apply the student's text size to the whole document.
-  const fontScale = state.status === "ready" ? state.profile.settings.fontScale : 1;
+  // Apply the student's text size to the whole document, and remember it on this device.
+  const fontScale = state.status === "ready" ? state.profile.settings.fontScale : undefined;
   useEffect(() => {
-    document.documentElement.style.setProperty("--font-scale", String(fontScale));
-    return () => {
-      document.documentElement.style.removeProperty("--font-scale");
-    };
+    if (fontScale !== undefined) applyFontScale(fontScale);
   }, [fontScale]);
 
   const value = useMemo<SessionValue>(
@@ -69,6 +75,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       },
       signOut: async () => {
         await authSignOut();
+        restoreFontScale();
         setState({ status: "signed-out" });
       },
     }),
