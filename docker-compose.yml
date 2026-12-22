@@ -15,6 +15,9 @@ x-api-env: &api-env
   AUTH_JWT_SECRET: local-only-jwt-secret-at-least-32-characters
   AUTH_ISSUER: http://localhost:9999
   ALLOWED_ORIGINS: http://localhost:3000
+  # On one machine every browser, test and the web server share a single address, so the
+  # per-address limit is raised here. Production keeps the API's default (120 a minute).
+  RATE_LIMIT_PER_MINUTE: "${RATE_LIMIT_PER_MINUTE:-3000}"
 
 services:
   db:

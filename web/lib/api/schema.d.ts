@@ -107,6 +107,166 @@ export interface paths {
         patch: operations["updateMe"];
         trace?: never;
     };
+    "/v1/guest-sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start a guest trial. The token returned allows one practice set without an account. */
+        post: operations["createGuestSession"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/claim-guest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Move a guest trial's practice set into the signed-in student's account. */
+        post: operations["claimGuestSession"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/study-bank": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** How many missed and saved questions the student has in one subject. */
+        get: operations["getStudyBank"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/practice-sets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The student's practice sets, newest first. */
+        get: operations["listPracticeSets"];
+        put?: never;
+        /** Build a practice set. The questions are fixed when the set is created. */
+        post: operations["createPracticeSet"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/practice-sets/{setId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A practice set. Answers and explanations are included only for questions already answered. */
+        get: operations["getPracticeSet"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/practice-sets/{setId}/answers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Answer one question and receive the correct option and explanation.
+         * @description The first answer to a question is final. Sending the question again returns the result of that first answer, so a retried request is harmless.
+         */
+        post: operations["answerPracticeQuestion"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/practice-sets/{setId}/finish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Close the set and get the summary. Calling it again returns the same result. */
+        post: operations["finishPracticeSet"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/bookmarks/{questionId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                questionId: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /** Save a question. */
+        put: operations["putBookmark"];
+        post?: never;
+        /** Remove a saved question. */
+        delete: operations["deleteBookmark"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/media/{mediaId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** An image used by a question. */
+        get: operations["getMedia"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -227,6 +387,156 @@ export interface components {
             subjectIds?: string[];
             settings?: components["schemas"]["ProfileSettings"];
         };
+        GuestSession: {
+            token: string;
+            /** Format: date-time */
+            expiresAt: string;
+        };
+        StudyBank: {
+            /** @description Questions answered wrongly and not yet answered correctly twice in a row. */
+            missed: number;
+            bookmarked: number;
+        };
+        /**
+         * @description Where the questions come from. Guests may only use bank.
+         * @enum {string}
+         */
+        PracticeSource: "bank" | "missed" | "bookmarks";
+        PracticeSetCreate: {
+            examCode: string;
+            subjectSlug: string;
+            /** @description Empty or omitted means every topic. */
+            topicIds?: string[];
+            year?: number;
+            count: number;
+            source?: components["schemas"]["PracticeSource"];
+            /**
+             * Format: uuid
+             * @description Chosen by the client. Repeating it returns the set already created instead of a new one.
+             */
+            clientRequestId?: string;
+        };
+        /** @enum {string} */
+        PracticeSetStatus: "in_progress" | "submitted" | "abandoned";
+        PracticeSetSummary: {
+            /** Format: uuid */
+            id: string;
+            status: components["schemas"]["PracticeSetStatus"];
+            examCode: string;
+            subjectSlug: string;
+            subjectName: string;
+            questionCount: number;
+            answeredCount: number;
+            correctCount: number;
+            /** Format: date-time */
+            startedAt: string;
+            /** Format: date-time */
+            finishedAt?: string;
+        };
+        PracticeSetList: {
+            data: components["schemas"]["PracticeSetSummary"][];
+            /** @description Present when there are more results. */
+            nextCursor?: string;
+        };
+        PracticeSet: {
+            /** Format: uuid */
+            id: string;
+            status: components["schemas"]["PracticeSetStatus"];
+            examCode: string;
+            subjectSlug: string;
+            subjectName: string;
+            questionCount: number;
+            answeredCount: number;
+            correctCount: number;
+            /** Format: date-time */
+            startedAt: string;
+            /** Format: date-time */
+            finishedAt?: string;
+            questions: components["schemas"]["PracticeQuestion"][];
+            passages: components["schemas"]["Passage"][];
+            /** @description Score by topic, counting answered questions only. */
+            topics: components["schemas"]["TopicScore"][];
+        };
+        TopicScore: {
+            /** Format: uuid */
+            topicId: string;
+            name: string;
+            total: number;
+            answered: number;
+            correct: number;
+        };
+        Passage: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            /** @description Markdown with LaTeX. */
+            body: string;
+            lang: string;
+            dir: components["schemas"]["Direction"];
+        };
+        QuestionImage: {
+            /** @description Path on this API. */
+            url: string;
+            alt: string;
+            width?: number;
+            height?: number;
+        };
+        /** @description An answer option. It never says whether it is correct. */
+        PracticeOption: {
+            /** Format: uuid */
+            id: string;
+            label: string;
+            /** @description Markdown with LaTeX. */
+            body: string;
+            lang?: string;
+            dir?: components["schemas"]["Direction"];
+        };
+        PracticeQuestion: {
+            /** Format: uuid */
+            id: string;
+            position: number;
+            /** Format: uuid */
+            topicId: string;
+            topicName: string;
+            /** @description Markdown with LaTeX. */
+            stem: string;
+            lang: string;
+            dir: components["schemas"]["Direction"];
+            /** Format: uuid */
+            passageId?: string;
+            image?: components["schemas"]["QuestionImage"];
+            year?: number;
+            /** @description True for an original sample question that is not from a past paper. */
+            isSample: boolean;
+            bookmarked: boolean;
+            options: components["schemas"]["PracticeOption"][];
+            result?: components["schemas"]["QuestionResult"];
+        };
+        /** @description Present only once the question has been answered. */
+        QuestionResult: {
+            /** Format: uuid */
+            selectedOptionId: string;
+            isCorrect: boolean;
+            /** Format: uuid */
+            correctOptionId: string;
+            /** @description Markdown with LaTeX. */
+            explanation: string;
+        };
+        PracticeAnswer: {
+            /** Format: uuid */
+            questionId: string;
+            /** Format: uuid */
+            optionId: string;
+            timeSpentMs?: number;
+        };
+        PracticeAnswerResult: {
+            /** Format: uuid */
+            questionId: string;
+            result: components["schemas"]["QuestionResult"];
+            answeredCount: number;
+            correctCount: number;
+            questionCount: number;
+        };
     };
     responses: {
         /** @description The cached copy is still current. */
@@ -248,6 +558,7 @@ export interface components {
     };
     parameters: {
         ExamCode: string;
+        SetId: string;
         IfNoneMatch: string;
     };
     requestBodies: never;
@@ -429,6 +740,272 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Profile"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    createGuestSession: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The guest session. The token is shown once and cannot be recovered. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GuestSession"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    claimGuestSession: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    token: string;
+                };
+            };
+        };
+        responses: {
+            /** @description How many practice sets were moved. Zero if the token was already used or has expired. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        claimedSets: number;
+                    };
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    getStudyBank: {
+        parameters: {
+            query: {
+                examCode: string;
+                subjectSlug: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The counts. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudyBank"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    listPracticeSets: {
+        parameters: {
+            query?: {
+                status?: "in_progress" | "submitted";
+                limit?: number;
+                cursor?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One page of sets. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeSetList"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    createPracticeSet: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PracticeSetCreate"];
+            };
+        };
+        responses: {
+            /** @description The new set, or the existing one if clientRequestId was seen before. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeSet"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    getPracticeSet: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                setId: components["parameters"]["SetId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The set. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeSet"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    answerPracticeQuestion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                setId: components["parameters"]["SetId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PracticeAnswer"];
+            };
+        };
+        responses: {
+            /** @description The marked answer. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeAnswerResult"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    finishPracticeSet: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                setId: components["parameters"]["SetId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The finished set. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeSet"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    putBookmark: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                questionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Saved. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    deleteBookmark: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                questionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Removed. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    getMedia: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                mediaId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The image. */
+            200: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "Cross-Origin-Resource-Policy"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/svg+xml": string;
+                    "image/png": string;
+                    "image/webp": string;
                 };
             };
             default: components["responses"]["Error"];

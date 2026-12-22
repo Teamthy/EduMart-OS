@@ -213,17 +213,25 @@ type TokenVerifier interface {
 	Verify(token string) (auth.Identity, error)
 }
 
-// authenticate enforces the spec's security requirement: an operation that declares bearer
-// auth is refused without a valid token; a public one never looks at the header.
-func authenticate(v TokenVerifier, secured map[string]bool, log *slog.Logger) func(http.Handler) http.Handler {
+// authenticate enforces the spec's security requirement. An operation that requires a token
+// is refused without a valid one; a public one never looks at the headers. Where the spec
+// also allows a guest token, a request with no bearer token may carry one instead: it is
+// passed on as-is and the practice service checks it against the database.
+func authenticate(v TokenVerifier, secured map[string]access, log *slog.Logger) func(http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			if !secured[r.Method+" "+chi.RouteContext(r.Context()).RoutePattern()] {
+			need, ok := secured[r.Method+" "+chi.RouteContext(r.Context()).RoutePattern()]
+			if !ok {
 				next.ServeHTTP(w, r)
 				return
 			}
-			token, ok := auth.BearerToken(r.Header.Get("Authorization"))
-			if !ok {
+			token, hasBearer := auth.BearerToken(r.Header.Get("Authorization"))
+			if !hasBearer {
+				guest := r.Header.Get("X-Guest-Token")
+				if need.guest && len(guest) >= 20 && len(guest) <= 100 {
+					next.ServeHTTP(w, r.WithContext(context.WithValue(r.Context(), guestTokenKey{}, guest)))
+					return
+				}
 				w.Header().Set("WWW-Authenticate", "Bearer")
 				writeError(w, r, &service.Error{Code: service.CodeUnauthenticated, Message: "Sign in to continue."})
 				return
