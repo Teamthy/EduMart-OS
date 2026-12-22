@@ -14,3 +14,8 @@ export function examYearOptions(now: Date = new Date()): number[] {
   const year = now.getFullYear();
   return [year, year + 1, year + 2, year + 3];
 }
+
+/** A score as the student reads it: whole where it is whole, otherwise to two places at most. */
+export function formatScore(value: number): string {
+  return String(Math.round(value * 100) / 100);
+}
