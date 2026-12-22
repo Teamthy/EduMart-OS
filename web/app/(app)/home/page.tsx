@@ -49,7 +49,7 @@ export default function HomePage() {
             {subjects.data.map((s, i) => (
               <li key={s.id}>
                 <Link
-                  href={`/exams/${profile.targetExam}/${s.slug}`}
+                  href={`/practice?subject=${s.slug}`}
                   className={`flex min-h-28 flex-col justify-between rounded-3xl p-4 ${tint(i)}`}
                 >
                   <span className="self-start rounded-full bg-white/60 px-2.5 py-0.5 text-xs font-semibold">

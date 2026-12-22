@@ -77,6 +77,44 @@ Each significant choice, with the reason. Newest phase last.
 29. **Integration tests use real Postgres and Redis containers**, and fail (not skip) if Docker
     is missing.
 
+## Phase 2 — practice mode
+
+30. **A practice set is frozen when it is built.** The questions, options, key and explanation
+    are copied into the attempt's snapshot. Editing or retiring a question later cannot change a
+    set in progress or a past result.
+31. **Answer keys leave the API through one function.** The snapshot holds the keys; `view()` in
+    the practice service copies a key and explanation out only for a question that has an
+    answer recorded. The option type sent to clients has no field that could say "correct".
+    Tests scan raw responses for key fields.
+32. **The first answer to a practice question is final**, because the key is shown straight
+    after it. Sending the same question again returns the stored result, so a retry on a bad
+    connection is harmless and options cannot be probed one by one.
+33. **A repeated "create set" request returns the same set** when it carries the same
+    `clientRequestId` (unique per student in the database).
+34. **Someone else's set looks exactly like a set that does not exist** (404), so ids cannot be
+    used to discover other students' activity.
+35. **Missed-questions bank:** a wrong answer adds the question; two correct answers in a row
+    remove it; a wrong answer in between starts the count again.
+36. **Guest trial:** one set of 10 questions, 24 hours, no personal data. The browser holds a
+    random token for the tab's session; the database holds only its hash. Signing up in the
+    same session moves the set into the new account and credits its answers to the student's
+    history. A claimed token stops working.
+37. **A student keeps at most five unfinished practice sets**; the oldest beyond that is closed.
+38. **Question text is Markdown with LaTeX, and is never turned into HTML.** The web app parses a
+    small subset (paragraphs, emphasis, lists, tables, formulas) into React elements. Formulas
+    are typeset by KaTeX with `trust` off. A test typesets every formula in the seed data.
+39. **KaTeX is downloaded only when a question contains a formula**, to keep the practice screen
+    small on first load (143 kB of JavaScript before any formula).
+40. **Each piece of text carries its own language and direction** (`lang`, `dir`), down to a
+    single option, so Arabic options lay out right-to-left inside an English question.
+41. **Images are served by the API at `/v1/media/{id}`.** Today the only images are original
+    diagrams bundled with the seed data. Uploads and object storage arrive with the admin
+    panel (Phase 5). Every image must have a text description.
+42. **Daily usage is counted now but not limited.** The free daily limit (PRC-06) is enforced in
+    Phase 6 with the plans.
+43. **The practice screen has no tab bar**, and the student's text-size setting is remembered on
+    the device so it applies there too.
+
 ### Not yet decided / deferred
 - Hosting region (proposal: Frankfurt) — decided when the first cloud resource is requested.
 - Service worker and offline: Phase 7. Phase 1 ships the installable shell (manifest, icons) only.

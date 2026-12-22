@@ -7,6 +7,14 @@ export type ExamSubjectDetail = components["schemas"]["ExamSubjectDetail"];
 export type Topic = components["schemas"]["Topic"];
 export type Profile = components["schemas"]["Profile"];
 export type ProfileUpdate = components["schemas"]["ProfileUpdate"];
+export type PracticeSet = components["schemas"]["PracticeSet"];
+export type PracticeSetSummary = components["schemas"]["PracticeSetSummary"];
+export type PracticeQuestion = components["schemas"]["PracticeQuestion"];
+export type PracticeOption = components["schemas"]["PracticeOption"];
+export type QuestionResult = components["schemas"]["QuestionResult"];
+export type Passage = components["schemas"]["Passage"];
+export type StudyBank = components["schemas"]["StudyBank"];
+export type PracticeSource = components["schemas"]["PracticeSource"];
 export type ErrorBody = components["schemas"]["ErrorResponse"];
 export type ErrorCode = ErrorBody["error"]["code"];
 
@@ -48,12 +56,18 @@ export type TokenSource = () => Promise<string | null>;
  * The typed API client. Every path, parameter and response type comes from openapi.yaml through
  * the generated schema, so a call the API does not offer fails to compile.
  */
-export function createApi(baseUrl: string, getToken?: TokenSource, fetchImpl?: typeof fetch) {
+export function createApi(baseUrl: string, getToken?: TokenSource, fetchImpl?: typeof fetch, getGuestToken?: () => string | null) {
   const client = createClient<paths>({ baseUrl, fetch: fetchImpl });
   client.use({
     async onRequest({ request }) {
       const token = getToken ? await getToken() : null;
-      if (token) request.headers.set("Authorization", `Bearer ${token}`);
+      if (token) {
+        request.headers.set("Authorization", `Bearer ${token}`);
+        return request;
+      }
+      // A visitor on the free trial is identified by a guest token instead.
+      const guest = getGuestToken?.();
+      if (guest) request.headers.set("X-Guest-Token", guest);
       return request;
     },
   });
