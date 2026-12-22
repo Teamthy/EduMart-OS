@@ -32,6 +32,8 @@ export class ApiError extends Error {
   readonly code: ErrorCode | "network";
   readonly status: number;
   readonly fields: Record<string, string>;
+  /** Every field message in the order sent. A field can have more than one; `fields` keeps the last. */
+  readonly problems: { field: string; message: string }[];
   readonly requestId?: string;
 
   constructor(status: number, body: unknown) {
@@ -41,7 +43,8 @@ export class ApiError extends Error {
     this.status = status;
     this.code = parsed?.code ?? (status === 0 ? "network" : "internal");
     this.requestId = parsed?.requestId;
-    this.fields = Object.fromEntries((parsed?.fields ?? []).map((f) => [f.field, f.message]));
+    this.problems = parsed?.fields ?? [];
+    this.fields = Object.fromEntries(this.problems.map((f) => [f.field, f.message]));
   }
 }
 
