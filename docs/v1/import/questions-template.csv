@@ -1,0 +1,7 @@
+subject,topic,exam,year,stem,option_a,option_b,option_c,option_d,option_e,answer,explanation,difficulty,source,licence,lang,dir,passage_title,passage
+mathematics,algebraic-processes,utme,2019,"Solve for $x$: $$\frac{x}{2} + \frac{3}{4} = 4$$",$\frac{13}{2}$,$\frac{5}{2}$,$\frac{19}{4}$,$13$,,A,"Subtract $\frac{3}{4}$ from both sides: $\frac{x}{2} = \frac{13}{4}$, so $x = \frac{13}{2}$.",2,Written by the Edumart content team,Original work,,,,
+yoruba,tone,,,"Àmì ohùn wo ni ó wà lórí fáwẹ̀lì «á»?",Àmì ohùn òkè,Àmì ohùn ìsàlẹ̀,Àmì ohùn àárín,Kò sí àmì kankan,,A,"Àmì tí ó wà lórí «á» ni àmì ohùn òkè (mí).",1,Written by the Edumart content team,Original work,,,,
+english-language,comprehension,,,"According to the passage, when did the harmattan arrive?",Earlier than usual,Later than usual,It did not arrive,At the usual time,,A,"The first sentence says it ""came early that year"".",1,Written by the Edumart content team,Original work,,,The Dust,"The harmattan came early that year.
+It covered the compound in fine dust, and the children wrote their names on every window."
+english-language,comprehension,,,What did the children do?,They swept the compound,They wrote their names on the windows,They closed the windows,They went indoors,,B,The last sentence of the passage says so.,1,Written by the Edumart content team,Original work,,,The Dust,"The harmattan came early that year.
+It covered the compound in fine dust, and the children wrote their names on every window."

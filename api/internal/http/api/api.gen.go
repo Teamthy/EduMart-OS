@@ -113,6 +113,99 @@ func (e HealthStatus) Valid() bool {
 	}
 }
 
+// Defines values for ImportBatchFormat.
+const (
+	ImportBatchFormatCsv  ImportBatchFormat = "csv"
+	ImportBatchFormatJson ImportBatchFormat = "json"
+	ImportBatchFormatText ImportBatchFormat = "text"
+)
+
+// Valid indicates whether the value is a known member of the ImportBatchFormat enum.
+func (e ImportBatchFormat) Valid() bool {
+	switch e {
+	case ImportBatchFormatCsv:
+		return true
+	case ImportBatchFormatJson:
+		return true
+	case ImportBatchFormatText:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ImportBatchStatus.
+const (
+	ImportBatchStatusCommitted  ImportBatchStatus = "committed"
+	ImportBatchStatusCommitting ImportBatchStatus = "committing"
+	ImportBatchStatusDiscarded  ImportBatchStatus = "discarded"
+	ImportBatchStatusFailed     ImportBatchStatus = "failed"
+	ImportBatchStatusParsing    ImportBatchStatus = "parsing"
+	ImportBatchStatusPreview    ImportBatchStatus = "preview"
+	ImportBatchStatusUploaded   ImportBatchStatus = "uploaded"
+)
+
+// Valid indicates whether the value is a known member of the ImportBatchStatus enum.
+func (e ImportBatchStatus) Valid() bool {
+	switch e {
+	case ImportBatchStatusCommitted:
+		return true
+	case ImportBatchStatusCommitting:
+		return true
+	case ImportBatchStatusDiscarded:
+		return true
+	case ImportBatchStatusFailed:
+		return true
+	case ImportBatchStatusParsing:
+		return true
+	case ImportBatchStatusPreview:
+		return true
+	case ImportBatchStatusUploaded:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ImportCreateFormat.
+const (
+	ImportCreateFormatCsv  ImportCreateFormat = "csv"
+	ImportCreateFormatJson ImportCreateFormat = "json"
+)
+
+// Valid indicates whether the value is a known member of the ImportCreateFormat enum.
+func (e ImportCreateFormat) Valid() bool {
+	switch e {
+	case ImportCreateFormatCsv:
+		return true
+	case ImportCreateFormatJson:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ImportRowStatus.
+const (
+	ImportRowStatusDuplicate ImportRowStatus = "duplicate"
+	ImportRowStatusError     ImportRowStatus = "error"
+	ImportRowStatusValid     ImportRowStatus = "valid"
+)
+
+// Valid indicates whether the value is a known member of the ImportRowStatus enum.
+func (e ImportRowStatus) Valid() bool {
+	switch e {
+	case ImportRowStatusDuplicate:
+		return true
+	case ImportRowStatusError:
+		return true
+	case ImportRowStatusValid:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for MockMode.
 const (
 	MockModeSitting MockMode = "sitting"
@@ -146,6 +239,33 @@ func (e MockStatus) Valid() bool {
 	case MockStatusInProgress:
 		return true
 	case MockStatusSubmitted:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OptionLabel.
+const (
+	A OptionLabel = "A"
+	B OptionLabel = "B"
+	C OptionLabel = "C"
+	D OptionLabel = "D"
+	E OptionLabel = "E"
+)
+
+// Valid indicates whether the value is a known member of the OptionLabel enum.
+func (e OptionLabel) Valid() bool {
+	switch e {
+	case A:
+		return true
+	case B:
+		return true
+	case C:
+		return true
+	case D:
+		return true
+	case E:
 		return true
 	default:
 		return false
@@ -194,6 +314,51 @@ func (e PracticeSource) Valid() bool {
 	}
 }
 
+// Defines values for QuestionStatus.
+const (
+	Draft     QuestionStatus = "draft"
+	InReview  QuestionStatus = "in_review"
+	Published QuestionStatus = "published"
+	Retired   QuestionStatus = "retired"
+)
+
+// Valid indicates whether the value is a known member of the QuestionStatus enum.
+func (e QuestionStatus) Valid() bool {
+	switch e {
+	case Draft:
+		return true
+	case InReview:
+		return true
+	case Published:
+		return true
+	case Retired:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for QuestionType.
+const (
+	Objective QuestionType = "objective"
+	Practical QuestionType = "practical"
+	Theory    QuestionType = "theory"
+)
+
+// Valid indicates whether the value is a known member of the QuestionType enum.
+func (e QuestionType) Valid() bool {
+	switch e {
+	case Objective:
+		return true
+	case Practical:
+		return true
+	case Theory:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ReadinessChecksStatus.
 const (
 	ReadinessChecksStatusFailed ReadinessChecksStatus = "failed"
@@ -232,22 +397,67 @@ func (e ReadinessStatus) Valid() bool {
 
 // Defines values for Role.
 const (
-	Admin    Role = "admin"
-	Editor   Role = "editor"
-	Reviewer Role = "reviewer"
-	Student  Role = "student"
+	RoleAdmin    Role = "admin"
+	RoleEditor   Role = "editor"
+	RoleReviewer Role = "reviewer"
+	RoleStudent  Role = "student"
 )
 
 // Valid indicates whether the value is a known member of the Role enum.
 func (e Role) Valid() bool {
 	switch e {
-	case Admin:
+	case RoleAdmin:
 		return true
-	case Editor:
+	case RoleEditor:
 		return true
-	case Reviewer:
+	case RoleReviewer:
 		return true
-	case Student:
+	case RoleStudent:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for StaffRole.
+const (
+	StaffRoleAdmin    StaffRole = "admin"
+	StaffRoleEditor   StaffRole = "editor"
+	StaffRoleReviewer StaffRole = "reviewer"
+)
+
+// Valid indicates whether the value is a known member of the StaffRole enum.
+func (e StaffRole) Valid() bool {
+	switch e {
+	case StaffRoleAdmin:
+		return true
+	case StaffRoleEditor:
+		return true
+	case StaffRoleReviewer:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetAdminImportParamsRows.
+const (
+	GetAdminImportParamsRowsAll        GetAdminImportParamsRows = "all"
+	GetAdminImportParamsRowsDuplicates GetAdminImportParamsRows = "duplicates"
+	GetAdminImportParamsRowsErrors     GetAdminImportParamsRows = "errors"
+	GetAdminImportParamsRowsValid      GetAdminImportParamsRows = "valid"
+)
+
+// Valid indicates whether the value is a known member of the GetAdminImportParamsRows enum.
+func (e GetAdminImportParamsRows) Valid() bool {
+	switch e {
+	case GetAdminImportParamsRowsAll:
+		return true
+	case GetAdminImportParamsRowsDuplicates:
+		return true
+	case GetAdminImportParamsRowsErrors:
+		return true
+	case GetAdminImportParamsRowsValid:
 		return true
 	default:
 		return false
@@ -270,6 +480,159 @@ func (e ListPracticeSetsParamsStatus) Valid() bool {
 	default:
 		return false
 	}
+}
+
+// AdminOption defines model for AdminOption.
+type AdminOption struct {
+	Body      string             `json:"body"`
+	Dir       *Direction         `json:"dir,omitempty"`
+	Id        openapi_types.UUID `json:"id"`
+	IsCorrect bool               `json:"isCorrect"`
+	Label     OptionLabel        `json:"label"`
+	Lang      *string            `json:"lang,omitempty"`
+}
+
+// AdminOptionInput defines model for AdminOptionInput.
+type AdminOptionInput struct {
+	Body      string      `json:"body"`
+	Dir       *Direction  `json:"dir,omitempty"`
+	IsCorrect bool        `json:"isCorrect"`
+	Label     OptionLabel `json:"label"`
+
+	// Lang Only when it differs from the question's.
+	Lang *string `json:"lang,omitempty"`
+}
+
+// AdminOverview defines model for AdminOverview.
+type AdminOverview struct {
+	// Coverage For each subject of each exam, the published questions a mock can draw on against the number its format asks for.
+	Coverage  []SubjectCoverage `json:"coverage"`
+	Questions QuestionCounts    `json:"questions"`
+
+	// ReviewableByMe Questions in review that the caller may publish.
+	ReviewableByMe int `json:"reviewableByMe"`
+}
+
+// AdminQuestion The staff view of a question. It includes the answer key and is never sent to students.
+type AdminQuestion struct {
+	CreatedAt   time.Time          `json:"createdAt"`
+	CreatedBy   *PersonRef         `json:"createdBy,omitempty"`
+	Difficulty  int                `json:"difficulty"`
+	Dir         Direction          `json:"dir"`
+	ExamCode    *string            `json:"examCode,omitempty"`
+	Explanation string             `json:"explanation"`
+	Id          openapi_types.UUID `json:"id"`
+	IsSample    bool               `json:"isSample"`
+	Lang        string             `json:"lang"`
+	Licence     string             `json:"licence"`
+	Options     []AdminOption      `json:"options"`
+	Passage     *Passage           `json:"passage,omitempty"`
+	PublishedAt *time.Time         `json:"publishedAt,omitempty"`
+
+	// ReviewNote Why a reviewer last sent this draft back.
+	ReviewNote *ReviewNote `json:"reviewNote,omitempty"`
+	ReviewedBy *PersonRef  `json:"reviewedBy,omitempty"`
+
+	// Revisions The twenty most recent earlier versions, newest first.
+	Revisions   []QuestionRevision  `json:"revisions"`
+	Source      string              `json:"source"`
+	Status      QuestionStatus      `json:"status"`
+	Stem        string              `json:"stem"`
+	SubjectName string              `json:"subjectName"`
+	SubjectSlug string              `json:"subjectSlug"`
+	TopicId     *openapi_types.UUID `json:"topicId,omitempty"`
+	TopicName   *string             `json:"topicName,omitempty"`
+
+	// Type Only objective questions can be created for now.
+	Type      QuestionType `json:"type"`
+	UpdatedAt time.Time    `json:"updatedAt"`
+	Year      *int         `json:"year,omitempty"`
+}
+
+// AdminQuestionInput defines model for AdminQuestionInput.
+type AdminQuestionInput struct {
+	Difficulty int       `json:"difficulty"`
+	Dir        Direction `json:"dir"`
+
+	// ExamCode Set when the question comes from one exam's past paper.
+	ExamCode *string `json:"examCode,omitempty"`
+
+	// Explanation May be empty in a draft.
+	Explanation string              `json:"explanation"`
+	Lang        string              `json:"lang"`
+	Licence     string              `json:"licence"`
+	Options     []AdminOptionInput  `json:"options"`
+	PassageId   *openapi_types.UUID `json:"passageId,omitempty"`
+	Source      string              `json:"source"`
+	Stem        string              `json:"stem"`
+	SubjectSlug string              `json:"subjectSlug"`
+
+	// TopicId Needed before the question can be sent for review.
+	TopicId *openapi_types.UUID `json:"topicId,omitempty"`
+
+	// Type Only objective questions can be created for now.
+	Type QuestionType `json:"type"`
+	Year *int         `json:"year,omitempty"`
+}
+
+// AdminQuestionList defines model for AdminQuestionList.
+type AdminQuestionList struct {
+	Data       []AdminQuestionSummary `json:"data"`
+	NextCursor *string                `json:"nextCursor,omitempty"`
+}
+
+// AdminQuestionSummary defines model for AdminQuestionSummary.
+type AdminQuestionSummary struct {
+	CreatedByName *string             `json:"createdByName,omitempty"`
+	ExamCode      *string             `json:"examCode,omitempty"`
+	Id            openapi_types.UUID  `json:"id"`
+	IsSample      bool                `json:"isSample"`
+	Status        QuestionStatus      `json:"status"`
+	StemExcerpt   string              `json:"stemExcerpt"`
+	SubjectName   string              `json:"subjectName"`
+	SubjectSlug   string              `json:"subjectSlug"`
+	TopicId       *openapi_types.UUID `json:"topicId,omitempty"`
+	TopicName     *string             `json:"topicName,omitempty"`
+
+	// Type Only objective questions can be created for now.
+	Type      QuestionType `json:"type"`
+	UpdatedAt time.Time    `json:"updatedAt"`
+	Year      *int         `json:"year,omitempty"`
+}
+
+// AuditEntry defines model for AuditEntry.
+type AuditEntry struct {
+	Action    string              `json:"action"`
+	ActorId   *openapi_types.UUID `json:"actorId,omitempty"`
+	ActorName *string             `json:"actorName,omitempty"`
+
+	// ActorRole The role that allowed the action.
+	ActorRole  string          `json:"actorRole"`
+	After      *map[string]any `json:"after,omitempty"`
+	Before     *map[string]any `json:"before,omitempty"`
+	CreatedAt  time.Time       `json:"createdAt"`
+	EntityId   string          `json:"entityId"`
+	EntityType string          `json:"entityType"`
+	Id         int64           `json:"id"`
+	RequestId  string          `json:"requestId"`
+}
+
+// AuditEntryList defines model for AuditEntryList.
+type AuditEntryList struct {
+	Data       []AuditEntry `json:"data"`
+	NextCursor *string      `json:"nextCursor,omitempty"`
+}
+
+// BulkQuestionTransition defines model for BulkQuestionTransition.
+type BulkQuestionTransition struct {
+	Ids  []openapi_types.UUID `json:"ids"`
+	Note *string              `json:"note,omitempty"`
+	To   QuestionStatus       `json:"to"`
+}
+
+// BulkQuestionTransitionResult defines model for BulkQuestionTransitionResult.
+type BulkQuestionTransitionResult struct {
+	Results []QuestionTransitionOutcome `json:"results"`
 }
 
 // Direction defines model for Direction.
@@ -350,6 +713,12 @@ type ExamSubjectList struct {
 	Data []ExamSubject `json:"data"`
 }
 
+// FieldProblem defines model for FieldProblem.
+type FieldProblem struct {
+	Field   string `json:"field"`
+	Message string `json:"message"`
+}
+
 // GuestSession defines model for GuestSession.
 type GuestSession struct {
 	ExpiresAt time.Time `json:"expiresAt"`
@@ -364,6 +733,121 @@ type Health struct {
 
 // HealthStatus defines model for Health.Status.
 type HealthStatus string
+
+// ImportBatch defines model for ImportBatch.
+type ImportBatch struct {
+	// Counts Every row is counted once. A row with errors is never counted as a duplicate.
+	Counts    ImportCounts       `json:"counts"`
+	CreatedAt time.Time          `json:"createdAt"`
+	CreatedBy *PersonRef         `json:"createdBy,omitempty"`
+	Filename  string             `json:"filename"`
+	Format    ImportBatchFormat  `json:"format"`
+	Id        openapi_types.UUID `json:"id"`
+
+	// ImportedRows Rows that have become questions.
+	ImportedRows int               `json:"importedRows"`
+	Status       ImportBatchStatus `json:"status"`
+	UpdatedAt    time.Time         `json:"updatedAt"`
+}
+
+// ImportBatchFormat defines model for ImportBatch.Format.
+type ImportBatchFormat string
+
+// ImportBatchStatus defines model for ImportBatch.Status.
+type ImportBatchStatus string
+
+// ImportBatchDetail defines model for ImportBatchDetail.
+type ImportBatchDetail struct {
+	Batch      ImportBatch `json:"batch"`
+	NextCursor *string     `json:"nextCursor,omitempty"`
+	Rows       []ImportRow `json:"rows"`
+}
+
+// ImportBatchList defines model for ImportBatchList.
+type ImportBatchList struct {
+	Data       []ImportBatch `json:"data"`
+	NextCursor *string       `json:"nextCursor,omitempty"`
+}
+
+// ImportCommit defines model for ImportCommit.
+type ImportCommit struct {
+	IncludeDuplicates *bool `json:"includeDuplicates,omitempty"`
+}
+
+// ImportCounts Every row is counted once. A row with errors is never counted as a duplicate.
+type ImportCounts struct {
+	Duplicate int `json:"duplicate"`
+	Error     int `json:"error"`
+	Total     int `json:"total"`
+	Valid     int `json:"valid"`
+}
+
+// ImportCreate defines model for ImportCreate.
+type ImportCreate struct {
+	// Content The text of the file, UTF-8. At most 2 MB and 2000 questions.
+	Content  string             `json:"content"`
+	Filename string             `json:"filename"`
+	Format   ImportCreateFormat `json:"format"`
+}
+
+// ImportCreateFormat defines model for ImportCreate.Format.
+type ImportCreateFormat string
+
+// ImportRow defines model for ImportRow.
+type ImportRow struct {
+	// DuplicateOf The closest question already in the bank.
+	DuplicateOf *ImportRowDuplicate `json:"duplicateOf,omitempty"`
+
+	// DuplicateOfRow An earlier row of the same file with the same question text.
+	DuplicateOfRow *int           `json:"duplicateOfRow,omitempty"`
+	Errors         []FieldProblem `json:"errors"`
+
+	// Question What was read from the row, the answer included. Fields the row left out are absent.
+	Question ImportRowQuestion `json:"question"`
+
+	// QuestionId The draft this row became, once the batch is committed.
+	QuestionId *openapi_types.UUID `json:"questionId,omitempty"`
+
+	// RowNumber The row as a spreadsheet shows it (the header is row 1); for JSON, the position in the array from 1.
+	RowNumber int             `json:"rowNumber"`
+	Status    ImportRowStatus `json:"status"`
+}
+
+// ImportRowStatus defines model for ImportRow.Status.
+type ImportRowStatus string
+
+// ImportRowDuplicate The closest question already in the bank.
+type ImportRowDuplicate struct {
+	Id          openapi_types.UUID `json:"id"`
+	Similarity  float32            `json:"similarity"`
+	Status      *QuestionStatus    `json:"status,omitempty"`
+	StemExcerpt *string            `json:"stemExcerpt,omitempty"`
+}
+
+// ImportRowOption defines model for ImportRowOption.
+type ImportRowOption struct {
+	Body  string `json:"body"`
+	Label string `json:"label"`
+}
+
+// ImportRowQuestion What was read from the row, the answer included. Fields the row left out are absent.
+type ImportRowQuestion struct {
+	Answer       *string           `json:"answer,omitempty"`
+	Difficulty   *int              `json:"difficulty,omitempty"`
+	Dir          *string           `json:"dir,omitempty"`
+	Exam         *string           `json:"exam,omitempty"`
+	Explanation  *string           `json:"explanation,omitempty"`
+	Lang         *string           `json:"lang,omitempty"`
+	Licence      *string           `json:"licence,omitempty"`
+	Options      []ImportRowOption `json:"options"`
+	Passage      *string           `json:"passage,omitempty"`
+	PassageTitle *string           `json:"passageTitle,omitempty"`
+	Source       *string           `json:"source,omitempty"`
+	Stem         *string           `json:"stem,omitempty"`
+	Subject      *string           `json:"subject,omitempty"`
+	Topic        *string           `json:"topic,omitempty"`
+	Year         *int              `json:"year,omitempty"`
+}
 
 // MockAnswer defines model for MockAnswer.
 type MockAnswer struct {
@@ -538,6 +1022,9 @@ type MockSubject struct {
 	Slug  string   `json:"slug"`
 }
 
+// OptionLabel defines model for OptionLabel.
+type OptionLabel string
+
 // Passage defines model for Passage.
 type Passage struct {
 	// Body Markdown with LaTeX.
@@ -546,6 +1033,12 @@ type Passage struct {
 	Id    openapi_types.UUID `json:"id"`
 	Lang  string             `json:"lang"`
 	Title string             `json:"title"`
+}
+
+// PersonRef defines model for PersonRef.
+type PersonRef struct {
+	FirstName string             `json:"firstName"`
+	Id        openapi_types.UUID `json:"id"`
 }
 
 // Plan defines model for Plan.
@@ -669,6 +1162,12 @@ type PracticeSetSummary struct {
 // PracticeSource Where the questions come from. Guests may only use bank.
 type PracticeSource string
 
+// Problem Why one item of a bulk request was refused. The code is one of the error codes.
+type Problem struct {
+	Code    string `json:"code"`
+	Message string `json:"message"`
+}
+
 // Profile defines model for Profile.
 type Profile struct {
 	ExamYear        *int                 `json:"examYear,omitempty"`
@@ -707,6 +1206,31 @@ type ProfileUpdate struct {
 	TermsAccepted   *bool                 `json:"termsAccepted,omitempty"`
 }
 
+// QuestionCounts defines model for QuestionCounts.
+type QuestionCounts struct {
+	Draft int `json:"draft"`
+
+	// InReview Waiting for a reviewer.
+	InReview  int `json:"inReview"`
+	Published int `json:"published"`
+	Retired   int `json:"retired"`
+}
+
+// QuestionDuplicate defines model for QuestionDuplicate.
+type QuestionDuplicate struct {
+	Id openapi_types.UUID `json:"id"`
+
+	// Similarity 1 means the same text once case, spacing and punctuation are ignored.
+	Similarity  float32        `json:"similarity"`
+	Status      QuestionStatus `json:"status"`
+	StemExcerpt string         `json:"stemExcerpt"`
+}
+
+// QuestionDuplicateList defines model for QuestionDuplicateList.
+type QuestionDuplicateList struct {
+	Data []QuestionDuplicate `json:"data"`
+}
+
 // QuestionImage defines model for QuestionImage.
 type QuestionImage struct {
 	Alt    string `json:"alt"`
@@ -727,6 +1251,35 @@ type QuestionResult struct {
 	SelectedOptionId openapi_types.UUID `json:"selectedOptionId"`
 }
 
+// QuestionRevision defines model for QuestionRevision.
+type QuestionRevision struct {
+	ChangedByName *string   `json:"changedByName,omitempty"`
+	CreatedAt     time.Time `json:"createdAt"`
+	Id            int64     `json:"id"`
+}
+
+// QuestionStatus defines model for QuestionStatus.
+type QuestionStatus string
+
+// QuestionTransition defines model for QuestionTransition.
+type QuestionTransition struct {
+	// Note Required when sending a question back from review.
+	Note *string        `json:"note,omitempty"`
+	To   QuestionStatus `json:"to"`
+}
+
+// QuestionTransitionOutcome defines model for QuestionTransitionOutcome.
+type QuestionTransitionOutcome struct {
+	// Error Why one item of a bulk request was refused. The code is one of the error codes.
+	Error  *Problem           `json:"error,omitempty"`
+	Id     openapi_types.UUID `json:"id"`
+	Ok     bool               `json:"ok"`
+	Status *QuestionStatus    `json:"status,omitempty"`
+}
+
+// QuestionType Only objective questions can be created for now.
+type QuestionType string
+
 // Readiness defines model for Readiness.
 type Readiness struct {
 	Checks []struct {
@@ -743,8 +1296,38 @@ type ReadinessChecksStatus string
 // ReadinessStatus defines model for Readiness.Status.
 type ReadinessStatus string
 
+// ReviewNote Why a reviewer last sent this draft back.
+type ReviewNote struct {
+	At     time.Time `json:"at"`
+	ByName *string   `json:"byName,omitempty"`
+	Note   string    `json:"note"`
+}
+
 // Role defines model for Role.
 type Role string
+
+// StaffList defines model for StaffList.
+type StaffList struct {
+	Data []StaffMember `json:"data"`
+}
+
+// StaffMember defines model for StaffMember.
+type StaffMember struct {
+	FirstName string `json:"firstName"`
+
+	// GrantedAt When the most recent of these roles was given.
+	GrantedAt *time.Time         `json:"grantedAt,omitempty"`
+	ProfileId openapi_types.UUID `json:"profileId"`
+	Roles     []StaffRole        `json:"roles"`
+}
+
+// StaffRole defines model for StaffRole.
+type StaffRole string
+
+// StaffRolesUpdate defines model for StaffRolesUpdate.
+type StaffRolesUpdate struct {
+	Roles []StaffRole `json:"roles"`
+}
 
 // StudyBank defines model for StudyBank.
 type StudyBank struct {
@@ -752,6 +1335,20 @@ type StudyBank struct {
 
 	// Missed Questions answered wrongly and not yet answered correctly twice in a row.
 	Missed int `json:"missed"`
+}
+
+// SubjectCoverage defines model for SubjectCoverage.
+type SubjectCoverage struct {
+	ExamCode string `json:"examCode"`
+
+	// FormatQuestionCount 0 when the exam has no format for the subject.
+	FormatQuestionCount int `json:"formatQuestionCount"`
+	PublishedQuestions  int `json:"publishedQuestions"`
+
+	// Shortened True when a mock in this subject would be shorter than the real paper.
+	Shortened   bool   `json:"shortened"`
+	SubjectName string `json:"subjectName"`
+	SubjectSlug string `json:"subjectSlug"`
 }
 
 // Topic defines model for Topic.
@@ -777,14 +1374,62 @@ type ExamCode = string
 // IfNoneMatch defines model for IfNoneMatch.
 type IfNoneMatch = string
 
+// ImportId defines model for ImportId.
+type ImportId = openapi_types.UUID
+
 // MockId defines model for MockId.
 type MockId = openapi_types.UUID
+
+// QuestionId defines model for QuestionId.
+type QuestionId = openapi_types.UUID
 
 // SetId defines model for SetId.
 type SetId = openapi_types.UUID
 
 // Error defines model for Error.
 type Error = ErrorResponse
+
+// ListAdminAuditLogParams defines parameters for ListAdminAuditLog.
+type ListAdminAuditLogParams struct {
+	EntityType *string             `form:"entityType,omitempty" json:"entityType,omitempty"`
+	EntityId   *string             `form:"entityId,omitempty" json:"entityId,omitempty"`
+	ActorId    *openapi_types.UUID `form:"actorId,omitempty" json:"actorId,omitempty"`
+	Limit      *int                `form:"limit,omitempty" json:"limit,omitempty"`
+	Cursor     *string             `form:"cursor,omitempty" json:"cursor,omitempty"`
+}
+
+// ListAdminImportsParams defines parameters for ListAdminImports.
+type ListAdminImportsParams struct {
+	Limit  *int    `form:"limit,omitempty" json:"limit,omitempty"`
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+}
+
+// GetAdminImportParams defines parameters for GetAdminImport.
+type GetAdminImportParams struct {
+	Rows   *GetAdminImportParamsRows `form:"rows,omitempty" json:"rows,omitempty"`
+	Limit  *int                      `form:"limit,omitempty" json:"limit,omitempty"`
+	Cursor *string                   `form:"cursor,omitempty" json:"cursor,omitempty"`
+}
+
+// GetAdminImportParamsRows defines parameters for GetAdminImport.
+type GetAdminImportParamsRows string
+
+// ListAdminQuestionsParams defines parameters for ListAdminQuestions.
+type ListAdminQuestionsParams struct {
+	Status      *QuestionStatus     `form:"status,omitempty" json:"status,omitempty"`
+	SubjectSlug *string             `form:"subjectSlug,omitempty" json:"subjectSlug,omitempty"`
+	TopicId     *openapi_types.UUID `form:"topicId,omitempty" json:"topicId,omitempty"`
+	ExamCode    *string             `form:"examCode,omitempty" json:"examCode,omitempty"`
+	Year        *int                `form:"year,omitempty" json:"year,omitempty"`
+
+	// Mine Only questions the caller created.
+	Mine *bool `form:"mine,omitempty" json:"mine,omitempty"`
+
+	// Q Words to look for in the question text.
+	Q      *string `form:"q,omitempty" json:"q,omitempty"`
+	Limit  *int    `form:"limit,omitempty" json:"limit,omitempty"`
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+}
 
 // ListExamsParams defines parameters for ListExams.
 type ListExamsParams struct {
@@ -828,6 +1473,27 @@ type ListPracticeSetsParams struct {
 // ListPracticeSetsParamsStatus defines parameters for ListPracticeSets.
 type ListPracticeSetsParamsStatus string
 
+// CreateAdminImportJSONRequestBody defines body for CreateAdminImport for application/json ContentType.
+type CreateAdminImportJSONRequestBody = ImportCreate
+
+// CommitAdminImportJSONRequestBody defines body for CommitAdminImport for application/json ContentType.
+type CommitAdminImportJSONRequestBody = ImportCommit
+
+// CreateAdminQuestionJSONRequestBody defines body for CreateAdminQuestion for application/json ContentType.
+type CreateAdminQuestionJSONRequestBody = AdminQuestionInput
+
+// BulkTransitionAdminQuestionsJSONRequestBody defines body for BulkTransitionAdminQuestions for application/json ContentType.
+type BulkTransitionAdminQuestionsJSONRequestBody = BulkQuestionTransition
+
+// UpdateAdminQuestionJSONRequestBody defines body for UpdateAdminQuestion for application/json ContentType.
+type UpdateAdminQuestionJSONRequestBody = AdminQuestionInput
+
+// TransitionAdminQuestionJSONRequestBody defines body for TransitionAdminQuestion for application/json ContentType.
+type TransitionAdminQuestionJSONRequestBody = QuestionTransition
+
+// SetAdminStaffRolesJSONRequestBody defines body for SetAdminStaffRoles for application/json ContentType.
+type SetAdminStaffRolesJSONRequestBody = StaffRolesUpdate
+
 // UpdateMeJSONRequestBody defines body for UpdateMe for application/json ContentType.
 type UpdateMeJSONRequestBody = ProfileUpdate
 
@@ -857,6 +1523,54 @@ type ServerInterface interface {
 	// GetReady Readiness. Checks the database, its schema version and Redis.
 	// (GET /readyz)
 	GetReady(w http.ResponseWriter, r *http.Request)
+	// ListAdminAuditLog Admins only. Who changed what, newest first. The log can only be added to.
+	// (GET /v1/admin/audit-log)
+	ListAdminAuditLog(w http.ResponseWriter, r *http.Request, params ListAdminAuditLogParams)
+	// ListAdminImports Editors and admins. Import batches, newest first.
+	// (GET /v1/admin/imports)
+	ListAdminImports(w http.ResponseWriter, r *http.Request, params ListAdminImportsParams)
+	// CreateAdminImport Editors and admins. Check a CSV or JSON file of questions and keep the result as a preview.
+	// (POST /v1/admin/imports)
+	CreateAdminImport(w http.ResponseWriter, r *http.Request)
+	// GetAdminImport Editors and admins. A batch and one page of its rows.
+	// (GET /v1/admin/imports/{importId})
+	GetAdminImport(w http.ResponseWriter, r *http.Request, importId ImportId, params GetAdminImportParams)
+	// CommitAdminImport Turn a previewed batch into draft questions. Only its creator or an admin may.
+	// (POST /v1/admin/imports/{importId}/commit)
+	CommitAdminImport(w http.ResponseWriter, r *http.Request, importId ImportId)
+	// DiscardAdminImport Throw a previewed batch away. Only its creator or an admin may; refused once committed.
+	// (POST /v1/admin/imports/{importId}/discard)
+	DiscardAdminImport(w http.ResponseWriter, r *http.Request, importId ImportId)
+	// GetAdminOverview Staff only. Question counts by status, the review queue, and how full each subject's bank is.
+	// (GET /v1/admin/overview)
+	GetAdminOverview(w http.ResponseWriter, r *http.Request)
+	// ListAdminQuestions Staff only. Questions in any status, most recently changed first.
+	// (GET /v1/admin/questions)
+	ListAdminQuestions(w http.ResponseWriter, r *http.Request, params ListAdminQuestionsParams)
+	// CreateAdminQuestion Editors and admins. Create a draft question.
+	// (POST /v1/admin/questions)
+	CreateAdminQuestion(w http.ResponseWriter, r *http.Request)
+	// BulkTransitionAdminQuestions Staff only. Move several questions to another status; each is judged on its own.
+	// (POST /v1/admin/questions/bulk-transition)
+	BulkTransitionAdminQuestions(w http.ResponseWriter, r *http.Request)
+	// GetAdminQuestion Staff only. One question in full, answer key included, with its recent revisions.
+	// (GET /v1/admin/questions/{questionId})
+	GetAdminQuestion(w http.ResponseWriter, r *http.Request, questionId QuestionId)
+	// UpdateAdminQuestion Replace a question's content. The previous version is kept as a revision.
+	// (PUT /v1/admin/questions/{questionId})
+	UpdateAdminQuestion(w http.ResponseWriter, r *http.Request, questionId QuestionId)
+	// ListAdminQuestionDuplicates Staff only. Other questions in the same subject with the same or very similar text.
+	// (GET /v1/admin/questions/{questionId}/duplicates)
+	ListAdminQuestionDuplicates(w http.ResponseWriter, r *http.Request, questionId QuestionId)
+	// TransitionAdminQuestion Move a question through the review workflow.
+	// (POST /v1/admin/questions/{questionId}/transition)
+	TransitionAdminQuestion(w http.ResponseWriter, r *http.Request, questionId QuestionId)
+	// ListAdminStaff Admins only. Everyone who holds a staff role.
+	// (GET /v1/admin/staff)
+	ListAdminStaff(w http.ResponseWriter, r *http.Request)
+	// SetAdminStaffRoles Admins only. Set exactly which staff roles a person holds. An empty list removes them all.
+	// (PUT /v1/admin/staff/{profileId})
+	SetAdminStaffRoles(w http.ResponseWriter, r *http.Request, profileId openapi_types.UUID)
 	// DeleteBookmark Remove a saved question.
 	// (DELETE /v1/bookmarks/{questionId})
 	DeleteBookmark(w http.ResponseWriter, r *http.Request, questionId openapi_types.UUID)
@@ -937,6 +1651,102 @@ func (_ Unimplemented) GetHealth(w http.ResponseWriter, r *http.Request) {
 // GetReady Readiness. Checks the database, its schema version and Redis.
 // (GET /readyz)
 func (_ Unimplemented) GetReady(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ListAdminAuditLog Admins only. Who changed what, newest first. The log can only be added to.
+// (GET /v1/admin/audit-log)
+func (_ Unimplemented) ListAdminAuditLog(w http.ResponseWriter, r *http.Request, params ListAdminAuditLogParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ListAdminImports Editors and admins. Import batches, newest first.
+// (GET /v1/admin/imports)
+func (_ Unimplemented) ListAdminImports(w http.ResponseWriter, r *http.Request, params ListAdminImportsParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// CreateAdminImport Editors and admins. Check a CSV or JSON file of questions and keep the result as a preview.
+// (POST /v1/admin/imports)
+func (_ Unimplemented) CreateAdminImport(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetAdminImport Editors and admins. A batch and one page of its rows.
+// (GET /v1/admin/imports/{importId})
+func (_ Unimplemented) GetAdminImport(w http.ResponseWriter, r *http.Request, importId ImportId, params GetAdminImportParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// CommitAdminImport Turn a previewed batch into draft questions. Only its creator or an admin may.
+// (POST /v1/admin/imports/{importId}/commit)
+func (_ Unimplemented) CommitAdminImport(w http.ResponseWriter, r *http.Request, importId ImportId) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// DiscardAdminImport Throw a previewed batch away. Only its creator or an admin may; refused once committed.
+// (POST /v1/admin/imports/{importId}/discard)
+func (_ Unimplemented) DiscardAdminImport(w http.ResponseWriter, r *http.Request, importId ImportId) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetAdminOverview Staff only. Question counts by status, the review queue, and how full each subject's bank is.
+// (GET /v1/admin/overview)
+func (_ Unimplemented) GetAdminOverview(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ListAdminQuestions Staff only. Questions in any status, most recently changed first.
+// (GET /v1/admin/questions)
+func (_ Unimplemented) ListAdminQuestions(w http.ResponseWriter, r *http.Request, params ListAdminQuestionsParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// CreateAdminQuestion Editors and admins. Create a draft question.
+// (POST /v1/admin/questions)
+func (_ Unimplemented) CreateAdminQuestion(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// BulkTransitionAdminQuestions Staff only. Move several questions to another status; each is judged on its own.
+// (POST /v1/admin/questions/bulk-transition)
+func (_ Unimplemented) BulkTransitionAdminQuestions(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetAdminQuestion Staff only. One question in full, answer key included, with its recent revisions.
+// (GET /v1/admin/questions/{questionId})
+func (_ Unimplemented) GetAdminQuestion(w http.ResponseWriter, r *http.Request, questionId QuestionId) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// UpdateAdminQuestion Replace a question's content. The previous version is kept as a revision.
+// (PUT /v1/admin/questions/{questionId})
+func (_ Unimplemented) UpdateAdminQuestion(w http.ResponseWriter, r *http.Request, questionId QuestionId) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ListAdminQuestionDuplicates Staff only. Other questions in the same subject with the same or very similar text.
+// (GET /v1/admin/questions/{questionId}/duplicates)
+func (_ Unimplemented) ListAdminQuestionDuplicates(w http.ResponseWriter, r *http.Request, questionId QuestionId) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// TransitionAdminQuestion Move a question through the review workflow.
+// (POST /v1/admin/questions/{questionId}/transition)
+func (_ Unimplemented) TransitionAdminQuestion(w http.ResponseWriter, r *http.Request, questionId QuestionId) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ListAdminStaff Admins only. Everyone who holds a staff role.
+// (GET /v1/admin/staff)
+func (_ Unimplemented) ListAdminStaff(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// SetAdminStaffRoles Admins only. Set exactly which staff roles a person holds. An empty list removes them all.
+// (PUT /v1/admin/staff/{profileId})
+func (_ Unimplemented) SetAdminStaffRoles(w http.ResponseWriter, r *http.Request, profileId openapi_types.UUID) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -1100,6 +1910,594 @@ func (siw *ServerInterfaceWrapper) GetReady(w http.ResponseWriter, r *http.Reque
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.GetReady(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListAdminAuditLog operation middleware
+func (siw *ServerInterfaceWrapper) ListAdminAuditLog(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListAdminAuditLogParams
+
+	// ------------- Optional query parameter "entityType" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "entityType", r.URL.Query(), &params.EntityType, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "entityType"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "entityType", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "entityId" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "entityId", r.URL.Query(), &params.EntityId, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "entityId"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "entityId", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "actorId" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "actorId", r.URL.Query(), &params.ActorId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "actorId"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "actorId", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "cursor" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "cursor"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cursor", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListAdminAuditLog(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListAdminImports operation middleware
+func (siw *ServerInterfaceWrapper) ListAdminImports(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListAdminImportsParams
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "cursor" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "cursor"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cursor", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListAdminImports(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateAdminImport operation middleware
+func (siw *ServerInterfaceWrapper) CreateAdminImport(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateAdminImport(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetAdminImport operation middleware
+func (siw *ServerInterfaceWrapper) GetAdminImport(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "importId" -------------
+	var importId ImportId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "importId", chi.URLParam(r, "importId"), &importId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "importId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetAdminImportParams
+
+	// ------------- Optional query parameter "rows" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "rows", r.URL.Query(), &params.Rows, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "rows"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "rows", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "cursor" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "cursor"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cursor", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetAdminImport(w, r, importId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CommitAdminImport operation middleware
+func (siw *ServerInterfaceWrapper) CommitAdminImport(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "importId" -------------
+	var importId ImportId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "importId", chi.URLParam(r, "importId"), &importId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "importId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CommitAdminImport(w, r, importId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DiscardAdminImport operation middleware
+func (siw *ServerInterfaceWrapper) DiscardAdminImport(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "importId" -------------
+	var importId ImportId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "importId", chi.URLParam(r, "importId"), &importId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "importId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DiscardAdminImport(w, r, importId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetAdminOverview operation middleware
+func (siw *ServerInterfaceWrapper) GetAdminOverview(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetAdminOverview(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListAdminQuestions operation middleware
+func (siw *ServerInterfaceWrapper) ListAdminQuestions(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListAdminQuestionsParams
+
+	// ------------- Optional query parameter "status" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "status", r.URL.Query(), &params.Status, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "status"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "status", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "subjectSlug" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "subjectSlug", r.URL.Query(), &params.SubjectSlug, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "subjectSlug"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "subjectSlug", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "topicId" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "topicId", r.URL.Query(), &params.TopicId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "topicId"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "topicId", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "examCode" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "examCode", r.URL.Query(), &params.ExamCode, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "examCode"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "examCode", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "year" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "year", r.URL.Query(), &params.Year, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "year"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "year", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "mine" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "mine", r.URL.Query(), &params.Mine, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "mine"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "mine", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "q" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "q", r.URL.Query(), &params.Q, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "q"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "q", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "cursor" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "cursor"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cursor", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListAdminQuestions(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateAdminQuestion operation middleware
+func (siw *ServerInterfaceWrapper) CreateAdminQuestion(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateAdminQuestion(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// BulkTransitionAdminQuestions operation middleware
+func (siw *ServerInterfaceWrapper) BulkTransitionAdminQuestions(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.BulkTransitionAdminQuestions(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetAdminQuestion operation middleware
+func (siw *ServerInterfaceWrapper) GetAdminQuestion(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "questionId" -------------
+	var questionId QuestionId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "questionId", chi.URLParam(r, "questionId"), &questionId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "questionId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetAdminQuestion(w, r, questionId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UpdateAdminQuestion operation middleware
+func (siw *ServerInterfaceWrapper) UpdateAdminQuestion(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "questionId" -------------
+	var questionId QuestionId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "questionId", chi.URLParam(r, "questionId"), &questionId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "questionId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UpdateAdminQuestion(w, r, questionId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListAdminQuestionDuplicates operation middleware
+func (siw *ServerInterfaceWrapper) ListAdminQuestionDuplicates(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "questionId" -------------
+	var questionId QuestionId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "questionId", chi.URLParam(r, "questionId"), &questionId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "questionId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListAdminQuestionDuplicates(w, r, questionId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// TransitionAdminQuestion operation middleware
+func (siw *ServerInterfaceWrapper) TransitionAdminQuestion(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "questionId" -------------
+	var questionId QuestionId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "questionId", chi.URLParam(r, "questionId"), &questionId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "questionId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.TransitionAdminQuestion(w, r, questionId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListAdminStaff operation middleware
+func (siw *ServerInterfaceWrapper) ListAdminStaff(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListAdminStaff(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// SetAdminStaffRoles operation middleware
+func (siw *ServerInterfaceWrapper) SetAdminStaffRoles(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "profileId" -------------
+	var profileId openapi_types.UUID
+
+	err = runtime.BindStyledParameterWithOptions("simple", "profileId", chi.URLParam(r, "profileId"), &profileId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "profileId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.SetAdminStaffRoles(w, r, profileId)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -1928,6 +3326,54 @@ func HandlerWithOptions(si ServerInterface, options ChiServerOptions) http.Handl
 	r.Group(func(r chi.Router) {
 		r.Get(options.BaseURL+"/v1/media/{mediaId}", wrapper.GetMedia)
 	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/admin/overview", wrapper.GetAdminOverview)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/admin/questions", wrapper.ListAdminQuestions)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/v1/admin/questions", wrapper.CreateAdminQuestion)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/v1/admin/questions/bulk-transition", wrapper.BulkTransitionAdminQuestions)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/admin/questions/{questionId}", wrapper.GetAdminQuestion)
+	})
+	r.Group(func(r chi.Router) {
+		r.Put(options.BaseURL+"/v1/admin/questions/{questionId}", wrapper.UpdateAdminQuestion)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/v1/admin/questions/{questionId}/transition", wrapper.TransitionAdminQuestion)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/admin/questions/{questionId}/duplicates", wrapper.ListAdminQuestionDuplicates)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/admin/imports", wrapper.ListAdminImports)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/v1/admin/imports", wrapper.CreateAdminImport)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/admin/imports/{importId}", wrapper.GetAdminImport)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/v1/admin/imports/{importId}/commit", wrapper.CommitAdminImport)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/v1/admin/imports/{importId}/discard", wrapper.DiscardAdminImport)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/admin/staff", wrapper.ListAdminStaff)
+	})
+	r.Group(func(r chi.Router) {
+		r.Put(options.BaseURL+"/v1/admin/staff/{profileId}", wrapper.SetAdminStaffRoles)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/admin/audit-log", wrapper.ListAdminAuditLog)
+	})
 
 	return r
 }
@@ -1989,6 +3435,633 @@ func (response GetReady503JSONResponse) VisitGetReadyResponse(w http.ResponseWri
 	}
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListAdminAuditLogRequestObject struct {
+	Params ListAdminAuditLogParams
+}
+
+type ListAdminAuditLogResponseObject interface {
+	VisitListAdminAuditLogResponse(w http.ResponseWriter) error
+}
+
+type ListAdminAuditLog200JSONResponse AuditEntryList
+
+func (response ListAdminAuditLog200JSONResponse) VisitListAdminAuditLogResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListAdminAuditLogdefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response ListAdminAuditLogdefaultJSONResponse) VisitListAdminAuditLogResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListAdminImportsRequestObject struct {
+	Params ListAdminImportsParams
+}
+
+type ListAdminImportsResponseObject interface {
+	VisitListAdminImportsResponse(w http.ResponseWriter) error
+}
+
+type ListAdminImports200JSONResponse ImportBatchList
+
+func (response ListAdminImports200JSONResponse) VisitListAdminImportsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListAdminImportsdefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response ListAdminImportsdefaultJSONResponse) VisitListAdminImportsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateAdminImportRequestObject struct {
+	Body *CreateAdminImportJSONRequestBody
+}
+
+type CreateAdminImportResponseObject interface {
+	VisitCreateAdminImportResponse(w http.ResponseWriter) error
+}
+
+type CreateAdminImport201JSONResponse ImportBatch
+
+func (response CreateAdminImport201JSONResponse) VisitCreateAdminImportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateAdminImportdefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response CreateAdminImportdefaultJSONResponse) VisitCreateAdminImportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetAdminImportRequestObject struct {
+	ImportId ImportId `json:"importId"`
+	Params   GetAdminImportParams
+}
+
+type GetAdminImportResponseObject interface {
+	VisitGetAdminImportResponse(w http.ResponseWriter) error
+}
+
+type GetAdminImport200JSONResponse ImportBatchDetail
+
+func (response GetAdminImport200JSONResponse) VisitGetAdminImportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetAdminImportdefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response GetAdminImportdefaultJSONResponse) VisitGetAdminImportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CommitAdminImportRequestObject struct {
+	ImportId ImportId `json:"importId"`
+	Body     *CommitAdminImportJSONRequestBody
+}
+
+type CommitAdminImportResponseObject interface {
+	VisitCommitAdminImportResponse(w http.ResponseWriter) error
+}
+
+type CommitAdminImport200JSONResponse ImportBatch
+
+func (response CommitAdminImport200JSONResponse) VisitCommitAdminImportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CommitAdminImportdefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response CommitAdminImportdefaultJSONResponse) VisitCommitAdminImportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DiscardAdminImportRequestObject struct {
+	ImportId ImportId `json:"importId"`
+}
+
+type DiscardAdminImportResponseObject interface {
+	VisitDiscardAdminImportResponse(w http.ResponseWriter) error
+}
+
+type DiscardAdminImport200JSONResponse ImportBatch
+
+func (response DiscardAdminImport200JSONResponse) VisitDiscardAdminImportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DiscardAdminImportdefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response DiscardAdminImportdefaultJSONResponse) VisitDiscardAdminImportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetAdminOverviewRequestObject struct {
+}
+
+type GetAdminOverviewResponseObject interface {
+	VisitGetAdminOverviewResponse(w http.ResponseWriter) error
+}
+
+type GetAdminOverview200JSONResponse AdminOverview
+
+func (response GetAdminOverview200JSONResponse) VisitGetAdminOverviewResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetAdminOverviewdefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response GetAdminOverviewdefaultJSONResponse) VisitGetAdminOverviewResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListAdminQuestionsRequestObject struct {
+	Params ListAdminQuestionsParams
+}
+
+type ListAdminQuestionsResponseObject interface {
+	VisitListAdminQuestionsResponse(w http.ResponseWriter) error
+}
+
+type ListAdminQuestions200JSONResponse AdminQuestionList
+
+func (response ListAdminQuestions200JSONResponse) VisitListAdminQuestionsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListAdminQuestionsdefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response ListAdminQuestionsdefaultJSONResponse) VisitListAdminQuestionsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateAdminQuestionRequestObject struct {
+	Body *CreateAdminQuestionJSONRequestBody
+}
+
+type CreateAdminQuestionResponseObject interface {
+	VisitCreateAdminQuestionResponse(w http.ResponseWriter) error
+}
+
+type CreateAdminQuestion201JSONResponse AdminQuestion
+
+func (response CreateAdminQuestion201JSONResponse) VisitCreateAdminQuestionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateAdminQuestiondefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response CreateAdminQuestiondefaultJSONResponse) VisitCreateAdminQuestionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type BulkTransitionAdminQuestionsRequestObject struct {
+	Body *BulkTransitionAdminQuestionsJSONRequestBody
+}
+
+type BulkTransitionAdminQuestionsResponseObject interface {
+	VisitBulkTransitionAdminQuestionsResponse(w http.ResponseWriter) error
+}
+
+type BulkTransitionAdminQuestions200JSONResponse BulkQuestionTransitionResult
+
+func (response BulkTransitionAdminQuestions200JSONResponse) VisitBulkTransitionAdminQuestionsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type BulkTransitionAdminQuestionsdefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response BulkTransitionAdminQuestionsdefaultJSONResponse) VisitBulkTransitionAdminQuestionsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetAdminQuestionRequestObject struct {
+	QuestionId QuestionId `json:"questionId"`
+}
+
+type GetAdminQuestionResponseObject interface {
+	VisitGetAdminQuestionResponse(w http.ResponseWriter) error
+}
+
+type GetAdminQuestion200JSONResponse AdminQuestion
+
+func (response GetAdminQuestion200JSONResponse) VisitGetAdminQuestionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetAdminQuestiondefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response GetAdminQuestiondefaultJSONResponse) VisitGetAdminQuestionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateAdminQuestionRequestObject struct {
+	QuestionId QuestionId `json:"questionId"`
+	Body       *UpdateAdminQuestionJSONRequestBody
+}
+
+type UpdateAdminQuestionResponseObject interface {
+	VisitUpdateAdminQuestionResponse(w http.ResponseWriter) error
+}
+
+type UpdateAdminQuestion200JSONResponse AdminQuestion
+
+func (response UpdateAdminQuestion200JSONResponse) VisitUpdateAdminQuestionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateAdminQuestiondefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response UpdateAdminQuestiondefaultJSONResponse) VisitUpdateAdminQuestionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListAdminQuestionDuplicatesRequestObject struct {
+	QuestionId QuestionId `json:"questionId"`
+}
+
+type ListAdminQuestionDuplicatesResponseObject interface {
+	VisitListAdminQuestionDuplicatesResponse(w http.ResponseWriter) error
+}
+
+type ListAdminQuestionDuplicates200JSONResponse QuestionDuplicateList
+
+func (response ListAdminQuestionDuplicates200JSONResponse) VisitListAdminQuestionDuplicatesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListAdminQuestionDuplicatesdefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response ListAdminQuestionDuplicatesdefaultJSONResponse) VisitListAdminQuestionDuplicatesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type TransitionAdminQuestionRequestObject struct {
+	QuestionId QuestionId `json:"questionId"`
+	Body       *TransitionAdminQuestionJSONRequestBody
+}
+
+type TransitionAdminQuestionResponseObject interface {
+	VisitTransitionAdminQuestionResponse(w http.ResponseWriter) error
+}
+
+type TransitionAdminQuestion200JSONResponse AdminQuestion
+
+func (response TransitionAdminQuestion200JSONResponse) VisitTransitionAdminQuestionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type TransitionAdminQuestiondefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response TransitionAdminQuestiondefaultJSONResponse) VisitTransitionAdminQuestionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListAdminStaffRequestObject struct {
+}
+
+type ListAdminStaffResponseObject interface {
+	VisitListAdminStaffResponse(w http.ResponseWriter) error
+}
+
+type ListAdminStaff200JSONResponse StaffList
+
+func (response ListAdminStaff200JSONResponse) VisitListAdminStaffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListAdminStaffdefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response ListAdminStaffdefaultJSONResponse) VisitListAdminStaffResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetAdminStaffRolesRequestObject struct {
+	ProfileId openapi_types.UUID `json:"profileId"`
+	Body      *SetAdminStaffRolesJSONRequestBody
+}
+
+type SetAdminStaffRolesResponseObject interface {
+	VisitSetAdminStaffRolesResponse(w http.ResponseWriter) error
+}
+
+type SetAdminStaffRoles200JSONResponse StaffMember
+
+func (response SetAdminStaffRoles200JSONResponse) VisitSetAdminStaffRolesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetAdminStaffRolesdefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response SetAdminStaffRolesdefaultJSONResponse) VisitSetAdminStaffRolesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -3029,6 +5102,54 @@ type StrictServerInterface interface {
 	// GetReady Readiness. Checks the database, its schema version and Redis.
 	// (GET /readyz)
 	GetReady(ctx context.Context, request GetReadyRequestObject) (GetReadyResponseObject, error)
+	// ListAdminAuditLog Admins only. Who changed what, newest first. The log can only be added to.
+	// (GET /v1/admin/audit-log)
+	ListAdminAuditLog(ctx context.Context, request ListAdminAuditLogRequestObject) (ListAdminAuditLogResponseObject, error)
+	// ListAdminImports Editors and admins. Import batches, newest first.
+	// (GET /v1/admin/imports)
+	ListAdminImports(ctx context.Context, request ListAdminImportsRequestObject) (ListAdminImportsResponseObject, error)
+	// CreateAdminImport Editors and admins. Check a CSV or JSON file of questions and keep the result as a preview.
+	// (POST /v1/admin/imports)
+	CreateAdminImport(ctx context.Context, request CreateAdminImportRequestObject) (CreateAdminImportResponseObject, error)
+	// GetAdminImport Editors and admins. A batch and one page of its rows.
+	// (GET /v1/admin/imports/{importId})
+	GetAdminImport(ctx context.Context, request GetAdminImportRequestObject) (GetAdminImportResponseObject, error)
+	// CommitAdminImport Turn a previewed batch into draft questions. Only its creator or an admin may.
+	// (POST /v1/admin/imports/{importId}/commit)
+	CommitAdminImport(ctx context.Context, request CommitAdminImportRequestObject) (CommitAdminImportResponseObject, error)
+	// DiscardAdminImport Throw a previewed batch away. Only its creator or an admin may; refused once committed.
+	// (POST /v1/admin/imports/{importId}/discard)
+	DiscardAdminImport(ctx context.Context, request DiscardAdminImportRequestObject) (DiscardAdminImportResponseObject, error)
+	// GetAdminOverview Staff only. Question counts by status, the review queue, and how full each subject's bank is.
+	// (GET /v1/admin/overview)
+	GetAdminOverview(ctx context.Context, request GetAdminOverviewRequestObject) (GetAdminOverviewResponseObject, error)
+	// ListAdminQuestions Staff only. Questions in any status, most recently changed first.
+	// (GET /v1/admin/questions)
+	ListAdminQuestions(ctx context.Context, request ListAdminQuestionsRequestObject) (ListAdminQuestionsResponseObject, error)
+	// CreateAdminQuestion Editors and admins. Create a draft question.
+	// (POST /v1/admin/questions)
+	CreateAdminQuestion(ctx context.Context, request CreateAdminQuestionRequestObject) (CreateAdminQuestionResponseObject, error)
+	// BulkTransitionAdminQuestions Staff only. Move several questions to another status; each is judged on its own.
+	// (POST /v1/admin/questions/bulk-transition)
+	BulkTransitionAdminQuestions(ctx context.Context, request BulkTransitionAdminQuestionsRequestObject) (BulkTransitionAdminQuestionsResponseObject, error)
+	// GetAdminQuestion Staff only. One question in full, answer key included, with its recent revisions.
+	// (GET /v1/admin/questions/{questionId})
+	GetAdminQuestion(ctx context.Context, request GetAdminQuestionRequestObject) (GetAdminQuestionResponseObject, error)
+	// UpdateAdminQuestion Replace a question's content. The previous version is kept as a revision.
+	// (PUT /v1/admin/questions/{questionId})
+	UpdateAdminQuestion(ctx context.Context, request UpdateAdminQuestionRequestObject) (UpdateAdminQuestionResponseObject, error)
+	// ListAdminQuestionDuplicates Staff only. Other questions in the same subject with the same or very similar text.
+	// (GET /v1/admin/questions/{questionId}/duplicates)
+	ListAdminQuestionDuplicates(ctx context.Context, request ListAdminQuestionDuplicatesRequestObject) (ListAdminQuestionDuplicatesResponseObject, error)
+	// TransitionAdminQuestion Move a question through the review workflow.
+	// (POST /v1/admin/questions/{questionId}/transition)
+	TransitionAdminQuestion(ctx context.Context, request TransitionAdminQuestionRequestObject) (TransitionAdminQuestionResponseObject, error)
+	// ListAdminStaff Admins only. Everyone who holds a staff role.
+	// (GET /v1/admin/staff)
+	ListAdminStaff(ctx context.Context, request ListAdminStaffRequestObject) (ListAdminStaffResponseObject, error)
+	// SetAdminStaffRoles Admins only. Set exactly which staff roles a person holds. An empty list removes them all.
+	// (PUT /v1/admin/staff/{profileId})
+	SetAdminStaffRoles(ctx context.Context, request SetAdminStaffRolesRequestObject) (SetAdminStaffRolesResponseObject, error)
 	// DeleteBookmark Remove a saved question.
 	// (DELETE /v1/bookmarks/{questionId})
 	DeleteBookmark(ctx context.Context, request DeleteBookmarkRequestObject) (DeleteBookmarkResponseObject, error)
@@ -3180,6 +5301,465 @@ func (sh *strictHandler) GetReady(w http.ResponseWriter, r *http.Request) {
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(GetReadyResponseObject); ok {
 		if err := validResponse.VisitGetReadyResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListAdminAuditLog operation middleware
+func (sh *strictHandler) ListAdminAuditLog(w http.ResponseWriter, r *http.Request, params ListAdminAuditLogParams) {
+	var request ListAdminAuditLogRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.ListAdminAuditLog(ctx, request.(ListAdminAuditLogRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListAdminAuditLog")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListAdminAuditLogResponseObject); ok {
+		if err := validResponse.VisitListAdminAuditLogResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListAdminImports operation middleware
+func (sh *strictHandler) ListAdminImports(w http.ResponseWriter, r *http.Request, params ListAdminImportsParams) {
+	var request ListAdminImportsRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.ListAdminImports(ctx, request.(ListAdminImportsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListAdminImports")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListAdminImportsResponseObject); ok {
+		if err := validResponse.VisitListAdminImportsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateAdminImport operation middleware
+func (sh *strictHandler) CreateAdminImport(w http.ResponseWriter, r *http.Request) {
+	var request CreateAdminImportRequestObject
+
+	var body CreateAdminImportJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.CreateAdminImport(ctx, request.(CreateAdminImportRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateAdminImport")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateAdminImportResponseObject); ok {
+		if err := validResponse.VisitCreateAdminImportResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetAdminImport operation middleware
+func (sh *strictHandler) GetAdminImport(w http.ResponseWriter, r *http.Request, importId ImportId, params GetAdminImportParams) {
+	var request GetAdminImportRequestObject
+
+	request.ImportId = importId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.GetAdminImport(ctx, request.(GetAdminImportRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetAdminImport")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetAdminImportResponseObject); ok {
+		if err := validResponse.VisitGetAdminImportResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CommitAdminImport operation middleware
+func (sh *strictHandler) CommitAdminImport(w http.ResponseWriter, r *http.Request, importId ImportId) {
+	var request CommitAdminImportRequestObject
+
+	request.ImportId = importId
+
+	var body CommitAdminImportJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		if !errors.Is(err, io.EOF) {
+			sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+			return
+		}
+	} else {
+		request.Body = &body
+	}
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.CommitAdminImport(ctx, request.(CommitAdminImportRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CommitAdminImport")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CommitAdminImportResponseObject); ok {
+		if err := validResponse.VisitCommitAdminImportResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// DiscardAdminImport operation middleware
+func (sh *strictHandler) DiscardAdminImport(w http.ResponseWriter, r *http.Request, importId ImportId) {
+	var request DiscardAdminImportRequestObject
+
+	request.ImportId = importId
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.DiscardAdminImport(ctx, request.(DiscardAdminImportRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DiscardAdminImport")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DiscardAdminImportResponseObject); ok {
+		if err := validResponse.VisitDiscardAdminImportResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetAdminOverview operation middleware
+func (sh *strictHandler) GetAdminOverview(w http.ResponseWriter, r *http.Request) {
+	var request GetAdminOverviewRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.GetAdminOverview(ctx, request.(GetAdminOverviewRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetAdminOverview")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetAdminOverviewResponseObject); ok {
+		if err := validResponse.VisitGetAdminOverviewResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListAdminQuestions operation middleware
+func (sh *strictHandler) ListAdminQuestions(w http.ResponseWriter, r *http.Request, params ListAdminQuestionsParams) {
+	var request ListAdminQuestionsRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.ListAdminQuestions(ctx, request.(ListAdminQuestionsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListAdminQuestions")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListAdminQuestionsResponseObject); ok {
+		if err := validResponse.VisitListAdminQuestionsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateAdminQuestion operation middleware
+func (sh *strictHandler) CreateAdminQuestion(w http.ResponseWriter, r *http.Request) {
+	var request CreateAdminQuestionRequestObject
+
+	var body CreateAdminQuestionJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.CreateAdminQuestion(ctx, request.(CreateAdminQuestionRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateAdminQuestion")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateAdminQuestionResponseObject); ok {
+		if err := validResponse.VisitCreateAdminQuestionResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// BulkTransitionAdminQuestions operation middleware
+func (sh *strictHandler) BulkTransitionAdminQuestions(w http.ResponseWriter, r *http.Request) {
+	var request BulkTransitionAdminQuestionsRequestObject
+
+	var body BulkTransitionAdminQuestionsJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.BulkTransitionAdminQuestions(ctx, request.(BulkTransitionAdminQuestionsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "BulkTransitionAdminQuestions")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(BulkTransitionAdminQuestionsResponseObject); ok {
+		if err := validResponse.VisitBulkTransitionAdminQuestionsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetAdminQuestion operation middleware
+func (sh *strictHandler) GetAdminQuestion(w http.ResponseWriter, r *http.Request, questionId QuestionId) {
+	var request GetAdminQuestionRequestObject
+
+	request.QuestionId = questionId
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.GetAdminQuestion(ctx, request.(GetAdminQuestionRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetAdminQuestion")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetAdminQuestionResponseObject); ok {
+		if err := validResponse.VisitGetAdminQuestionResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// UpdateAdminQuestion operation middleware
+func (sh *strictHandler) UpdateAdminQuestion(w http.ResponseWriter, r *http.Request, questionId QuestionId) {
+	var request UpdateAdminQuestionRequestObject
+
+	request.QuestionId = questionId
+
+	var body UpdateAdminQuestionJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.UpdateAdminQuestion(ctx, request.(UpdateAdminQuestionRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "UpdateAdminQuestion")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(UpdateAdminQuestionResponseObject); ok {
+		if err := validResponse.VisitUpdateAdminQuestionResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListAdminQuestionDuplicates operation middleware
+func (sh *strictHandler) ListAdminQuestionDuplicates(w http.ResponseWriter, r *http.Request, questionId QuestionId) {
+	var request ListAdminQuestionDuplicatesRequestObject
+
+	request.QuestionId = questionId
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.ListAdminQuestionDuplicates(ctx, request.(ListAdminQuestionDuplicatesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListAdminQuestionDuplicates")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListAdminQuestionDuplicatesResponseObject); ok {
+		if err := validResponse.VisitListAdminQuestionDuplicatesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// TransitionAdminQuestion operation middleware
+func (sh *strictHandler) TransitionAdminQuestion(w http.ResponseWriter, r *http.Request, questionId QuestionId) {
+	var request TransitionAdminQuestionRequestObject
+
+	request.QuestionId = questionId
+
+	var body TransitionAdminQuestionJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.TransitionAdminQuestion(ctx, request.(TransitionAdminQuestionRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "TransitionAdminQuestion")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(TransitionAdminQuestionResponseObject); ok {
+		if err := validResponse.VisitTransitionAdminQuestionResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListAdminStaff operation middleware
+func (sh *strictHandler) ListAdminStaff(w http.ResponseWriter, r *http.Request) {
+	var request ListAdminStaffRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.ListAdminStaff(ctx, request.(ListAdminStaffRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListAdminStaff")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListAdminStaffResponseObject); ok {
+		if err := validResponse.VisitListAdminStaffResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// SetAdminStaffRoles operation middleware
+func (sh *strictHandler) SetAdminStaffRoles(w http.ResponseWriter, r *http.Request, profileId openapi_types.UUID) {
+	var request SetAdminStaffRolesRequestObject
+
+	request.ProfileId = profileId
+
+	var body SetAdminStaffRolesJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.SetAdminStaffRoles(ctx, request.(SetAdminStaffRolesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "SetAdminStaffRoles")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(SetAdminStaffRolesResponseObject); ok {
+		if err := validResponse.VisitSetAdminStaffRolesResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -3802,100 +6382,167 @@ func (sh *strictHandler) FinishPracticeSet(w http.ResponseWriter, r *http.Reques
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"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",
+	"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",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

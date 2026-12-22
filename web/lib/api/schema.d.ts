@@ -362,6 +362,263 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Staff only. Question counts by status, the review queue, and how full each subject's bank is. */
+        get: operations["getAdminOverview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/questions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Staff only. Questions in any status, most recently changed first. */
+        get: operations["listAdminQuestions"];
+        put?: never;
+        /** Editors and admins. Create a draft question. */
+        post: operations["createAdminQuestion"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/questions/bulk-transition": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Staff only. Move several questions to another status; each is judged on its own.
+         * @description The reply is 200 even when some questions could not be moved. Each result says what happened.
+         */
+        post: operations["bulkTransitionAdminQuestions"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/questions/{questionId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                questionId: components["parameters"]["QuestionId"];
+            };
+            cookie?: never;
+        };
+        /** Staff only. One question in full, answer key included, with its recent revisions. */
+        get: operations["getAdminQuestion"];
+        /**
+         * Replace a question's content. The previous version is kept as a revision.
+         * @description A draft or a question in review can be changed by an editor or an admin. A published question can be corrected by a reviewer or an admin and stays published. A retired question cannot be changed. Options are matched by label and updated in place; an option left out is removed unless a student has already answered with it (409).
+         */
+        put: operations["updateAdminQuestion"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/questions/{questionId}/transition": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                questionId: components["parameters"]["QuestionId"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Move a question through the review workflow.
+         * @description draft → in_review (editor or admin; the question must be complete, otherwise 422 lists what is missing). in_review → published (a reviewer who did not write it, or an admin). in_review → draft (reviewer or admin; a note is required). published → retired and retired → draft (reviewer or admin). Any other move is refused with 409.
+         */
+        post: operations["transitionAdminQuestion"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/questions/{questionId}/duplicates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                questionId: components["parameters"]["QuestionId"];
+            };
+            cookie?: never;
+        };
+        /** Staff only. Other questions in the same subject with the same or very similar text. */
+        get: operations["listAdminQuestionDuplicates"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/imports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Editors and admins. Import batches, newest first. */
+        get: operations["listAdminImports"];
+        put?: never;
+        /**
+         * Editors and admins. Check a CSV or JSON file of questions and keep the result as a preview.
+         * @description Nothing is added to the question bank by this call. Every row is checked and compared with the bank and with the rest of the file; problems are stored on the row and never fail the request. A file that cannot be read at all, or has more than 2000 questions, is refused with 422. The format is described in docs/v1/import/README.md.
+         */
+        post: operations["createAdminImport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/imports/{importId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                importId: components["parameters"]["ImportId"];
+            };
+            cookie?: never;
+        };
+        /** Editors and admins. A batch and one page of its rows. */
+        get: operations["getAdminImport"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/imports/{importId}/commit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                importId: components["parameters"]["ImportId"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Turn a previewed batch into draft questions. Only its creator or an admin may.
+         * @description Every row without errors becomes a draft, in one transaction. Rows marked as duplicates are skipped unless includeDuplicates is true. Calling it again on a committed batch changes nothing and returns the same batch. A batch with nothing to import is refused with 409.
+         */
+        post: operations["commitAdminImport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/imports/{importId}/discard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                importId: components["parameters"]["ImportId"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Throw a previewed batch away. Only its creator or an admin may; refused once committed. */
+        post: operations["discardAdminImport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/staff": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Admins only. Everyone who holds a staff role. */
+        get: operations["listAdminStaff"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/staff/{profileId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The person's account ID. */
+                profileId: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Admins only. Set exactly which staff roles a person holds. An empty list removes them all.
+         * @description People are identified by their account ID; no email address is stored. An admin cannot remove their own admin role, and the last admin cannot be removed (409).
+         */
+        put: operations["setAdminStaffRoles"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/audit-log": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Admins only. Who changed what, newest first. The log can only be added to. */
+        get: operations["listAdminAuditLog"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -789,6 +1046,329 @@ export interface components {
             correctCount: number;
             questionCount: number;
         };
+        /** @enum {string} */
+        StaffRole: "editor" | "reviewer" | "admin";
+        /** @enum {string} */
+        QuestionStatus: "draft" | "in_review" | "published" | "retired";
+        /**
+         * @description Only objective questions can be created for now.
+         * @enum {string}
+         */
+        QuestionType: "objective" | "theory" | "practical";
+        /** @enum {string} */
+        OptionLabel: "A" | "B" | "C" | "D" | "E";
+        PersonRef: {
+            /** Format: uuid */
+            id: string;
+            firstName: string;
+        };
+        AdminOptionInput: {
+            label: components["schemas"]["OptionLabel"];
+            body: string;
+            /** @description Only when it differs from the question's. */
+            lang?: string;
+            dir?: components["schemas"]["Direction"];
+            isCorrect: boolean;
+        };
+        AdminOption: {
+            /** Format: uuid */
+            id: string;
+            label: components["schemas"]["OptionLabel"];
+            body: string;
+            lang?: string;
+            dir?: components["schemas"]["Direction"];
+            isCorrect: boolean;
+        };
+        AdminQuestionInput: {
+            subjectSlug: string;
+            /**
+             * Format: uuid
+             * @description Needed before the question can be sent for review.
+             */
+            topicId?: string;
+            /** @description Set when the question comes from one exam's past paper. */
+            examCode?: string;
+            year?: number;
+            type: components["schemas"]["QuestionType"];
+            stem: string;
+            lang: string;
+            dir: components["schemas"]["Direction"];
+            /** Format: uuid */
+            passageId?: string;
+            difficulty: number;
+            /** @description May be empty in a draft. */
+            explanation: string;
+            source: string;
+            licence: string;
+            options: components["schemas"]["AdminOptionInput"][];
+        };
+        QuestionRevision: {
+            /** Format: int64 */
+            id: number;
+            changedByName?: string;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        /** @description Why a reviewer last sent this draft back. */
+        ReviewNote: {
+            note: string;
+            byName?: string;
+            /** Format: date-time */
+            at: string;
+        };
+        /** @description The staff view of a question. It includes the answer key and is never sent to students. */
+        AdminQuestion: {
+            /** Format: uuid */
+            id: string;
+            status: components["schemas"]["QuestionStatus"];
+            type: components["schemas"]["QuestionType"];
+            subjectSlug: string;
+            subjectName: string;
+            /** Format: uuid */
+            topicId?: string;
+            topicName?: string;
+            examCode?: string;
+            year?: number;
+            stem: string;
+            lang: string;
+            dir: components["schemas"]["Direction"];
+            passage?: components["schemas"]["Passage"];
+            difficulty: number;
+            explanation: string;
+            source: string;
+            licence: string;
+            isSample: boolean;
+            options: components["schemas"]["AdminOption"][];
+            createdBy?: components["schemas"]["PersonRef"];
+            reviewedBy?: components["schemas"]["PersonRef"];
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+            /** Format: date-time */
+            publishedAt?: string;
+            reviewNote?: components["schemas"]["ReviewNote"];
+            /** @description The twenty most recent earlier versions, newest first. */
+            revisions: components["schemas"]["QuestionRevision"][];
+        };
+        AdminQuestionSummary: {
+            /** Format: uuid */
+            id: string;
+            status: components["schemas"]["QuestionStatus"];
+            type: components["schemas"]["QuestionType"];
+            subjectSlug: string;
+            subjectName: string;
+            /** Format: uuid */
+            topicId?: string;
+            topicName?: string;
+            examCode?: string;
+            year?: number;
+            stemExcerpt: string;
+            isSample: boolean;
+            createdByName?: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        AdminQuestionList: {
+            data: components["schemas"]["AdminQuestionSummary"][];
+            nextCursor?: string;
+        };
+        QuestionTransition: {
+            to: components["schemas"]["QuestionStatus"];
+            /** @description Required when sending a question back from review. */
+            note?: string;
+        };
+        BulkQuestionTransition: {
+            ids: string[];
+            to: components["schemas"]["QuestionStatus"];
+            note?: string;
+        };
+        BulkQuestionTransitionResult: {
+            results: components["schemas"]["QuestionTransitionOutcome"][];
+        };
+        QuestionTransitionOutcome: {
+            /** Format: uuid */
+            id: string;
+            ok: boolean;
+            status?: components["schemas"]["QuestionStatus"];
+            error?: components["schemas"]["Problem"];
+        };
+        /** @description Why one item of a bulk request was refused. The code is one of the error codes. */
+        Problem: {
+            code: string;
+            message: string;
+        };
+        FieldProblem: {
+            field: string;
+            message: string;
+        };
+        QuestionDuplicate: {
+            /** Format: uuid */
+            id: string;
+            status: components["schemas"]["QuestionStatus"];
+            stemExcerpt: string;
+            /** @description 1 means the same text once case, spacing and punctuation are ignored. */
+            similarity: number;
+        };
+        QuestionDuplicateList: {
+            data: components["schemas"]["QuestionDuplicate"][];
+        };
+        ImportCreate: {
+            filename: string;
+            /** @enum {string} */
+            format: "csv" | "json";
+            /** @description The text of the file, UTF-8. At most 2 MB and 2000 questions. */
+            content: string;
+        };
+        ImportCommit: {
+            /** @default false */
+            includeDuplicates: boolean;
+        };
+        ImportBatch: {
+            /** Format: uuid */
+            id: string;
+            filename: string;
+            /** @enum {string} */
+            format: "csv" | "json" | "text";
+            /** @enum {string} */
+            status: "uploaded" | "parsing" | "preview" | "committing" | "committed" | "failed" | "discarded";
+            counts: components["schemas"]["ImportCounts"];
+            /** @description Rows that have become questions. */
+            importedRows: number;
+            createdBy?: components["schemas"]["PersonRef"];
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        /** @description Every row is counted once. A row with errors is never counted as a duplicate. */
+        ImportCounts: {
+            total: number;
+            valid: number;
+            error: number;
+            duplicate: number;
+        };
+        ImportBatchList: {
+            data: components["schemas"]["ImportBatch"][];
+            nextCursor?: string;
+        };
+        /** @description What was read from the row, the answer included. Fields the row left out are absent. */
+        ImportRowQuestion: {
+            subject?: string;
+            topic?: string;
+            exam?: string;
+            year?: number;
+            stem?: string;
+            options: components["schemas"]["ImportRowOption"][];
+            answer?: string;
+            explanation?: string;
+            difficulty?: number;
+            source?: string;
+            licence?: string;
+            lang?: string;
+            dir?: string;
+            passageTitle?: string;
+            passage?: string;
+        };
+        ImportRowOption: {
+            label: string;
+            body: string;
+        };
+        /** @description The closest question already in the bank. */
+        ImportRowDuplicate: {
+            /** Format: uuid */
+            id: string;
+            similarity: number;
+            stemExcerpt?: string;
+            status?: components["schemas"]["QuestionStatus"];
+        };
+        ImportRow: {
+            /** @description The row as a spreadsheet shows it (the header is row 1); for JSON, the position in the array from 1. */
+            rowNumber: number;
+            /** @enum {string} */
+            status: "valid" | "error" | "duplicate";
+            question: components["schemas"]["ImportRowQuestion"];
+            errors: components["schemas"]["FieldProblem"][];
+            duplicateOf?: components["schemas"]["ImportRowDuplicate"];
+            /** @description An earlier row of the same file with the same question text. */
+            duplicateOfRow?: number;
+            /**
+             * Format: uuid
+             * @description The draft this row became, once the batch is committed.
+             */
+            questionId?: string;
+        };
+        ImportBatchDetail: {
+            batch: components["schemas"]["ImportBatch"];
+            rows: components["schemas"]["ImportRow"][];
+            nextCursor?: string;
+        };
+        StaffMember: {
+            /** Format: uuid */
+            profileId: string;
+            firstName: string;
+            roles: components["schemas"]["StaffRole"][];
+            /**
+             * Format: date-time
+             * @description When the most recent of these roles was given.
+             */
+            grantedAt?: string;
+        };
+        StaffList: {
+            data: components["schemas"]["StaffMember"][];
+        };
+        StaffRolesUpdate: {
+            roles: components["schemas"]["StaffRole"][];
+        };
+        AuditEntry: {
+            /** Format: int64 */
+            id: number;
+            /** Format: uuid */
+            actorId?: string;
+            actorName?: string;
+            /** @description The role that allowed the action. */
+            actorRole: string;
+            action: string;
+            entityType: string;
+            entityId: string;
+            before?: {
+                [key: string]: unknown;
+            };
+            after?: {
+                [key: string]: unknown;
+            };
+            requestId: string;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        AuditEntryList: {
+            data: components["schemas"]["AuditEntry"][];
+            nextCursor?: string;
+        };
+        AdminOverview: {
+            questions: components["schemas"]["QuestionCounts"];
+            /** @description Questions in review that the caller may publish. */
+            reviewableByMe: number;
+            /** @description For each subject of each exam, the published questions a mock can draw on against the number its format asks for. */
+            coverage: components["schemas"]["SubjectCoverage"][];
+        };
+        QuestionCounts: {
+            draft: number;
+            /** @description Waiting for a reviewer. */
+            inReview: number;
+            published: number;
+            retired: number;
+        };
+        SubjectCoverage: {
+            examCode: string;
+            subjectSlug: string;
+            subjectName: string;
+            publishedQuestions: number;
+            /** @description 0 when the exam has no format for the subject. */
+            formatQuestionCount: number;
+            /** @description True when a mock in this subject would be shorter than the real paper. */
+            shortened: boolean;
+        };
     };
     responses: {
         /** @description The cached copy is still current. */
@@ -812,6 +1392,8 @@ export interface components {
         ExamCode: string;
         SetId: string;
         MockId: string;
+        QuestionId: string;
+        ImportId: string;
         IfNoneMatch: string;
     };
     requestBodies: never;
@@ -1406,6 +1988,412 @@ export interface operations {
                     "image/svg+xml": string;
                     "image/png": string;
                     "image/webp": string;
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    getAdminOverview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The overview. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminOverview"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    listAdminQuestions: {
+        parameters: {
+            query?: {
+                status?: components["schemas"]["QuestionStatus"];
+                subjectSlug?: string;
+                topicId?: string;
+                examCode?: string;
+                year?: number;
+                /** @description Only questions the caller created. */
+                mine?: boolean;
+                /** @description Words to look for in the question text. */
+                q?: string;
+                limit?: number;
+                cursor?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One page of questions. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminQuestionList"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    createAdminQuestion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminQuestionInput"];
+            };
+        };
+        responses: {
+            /** @description The new draft. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminQuestion"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    bulkTransitionAdminQuestions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BulkQuestionTransition"];
+            };
+        };
+        responses: {
+            /** @description One result per question, in the order sent. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BulkQuestionTransitionResult"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    getAdminQuestion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                questionId: components["parameters"]["QuestionId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The question. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminQuestion"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    updateAdminQuestion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                questionId: components["parameters"]["QuestionId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminQuestionInput"];
+            };
+        };
+        responses: {
+            /** @description The question after the change. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminQuestion"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    transitionAdminQuestion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                questionId: components["parameters"]["QuestionId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QuestionTransition"];
+            };
+        };
+        responses: {
+            /** @description The question in its new status. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminQuestion"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    listAdminQuestionDuplicates: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                questionId: components["parameters"]["QuestionId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Up to ten likely duplicates, most similar first. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuestionDuplicateList"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    listAdminImports: {
+        parameters: {
+            query?: {
+                limit?: number;
+                cursor?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One page of batches. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportBatchList"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    createAdminImport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImportCreate"];
+            };
+        };
+        responses: {
+            /** @description The batch, ready to preview. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportBatch"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    getAdminImport: {
+        parameters: {
+            query?: {
+                rows?: "all" | "errors" | "duplicates" | "valid";
+                limit?: number;
+                cursor?: string;
+            };
+            header?: never;
+            path: {
+                importId: components["parameters"]["ImportId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The batch and a page of rows in file order. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportBatchDetail"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    commitAdminImport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                importId: components["parameters"]["ImportId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ImportCommit"];
+            };
+        };
+        responses: {
+            /** @description The committed batch. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportBatch"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    discardAdminImport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                importId: components["parameters"]["ImportId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The discarded batch. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportBatch"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    listAdminStaff: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Staff, by first name. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffList"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    setAdminStaffRoles: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The person's account ID. */
+                profileId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StaffRolesUpdate"];
+            };
+        };
+        responses: {
+            /** @description The person and the roles they now hold. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffMember"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    listAdminAuditLog: {
+        parameters: {
+            query?: {
+                entityType?: string;
+                entityId?: string;
+                actorId?: string;
+                limit?: number;
+                cursor?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One page of entries. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuditEntryList"];
                 };
             };
             default: components["responses"]["Error"];

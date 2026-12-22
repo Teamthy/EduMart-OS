@@ -28,6 +28,7 @@ type Deps struct {
 	Profiles        ProfileService
 	Practice        PracticeService
 	Mock            MockService
+	Admin           AdminService
 	Media           MediaService
 	Verifier        TokenVerifier
 	Limiter         Limiter
@@ -38,9 +39,16 @@ type Deps struct {
 	HSTS            bool
 }
 
-// maxBodyBytes bounds every request body. Nothing in the API accepts a large JSON document;
-// file imports will get their own route and limit.
-const maxBodyBytes = 1 << 20
+// maxBodyBytes bounds every request body but one. maxImportBodyBytes is for the question
+// import, whose JSON body carries the text of a file of up to 2 MB: escaping line breaks and
+// quotation marks can double that, so the body is allowed 5 MB and the schema's maxLength
+// holds the file itself to 2 MB. The route is refused without a staff token before the body
+// is read.
+const (
+	maxBodyBytes       = 1 << 20
+	maxImportBodyBytes = 5 << 20
+	importPath         = "/v1/admin/imports"
+)
 
 // NewRouter builds the whole HTTP surface from the OpenAPI document: routes come from the
 // generated code, request validation and the auth requirement come from the spec itself.
@@ -54,7 +62,7 @@ func NewRouter(d Deps) (http.Handler, error) {
 	spec.Servers = nil
 	secured := securedOperations(spec)
 
-	h := &handlers{version: d.Version, catalogue: d.Catalogue, profiles: d.Profiles, practice: d.Practice, mock: d.Mock, media: d.Media, checks: d.Readiness}
+	h := &handlers{version: d.Version, catalogue: d.Catalogue, profiles: d.Profiles, practice: d.Practice, mock: d.Mock, admin: d.Admin, media: d.Media, checks: d.Readiness}
 	strict := api.NewStrictHandlerWithOptions(h, nil, api.StrictHTTPServerOptions{
 		RequestErrorHandlerFunc: func(w http.ResponseWriter, r *http.Request, _ error) {
 			writeError(w, r, &service.Error{Code: service.CodeBadRequest, Message: "The request could not be read."})
@@ -94,7 +102,11 @@ func NewRouter(d Deps) (http.Handler, error) {
 	r.Use(chimw.Compress(5, "application/json"))
 	r.Use(func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
-			req.Body = http.MaxBytesReader(w, req.Body, maxBodyBytes)
+			limit := int64(maxBodyBytes)
+			if req.Method == http.MethodPost && req.URL.Path == importPath {
+				limit = maxImportBodyBytes
+			}
+			req.Body = http.MaxBytesReader(w, req.Body, limit)
 			next.ServeHTTP(w, req)
 		})
 	})

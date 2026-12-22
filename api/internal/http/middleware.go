@@ -39,7 +39,9 @@ func requestID(next http.Handler) http.Handler {
 			id = hex.EncodeToString(b[:])
 		}
 		w.Header().Set("X-Request-Id", id)
-		next.ServeHTTP(w, r.WithContext(context.WithValue(r.Context(), requestIDKey{}, id)))
+		ctx := context.WithValue(r.Context(), requestIDKey{}, id)
+		// The service layer stamps audit entries with the same id.
+		next.ServeHTTP(w, r.WithContext(service.WithRequestID(ctx, id)))
 	})
 }
 

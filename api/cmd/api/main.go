@@ -111,7 +111,10 @@ func run() error {
 		return err
 	}
 
-	profiles := service.NewProfiles(st)
+	if len(cfg.AdminUserIDs) > 0 {
+		log.Info("bootstrap admins configured", "count", len(cfg.AdminUserIDs))
+	}
+	profiles := service.NewProfiles(st, service.WithBootstrapAdmins(cfg.AdminUserIDs))
 	handler, err := edhttp.NewRouter(edhttp.Deps{
 		Log:             log,
 		Version:         cfg.Version,
@@ -119,6 +122,7 @@ func run() error {
 		Profiles:        profiles,
 		Practice:        service.NewPractice(st, profiles),
 		Mock:            service.NewMock(st, profiles),
+		Admin:           service.NewAdmin(st, profiles, cfg.AdminUserIDs),
 		Media:           service.NewMedia(st, seeddata.FS),
 		Verifier:        verifier,
 		Limiter:         limiter,
