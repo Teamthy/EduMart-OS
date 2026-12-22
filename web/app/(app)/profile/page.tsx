@@ -6,6 +6,9 @@ import { useState } from "react";
 import { Icon } from "@/components/icons";
 import { useSession } from "@/lib/session";
 
+// Any of these roles opens the admin area. The API decides what the person can do there.
+const STAFF = ["editor", "reviewer", "admin"];
+
 const TEXT_SIZES = [
   { scale: 0.9, label: "Small" },
   { scale: 1, label: "Normal" },
@@ -17,6 +20,7 @@ export default function ProfilePage() {
   const session = useSession();
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
   if (session.status !== "ready") return null;
   const { profile } = session;
 
@@ -26,6 +30,16 @@ export default function ProfilePage() {
       await session.update({ settings });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong.");
+    }
+  }
+
+  async function copyId() {
+    try {
+      await navigator.clipboard.writeText(profile.id);
+      setCopied(true);
+    } catch {
+      // No clipboard here (an old browser, or permission refused): the ID can be selected by hand.
+      setCopied(false);
     }
   }
 
@@ -73,6 +87,32 @@ export default function ProfilePage() {
         <p role="alert" className="alert-error">
           {error}
         </p>
+      ) : null}
+
+      <section className="rounded-row bg-white px-4 py-3" aria-labelledby="account-id-heading">
+        <div className="flex items-center justify-between gap-3">
+          <h2 id="account-id-heading" className="text-sm text-muted">
+            Account ID
+          </h2>
+          <button type="button" className="btn-secondary btn-sm" onClick={() => void copyId()}>
+            {copied ? "Copied" : "Copy"}
+            <span className="sr-only"> account ID</span>
+          </button>
+        </div>
+        <p className="mt-1 font-mono text-13 break-all select-all" data-testid="account-id">
+          {profile.id}
+        </p>
+        <p className="mt-1 text-xs text-muted">Give this ID to an admin if you are joining the content team.</p>
+        <span role="status" className="sr-only">
+          {copied ? "Account ID copied." : ""}
+        </span>
+      </section>
+
+      {profile.roles.some((r) => STAFF.includes(r)) ? (
+        <Link href="/admin" className="row min-h-13.5 justify-between">
+          <span className="text-15 font-semibold">Admin</span>
+          <Icon name="chevron" size={18} className="text-muted" />
+        </Link>
       ) : null}
 
       <Link href="/privacy" className="row min-h-13.5 justify-between">
