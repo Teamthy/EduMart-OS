@@ -12,6 +12,16 @@ import (
 	"github.com/google/uuid"
 )
 
+const clearCorrectOption = `-- name: ClearCorrectOption :exec
+UPDATE options SET is_correct = false WHERE question_id = $1
+`
+
+// Run before re-seeding a question's options so the one-correct-option index never sees two.
+func (q *Queries) ClearCorrectOption(ctx context.Context, questionID uuid.UUID) error {
+	_, err := q.db.Exec(ctx, clearCorrectOption, questionID)
+	return err
+}
+
 const countSampleQuestions = `-- name: CountSampleQuestions :one
 SELECT count(*)::int FROM questions WHERE is_sample
 `
@@ -21,41 +31,6 @@ func (q *Queries) CountSampleQuestions(ctx context.Context) (int32, error) {
 	var column_1 int32
 	err := row.Scan(&column_1)
 	return column_1, err
-}
-
-const deleteOptionsForQuestion = `-- name: DeleteOptionsForQuestion :exec
-DELETE FROM options WHERE question_id = $1
-`
-
-func (q *Queries) DeleteOptionsForQuestion(ctx context.Context, questionID uuid.UUID) error {
-	_, err := q.db.Exec(ctx, deleteOptionsForQuestion, questionID)
-	return err
-}
-
-const insertOption = `-- name: InsertOption :exec
-INSERT INTO options (question_id, label, body, lang, dir, is_correct)
-VALUES ($1, $2, $3, $4, $5, $6)
-`
-
-type InsertOptionParams struct {
-	QuestionID uuid.UUID
-	Label      string
-	Body       string
-	Lang       *string
-	Dir        *string
-	IsCorrect  bool
-}
-
-func (q *Queries) InsertOption(ctx context.Context, arg InsertOptionParams) error {
-	_, err := q.db.Exec(ctx, insertOption,
-		arg.QuestionID,
-		arg.Label,
-		arg.Body,
-		arg.Lang,
-		arg.Dir,
-		arg.IsCorrect,
-	)
-	return err
 }
 
 const linkTopicToExamSubjects = `-- name: LinkTopicToExamSubjects :exec
@@ -163,6 +138,69 @@ func (q *Queries) UpsertExamSubject(ctx context.Context, arg UpsertExamSubjectPa
 	return id, err
 }
 
+const upsertMediaAsset = `-- name: UpsertMediaAsset :one
+INSERT INTO media_assets (kind, storage_path, content_type, byte_size, sha256, width, height, alt_text)
+VALUES ('image', $1, $2, $3, $4, $5, $6, $7)
+ON CONFLICT (storage_path) DO UPDATE
+SET content_type = excluded.content_type, byte_size = excluded.byte_size, sha256 = excluded.sha256,
+    width = excluded.width, height = excluded.height, alt_text = excluded.alt_text
+RETURNING id
+`
+
+type UpsertMediaAssetParams struct {
+	StoragePath string
+	ContentType string
+	ByteSize    int64
+	Sha256      []byte
+	Width       *int32
+	Height      *int32
+	AltText     string
+}
+
+func (q *Queries) UpsertMediaAsset(ctx context.Context, arg UpsertMediaAssetParams) (uuid.UUID, error) {
+	row := q.db.QueryRow(ctx, upsertMediaAsset,
+		arg.StoragePath,
+		arg.ContentType,
+		arg.ByteSize,
+		arg.Sha256,
+		arg.Width,
+		arg.Height,
+		arg.AltText,
+	)
+	var id uuid.UUID
+	err := row.Scan(&id)
+	return id, err
+}
+
+const upsertOption = `-- name: UpsertOption :exec
+INSERT INTO options (question_id, label, body, lang, dir, is_correct)
+VALUES ($1, $2, $3, $4, $5, $6)
+ON CONFLICT (question_id, label) DO UPDATE
+SET body = excluded.body, lang = excluded.lang, dir = excluded.dir, is_correct = excluded.is_correct
+`
+
+type UpsertOptionParams struct {
+	QuestionID uuid.UUID
+	Label      string
+	Body       string
+	Lang       *string
+	Dir        *string
+	IsCorrect  bool
+}
+
+// Options are updated in place: a student's saved answer points at the option row.
+func (q *Queries) UpsertOption(ctx context.Context, arg UpsertOptionParams) error {
+	_, err := q.db.Exec(ctx, upsertOption,
+		arg.QuestionID,
+		arg.Label,
+		arg.Body,
+		arg.Lang,
+		arg.Dir,
+		arg.IsCorrect,
+	)
+	return err
+}
+
 const upsertPassage = `-- name: UpsertPassage :one
 INSERT INTO passages (subject_id, title, body, lang, dir, source, licence, external_key)
 VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
@@ -200,12 +238,12 @@ func (q *Queries) UpsertPassage(ctx context.Context, arg UpsertPassageParams) (u
 
 const upsertSampleQuestion = `-- name: UpsertSampleQuestion :one
 INSERT INTO questions (subject_id, topic_id, stem, lang, dir, passage_id, difficulty, explanation,
-                       status, source, licence, is_sample, external_key, stem_norm, stem_hash, published_at)
-VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'published', $9, $10, true, $11, $12, $13, now())
+                       status, source, licence, is_sample, external_key, stem_norm, stem_hash, published_at, media_id)
+VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'published', $9, $10, true, $11, $12, $13, now(), $14)
 ON CONFLICT (external_key) DO UPDATE SET topic_id = excluded.topic_id, stem = excluded.stem,
   lang = excluded.lang, dir = excluded.dir, passage_id = excluded.passage_id,
   difficulty = excluded.difficulty, explanation = excluded.explanation,
-  stem_norm = excluded.stem_norm, stem_hash = excluded.stem_hash
+  stem_norm = excluded.stem_norm, stem_hash = excluded.stem_hash, media_id = excluded.media_id
 RETURNING id
 `
 
@@ -223,6 +261,7 @@ type UpsertSampleQuestionParams struct {
 	ExternalKey *string
 	StemNorm    string
 	StemHash    []byte
+	MediaID     *uuid.UUID
 }
 
 func (q *Queries) UpsertSampleQuestion(ctx context.Context, arg UpsertSampleQuestionParams) (uuid.UUID, error) {
@@ -240,6 +279,7 @@ func (q *Queries) UpsertSampleQuestion(ctx context.Context, arg UpsertSampleQues
 		arg.ExternalKey,
 		arg.StemNorm,
 		arg.StemHash,
+		arg.MediaID,
 	)
 	var id uuid.UUID
 	err := row.Scan(&id)
