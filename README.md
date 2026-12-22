@@ -3,7 +3,7 @@
 Exam practice for Nigerian students preparing for JAMB (UTME) and WAEC (WASSCE). A mobile-first,
 installable web app backed by a Go API.
 
-**Status:** Phases 1 (Foundation) and 2 (Practice mode) are built. Mock exams, payments, offline
+**Status:** Phases 1 (Foundation) and 2 (Practice mode) are built. Next is staging and design, then mock exams (the phase order is in `DECISIONS.md`). Payments, offline
 and the admin panel are later phases — see [docs/v1/PHASE_0_PLAN.md](docs/v1/PHASE_0_PLAN.md).
 
 ## Run everything

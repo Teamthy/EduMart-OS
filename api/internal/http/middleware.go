@@ -4,6 +4,7 @@ package http
 import (
 	"context"
 	"crypto/rand"
+	"crypto/sha256"
 	"encoding/hex"
 	"errors"
 	"log/slog"
@@ -172,26 +173,63 @@ type Limiter interface {
 	Allow(ctx context.Context, key string, limit int, window time.Duration) (allowed bool, retryAfter time.Duration, err error)
 }
 
-// rateLimit caps requests per client address. If the limiter itself fails the request is let
-// through: an outage of Redis must not take the API down with it.
-func rateLimit(l Limiter, log *slog.Logger, perMinute int, trustProxy bool) func(http.Handler) http.Handler {
+// addressCeiling is how many times the per-caller limit one address may send when its
+// requests carry credentials. Students in a school or on a mobile network share an address,
+// so their real limit is counted per student after the token is checked; the address is only
+// a guard against floods of requests with made-up tokens.
+const addressCeiling = 20
+
+// rateLimitAddress runs before authentication. A request with no credentials is limited per
+// client address. A request that carries credentials gets the much higher address ceiling
+// here and its real limit from rateLimitCaller.
+func rateLimitAddress(l Limiter, log *slog.Logger, perMinute int, trustProxy bool) func(http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			ok, retry, err := l.Allow(r.Context(), "ip:"+clientIP(r, trustProxy), perMinute, time.Minute)
-			if err != nil {
-				log.WarnContext(r.Context(), "rate limiter unavailable; allowing request", "error", err)
+			key, limit := "ip:"+clientIP(r, trustProxy), perMinute
+			if r.Header.Get("Authorization") != "" || r.Header.Get("X-Guest-Token") != "" {
+				key, limit = "ipc:"+clientIP(r, trustProxy), perMinute*addressCeiling
+			}
+			if allow(l, log, w, r, key, limit) {
 				next.ServeHTTP(w, r)
-				return
 			}
-			if !ok {
-				secs := int(retry.Seconds()) + 1
-				w.Header().Set("Retry-After", itoa(secs))
-				writeError(w, r, &service.Error{Code: service.CodeRateLimited, Message: "Too many requests. Wait a moment and try again."})
-				return
-			}
-			next.ServeHTTP(w, r)
 		})
 	}
+}
+
+// rateLimitCaller runs after authentication and limits each signed-in student, or each trial
+// guest, on their own. Requests with no verified caller were already limited by address.
+func rateLimitCaller(l Limiter, log *slog.Logger, perMinute int) func(http.Handler) http.Handler {
+	return func(next http.Handler) http.Handler {
+		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			var key string
+			if id, ok := auth.FromContext(r.Context()); ok {
+				key = "user:" + id.UserID.String()
+			} else if guest, ok := r.Context().Value(guestTokenKey{}).(string); ok {
+				// The token is a secret, so only its hash is used as a key.
+				sum := sha256.Sum256([]byte(guest))
+				key = "guest:" + hex.EncodeToString(sum[:16])
+			}
+			if key == "" || allow(l, log, w, r, key, perMinute) {
+				next.ServeHTTP(w, r)
+			}
+		})
+	}
+}
+
+// allow counts the request and writes the refusal itself when the caller is over the limit.
+// If the limiter fails the request is let through: an outage of Redis must not take the API
+// down with it.
+func allow(l Limiter, log *slog.Logger, w http.ResponseWriter, r *http.Request, key string, limit int) bool {
+	ok, retry, err := l.Allow(r.Context(), key, limit, time.Minute)
+	if err != nil {
+		log.WarnContext(r.Context(), "rate limiter unavailable; allowing request", "error", err)
+		return true
+	}
+	if !ok {
+		w.Header().Set("Retry-After", itoa(int(retry.Seconds())+1))
+		writeError(w, r, &service.Error{Code: service.CodeRateLimited, Message: "Too many requests. Wait a moment and try again."})
+	}
+	return ok
 }
 
 func itoa(n int) string {

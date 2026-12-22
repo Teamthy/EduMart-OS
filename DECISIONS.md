@@ -115,6 +115,37 @@ Each significant choice, with the reason. Newest phase last.
 43. **The practice screen has no tab bar**, and the student's text-size setting is remembered on
     the device so it applies there too.
 
+## Phase order, revised 22 December 2026
+
+After Phases 1 and 2 the order was changed, with the owner's agreement. What worked: small
+stacked pull requests, CI on each one, end-to-end tests at phone sizes. What did not: there was
+no hosted copy to open on a phone, the old Vercel project failed on every commit, and only
+sample questions exist.
+
+| # | Phase | Was |
+|---|---|---|
+| 1 | Foundation | 1 (done) |
+| 2 | Practice mode | 2 (done) |
+| 3 | Staging and design: hosted staging copy, the owner's mock-ups applied, request limit per student | new |
+| 4 | Mock exam engine | 3 |
+| 5 | Admin panel, import pipeline, review workflow | 5 |
+| 6 | Past questions by year, dashboard, recommendations, question reporting | 4 |
+| 7 | Payments, plans, usage limits, reconciliation | 6 |
+| 8 | Install, offline downloads, sync | 7 |
+| 9 | Hardening | 8 |
+| 10 | Production launch: live environment, domain, backups, alerts | 9 (smaller) |
+| 11 | Play Store app | 10 |
+
+The admin panel moves ahead of past questions because past questions and realistic mocks need
+real content, and import is the only way to bring it in. `docs/v1/PHASE_0_PLAN.md` keeps the
+original numbering; this table is the current one.
+
+44. **The request limit is counted per student, not per network address.** Students in a school
+    or on a mobile carrier share an address. A signed-in student or a trial guest has their own
+    allowance (`RATE_LIMIT_PER_MINUTE`). Requests with no credentials are limited per address.
+    An address sending requests with credentials has a ceiling of 20 times the allowance, which
+    stops a flood of made-up tokens.
+
 ### Not yet decided / deferred
 - Hosting region (proposal: Frankfurt) — decided when the first cloud resource is requested.
 - Service worker and offline: Phase 7. Phase 1 ships the installable shell (manifest, icons) only.
