@@ -55,6 +55,37 @@ func TestLoad(t *testing.T) {
 			},
 		},
 		{
+			name: "no bootstrap admins by default",
+			env:  map[string]string{"DATABASE_URL": "postgres://x"},
+			check: func(t *testing.T, c Config) {
+				if len(c.AdminUserIDs) != 0 {
+					t.Fatalf("admins: %v", c.AdminUserIDs)
+				}
+			},
+		},
+		{
+			name: "bootstrap admins are user ids",
+			env: map[string]string{"DATABASE_URL": "postgres://x",
+				"ADMIN_USER_IDS": " 7b0c3f0e-6a55-4d0f-9a57-1f0d8d1c2a11, ,A3F1C2D4-0000-4000-8000-000000000001,"},
+			check: func(t *testing.T, c Config) {
+				if len(c.AdminUserIDs) != 2 || c.AdminUserIDs[0].String() != "7b0c3f0e-6a55-4d0f-9a57-1f0d8d1c2a11" ||
+					c.AdminUserIDs[1].String() != "a3f1c2d4-0000-4000-8000-000000000001" {
+					t.Fatalf("admins: %v", c.AdminUserIDs)
+				}
+			},
+		},
+		{
+			name:    "an email is not a bootstrap admin",
+			env:     map[string]string{"DATABASE_URL": "postgres://x", "ADMIN_USER_IDS": "owner@example.com"},
+			wantErr: "ADMIN_USER_IDS",
+		},
+		{
+			name: "one bad id among good ones is still an error",
+			env: map[string]string{"DATABASE_URL": "postgres://x",
+				"ADMIN_USER_IDS": "7b0c3f0e-6a55-4d0f-9a57-1f0d8d1c2a11,not-a-uuid"},
+			wantErr: `"not-a-uuid" is not a user ID`,
+		},
+		{
 			name: "render style port",
 			env:  map[string]string{"DATABASE_URL": "postgres://x", "PORT": "10000"},
 			check: func(t *testing.T, c Config) {
@@ -65,7 +96,7 @@ func TestLoad(t *testing.T) {
 		},
 	}
 	keys := []string{"DATABASE_URL", "ALLOWED_ORIGINS", "DB_MAX_CONNS", "EDUMART_ENV", "PORT",
-		"EDUMART_HTTP_ADDR", "WORKER_DATABASE_URL", "RATE_LIMIT_PER_MINUTE", "TRUST_PROXY", "SHUTDOWN_TIMEOUT", "PREPARE_ON_START"}
+		"EDUMART_HTTP_ADDR", "WORKER_DATABASE_URL", "RATE_LIMIT_PER_MINUTE", "TRUST_PROXY", "SHUTDOWN_TIMEOUT", "PREPARE_ON_START", "ADMIN_USER_IDS"}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			for _, k := range keys {

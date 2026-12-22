@@ -8,6 +8,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/google/uuid"
 )
 
 // Config is everything the API and worker need to start.
@@ -38,6 +40,10 @@ type Config struct {
 	// migrate command as its own step instead.
 	PrepareOnStart  bool
 	RateLimitPerMin int
+
+	// AdminUserIDs are the accounts made admins when they are first seen: auth user IDs (the
+	// token's `sub`), not emails, because an unconfirmed email proves nothing.
+	AdminUserIDs []uuid.UUID
 
 	SentryDSN       string
 	OTLPEndpoint    string
@@ -85,6 +91,18 @@ func Load() (Config, error) {
 	errs = append(errs, err)
 	c.ShutdownTimeout, err = getDuration("SHUTDOWN_TIMEOUT", 20*time.Second)
 	errs = append(errs, err)
+
+	for _, v := range strings.Split(os.Getenv("ADMIN_USER_IDS"), ",") {
+		if v = strings.TrimSpace(v); v == "" {
+			continue
+		}
+		id, err := uuid.Parse(v)
+		if err != nil {
+			errs = append(errs, fmt.Errorf("ADMIN_USER_IDS: %q is not a user ID (a UUID); emails are not accepted", v))
+			continue
+		}
+		c.AdminUserIDs = append(c.AdminUserIDs, id)
+	}
 
 	switch c.Env {
 	case "development", "staging", "production":

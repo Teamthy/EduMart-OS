@@ -82,16 +82,46 @@ type ProfileStore interface {
 
 // Profiles manages the signed-in student's own record.
 type Profiles struct {
-	store ProfileStore
+	store  ProfileStore
+	admins map[uuid.UUID]bool
+}
+
+// ProfileOption adjusts the profile service.
+type ProfileOption func(*Profiles)
+
+// WithBootstrapAdmins names the accounts (auth user IDs, the token's `sub`) that are given
+// the admin role the first time they are seen. It is how the first admin comes to exist.
+// User IDs are used rather than emails because an email claim proves nothing where sign-up
+// does not confirm addresses.
+func WithBootstrapAdmins(ids []uuid.UUID) ProfileOption {
+	return func(s *Profiles) {
+		for _, id := range ids {
+			s.admins[id] = true
+		}
+	}
 }
 
 // NewProfiles builds the service.
-func NewProfiles(s ProfileStore) *Profiles { return &Profiles{store: s} }
+func NewProfiles(s ProfileStore, opts ...ProfileOption) *Profiles {
+	p := &Profiles{store: s, admins: map[uuid.UUID]bool{}}
+	for _, opt := range opts {
+		opt(p)
+	}
+	return p
+}
 
 // Current returns the caller's profile, creating it the first time they are seen.
 // A suspended account gets account_suspended from here, which every authenticated route
 // passes through.
 func (s *Profiles) Current(ctx context.Context, who auth.Identity) (Profile, error) {
+	p, err := s.current(ctx, who)
+	if err != nil || !s.admins[who.UserID] || p.HasRole(RoleAdmin) {
+		return p, err
+	}
+	return s.bootstrapAdmin(ctx, p)
+}
+
+func (s *Profiles) current(ctx context.Context, who auth.Identity) (Profile, error) {
 	p, err := s.load(ctx, s.store, who.UserID)
 	if err == nil {
 		return p, nil
@@ -103,6 +133,40 @@ func (s *Profiles) Current(ctx context.Context, who auth.Identity) (Profile, err
 		return Profile{}, fmt.Errorf("create profile: %w", err)
 	}
 	return s.load(ctx, s.store, who.UserID)
+}
+
+// bootstrapAdmin grants the admin role to an account named in the configuration and records
+// it. Two requests arriving together grant it once and audit it once.
+func (s *Profiles) bootstrapAdmin(ctx context.Context, p Profile) (Profile, error) {
+	var out Profile
+	err := s.store.InTx(ctx, func(q db.Querier) error {
+		granted, err := q.GrantRole(ctx, db.GrantRoleParams{ProfileID: p.ID, Role: RoleAdmin})
+		if err != nil {
+			return fmt.Errorf("grant bootstrap admin: %w", err)
+		}
+		if out, err = s.load(ctx, q, p.ID); err != nil {
+			return err
+		}
+		if granted == 0 {
+			return nil
+		}
+		return audit(ctx, q, auditEntry{
+			Role: roleSystem, Action: "role.bootstrap", EntityType: "profile", EntityID: p.ID.String(),
+			Before: map[string]any{"roles": staffRoles(p.Roles)}, After: map[string]any{"roles": staffRoles(out.Roles)},
+		})
+	})
+	return out, err
+}
+
+// staffRoles drops "student", which everyone has and no row records.
+func staffRoles(roles []string) []string {
+	out := make([]string, 0, len(roles))
+	for _, r := range roles {
+		if r != RoleStudent {
+			out = append(out, r)
+		}
+	}
+	return out
 }
 
 func (s *Profiles) load(ctx context.Context, q db.Querier, id uuid.UUID) (Profile, error) {
