@@ -32,7 +32,11 @@ type Config struct {
 	AllowedOrigins []string
 	// TrustProxy makes rate limiting key on X-Forwarded-For. Only correct behind a proxy that
 	// sets it; otherwise the caller chooses their own key.
-	TrustProxy      bool
+	TrustProxy bool
+	// PrepareOnStart makes the API apply migrations and the seed data before it listens. It is
+	// for a single-instance staging copy on a host with no release step; production runs the
+	// migrate command as its own step instead.
+	PrepareOnStart  bool
 	RateLimitPerMin int
 
 	SentryDSN       string
@@ -77,6 +81,8 @@ func Load() (Config, error) {
 	errs = append(errs, err)
 	c.TrustProxy, err = getBool("TRUST_PROXY", false)
 	errs = append(errs, err)
+	c.PrepareOnStart, err = getBool("PREPARE_ON_START", false)
+	errs = append(errs, err)
 	c.ShutdownTimeout, err = getDuration("SHUTDOWN_TIMEOUT", 20*time.Second)
 	errs = append(errs, err)
 
@@ -84,6 +90,9 @@ func Load() (Config, error) {
 	case "development", "staging", "production":
 	default:
 		errs = append(errs, fmt.Errorf("EDUMART_ENV: %q is not development, staging or production", c.Env))
+	}
+	if c.PrepareOnStart && c.Env == "production" {
+		errs = append(errs, errors.New("PREPARE_ON_START is not allowed in production; run the migrate command before the release"))
 	}
 	if c.DatabaseURL == "" {
 		errs = append(errs, errors.New("DATABASE_URL is required"))
@@ -112,8 +121,10 @@ func (c Config) ValidateAuth() error {
 	if c.Env != "development" && c.AuthIssuer == "" {
 		errs = append(errs, errors.New("AUTH_ISSUER is required outside development"))
 	}
-	if c.RedisURL == "" {
-		errs = append(errs, errors.New("REDIS_URL is required"))
+	// Without Redis the API counts requests in its own memory, which is only right for a
+	// single instance. Production may run several, so it must have Redis.
+	if c.RedisURL == "" && c.IsProduction() {
+		errs = append(errs, errors.New("REDIS_URL is required in production"))
 	}
 	return errors.Join(errs...)
 }

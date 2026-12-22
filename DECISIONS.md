@@ -146,6 +146,18 @@ original numbering; this table is the current one.
     An address sending requests with credentials has a ceiling of 20 times the allowance, which
     stops a flood of made-up tokens.
 
+45. **Staging runs on free plans**: Supabase project `edumart-staging` (London) for the database
+    and sign-in, a free Render web service (Frankfurt) for the API, and the existing Vercel
+    project for the web app. Free Render has no release step, no background worker and the
+    workspace's one free Redis store is taken, so on staging only: the API applies migrations
+    and seed data when it starts (`PREPARE_ON_START`), counts requests in memory when
+    `REDIS_URL` is unset, and the worker does not run. All three are refused or absent in
+    production, which keeps the migrate step, Redis and the worker.
+46. **On Supabase the API has its own database role** (`edumart_api`) that owns the application
+    tables. The Data API roles (`anon`, `authenticated`) have no rights on the `public` schema,
+    and every table has row-level security with no policies, so the browser cannot read the
+    database even with the project's public key.
+
 ### Not yet decided / deferred
 - Hosting region (proposal: Frankfurt) — decided when the first cloud resource is requested.
 - Service worker and offline: Phase 7. Phase 1 ships the installable shell (manifest, icons) only.
