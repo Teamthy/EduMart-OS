@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSession } from "@/lib/session";
-import { tint } from "@/lib/tint";
+import { SubjectRow } from "@/components/subject-row";
 import { useExamSubjects, useExams } from "@/lib/use-catalogue";
 
 export default function HomePage() {
@@ -14,54 +14,48 @@ export default function HomePage() {
   const examName = exams.status === "ready" ? exams.data.find((e) => e.code === profile.targetExam)?.name : undefined;
 
   return (
-    <>
-      <header className="flex items-center gap-3">
-        <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-full bg-lilac text-lg font-bold">
+    <div className="flex flex-col gap-3.5 lg:gap-5">
+      <header className="flex items-center gap-3 lg:pt-2">
+        <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-full bg-orange font-display text-xl font-bold lg:hidden">
           {profile.firstName.charAt(0).toUpperCase()}
         </span>
-        <div>
-          <h1 className="text-xl font-extrabold leading-tight">Hello, {profile.firstName}</h1>
-          <p className="text-sm text-muted">
+        <div className="flex min-w-0 flex-col gap-0.5 lg:gap-1">
+          <h1 className="font-display text-xl leading-tight font-bold lg:text-3xl">Hello, {profile.firstName}</h1>
+          <p className="text-13 text-muted lg:text-sm">
             {examName ? `Preparing for ${examName}` : "Preparing for your exam"}
             {profile.examYear ? ` ${profile.examYear}` : ""}
           </p>
         </div>
       </header>
 
-      <section className="mt-5 rounded-3xl bg-lilac p-5" aria-labelledby="today-heading">
-        <h2 id="today-heading" className="text-3xl font-extrabold leading-none">
+      <section className="flex flex-col gap-2 rounded-hero bg-lavender p-4.5 lg:gap-2.5 lg:rounded-[1.75rem] lg:p-7" aria-labelledby="today-heading">
+        <h2 id="today-heading" className="font-display text-26 leading-[1.15] font-bold lg:text-[2rem]">
           Daily practice
         </h2>
-        <p className="mt-2 text-sm font-medium">Ten questions a day keeps your weak topics moving.</p>
-        <Link href="/practice" className="btn-primary mt-4">
-          Start practising
-        </Link>
+        <p className="text-13 text-ink-soft lg:text-sm">Ten questions a day keeps your weak topics moving.</p>
+        <div className="mt-1.5 flex lg:mt-2">
+          <Link href="/practice" className="btn-primary btn-sm">
+            Start practising
+          </Link>
+        </div>
       </section>
 
-      <section className="mt-6" aria-labelledby="subjects-heading">
-        <h2 id="subjects-heading" className="text-xl font-extrabold">
+      <section className="mt-1.5" aria-labelledby="subjects-heading">
+        <h2 id="subjects-heading" className="title-section">
           Your subjects
         </h2>
         {subjects.status === "loading" ? <p className="mt-2 text-muted" role="status">Loading subjects…</p> : null}
-        {subjects.status === "error" ? <p className="mt-2 text-danger" role="alert">{subjects.message}</p> : null}
+        {subjects.status === "error" ? <p className="alert-error mt-2" role="alert">{subjects.message}</p> : null}
         {subjects.status === "ready" ? (
-          <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3" data-testid="subject-list">
+          <ul className="mt-2.5 grid gap-2 sm:grid-cols-2 xl:grid-cols-3" data-testid="subject-list">
             {subjects.data.map((s, i) => (
               <li key={s.id}>
-                <Link
-                  href={`/practice?subject=${s.slug}`}
-                  className={`flex min-h-28 flex-col justify-between rounded-3xl p-4 ${tint(i)}`}
-                >
-                  <span className="self-start rounded-full bg-white/60 px-2.5 py-0.5 text-xs font-semibold">
-                    {s.publishedQuestions} questions
-                  </span>
-                  <span className="mt-3 text-base font-bold leading-tight">{s.name}</span>
-                </Link>
+                <SubjectRow href={`/practice?subject=${s.slug}`} name={s.name} detail={`${s.publishedQuestions} questions`} index={i} />
               </li>
             ))}
           </ul>
         ) : null}
       </section>
-    </>
+    </div>
   );
 }

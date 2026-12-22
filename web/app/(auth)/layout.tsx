@@ -1,13 +1,6 @@
 import type { ReactNode } from "react";
-import { Logo } from "@/components/site-header";
+import { AuthShell } from "@/components/auth-shell";
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
-  return (
-    <div className="mx-auto w-full max-w-md px-4 py-4">
-      <Logo />
-      <main id="main" className="mt-4">
-        {children}
-      </main>
-    </div>
-  );
+  return <AuthShell>{children}</AuthShell>;
 }

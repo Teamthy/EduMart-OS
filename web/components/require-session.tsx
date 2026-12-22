@@ -36,7 +36,8 @@ export function RequireSession({ children, allowIncomplete = false }: { children
   }
   if (session.status !== "ready" || needsSetup || alreadySetUp) {
     return (
-      <div className="page py-10" role="status" aria-live="polite">
+      <div className="page flex items-center gap-3 py-10" role="status" aria-live="polite">
+        <span aria-hidden className="spinner" />
         <p className="text-muted">Loading…</p>
       </div>
     );

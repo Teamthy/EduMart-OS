@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Create your account", robots: { inde
 export default function SignUpPage() {
   return (
     <>
-      <h1 className="mb-4 text-2xl font-extrabold">Create your account</h1>
+      <h1 className="mb-4 font-display text-3xl leading-tight font-bold">Create your account</h1>
       <AuthForm mode="sign-up" />
     </>
   );

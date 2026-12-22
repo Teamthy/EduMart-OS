@@ -2,41 +2,61 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Icon, type IconName } from "@/components/icons";
+import { useSession } from "@/lib/session";
 
-const TABS = [
-  { href: "/home", label: "Home", icon: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" },
-  { href: "/practice", label: "Practice", icon: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" },
-  { href: "/mocks", label: "Mocks", icon: "M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z" },
-  { href: "/progress", label: "Progress", icon: "M12 3v9h9A9 9 0 1 1 12 3zM15 3.5A7 7 0 0 1 20.5 9H15z" },
-  { href: "/profile", label: "Profile", icon: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0z" },
-] as const;
+const TABS: { href: string; label: string; icon: IconName }[] = [
+  { href: "/home", label: "Home", icon: "home" },
+  { href: "/practice", label: "Practice", icon: "practice" },
+  { href: "/mocks", label: "Mocks", icon: "clock" },
+  { href: "/progress", label: "Progress", icon: "progress" },
+  { href: "/profile", label: "Profile", icon: "account" },
+];
 
-/** The app's primary navigation: a floating tab bar at the bottom of every signed-in screen. */
+/**
+ * The app's primary navigation. On a phone it is a floating tab bar at the bottom of every
+ * signed-in screen; from 1024 px it becomes the side menu of the desktop shell.
+ */
 export function BottomNav() {
   const pathname = usePathname();
+  const session = useSession();
+  const profile = session.status === "ready" ? session.profile : undefined;
   return (
-    <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-      <ul className="mx-auto flex max-w-md gap-1 rounded-full bg-ink p-1.5 shadow-lg">
+    <nav
+      aria-label="Main"
+      className="fixed inset-x-0 bottom-0 z-40 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] lg:inset-x-auto lg:inset-y-4 lg:left-4 lg:flex lg:w-55 lg:flex-col lg:rounded-[1.75rem] lg:bg-ink lg:px-3 lg:pt-5 lg:pb-3 lg:text-white"
+    >
+      <p className="hidden px-4 pt-1 pb-4 font-display text-xl font-bold lg:block">Edumart</p>
+      <ul className="mx-auto flex max-w-md gap-0.5 rounded-[2.25rem] bg-ink p-1.5 lg:mx-0 lg:max-w-none lg:flex-col lg:gap-1 lg:rounded-none lg:bg-transparent lg:p-0">
         {TABS.map((tab) => {
           const active = pathname === tab.href || pathname.startsWith(`${tab.href}/`);
           return (
-            <li key={tab.href} className="flex-1">
+            <li key={tab.href} className="min-w-0 flex-1 lg:flex-none">
               <Link
                 href={tab.href}
                 aria-current={active ? "page" : undefined}
-                className={`flex min-h-12 flex-col items-center justify-center rounded-full text-[0.6875rem] font-semibold leading-tight ${
-                  active ? "bg-white text-ink" : "text-white"
+                className={`flex min-h-13 flex-col items-center justify-center gap-0.5 rounded-[1.875rem] text-2xs leading-tight font-bold lg:min-h-11.5 lg:flex-row lg:justify-start lg:gap-3 lg:rounded-full lg:px-4 lg:text-sm lg:font-semibold ${
+                  active ? "bg-white text-ink" : "text-nav-idle"
                 }`}
               >
-                <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                  <path d={tab.icon} />
-                </svg>
+                <Icon name={tab.icon} />
                 {tab.label}
               </Link>
             </li>
           );
         })}
       </ul>
+      {profile ? (
+        <div className="mt-auto hidden items-center gap-2.5 rounded-[1.375rem] bg-ink-soft p-2.5 lg:flex">
+          <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-orange font-display text-15 font-bold text-ink">
+            {profile.firstName.charAt(0).toUpperCase()}
+          </span>
+          <span className="flex min-w-0 flex-col">
+            <span className="truncate text-13 font-semibold">{profile.firstName}</span>
+            <span className="truncate text-xs text-nav-idle">{profile.plan.name}</span>
+          </span>
+        </div>
+      ) : null}
     </nav>
   );
 }

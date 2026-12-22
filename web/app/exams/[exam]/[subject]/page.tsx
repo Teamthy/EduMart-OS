@@ -31,58 +31,64 @@ export default async function SubjectPage({ params }: Props) {
   return (
     <>
       <SiteHeader />
-      <main id="main" className="page py-6">
-        <nav aria-label="Breadcrumb" className="text-sm text-muted">
-          <Link href="/" className="underline">
+      <main id="main" className="page pt-2 pb-6">
+        <nav aria-label="Breadcrumb" className="text-13 text-muted">
+          <Link href="/" className="inline-flex min-h-11 items-center font-semibold text-violet">
             Home
           </Link>{" "}
           /{" "}
-          <Link href={`/exams/${data.exam.code}`} className="underline">
+          <Link href={`/exams/${data.exam.code}`} className="inline-flex min-h-11 items-center font-semibold text-violet">
             {data.exam.name}
           </Link>{" "}
           / {data.subject.name}
         </nav>
-        <h1 className="mt-2 text-2xl font-extrabold">
-          {data.exam.name} {data.subject.name}
-        </h1>
-        <p className="mt-1 text-muted">{data.subject.publishedQuestions} questions available.</p>
+        <div className="lg:grid lg:grid-cols-[3fr_2fr] lg:items-start lg:gap-x-6">
+          <div>
+            <h1 className="title-page">
+              {data.exam.name} {data.subject.name}
+            </h1>
+            <p className="mt-1 text-sm text-muted">{data.subject.publishedQuestions} questions available.</p>
 
-        {format ? (
-          <section className="card mt-4" aria-labelledby="format-heading">
-            <h2 id="format-heading" className="font-bold">
-              Exam format
-            </h2>
-            <p className="mt-1">
-              {format.questionCount} questions.{" "}
-              {format.durationScope === "sitting"
-                ? `${formatDuration(format.durationSeconds)} for the whole exam, shared across all four subjects.`
-                : `${formatDuration(format.durationSeconds)} for this paper.`}
-            </p>
-            {!format.verified ? (
-              <p className="mt-1 text-sm text-muted">This format has not yet been checked against the exam body&apos;s latest guide.</p>
+            <section className="mt-5" aria-labelledby="topics-heading">
+              <h2 id="topics-heading" className="title-section">
+                Topics
+              </h2>
+              <ul className="mt-2.5 space-y-2">
+                {data.topics.map((t) => (
+                  <li key={t.id} className="row justify-between">
+                    <span className="text-15 font-semibold">{t.name}</span>
+                    <span className="shrink-0 text-xs font-bold text-muted">{t.publishedQuestions} questions</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </div>
+
+          <div className="mt-5 flex flex-col gap-4 lg:sticky lg:top-6 lg:mt-0">
+            {format ? (
+              <section className="card" aria-labelledby="format-heading">
+                <h2 id="format-heading" className="font-display text-15 font-bold">
+                  Exam format
+                </h2>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">
+                  {format.questionCount} questions.{" "}
+                  {format.durationScope === "sitting"
+                    ? `${formatDuration(format.durationSeconds)} for the whole exam, shared across all four subjects.`
+                    : `${formatDuration(format.durationSeconds)} for this paper.`}
+                </p>
+                {!format.verified ? (
+                  <p className="mt-1.5 text-xs text-muted">This format has not yet been checked against the exam body&apos;s latest guide.</p>
+                ) : null}
+              </section>
             ) : null}
-          </section>
-        ) : null}
 
-        <section className="mt-6" aria-labelledby="topics-heading">
-          <h2 id="topics-heading" className="text-lg font-bold">
-            Topics
-          </h2>
-          <ul className="mt-2 space-y-2">
-            {data.topics.map((t) => (
-              <li key={t.id} className="card flex min-h-14 items-center justify-between gap-3">
-                <span className="font-semibold">{t.name}</span>
-                <span className="shrink-0 text-sm text-muted">{t.publishedQuestions} questions</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <div className="mt-6">
-          <Link href={`/try/${data.exam.code}/${data.subject.slug}`} prefetch={false} className="btn-primary w-full sm:w-auto">
-            Try 10 questions free
-          </Link>
-          <p className="mt-2 text-sm text-muted">No account needed for your first set.</p>
+            <div className="rounded-hero bg-lavender p-4.5">
+              <Link href={`/try/${data.exam.code}/${data.subject.slug}`} prefetch={false} className="btn-primary w-full">
+                Try 10 questions free
+              </Link>
+              <p className="mt-2 text-center text-13 text-ink-soft">No account needed for your first set.</p>
+            </div>
+          </div>
         </div>
       </main>
       <SiteFooter />

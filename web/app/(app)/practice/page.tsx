@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState, type FormEvent } from "react";
+import { Icon } from "@/components/icons";
 import { ApiError, unwrap, type ExamSubjectDetail, type PracticeSetSummary, type PracticeSource, type StudyBank } from "@/lib/api/client";
 import { api, useSession } from "@/lib/session";
 import { useExamSubjects } from "@/lib/use-catalogue";
@@ -98,20 +99,22 @@ function PracticeBuilder() {
 
   return (
     <>
-      <h1 className="text-2xl font-extrabold">Practice</h1>
+      <h1 className="title-page">Practice</h1>
+      <p className="mt-1 text-sm text-muted">Instant feedback and a worked explanation after every answer.</p>
 
       {open.length > 0 ? (
         <section className="mt-4" aria-labelledby="resume-heading">
-          <h2 id="resume-heading" className="text-lg font-bold">
+          <h2 id="resume-heading" className="title-section">
             Carry on
           </h2>
-          <ul className="mt-2 space-y-2">
+          <ul className="mt-2.5 grid gap-2 lg:grid-cols-2">
             {open.map((s) => (
               <li key={s.id}>
-                <Link href={`/practice/${s.id}`} className="flex min-h-14 items-center justify-between gap-3 rounded-3xl bg-sky p-4">
-                  <span className="font-bold">{s.subjectName}</span>
-                  <span className="shrink-0 text-sm font-semibold">
+                <Link href={`/practice/${s.id}`} className="flex min-h-14 items-center justify-between gap-3 rounded-[1.25rem] bg-sky px-4 py-2 text-ink">
+                  <span className="text-15 font-semibold">{s.subjectName}</span>
+                  <span className="flex shrink-0 items-center gap-1 text-13 font-semibold text-ink-soft">
                     {s.answeredCount} of {s.questionCount} answered
+                    <Icon name="chevron" size={18} />
                   </span>
                 </Link>
               </li>
@@ -120,46 +123,46 @@ function PracticeBuilder() {
         </section>
       ) : null}
 
-      <form onSubmit={start} className="mt-6 space-y-5">
-        <h2 className="text-lg font-bold">Start a new set</h2>
-        <div>
+      <form onSubmit={start} className="mt-5 flex flex-col gap-4 lg:grid lg:grid-cols-2 lg:grid-rows-[auto_auto_auto_auto_auto_1fr] lg:gap-x-8">
+        <h2 className="title-section lg:col-start-1">Start a new set</h2>
+        <div className="lg:col-start-1">
           <label htmlFor="subject" className="label">
             Subject
           </label>
-          <select id="subject" className="field" value={subject} onChange={(e) => setSubject(e.target.value)} disabled={subjects.status !== "ready"}>
+          <select id="subject" className="field min-h-12 px-3" value={subject} onChange={(e) => setSubject(e.target.value)} disabled={subjects.status !== "ready"}>
             {subjects.status === "ready" ? subjects.data.map((s) => <option key={s.id} value={s.slug}>{s.name}</option>) : <option>Loading…</option>}
           </select>
         </div>
 
-        <fieldset>
+        <fieldset className="min-w-0 lg:col-start-1">
           <legend className="label">Questions from</legend>
           <div className="space-y-2">
             {sources.map((s) => (
-              <label key={s.value} className={`flex min-h-12 items-center gap-3 rounded-2xl border border-line bg-white px-3 ${s.available ? "" : "opacity-60"}`}>
-                <input type="radio" name="source" className="size-5" value={s.value} checked={source === s.value} disabled={!s.available} onChange={() => setSource(s.value)} />
-                <span className="flex-1 font-semibold">{s.label}</span>
-                <span className="text-sm text-muted">{s.hint}</span>
+              <label key={s.value} className={`choice ${s.available ? "" : "cursor-not-allowed bg-ground"}`}>
+                <input type="radio" name="source" className="size-5 shrink-0" value={s.value} checked={source === s.value} disabled={!s.available} onChange={() => setSource(s.value)} />
+                <span className="flex-1 text-15 font-semibold">{s.label}</span>
+                <span className="text-xs text-muted">{s.hint}</span>
               </label>
             ))}
           </div>
         </fieldset>
 
         {source === "bank" ? (
-          <fieldset>
+          <fieldset className="min-w-0 lg:col-start-2 lg:row-span-6 lg:row-start-1">
             <legend className="label">Topics</legend>
-            <p className="mb-2 text-sm text-muted">Leave all unticked to practise every topic.</p>
+            <p className="mb-2 text-xs text-muted">Leave all unticked to practise every topic.</p>
             <div className="space-y-2">
               {detail ? (
                 detail.topics.map((t) => (
-                  <label key={t.id} className="flex min-h-12 items-center gap-3 rounded-2xl border border-line bg-white px-3">
+                  <label key={t.id} className="choice">
                     <input
                       type="checkbox"
-                      className="size-5"
+                      className="size-5.5 shrink-0"
                       checked={topics.includes(t.id)}
                       onChange={(e) => setTopics((cur) => (e.target.checked ? [...cur, t.id] : cur.filter((id) => id !== t.id)))}
                     />
-                    <span className="flex-1 font-semibold">{t.name}</span>
-                    <span className="text-sm text-muted">{t.publishedQuestions}</span>
+                    <span className="flex-1 text-15 font-semibold">{t.name}</span>
+                    <span className="text-xs font-bold text-muted">{t.publishedQuestions}</span>
                   </label>
                 ))
               ) : (
@@ -171,11 +174,17 @@ function PracticeBuilder() {
           </fieldset>
         ) : null}
 
-        <fieldset>
+        <fieldset className="min-w-0 lg:col-start-1">
           <legend className="label">How many questions?</legend>
           <div className="grid grid-cols-4 gap-2">
             {COUNTS.map((n) => (
-              <button key={n} type="button" aria-pressed={count === n} onClick={() => setCount(n)} className={count === n ? "btn-primary px-0" : "btn-secondary px-0"}>
+              <button
+                key={n}
+                type="button"
+                aria-pressed={count === n}
+                onClick={() => setCount(n)}
+                className={`min-h-11 rounded-field border text-15 font-semibold ${count === n ? "border-ink bg-ink text-white" : "border-border bg-white text-ink"}`}
+              >
                 {n}
               </button>
             ))}
@@ -183,11 +192,11 @@ function PracticeBuilder() {
         </fieldset>
 
         {error ? (
-          <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm font-semibold text-danger">
+          <p role="alert" className="alert-error lg:col-start-1">
             {error}
           </p>
         ) : null}
-        <button type="submit" className="btn-primary w-full" disabled={busy || !subject}>
+        <button type="submit" className="btn-primary mt-1 w-full lg:col-start-1" disabled={busy || !subject}>
           {busy ? "Building your set…" : "Start practice"}
         </button>
       </form>

@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Sign in", robots: { index: false } }
 export default function SignInPage() {
   return (
     <>
-      <h1 className="mb-4 text-2xl font-extrabold">Sign in</h1>
+      <h1 className="mb-4 font-display text-3xl leading-tight font-bold">Sign in</h1>
       <AuthForm mode="sign-in" />
     </>
   );

@@ -46,8 +46,8 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
   }
 
   return (
-    <div className="card">
-      <form onSubmit={onSubmit} className="space-y-4" noValidate={false}>
+    <div>
+      <form onSubmit={onSubmit} className="space-y-3.5" noValidate={false}>
         {isSignUp ? (
           <div>
             <label htmlFor="firstName" className="label">
@@ -77,18 +77,18 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
             aria-describedby={isSignUp ? "password-hint" : undefined}
           />
           {isSignUp ? (
-            <p id="password-hint" className="mt-1 text-sm text-muted">
+            <p id="password-hint" className="mt-1.5 text-xs text-muted">
               At least 8 characters.
             </p>
           ) : null}
         </div>
         {error ? (
-          <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm font-semibold text-danger">
+          <p role="alert" className="alert-error">
             {error}
           </p>
         ) : null}
         {notice ? (
-          <p role="status" className="rounded-lg bg-brand-50 p-3 text-sm font-semibold text-brand-800">
+          <p role="status" className="alert-info">
             {notice}
           </p>
         ) : null}
@@ -98,36 +98,43 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
       </form>
 
       {publicConfig.googleSignIn ? (
-        <button type="button" onClick={onGoogle} className="btn-secondary mt-3 w-full">
-          Continue with Google
-        </button>
+        <>
+          <div aria-hidden className="my-3.5 flex items-center gap-3 text-xs text-muted">
+            <span className="h-px flex-1 bg-line" />
+            or
+            <span className="h-px flex-1 bg-line" />
+          </div>
+          <button type="button" onClick={onGoogle} className="btn-secondary w-full">
+            Continue with Google
+          </button>
+        </>
       ) : null}
 
-      <p className="mt-4 text-center text-sm">
+      <p className="mt-4 text-center text-sm text-muted">
         {isSignUp ? (
           <>
             Already have an account?{" "}
-            <Link href="/sign-in" className="inline-block py-3 font-semibold underline">
+            <Link href="/sign-in" className="inline-flex min-h-11 items-center font-semibold text-violet">
               Sign in
             </Link>
           </>
         ) : (
           <>
             New to Edumart?{" "}
-            <Link href="/sign-up" className="inline-block py-3 font-semibold underline">
+            <Link href="/sign-up" className="inline-flex min-h-11 items-center font-semibold text-violet">
               Create an account
             </Link>
           </>
         )}
       </p>
       {isSignUp ? (
-        <p className="mt-2 text-center text-xs text-muted">
+        <p className="mt-1 text-center text-xs leading-normal text-muted">
           By creating an account you agree to our{" "}
-          <Link href="/terms" className="underline">
+          <Link href="/terms" className="font-semibold text-violet underline">
             terms
           </Link>{" "}
           and{" "}
-          <Link href="/privacy" className="underline">
+          <Link href="/privacy" className="font-semibold text-violet underline">
             privacy policy
           </Link>
           . If you are under 18, ask a parent or guardian first.

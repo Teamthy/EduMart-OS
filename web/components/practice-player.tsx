@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Icon } from "@/components/icons";
 import { RichText } from "@/components/rich-text";
 import { ApiError, unwrap, type PracticeQuestion, type PracticeSet } from "@/lib/api/client";
 import { publicConfig } from "@/lib/config";
@@ -104,166 +105,183 @@ export function PracticePlayer({ initial, signedIn }: Props) {
   const result = question.result;
   const exitHref = signedIn ? "/practice" : `/exams/${set.examCode}/${set.subjectSlug}`;
 
+  const circle = "grid size-11 shrink-0 place-items-center rounded-full text-ink";
+
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col px-4 pb-6 pt-3">
-      <header className="flex items-center gap-3">
-        <Link href={exitHref} aria-label="Leave practice. Your answers are saved." className="grid size-12 shrink-0 place-items-center rounded-full border border-line bg-white">
-          <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
-            <path d="M6 6l12 12M18 6 6 18" />
-          </svg>
+    <div className="flex min-h-dvh flex-col">
+      <header className="flex flex-wrap items-center gap-x-2 px-3 pt-1 lg:min-h-16 lg:gap-x-4 lg:bg-white lg:px-6 lg:py-2.5">
+        <Link href={exitHref} aria-label="Leave practice. Your answers are saved." className={`${circle} bg-white lg:bg-ground`}>
+          <Icon name="close" size={22} />
         </Link>
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold">{set.subjectName}</p>
-          <div
-            className="mt-1 h-2 overflow-hidden rounded-full bg-line"
-            role="progressbar"
-            aria-label="Questions answered"
-            aria-valuemin={0}
-            aria-valuemax={set.questionCount}
-            aria-valuenow={set.answeredCount}
-          >
-            <div className="h-full rounded-full bg-ink" style={{ width: `${(set.answeredCount / set.questionCount) * 100}%` }} />
-          </div>
+        <p className="min-w-0 flex-1 truncate pl-1 text-15 font-semibold lg:flex-none">
+          {set.subjectName}
+          <span className="hidden lg:inline"> · {question.topicName}</span>
+        </p>
+        <div
+          className="order-last mx-2 mt-2 h-1.5 basis-full rounded-full bg-line lg:order-none lg:mx-0 lg:mt-0 lg:max-w-90 lg:flex-1 lg:basis-40"
+          role="progressbar"
+          aria-label="Questions answered"
+          aria-valuemin={0}
+          aria-valuemax={set.questionCount}
+          aria-valuenow={set.answeredCount}
+        >
+          <div className="h-full rounded-full bg-violet" style={{ width: `${(set.answeredCount / set.questionCount) * 100}%` }} />
         </div>
+        <h1 ref={headingRef} tabIndex={-1} className="shrink-0 px-1 text-13 font-normal text-muted outline-none lg:ml-auto lg:text-sm">
+          <span className="sr-only lg:not-sr-only">Question </span>
+          {question.position} of {set.questionCount}
+        </h1>
         {signedIn ? (
           <button
             type="button"
             onClick={() => void toggleBookmark()}
             aria-pressed={question.bookmarked}
             aria-label={question.bookmarked ? "Remove from saved questions" : "Save this question"}
-            className={`grid size-12 shrink-0 place-items-center rounded-full border border-line ${question.bookmarked ? "bg-amber" : "bg-white"}`}
+            className={`${circle} ${question.bookmarked ? "bg-orange" : "bg-white lg:bg-ground"}`}
           >
-            <svg viewBox="0 0 24 24" className="size-5" fill={question.bookmarked ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden>
-              <path d="M6 4h12v17l-6-4-6 4z" />
-            </svg>
+            <Icon name="bookmark" filled={question.bookmarked} />
           </button>
         ) : null}
       </header>
 
-      <main id="main" className="mt-4 flex-1">
-        <div className="flex flex-wrap items-center gap-2">
-          <h1 ref={headingRef} tabIndex={-1} className="text-base font-bold outline-none">
-            Question {question.position} of {set.questionCount}
-          </h1>
-          <span className="rounded-full bg-brand-100 px-2.5 py-0.5 text-xs font-semibold text-brand-800">{question.topicName}</span>
-          {question.isSample ? <span className="rounded-full bg-line px-2.5 py-0.5 text-xs font-semibold">Sample question</span> : null}
-          {question.year ? <span className="rounded-full bg-line px-2.5 py-0.5 text-xs font-semibold">{question.year}</span> : null}
-        </div>
-
-        {passage ? (
-          <details open className="card mt-3" data-testid="passage">
-            <summary className="min-h-8 cursor-pointer font-semibold">{passage.title || "Read the passage"}</summary>
-            <RichText source={passage.body} lang={passage.lang} dir={passage.dir} className="mt-2 text-[0.98rem] leading-relaxed" />
-          </details>
-        ) : null}
-
-        <div className="mt-4 text-lg leading-relaxed" data-testid="stem">
-          <RichText source={question.stem} lang={question.lang} dir={question.dir} />
-        </div>
-
-        {question.image ? (
-          // The size is reserved up front so the page does not jump when the image arrives.
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={publicConfig.apiUrl + question.image.url}
-            alt={question.image.alt}
-            width={question.image.width}
-            height={question.image.height}
-            loading="lazy"
-            decoding="async"
-            className="mt-3 h-auto max-w-full rounded-2xl border border-line bg-white"
-          />
-        ) : null}
-
-        <fieldset className="mt-4" disabled={busy}>
-          <legend className="sr-only">Choose one answer</legend>
-          <div className="space-y-2.5">
-            {question.options.map((o) => {
-              const picked = result ? result.selectedOptionId === o.id : choice === o.id;
-              const isRight = result?.correctOptionId === o.id;
-              const isWrongPick = result !== undefined && picked && !isRight;
-              let tone = "border-line bg-white";
-              if (isRight) tone = "border-ink bg-mint";
-              else if (isWrongPick) tone = "border-danger bg-red-50";
-              else if (picked) tone = "border-ink bg-brand-100";
-              return (
-                <label key={o.id} className={`flex min-h-14 items-center gap-3 rounded-2xl border-2 px-3 py-2 ${tone} ${result ? "" : "cursor-pointer"}`}>
-                  <input
-                    type="radio"
-                    name={`q-${question.id}`}
-                    value={o.id}
-                    checked={picked}
-                    disabled={result !== undefined || finished}
-                    onChange={() => setChoice(o.id)}
-                    className="sr-only"
-                  />
-                  <span aria-hidden className={`grid size-9 shrink-0 place-items-center rounded-full text-sm font-bold ${picked || isRight ? "bg-ink text-white" : "bg-surface"}`}>
-                    {o.label}
-                  </span>
-                  <span className="sr-only">Option {o.label}:</span>
-                  <RichText source={o.body} lang={o.lang ?? question.lang} dir={o.dir ?? question.dir} className="min-w-0 flex-1" />
-                  {isRight ? <span className="shrink-0 text-sm font-bold">✓ Correct answer</span> : null}
-                  {isWrongPick ? <span className="shrink-0 text-sm font-bold text-danger">✗ Your answer</span> : null}
-                </label>
-              );
-            })}
+      <main id="main" className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-3.5 px-5 pt-5 lg:grid lg:max-w-[70rem] lg:flex-none lg:grid-cols-[3fr_2fr] lg:items-start lg:gap-6 lg:px-6 lg:py-8">
+        <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-3.5">
+          <div className="flex flex-wrap items-center gap-2">
+            {question.isSample ? <span className="badge">Sample question</span> : null}
+            <span className="tag whitespace-normal lg:hidden">{question.topicName}</span>
+            {question.year ? <span className="tag">{question.year}</span> : null}
           </div>
-        </fieldset>
 
-        <div aria-live="polite">
-          {result ? (
-            <section className={`mt-4 rounded-3xl p-4 ${result.isCorrect ? "bg-mint" : "bg-amber"}`} data-testid="feedback">
-              <h2 className="text-lg font-extrabold">{result.isCorrect ? "Correct" : "Not quite"}</h2>
-              <RichText source={result.explanation} lang={question.lang === "ar" ? "en" : question.lang} className="mt-1 leading-relaxed" />
-            </section>
+          {passage ? (
+            <details open className="rounded-[1.25rem] bg-sky px-4 py-3.5" data-testid="passage">
+              <summary className="min-h-6 cursor-pointer text-xs font-bold">{passage.title || "Read the passage"}</summary>
+              <RichText source={passage.body} lang={passage.lang} dir={passage.dir} className="mt-1.5 text-sm leading-[1.55]" />
+            </details>
           ) : null}
-          {finished && !result ? <p className="card mt-4 text-sm font-semibold">You did not answer this question.</p> : null}
-          {error ? (
-            <p role="alert" className="mt-3 rounded-lg bg-red-50 p-3 text-sm font-semibold text-danger">
-              {error}
-            </p>
+
+          <div className={`leading-[1.45] font-medium lg:mb-2 lg:text-2xl lg:leading-[1.4] ${passage ? "text-base" : "text-lg"}`} data-testid="stem">
+            <RichText source={question.stem} lang={question.lang} dir={question.dir} />
+          </div>
+
+          {question.image ? (
+            <div className="self-start rounded-[1.25rem] bg-white p-3">
+              {/* The size is reserved up front so the page does not jump when the image arrives. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={publicConfig.apiUrl + question.image.url}
+                alt={question.image.alt}
+                width={question.image.width}
+                height={question.image.height}
+                loading="lazy"
+                decoding="async"
+                className="h-auto max-w-full"
+              />
+            </div>
           ) : null}
+
+          <fieldset className="min-w-0" disabled={busy}>
+            <legend className="sr-only">Choose one answer</legend>
+            <div className="space-y-2">
+              {question.options.map((o) => {
+                const picked = result ? result.selectedOptionId === o.id : choice === o.id;
+                const isRight = result?.correctOptionId === o.id;
+                const isWrongPick = result !== undefined && picked && !isRight;
+                let tone = "border-border bg-white";
+                let letter = "text-muted";
+                if (isRight) {
+                  tone = "border-correct bg-correct-tint ring-1 ring-correct";
+                  letter = "text-correct";
+                } else if (isWrongPick) {
+                  tone = "border-wrong bg-wrong-tint ring-1 ring-wrong";
+                  letter = "text-wrong";
+                } else if (picked) {
+                  tone = "border-violet bg-lavender-tint ring-1 ring-violet";
+                  letter = "text-violet";
+                }
+                return (
+                  <label key={o.id} className={`flex min-h-12.5 flex-wrap items-center gap-x-3 gap-y-0.5 rounded-row border px-4 py-1.5 text-15 leading-[1.35] ${tone} ${result ? "" : "cursor-pointer"}`}>
+                    <input
+                      type="radio"
+                      name={`q-${question.id}`}
+                      value={o.id}
+                      checked={picked}
+                      disabled={result !== undefined || finished}
+                      onChange={() => setChoice(o.id)}
+                      className="sr-only"
+                    />
+                    <span aria-hidden className={`w-4 shrink-0 font-bold ${letter}`}>
+                      {o.label}
+                    </span>
+                    <span className="sr-only">Option {o.label}:</span>
+                    <RichText source={o.body} lang={o.lang ?? question.lang} dir={o.dir ?? question.dir} className="min-w-0 flex-1" />
+                    {isRight ? <span className="shrink-0 text-13 font-semibold text-correct">✓ Correct answer</span> : null}
+                    {isWrongPick ? <span className="shrink-0 text-13 font-semibold text-wrong">✗ Your answer</span> : null}
+                  </label>
+                );
+              })}
+            </div>
+          </fieldset>
+        </div>
+
+        <div className="contents lg:sticky lg:top-6 lg:flex lg:min-w-0 lg:flex-col lg:gap-3">
+          <div aria-live="polite" className="flex flex-col gap-3 empty:hidden">
+            {result ? (
+              <section className="flex flex-col gap-1.5 rounded-row bg-white px-4 py-3.5" data-testid="feedback">
+                <h2 className={`flex items-center gap-1.5 font-display text-15 font-bold ${result.isCorrect ? "text-correct" : "text-wrong"}`}>
+                  <Icon name={result.isCorrect ? "check" : "close"} size={18} strokeWidth={2.5} />
+                  {result.isCorrect ? "Correct" : "Not quite"}
+                </h2>
+                <RichText source={result.explanation} lang={question.lang === "ar" ? "en" : question.lang} className="text-sm leading-[1.55] text-ink-soft" />
+              </section>
+            ) : null}
+            {finished && !result ? <p className="card text-sm font-semibold">You did not answer this question.</p> : null}
+            {error ? (
+              <p role="alert" className="alert-error">
+                {error}
+              </p>
+            ) : null}
+          </div>
+
+          <footer className="sticky bottom-0 -mx-5 mt-auto flex gap-2 bg-ground/95 px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] backdrop-blur lg:static lg:mx-0 lg:mt-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+            <button type="button" className="btn-secondary px-4.5" disabled={index === 0 || busy} onClick={() => goTo(index - 1)} aria-label="Previous question">
+              Back
+            </button>
+            {finished ? (
+              isLast ? (
+                <button type="button" className="btn-primary flex-1 px-3 whitespace-nowrap" onClick={() => setReviewing(false)}>
+                  Back to result
+                </button>
+              ) : (
+                <button type="button" className="btn-primary flex-1 px-3 whitespace-nowrap" onClick={() => goTo(index + 1)}>
+                  Next question
+                </button>
+              )
+            ) : !result ? (
+              <button type="button" className="btn-primary flex-1 px-3 whitespace-nowrap" disabled={!choice || busy} onClick={() => void check()}>
+                {busy ? "Checking…" : "Check answer"}
+              </button>
+            ) : isLast ? (
+              <button type="button" className="btn-primary flex-1 px-3 whitespace-nowrap" disabled={busy} onClick={() => void finish()}>
+                {busy ? "Finishing…" : "Finish and see result"}
+              </button>
+            ) : (
+              <button type="button" className="btn-primary flex-1 px-3 whitespace-nowrap" onClick={() => goTo(index + 1)}>
+                Next question
+              </button>
+            )}
+            {!finished && !result && !isLast ? (
+              <button type="button" className="btn-secondary px-4.5" disabled={busy} onClick={() => goTo(index + 1)}>
+                Skip
+              </button>
+            ) : null}
+            {!finished && !result && isLast ? (
+              <button type="button" className="btn-secondary px-4.5" disabled={busy} onClick={() => void finish()}>
+                Finish
+              </button>
+            ) : null}
+          </footer>
         </div>
       </main>
-
-      <footer className="sticky bottom-0 -mx-4 mt-5 flex gap-2 bg-surface/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur">
-        <button type="button" className="btn-secondary" disabled={index === 0 || busy} onClick={() => goTo(index - 1)} aria-label="Previous question">
-          Back
-        </button>
-        {finished ? (
-          isLast ? (
-            <button type="button" className="btn-primary flex-1" onClick={() => setReviewing(false)}>
-              Back to result
-            </button>
-          ) : (
-            <button type="button" className="btn-primary flex-1" onClick={() => goTo(index + 1)}>
-              Next question
-            </button>
-          )
-        ) : !result ? (
-          <button type="button" className="btn-primary flex-1" disabled={!choice || busy} onClick={() => void check()}>
-            {busy ? "Checking…" : "Check answer"}
-          </button>
-        ) : isLast ? (
-          <button type="button" className="btn-primary flex-1" disabled={busy} onClick={() => void finish()}>
-            {busy ? "Finishing…" : "Finish and see result"}
-          </button>
-        ) : (
-          <button type="button" className="btn-primary flex-1" onClick={() => goTo(index + 1)}>
-            Next question
-          </button>
-        )}
-        {!finished && !result && !isLast ? (
-          <button type="button" className="btn-secondary" disabled={busy} onClick={() => goTo(index + 1)}>
-            Skip
-          </button>
-        ) : null}
-        {!finished && !result && isLast ? (
-          <button type="button" className="btn-secondary" disabled={busy} onClick={() => void finish()}>
-            Finish
-          </button>
-        ) : null}
-      </footer>
     </div>
   );
 }
@@ -272,29 +290,28 @@ function Summary({ set, signedIn, onReview }: { set: PracticeSet; signedIn: bool
   const percent = set.questionCount ? Math.round((set.correctCount / set.questionCount) * 100) : 0;
   const skipped = set.questionCount - set.answeredCount;
   return (
-    <main id="main" className="mx-auto w-full max-w-2xl px-4 pb-10 pt-6">
-      <h1 className="text-2xl font-extrabold">Practice complete</h1>
-      <section className="mt-4 rounded-3xl bg-lilac p-5" aria-label="Your score">
-        <p className="text-sm font-semibold">{set.subjectName}</p>
-        <p className="mt-1 text-5xl font-extrabold leading-none" data-testid="score">
-          {set.correctCount} / {set.questionCount}
+    <main id="main" className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col gap-4 px-5 pt-6 pb-5 lg:min-h-0 lg:py-10">
+      <h1 className="title-page">Practice complete</h1>
+      <section className="flex flex-col gap-2 rounded-hero bg-mint p-4.5" aria-label="Your score">
+        <p className="font-display text-5xl leading-none font-bold" data-testid="score">
+          {set.correctCount} <span className="font-sans text-lg font-semibold text-ink-soft">/ {set.questionCount}</span>
         </p>
-        <p className="mt-2 font-semibold">
-          {percent}% correct{skipped > 0 ? ` · ${skipped} not answered` : ""}
+        <p className="text-13 text-ink-soft">
+          {set.subjectName} · {percent}% correct{skipped > 0 ? ` · ${skipped} not answered` : ""}
         </p>
       </section>
 
-      <section className="mt-6" aria-labelledby="by-topic">
-        <h2 id="by-topic" className="text-lg font-bold">
+      <section aria-labelledby="by-topic">
+        <h2 id="by-topic" className="title-section">
           By topic
         </h2>
-        <ul className="mt-2 space-y-2">
+        <ul className="mt-2.5 rounded-row bg-white px-4 text-sm">
           {[...set.topics]
             .sort((a, b) => a.correct / a.total - b.correct / b.total)
             .map((t) => (
-              <li key={t.topicId} className="card flex items-center justify-between gap-3">
-                <span className="font-semibold">{t.name}</span>
-                <span className="shrink-0 text-sm font-semibold">
+              <li key={t.topicId} className="flex min-h-11.5 items-center justify-between gap-3 border-b border-line py-2 last:border-b-0">
+                <span className="text-muted">{t.name}</span>
+                <span className="shrink-0 font-bold">
                   {t.correct} of {t.total}
                 </span>
               </li>
@@ -303,28 +320,28 @@ function Summary({ set, signedIn, onReview }: { set: PracticeSet; signedIn: bool
       </section>
 
       {!signedIn ? (
-        <section className="mt-6 rounded-3xl bg-amber p-5">
-          <h2 className="text-lg font-extrabold">Keep this result</h2>
-          <p className="mt-1 text-sm font-medium">Create a free account now and this practice set, and the questions you missed, are saved to it.</p>
-          <Link href="/sign-up" className="btn-primary mt-3">
+        <section className="flex flex-col gap-2 rounded-hero bg-orange p-4.5">
+          <h2 className="font-display text-22 leading-tight font-bold">Keep this result</h2>
+          <p className="text-sm text-ink-soft">Create a free account now and this practice set, and the questions you missed, are saved to it.</p>
+          <Link href="/sign-up" className="btn-primary mt-1.5">
             Create a free account
           </Link>
         </section>
       ) : null}
 
-      <div className="mt-6 flex flex-col gap-3">
+      <div className="mt-auto flex flex-col gap-2 pt-2">
+        {signedIn ? (
+          <Link href={`/practice?subject=${set.subjectSlug}`} className="btn-primary">
+            Practise again
+          </Link>
+        ) : null}
         <button type="button" className="btn-secondary" onClick={onReview}>
           Review the questions
         </button>
         {signedIn ? (
-          <>
-            <Link href={`/practice?subject=${set.subjectSlug}`} className="btn-primary">
-              Practise again
-            </Link>
-            <Link href="/home" className="btn-secondary">
-              Home
-            </Link>
-          </>
+          <Link href="/home" className="btn-ghost">
+            Home
+          </Link>
         ) : null}
       </div>
     </main>

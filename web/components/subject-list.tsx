@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { SubjectRow } from "@/components/subject-row";
 import type { ExamSubject } from "@/lib/api/client";
 
 const GROUP_NAMES: Record<string, string> = {
@@ -22,22 +22,13 @@ export function SubjectList({ examCode, subjects }: { examCode: string; subjects
     <div className="space-y-6">
       {[...groups.entries()].map(([group, items]) => (
         <section key={group} aria-labelledby={`group-${group}`}>
-          <h2 id={`group-${group}`} className="mb-2 text-base font-bold">
+          <h2 id={`group-${group}`} className="title-section mb-2.5">
             {GROUP_NAMES[group] ?? group}
           </h2>
-          <ul className="grid gap-2 sm:grid-cols-2">
-            {items.map((s) => (
+          <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {items.map((s, i) => (
               <li key={s.id}>
-                <Link
-                  href={`/exams/${examCode}/${s.slug}`}
-                  className="card flex min-h-14 items-center justify-between gap-3 active:bg-brand-50"
-                >
-                  <span className="font-semibold">
-                    {s.name}
-                    {s.isCompulsory ? <span className="ml-2 rounded bg-brand-100 px-1.5 py-0.5 text-xs font-bold text-brand-800">Compulsory</span> : null}
-                  </span>
-                  <span className="shrink-0 text-sm text-muted">{s.publishedQuestions} questions</span>
-                </Link>
+                <SubjectRow href={`/exams/${examCode}/${s.slug}`} name={s.name} detail={`${s.publishedQuestions} questions`} index={i} compulsory={s.isCompulsory} />
               </li>
             ))}
           </ul>
