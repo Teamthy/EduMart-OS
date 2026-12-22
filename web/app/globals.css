@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #f1edff;
+  --color-brand-100: #e2d9ff;
+  --color-brand-600: #6d4fd6;
+  --color-brand-700: #5236b8;
+  --color-brand-800: #3b2590;
+  --color-ink: #14121f;
+  --color-muted: #55506a;
+  --color-line: #dedbea;
+  --color-surface: #f5f4fa;
+  --color-danger: #b3261e;
+  /* Card colours. Ink text on each of these passes WCAG AAA contrast. */
+  --color-lilac: #b9a5ff;
+  --color-amber: #ffbd59;
+  --color-sky: #a9cbff;
+  --color-pink: #ffa5f5;
+  --color-mint: #a5e6c4;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* The student's text-size setting scales everything, because all sizes are in rem. */
+html {
+  font-size: calc(100% * var(--font-scale, 1));
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  min-height: 100dvh;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brand-700);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@utility btn-primary {
+  @apply inline-flex min-h-12 items-center justify-center rounded-full bg-ink px-6 text-base font-semibold text-white active:bg-brand-800 disabled:opacity-60;
+}
+@utility btn-secondary {
+  @apply inline-flex min-h-12 items-center justify-center rounded-full border border-line bg-white px-6 text-base font-semibold text-ink active:bg-brand-50;
+}
+@utility card {
+  @apply rounded-3xl border border-line bg-white p-4;
+}
+@utility field {
+  @apply block min-h-12 w-full rounded-xl border border-muted bg-white px-4 text-base text-ink;
+}
+@utility label {
+  @apply mb-1 block text-sm font-semibold text-ink;
+}
+@utility page {
+  @apply mx-auto w-full max-w-3xl px-4;
+}

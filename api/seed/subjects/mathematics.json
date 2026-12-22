@@ -195,31 +195,37 @@
     },
     {
       "topic": "geometry-and-trigonometry",
-      "difficulty": 3,
+      "difficulty": 1,
       "passage": null,
       "lang": "en",
       "dir": "ltr",
-      "stem": "A ladder 10 m long leans against a vertical wall and makes an angle of $60^\\circ$ with the horizontal ground. How high up the wall does the ladder reach?",
+      "stem": "In the diagram, triangle $PQR$ is right-angled at $Q$, with $|PQ| = 12$ cm and $|QR| = 5$ cm. Find the length $x$ of the side $PR$.",
+      "image": {
+        "file": "right-triangle.svg",
+        "alt": "Right-angled triangle PQR with the right angle at Q. PQ is 12 cm along the base, QR is 5 cm upright, and the sloping side PR is marked x.",
+        "width": 320,
+        "height": 220
+      },
       "options": [
         {
           "label": "A",
-          "body": "$5\\sqrt{3}$ m"
+          "body": "13 cm"
         },
         {
           "label": "B",
-          "body": "$5$ m"
+          "body": "17 cm"
         },
         {
           "label": "C",
-          "body": "$10\\sqrt{3}$ m"
+          "body": "$\\sqrt{119}$ cm"
         },
         {
           "label": "D",
-          "body": "$5\\sqrt{2}$ m"
+          "body": "7 cm"
         }
       ],
       "answer": "A",
-      "explanation": "The ladder is the hypotenuse and the height $h$ is opposite the $60^\\circ$ angle, so $\\sin 60^\\circ=\\frac{h}{10}$. Hence $h=10\\sin 60^\\circ=10\\times\\frac{\\sqrt{3}}{2}=5\\sqrt{3}$ m, about 8.66 m. The value 5 m is $10\\cos 60^\\circ$, which is the distance of the foot of the ladder from the wall."
+      "explanation": "$PR$ is the hypotenuse because it is opposite the right angle at $Q$. By Pythagoras' theorem, $x^2 = 12^2 + 5^2 = 144 + 25 = 169$, so $x = \\sqrt{169} = 13$ cm. Option B adds the two sides, and option C wrongly subtracts the squares, which would only be right if 12 cm were the hypotenuse."
     },
     {
       "topic": "mensuration",

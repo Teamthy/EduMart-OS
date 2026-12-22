@@ -1,0 +1,124 @@
+# Decisions
+
+Each significant choice, with the reason. Newest phase last.
+
+## Phase 0 — scope
+
+1. **Fresh build; old code archived.** The repository was not empty. The earlier build (a
+   different stack) moved to `legacy/edumart-os/` and does not run. Its last state on `main` is
+   commit `59b6a3a`.
+2. **The PRD wins over the build brief** where they differ.
+3. **Sample questions for Yoruba, Igbo, Hausa, Edo, Efik, Ibibio and Arabic are English
+   placeholders** (flagged `placeholder: true` in the seed files) until a subject expert writes them.
+4. **Email and Google sign-in first.** Phone sign-in is built behind a switch
+   (`NEXT_PUBLIC_PHONE_SIGN_IN`) and is off.
+5. **No cloud resource is created without asking first.**
+6. **Subject lists and exam formats are data and are unconfirmed.** Every `exam_configs` row
+   carries `verified = false` and the app says so on the page.
+
+## Phase 1 — foundation
+
+### API
+7. **`openapi.yaml` is the contract.** The Go server interface and the TypeScript client are both
+   generated from it; CI fails if either is stale. Requests are validated against the spec at the
+   edge, and tests validate every response against it.
+8. **One error shape:** `{error: {code, message, requestId, fields}}`. `422 validation_failed` for
+   well-formed requests that break a rule, `400 bad_request` for malformed ones.
+9. **Auth: the API only verifies the token.** It accepts Supabase Auth tokens by JWKS (ES256/RS256)
+   or shared secret (HS256, local stack). Roles are read from our database, never from the token,
+   so nothing a user can put in their own token metadata grants access.
+10. **Which routes need a token is derived from the spec**, so a route cannot be protected in the
+    document and open in the code.
+11. **Rate limiting is in Redis and fails open.** If Redis is down, students can still work; the
+    failure is logged. Client IP comes from `X-Forwarded-For` only when `TRUST_PROXY=true`, and
+    then only the last hop.
+12. **Config from environment variables only**, validated at start-up; a production start with a
+    missing issuer or a wildcard CORS origin refuses to boot.
+
+### Data
+13. **Postgres is the source of truth.** Redis holds only what can be lost (rate-limit counters,
+    caches).
+14. **Row level security is enabled on every table with no policies** — deny by default. The API
+    connects as its own role (table owner). `migrate` sweeps for any table without RLS, including
+    the migration tool's and job queue's own tables, and a test fails if one appears.
+15. **Questions belong to a subject and topic**, with exam and year optional (set for past
+    papers). One question can then serve both exams. This refines the Phase 0 wording.
+16. **Every question must carry a source and a licence** (database `CHECK`), and a publishable
+    question must have exactly one correct option (partial unique index).
+17. **Money is stored in kobo as integers.** Timestamps are UTC.
+18. **We store "under 18: yes/no", not a date of birth** — the least data that meets the
+    parental-consent requirement.
+19. **Seed data is idempotent** and keyed by stable external keys, so re-running never duplicates.
+20. **Background jobs use River** (in Postgres, transactional with the data). The worker and
+    migrations need a direct connection (`WORKER_DATABASE_URL`); the API may sit behind a
+    transaction pooler with `default_query_exec_mode=exec`. *To verify in Phase 9.*
+
+### Web
+21. **The browser talks to the auth service only to sign in; all data comes from the Go API.**
+    `@supabase/auth-js` alone is used (not the full Supabase client), so there is no path from the
+    browser to the database.
+22. **Public pages are server-rendered** (landing, exam, subject) for slow connections and search.
+    Signed-in pages are client-rendered behind a session guard. The guard is navigation only; the
+    API is what enforces access.
+23. **System fonts, no web-font download**, to save data. All sizes are in `rem`, so the text-size
+    setting scales the whole interface.
+24. **Visual style** follows the mock-up supplied on 22 Dec 2026: soft pastel cards, large rounded
+    corners, a dark floating tab bar. Tab labels stay visible (the mock-up is icon-only) because
+    labelled tabs are easier for first-time users and screen readers. Card colours were chosen so
+    dark text on them passes WCAG AAA.
+25. **TypeScript is pinned to 5.x** because the API client generator does not yet run on 7.
+26. **Signing out clears everything Edumart stored on the device**, for shared phones.
+
+### Local stack and CI
+27. **Local development runs the real auth service** (GoTrue, the same software hosted Supabase
+    runs) plus Mailpit, so sign-up is tested end to end without a cloud account.
+28. **Local database roles mirror production's separation:** the API role cannot read the auth
+    schema.
+29. **Integration tests use real Postgres and Redis containers**, and fail (not skip) if Docker
+    is missing.
+
+## Phase 2 — practice mode
+
+30. **A practice set is frozen when it is built.** The questions, options, key and explanation
+    are copied into the attempt's snapshot. Editing or retiring a question later cannot change a
+    set in progress or a past result.
+31. **Answer keys leave the API through one function.** The snapshot holds the keys; `view()` in
+    the practice service copies a key and explanation out only for a question that has an
+    answer recorded. The option type sent to clients has no field that could say "correct".
+    Tests scan raw responses for key fields.
+32. **The first answer to a practice question is final**, because the key is shown straight
+    after it. Sending the same question again returns the stored result, so a retry on a bad
+    connection is harmless and options cannot be probed one by one.
+33. **A repeated "create set" request returns the same set** when it carries the same
+    `clientRequestId` (unique per student in the database).
+34. **Someone else's set looks exactly like a set that does not exist** (404), so ids cannot be
+    used to discover other students' activity.
+35. **Missed-questions bank:** a wrong answer adds the question; two correct answers in a row
+    remove it; a wrong answer in between starts the count again.
+36. **Guest trial:** one set of 10 questions, 24 hours, no personal data. The browser holds a
+    random token for the tab's session; the database holds only its hash. Signing up in the
+    same session moves the set into the new account and credits its answers to the student's
+    history. A claimed token stops working.
+37. **A student keeps at most five unfinished practice sets**; the oldest beyond that is closed.
+38. **Question text is Markdown with LaTeX, and is never turned into HTML.** The web app parses a
+    small subset (paragraphs, emphasis, lists, tables, formulas) into React elements. Formulas
+    are typeset by KaTeX with `trust` off. A test typesets every formula in the seed data.
+39. **KaTeX is downloaded only when a question contains a formula**, to keep the practice screen
+    small on first load (143 kB of JavaScript before any formula).
+40. **Each piece of text carries its own language and direction** (`lang`, `dir`), down to a
+    single option, so Arabic options lay out right-to-left inside an English question.
+41. **Images are served by the API at `/v1/media/{id}`.** Today the only images are original
+    diagrams bundled with the seed data. Uploads and object storage arrive with the admin
+    panel (Phase 5). Every image must have a text description.
+42. **Daily usage is counted now but not limited.** The free daily limit (PRC-06) is enforced in
+    Phase 6 with the plans.
+43. **The practice screen has no tab bar**, and the student's text-size setting is remembered on
+    the device so it applies there too.
+
+### Not yet decided / deferred
+- Hosting region (proposal: Frankfurt) — decided when the first cloud resource is requested.
+- Service worker and offline: Phase 7. Phase 1 ships the installable shell (manifest, icons) only.
+- Brotli (the API gzips today), Sentry/OpenTelemetry endpoints (wired, off until configured).
+- The wider roadmap in the "Full Project Conversation Record" (native Expo app, NECO, Post-UTME,
+  classrooms, institutions, publications, rewards) is **not** in scope for v1 under the current
+  brief. Nothing in the schema blocks it.

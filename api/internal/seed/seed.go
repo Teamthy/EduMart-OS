@@ -4,6 +4,7 @@ package seed
 
 import (
 	"context"
+	"crypto/sha256"
 	"encoding/json"
 	"fmt"
 	"io/fs"
@@ -62,7 +63,12 @@ type subjectFile struct {
 		Stem        string  `json:"stem"`
 		Answer      string  `json:"answer"`
 		Explanation string  `json:"explanation"`
-		Options     []struct {
+		Image       *struct {
+			File          string `json:"file"`
+			Alt           string `json:"alt"`
+			Width, Height int32
+		} `json:"image"`
+		Options []struct {
 			Label, Body string
 			Lang, Dir   *string
 		} `json:"options"`
@@ -88,6 +94,34 @@ func Run(ctx context.Context, tx Tx, files fs.FS) (Result, error) {
 		return err
 	})
 	return res, err
+}
+
+// MediaPrefix marks a media asset whose bytes ship inside the binary with the seed data.
+const MediaPrefix = "seed/"
+
+var imageTypes = map[string]string{".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp"}
+
+func seedImage(ctx context.Context, q db.Querier, files fs.FS, file, alt string, width, height int32) (uuid.UUID, error) {
+	contentType, ok := imageTypes[path.Ext(file)]
+	if !ok || path.Base(file) != file {
+		return uuid.Nil, fmt.Errorf("image %q: unsupported name or type", file)
+	}
+	if alt == "" {
+		return uuid.Nil, fmt.Errorf("image %q: a text description is required", file)
+	}
+	raw, err := fs.ReadFile(files, "media/"+file)
+	if err != nil {
+		return uuid.Nil, fmt.Errorf("read image %q: %w", file, err)
+	}
+	sum := sha256.Sum256(raw)
+	id, err := q.UpsertMediaAsset(ctx, db.UpsertMediaAssetParams{
+		StoragePath: MediaPrefix + file, ContentType: contentType, ByteSize: int64(len(raw)), Sha256: sum[:],
+		Width: &width, Height: &height, AltText: alt,
+	})
+	if err != nil {
+		return uuid.Nil, fmt.Errorf("seed image %q: %w", file, err)
+	}
+	return id, nil
 }
 
 func orDefault(s, d string) string {
@@ -228,22 +262,30 @@ func load(ctx context.Context, q db.Querier, files fs.FS) (Result, error) {
 			if correct != 1 {
 				return res, fmt.Errorf("%s: answer %q matches %d options", where, sq.Answer, correct)
 			}
+			var mediaID *uuid.UUID
+			if sq.Image != nil {
+				id, err := seedImage(ctx, q, files, sq.Image.File, sq.Image.Alt, sq.Image.Width, sq.Image.Height)
+				if err != nil {
+					return res, fmt.Errorf("%s: %w", where, err)
+				}
+				mediaID = &id
+			}
 			key := fmt.Sprintf("sample:%s:%02d", sf.Subject, i+1)
 			normalised := content.Normalise(sq.Stem)
 			id, err := q.UpsertSampleQuestion(ctx, db.UpsertSampleQuestionParams{
 				SubjectID: subjectID, TopicID: &topicID, Stem: sq.Stem, Lang: orDefault(sq.Lang, "en"), Dir: orDefault(sq.Dir, "ltr"),
 				PassageID: passageID, Difficulty: sq.Difficulty, Explanation: sq.Explanation,
 				Source: SampleSource, Licence: SampleLicence, ExternalKey: &key,
-				StemNorm: normalised, StemHash: content.Hash(normalised),
+				StemNorm: normalised, StemHash: content.Hash(normalised), MediaID: mediaID,
 			})
 			if err != nil {
 				return res, fmt.Errorf("%s: %w", where, err)
 			}
-			if err := q.DeleteOptionsForQuestion(ctx, id); err != nil {
-				return res, fmt.Errorf("%s: replace options: %w", where, err)
+			if err := q.ClearCorrectOption(ctx, id); err != nil {
+				return res, fmt.Errorf("%s: reset options: %w", where, err)
 			}
 			for _, o := range sq.Options {
-				if err := q.InsertOption(ctx, db.InsertOptionParams{
+				if err := q.UpsertOption(ctx, db.UpsertOptionParams{
 					QuestionID: id, Label: o.Label, Body: o.Body, Lang: o.Lang, Dir: o.Dir, IsCorrect: o.Label == sq.Answer,
 				}); err != nil {
 					return res, fmt.Errorf("%s option %s: %w", where, o.Label, err)
