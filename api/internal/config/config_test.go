@@ -41,6 +41,20 @@ func TestLoad(t *testing.T) {
 			wantErr: "EDUMART_ENV",
 		},
 		{
+			name:    "prepare on start refused in production",
+			env:     map[string]string{"DATABASE_URL": "postgres://x", "EDUMART_ENV": "production", "PREPARE_ON_START": "true"},
+			wantErr: "PREPARE_ON_START",
+		},
+		{
+			name: "prepare on start allowed on staging",
+			env:  map[string]string{"DATABASE_URL": "postgres://x", "EDUMART_ENV": "staging", "PREPARE_ON_START": "true"},
+			check: func(t *testing.T, c Config) {
+				if !c.PrepareOnStart {
+					t.Fatal("PrepareOnStart not set")
+				}
+			},
+		},
+		{
 			name: "render style port",
 			env:  map[string]string{"DATABASE_URL": "postgres://x", "PORT": "10000"},
 			check: func(t *testing.T, c Config) {
@@ -51,7 +65,7 @@ func TestLoad(t *testing.T) {
 		},
 	}
 	keys := []string{"DATABASE_URL", "ALLOWED_ORIGINS", "DB_MAX_CONNS", "EDUMART_ENV", "PORT",
-		"EDUMART_HTTP_ADDR", "WORKER_DATABASE_URL", "RATE_LIMIT_PER_MINUTE", "TRUST_PROXY", "SHUTDOWN_TIMEOUT"}
+		"EDUMART_HTTP_ADDR", "WORKER_DATABASE_URL", "RATE_LIMIT_PER_MINUTE", "TRUST_PROXY", "SHUTDOWN_TIMEOUT", "PREPARE_ON_START"}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			for _, k := range keys {
@@ -85,7 +99,8 @@ func TestValidateAuth(t *testing.T) {
 		{"nothing to verify with", Config{Env: "development", RedisURL: "redis://x"}, "AUTH_JWKS_URL or AUTH_JWT_SECRET"},
 		{"short secret", Config{Env: "development", AuthJWTSecret: "short", RedisURL: "redis://x"}, "at least 32"},
 		{"issuer needed in production", Config{Env: "production", AuthJWKSURL: "https://x/jwks", RedisURL: "redis://x"}, "AUTH_ISSUER"},
-		{"redis needed", Config{Env: "development", AuthJWKSURL: "https://x/jwks"}, "REDIS_URL"},
+		{"redis needed in production", Config{Env: "production", AuthJWKSURL: "https://x/jwks", AuthIssuer: "https://x"}, "REDIS_URL"},
+		{"redis optional on staging", Config{Env: "staging", AuthJWKSURL: "https://x/jwks", AuthIssuer: "https://x"}, ""},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

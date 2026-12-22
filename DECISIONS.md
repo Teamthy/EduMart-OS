@@ -115,6 +115,49 @@ Each significant choice, with the reason. Newest phase last.
 43. **The practice screen has no tab bar**, and the student's text-size setting is remembered on
     the device so it applies there too.
 
+## Phase order, revised 22 December 2026
+
+After Phases 1 and 2 the order was changed, with the owner's agreement. What worked: small
+stacked pull requests, CI on each one, end-to-end tests at phone sizes. What did not: there was
+no hosted copy to open on a phone, the old Vercel project failed on every commit, and only
+sample questions exist.
+
+| # | Phase | Was |
+|---|---|---|
+| 1 | Foundation | 1 (done) |
+| 2 | Practice mode | 2 (done) |
+| 3 | Staging and design: hosted staging copy, the owner's mock-ups applied, request limit per student | new |
+| 4 | Mock exam engine | 3 |
+| 5 | Admin panel, import pipeline, review workflow | 5 |
+| 6 | Past questions by year, dashboard, recommendations, question reporting | 4 |
+| 7 | Payments, plans, usage limits, reconciliation | 6 |
+| 8 | Install, offline downloads, sync | 7 |
+| 9 | Hardening | 8 |
+| 10 | Production launch: live environment, domain, backups, alerts | 9 (smaller) |
+| 11 | Play Store app | 10 |
+
+The admin panel moves ahead of past questions because past questions and realistic mocks need
+real content, and import is the only way to bring it in. `docs/v1/PHASE_0_PLAN.md` keeps the
+original numbering; this table is the current one.
+
+44. **The request limit is counted per student, not per network address.** Students in a school
+    or on a mobile carrier share an address. A signed-in student or a trial guest has their own
+    allowance (`RATE_LIMIT_PER_MINUTE`). Requests with no credentials are limited per address.
+    An address sending requests with credentials has a ceiling of 20 times the allowance, which
+    stops a flood of made-up tokens.
+
+45. **Staging runs on free plans**: Supabase project `edumart-staging` (London) for the database
+    and sign-in, a free Render web service (Frankfurt) for the API, and the existing Vercel
+    project for the web app. Free Render has no release step, no background worker and the
+    workspace's one free Redis store is taken, so on staging only: the API applies migrations
+    and seed data when it starts (`PREPARE_ON_START`), counts requests in memory when
+    `REDIS_URL` is unset, and the worker does not run. All three are refused or absent in
+    production, which keeps the migrate step, Redis and the worker.
+46. **On Supabase the API has its own database role** (`edumart_api`) that owns the application
+    tables. The Data API roles (`anon`, `authenticated`) have no rights on the `public` schema,
+    and every table has row-level security with no policies, so the browser cannot read the
+    database even with the project's public key.
+
 ### Not yet decided / deferred
 - Hosting region (proposal: Frankfurt) — decided when the first cloud resource is requested.
 - Service worker and offline: Phase 7. Phase 1 ships the installable shell (manifest, icons) only.

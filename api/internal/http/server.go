@@ -105,12 +105,13 @@ func NewRouter(d Deps) (http.Handler, error) {
 	})
 
 	// Per-route middleware. The generated wrapper applies these last-to-first, so the order a
-	// request sees is: rate limit, authenticate, validate.
+	// request sees is: limit by address, authenticate, limit by caller, validate.
 	routeMW := []api.MiddlewareFunc{
 		validator,
+		rateLimitCaller(d.Limiter, d.Log, d.RateLimitPerMin),
 		authenticate(d.Verifier, secured, d.Log),
 		func(next http.Handler) http.Handler {
-			limited := rateLimit(d.Limiter, d.Log, d.RateLimitPerMin, d.TrustProxy)(next)
+			limited := rateLimitAddress(d.Limiter, d.Log, d.RateLimitPerMin, d.TrustProxy)(next)
 			return http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
 				// Probes are called by the platform every few seconds and must never be limited.
 				if !strings.HasPrefix(req.URL.Path, "/v1/") {

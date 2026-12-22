@@ -17,7 +17,9 @@ import (
 	"github.com/teamthy/edumart/api/internal/auth"
 	"github.com/teamthy/edumart/api/internal/config"
 	edhttp "github.com/teamthy/edumart/api/internal/http"
+	"github.com/teamthy/edumart/api/internal/jobs"
 	"github.com/teamthy/edumart/api/internal/platform"
+	"github.com/teamthy/edumart/api/internal/seed"
 	"github.com/teamthy/edumart/api/internal/service"
 	"github.com/teamthy/edumart/api/internal/store"
 	seeddata "github.com/teamthy/edumart/api/seed"
@@ -49,18 +51,58 @@ func run() error {
 	}
 	defer flush(context.Background())
 
+	if cfg.PrepareOnStart {
+		if err := prepare(ctx, cfg, log); err != nil {
+			return fmt.Errorf("prepare on start: %w", err)
+		}
+	}
+
 	st, err := store.Open(ctx, cfg.DatabaseURL, cfg.DBMaxConns)
 	if err != nil {
 		return err
 	}
 	defer st.Close()
 
-	redisOpts, err := redis.ParseURL(cfg.RedisURL)
-	if err != nil {
-		return fmt.Errorf("parse REDIS_URL: %w", err)
+	readiness := []edhttp.ReadinessCheck{
+		{Name: "database", Check: func(ctx context.Context) error {
+			ctx, cancel := context.WithTimeout(ctx, 2*time.Second)
+			defer cancel()
+			return st.Ping(ctx)
+		}},
+		{Name: "schema", Check: func(ctx context.Context) error {
+			ctx, cancel := context.WithTimeout(ctx, 2*time.Second)
+			defer cancel()
+			current, latest, err := st.SchemaStatus(ctx)
+			if err != nil {
+				return err
+			}
+			if current != latest {
+				return &edhttp.ReadinessError{Detail: fmt.Sprintf("schema is at version %d, this build expects %d", current, latest)}
+			}
+			return nil
+		}},
 	}
-	rdb := redis.NewClient(redisOpts)
-	defer func() { _ = rdb.Close() }()
+
+	// Request counts live in Redis so every instance shares them. A single-instance staging
+	// copy may run without Redis and count in memory; configuration refuses that in production.
+	var limiter edhttp.Limiter
+	if cfg.RedisURL == "" {
+		log.Warn("REDIS_URL is not set: counting requests in memory, which is only correct for one instance")
+		limiter = edhttp.NewMemoryLimiter()
+	} else {
+		redisOpts, err := redis.ParseURL(cfg.RedisURL)
+		if err != nil {
+			return fmt.Errorf("parse REDIS_URL: %w", err)
+		}
+		rdb := redis.NewClient(redisOpts)
+		defer func() { _ = rdb.Close() }()
+		limiter = edhttp.NewRedisLimiter(rdb)
+		readiness = append(readiness, edhttp.ReadinessCheck{Name: "redis", Check: func(ctx context.Context) error {
+			ctx, cancel := context.WithTimeout(ctx, time.Second)
+			defer cancel()
+			return rdb.Ping(ctx).Err()
+		}})
+	}
 
 	verifier, err := auth.NewVerifier(ctx, auth.Options{
 		JWKSURL: cfg.AuthJWKSURL, HMACSecret: cfg.AuthJWTSecret, Issuer: cfg.AuthIssuer, Audience: cfg.AuthAudience,
@@ -78,35 +120,12 @@ func run() error {
 		Practice:        service.NewPractice(st, profiles),
 		Media:           service.NewMedia(st, seeddata.FS),
 		Verifier:        verifier,
-		Limiter:         edhttp.NewRedisLimiter(rdb),
+		Limiter:         limiter,
 		AllowedOrigins:  cfg.AllowedOrigins,
 		TrustProxy:      cfg.TrustProxy,
 		RateLimitPerMin: cfg.RateLimitPerMin,
 		HSTS:            cfg.IsProduction(),
-		Readiness: []edhttp.ReadinessCheck{
-			{Name: "database", Check: func(ctx context.Context) error {
-				ctx, cancel := context.WithTimeout(ctx, 2*time.Second)
-				defer cancel()
-				return st.Ping(ctx)
-			}},
-			{Name: "schema", Check: func(ctx context.Context) error {
-				ctx, cancel := context.WithTimeout(ctx, 2*time.Second)
-				defer cancel()
-				current, latest, err := st.SchemaStatus(ctx)
-				if err != nil {
-					return err
-				}
-				if current != latest {
-					return &edhttp.ReadinessError{Detail: fmt.Sprintf("schema is at version %d, this build expects %d", current, latest)}
-				}
-				return nil
-			}},
-			{Name: "redis", Check: func(ctx context.Context) error {
-				ctx, cancel := context.WithTimeout(ctx, time.Second)
-				defer cancel()
-				return rdb.Ping(ctx).Err()
-			}},
-		},
+		Readiness:       readiness,
 	})
 	if err != nil {
 		return err
@@ -143,5 +162,33 @@ func run() error {
 		return fmt.Errorf("shutdown: %w", err)
 	}
 	log.Info("stopped")
+	return nil
+}
+
+// prepare does what the migrate and seed commands do, for a staging copy whose host has no
+// release step. Both are safe to repeat on every start.
+func prepare(ctx context.Context, cfg config.Config, log *slog.Logger) error {
+	ctx, cancel := context.WithTimeout(ctx, 5*time.Minute)
+	defer cancel()
+	st, err := store.Open(ctx, cfg.WorkerDatabaseURL, 2)
+	if err != nil {
+		return err
+	}
+	defer st.Close()
+	applied, err := st.Migrate(ctx)
+	if err != nil {
+		return err
+	}
+	if err := jobs.MigrateQueue(ctx, st.Pool()); err != nil {
+		return err
+	}
+	if _, err := st.EnableRLSEverywhere(ctx); err != nil {
+		return err
+	}
+	res, err := seed.Run(ctx, st, seeddata.FS)
+	if err != nil {
+		return err
+	}
+	log.Info("prepared on start", "migrations_applied", applied, "sample_questions", res.Questions)
 	return nil
 }

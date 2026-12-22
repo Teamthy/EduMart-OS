@@ -558,3 +558,41 @@ func TestRateLimit(t *testing.T) {
 		}
 	}
 }
+
+// Students who share one network address (a school, a mobile carrier) must not use up each
+// other's allowance.
+func TestRateLimitIsPerStudent(t *testing.T) {
+	e := newEnv(t, 3)
+	first, second := bearer(token(t, uuid.New(), nil)), bearer(token(t, uuid.New(), nil))
+	for i := 1; i <= 3; i++ {
+		if r := e.call("GET", "/v1/me", nil, first); r.status != 200 {
+			t.Fatalf("first student, request %d: %d %s", i, r.status, r.body)
+		}
+	}
+	if r := e.call("GET", "/v1/me", nil, first); r.status != 429 || r.header.Get("Retry-After") == "" {
+		t.Fatalf("first student's fourth request: %d", r.status)
+	}
+	// Same address, different student: unaffected.
+	if r := e.call("GET", "/v1/me", nil, second); r.status != 200 {
+		t.Fatalf("second student was limited by the first: %d %s", r.status, r.body)
+	}
+	// Public pages from that address still have their own allowance.
+	if r := e.call("GET", "/v1/exams", nil, nil); r.status != 200 {
+		t.Fatalf("anonymous request was limited by signed-in traffic: %d", r.status)
+	}
+	// Made-up tokens are refused as unauthenticated until the address ceiling, then limited.
+	bad := bearer("not-a-token")
+	limited := false
+	for i := 0; i < 3*20+2; i++ {
+		switch r := e.call("GET", "/v1/me", nil, bad); r.status {
+		case 401:
+		case 429:
+			limited = true
+		default:
+			t.Fatalf("bad token: %d", r.status)
+		}
+	}
+	if !limited {
+		t.Fatal("a flood of bad tokens from one address was never limited")
+	}
+}
