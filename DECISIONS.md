@@ -237,6 +237,34 @@ original numbering; this table is the current one.
     one file only exact repeats are caught: comparing every pair of 2000 rows for closeness
     is not worth its cost when the bank check catches the same row on the next upload.
 
+61. **The admin area is its own part of the web app, at `/admin`, outside the student tabs.**
+    It is laid out for a laptop (a side menu, the editor and its preview side by side) and
+    still fits a 360 px phone: the menu becomes a top bar and every table scrolls inside its
+    own box. It decides nothing: the menu and buttons follow the roles in `/v1/me` only to
+    hide what would be refused, and every refusal shown is the API's own message. Pure logic
+    (form ↔ API, file checks, role → menu and buttons) is in `web/lib/admin` with unit tests.
+62. **Nothing a student downloads grew.** No student route imports admin code, and the admin
+    area has its own dialog component: sharing the exam screen's made the bundler split it
+    into a chunk every mock exam then fetched separately (148 → 149 kB).
+63. **Staff are added by account ID, shown on every Profile page with a Copy button.** No
+    email is stored, so the newcomer sends their ID to an admin. The same ID is what
+    `ADMIN_USER_IDS` takes. The Admin link on Profile appears only for staff.
+64. **The editor's preview is the student's own renderer** (`RichText`, KaTeX on demand, the
+    question's `lang` and `dir`), drawn from the form as it is typed, with the key marked and
+    the explanation shown. Source text is edited in a fixed-width face except right-to-left
+    text, whose letters a fixed-width face would break apart.
+65. **The editor checks only what the API's contract would refuse without a usable message**
+    (an empty question, source or licence; a year that is not a year; a gap in the options).
+    Whether a question is complete enough for review is asked of the API, and its answers are
+    placed beside the fields, all of them when a field has several. An option box left empty
+    is not sent. An option's own language or direction is kept on save but not editable yet.
+66. **Submitting checks for duplicates first.** Unsaved changes are saved, the bank is asked,
+    and if it finds likely duplicates the editor asks before sending the question on. The
+    check needs a saved draft because the API compares stored text.
+67. **The review queue is in the API's order (most recently changed first)**; the API has no
+    oldest-first order. After Publish or Send back the next question in the queue opens.
+68. **Unsaved work is protected on closing or reloading the tab and on following a link.**
+    The browser's Back button inside the app is not held: the router offers no way to.
 70. **The visitor home page follows the owner's design image, except where the design
     promises what is not built.** Section order, headings, layouts and colours are the
     design's. The copy differs in these places, on purpose: the hero line says "Works on

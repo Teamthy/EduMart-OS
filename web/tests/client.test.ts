@@ -38,6 +38,17 @@ describe("api client", () => {
     expect(apiErr.fields).toEqual({ firstName: "Enter your first name." });
   });
 
+  it("keeps every message when one field has several", async () => {
+    const fields = [
+      { field: "options", message: "Give between two and five options." },
+      { field: "options", message: "Mark exactly one option as the correct answer." },
+    ];
+    const api = createApi("http://api.test", undefined, fakeFetch(422, { error: { code: "validation_failed", message: "Not complete.", requestId: "req-2", fields } }));
+    const err = (await unwrap(api.GET("/v1/me")).catch((e: unknown) => e)) as ApiError;
+    expect(err.problems).toEqual(fields);
+    expect(err.fields).toEqual({ options: "Mark exactly one option as the correct answer." });
+  });
+
   it("reports a failed connection as a network error, not a crash", async () => {
     const api = createApi("http://api.test", undefined, async () => {
       throw new TypeError("fetch failed");

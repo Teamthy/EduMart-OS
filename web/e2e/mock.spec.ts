@@ -1,9 +1,5 @@
-import { execFileSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
 import { expect, test, type Page, type Response } from "@playwright/test";
-import { noSidewaysScroll, signUpStudent } from "./helpers";
-
-const repoRoot = fileURLToPath(new URL("../..", import.meta.url));
+import { noSidewaysScroll, signUpStudent, sql } from "./helpers";
 
 /** The option row with this letter. Choosing it saves it: there is no "check answer" in a mock. */
 const option = (page: Page, letter: string) => page.getByText(`Option ${letter}:`, { exact: true }).locator("xpath=ancestor::label");
@@ -25,24 +21,6 @@ async function startOneSubject(page: Page, subject: string): Promise<string> {
   await expect(page).toHaveURL(/\/mock\/[0-9a-f-]{36}$/);
   await expect(page.getByRole("heading", { name: /Question 1 of \d+/ })).toBeVisible();
   return page.url().split("/").pop()!;
-}
-
-/**
- * Runs SQL against the stack's database: through docker compose from the repository root (how
- * CI and the README start it), else the container by its usual name. Returns false when there
- * is no docker to ask.
- */
-function sql(statement: string): boolean {
-  const psql = ["psql", "-U", "postgres", "-d", "edumart", "-v", "ON_ERROR_STOP=1", "-c", statement];
-  for (const args of [["compose", "exec", "-T", "db", ...psql], ["exec", "edumart-db-1", ...psql]]) {
-    try {
-      execFileSync("docker", args, { cwd: repoRoot, stdio: "pipe", timeout: 20_000 });
-      return true;
-    } catch {
-      // Try the next way.
-    }
-  }
-  return false;
 }
 
 test("a student sits a one-subject mock: answers are kept, nothing is given away, and the result explains every question", async ({ page }, info) => {
