@@ -3,6 +3,7 @@ package http
 import (
 	"context"
 	"fmt"
+	"sync"
 	"time"
 
 	"github.com/redis/go-redis/v9"
@@ -36,6 +37,51 @@ func (l *RedisLimiter) Allow(ctx context.Context, key string, limit int, window 
 	}
 	if res[0] > int64(limit) {
 		return false, time.Duration(res[1]) * time.Millisecond, nil
+	}
+	return true, 0, nil
+}
+
+// MemoryLimiter is the same fixed-window counter held in this process. It is correct for one
+// instance only, so it is used where there is no Redis: a staging copy, never production.
+type MemoryLimiter struct {
+	mu      sync.Mutex
+	windows map[string]memoryWindow
+	sweepAt time.Time
+	now     func() time.Time
+}
+
+type memoryWindow struct {
+	count int
+	ends  time.Time
+}
+
+// NewMemoryLimiter builds the limiter.
+func NewMemoryLimiter() *MemoryLimiter {
+	return &MemoryLimiter{windows: map[string]memoryWindow{}, now: time.Now}
+}
+
+// Allow counts one request against key.
+func (l *MemoryLimiter) Allow(_ context.Context, key string, limit int, window time.Duration) (bool, time.Duration, error) {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	now := l.now()
+	// Finished windows are cleared now and then so the map cannot grow without bound.
+	if now.After(l.sweepAt) {
+		for k, w := range l.windows {
+			if !now.Before(w.ends) {
+				delete(l.windows, k)
+			}
+		}
+		l.sweepAt = now.Add(window)
+	}
+	w, ok := l.windows[key]
+	if !ok || !now.Before(w.ends) {
+		w = memoryWindow{ends: now.Add(window)}
+	}
+	w.count++
+	l.windows[key] = w
+	if w.count > limit {
+		return false, w.ends.Sub(now), nil
 	}
 	return true, 0, nil
 }
