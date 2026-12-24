@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Icon } from "@/components/icons";
+import { ReportProblem } from "@/components/report-problem";
 import { RichText } from "@/components/rich-text";
 import type { MockExam, MockQuestion } from "@/lib/api/client";
 import { formatScore } from "@/lib/format";
@@ -210,6 +211,7 @@ function ReviewItem({ question, exam, subjectName, number }: { question: MockQue
             {heading}
           </h4>
           <RichText source={key.explanation} lang={question.lang === "ar" ? "en" : question.lang} className="text-sm leading-[1.55] text-ink-soft" />
+          <ReportProblem questionId={question.id} />
         </section>
       ) : null}
     </li>

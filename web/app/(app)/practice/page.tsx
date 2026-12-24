@@ -31,6 +31,7 @@ function PracticeBuilder() {
   const [topics, setTopics] = useState<string[]>([]);
   const [source, setSource] = useState<PracticeSource>("bank");
   const [count, setCount] = useState(10);
+  const [year, setYear] = useState<number | null>(null);
   const [open, setOpen] = useState<PracticeSetSummary[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -56,6 +57,7 @@ function PracticeBuilder() {
     setDetail(null);
     setBank(null);
     setTopics([]);
+    setYear(null);
     setSource("bank");
     const path = { examCode, subjectSlug: subject };
     void unwrap(api.GET("/v1/exams/{examCode}/subjects/{subjectSlug}", { params: { path } })).then((d) => !cancelled && setDetail(d), () => undefined);
@@ -80,6 +82,7 @@ function PracticeBuilder() {
             count,
             source,
             topicIds: source === "bank" && topics.length > 0 ? topics : undefined,
+            year: source === "bank" && year !== null ? year : undefined,
             clientRequestId: crypto.randomUUID(),
           },
         }),
@@ -92,6 +95,8 @@ function PracticeBuilder() {
     }
   }
 
+  // An API from before years were listed sends none: the picker is simply not shown.
+  const years = (detail as Partial<ExamSubjectDetail> | null)?.years ?? [];
   const sources: { value: PracticeSource; label: string; hint: string; available: boolean }[] = [
     { value: "bank", label: "All questions", hint: "New questions first", available: true },
     { value: "missed", label: "Questions I missed", hint: bank ? `${bank.missed} waiting` : "", available: (bank?.missed ?? 0) > 0 },
@@ -124,7 +129,7 @@ function PracticeBuilder() {
         </section>
       ) : null}
 
-      <form onSubmit={start} className="mt-5 flex flex-col gap-4 lg:grid lg:grid-cols-2 lg:grid-rows-[auto_auto_auto_auto_auto_1fr] lg:gap-x-8">
+      <form onSubmit={start} className="mt-5 flex flex-col gap-4 lg:grid lg:grid-cols-2 lg:grid-rows-[auto_auto_auto_auto_auto_auto_1fr] lg:gap-x-8">
         <h2 className="title-section lg:col-start-1">Start a new set</h2>
         <div className="lg:col-start-1">
           <label htmlFor="subject" className="label">
@@ -149,7 +154,7 @@ function PracticeBuilder() {
         </fieldset>
 
         {source === "bank" ? (
-          <fieldset className="min-w-0 lg:col-start-2 lg:row-span-6 lg:row-start-1">
+          <fieldset className="min-w-0 lg:col-start-2 lg:row-span-7 lg:row-start-1">
             <legend className="label">Topics</legend>
             <p className="mb-2 text-xs text-muted">Leave all unticked to practise every topic.</p>
             <div className="space-y-2">
@@ -173,6 +178,22 @@ function PracticeBuilder() {
               )}
             </div>
           </fieldset>
+        ) : null}
+
+        {source === "bank" && years.length > 0 ? (
+          <div className="lg:col-start-1">
+            <label htmlFor="year" className="label">
+              Past paper
+            </label>
+            <select id="year" className="field min-h-12 px-3" value={year ?? ""} onChange={(e) => setYear(e.target.value ? Number(e.target.value) : null)}>
+              <option value="">Any year</option>
+              {years.map((y) => (
+                <option key={y.year} value={y.year}>
+                  {y.year} · {y.publishedQuestions} {y.publishedQuestions === 1 ? "question" : "questions"}
+                </option>
+              ))}
+            </select>
+          </div>
         ) : null}
 
         <fieldset className="min-w-0 lg:col-start-1">

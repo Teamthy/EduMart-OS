@@ -14,6 +14,8 @@ tags:
   - name: profile
   - name: practice
   - name: mock
+  - name: progress
+  - name: reports
   - name: content
   - name: admin
 paths:
@@ -188,6 +190,18 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/StudyBank" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/me/progress:
+    get:
+      tags: [progress]
+      operationId: getProgress
+      summary: The student's dashboard. Totals, the daily streak, each subject, weak topics, mock scores and one suggested next step.
+      responses:
+        "200":
+          description: The dashboard. A new student gets zeros, empty lists and the next step "start".
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Progress" }
         default: { $ref: "#/components/responses/Error" }
   /v1/practice-sets:
     post:
@@ -406,6 +420,44 @@ paths:
       summary: Remove a saved question.
       responses:
         "204": { description: Removed. }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/questions/{questionId}/reports:
+    parameters:
+      - { $ref: "#/components/parameters/QuestionId" }
+    post:
+      tags: [reports]
+      operationId: reportQuestion
+      summary: Report a problem with a question the student was given. Reporting it again while the first report is open returns that report.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/QuestionReportCreate" }
+      responses:
+        "201":
+          description: The report, new or already open.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/QuestionReport" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/me/reports:
+    get:
+      tags: [reports]
+      operationId: listMyReports
+      summary: The student's own reports and the answers to them, newest first (the last 50).
+      responses:
+        "200":
+          description: The reports.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/QuestionReport" }
         default: { $ref: "#/components/responses/Error" }
   /v1/media/{mediaId}:
     get:
@@ -662,6 +714,51 @@ paths:
             application/json:
               schema: { $ref: "#/components/schemas/ImportBatch" }
         default: { $ref: "#/components/responses/Error" }
+  /v1/admin/reports:
+    get:
+      tags: [admin]
+      operationId: listAdminReports
+      summary: Reviewers and admins. Students' reports of problems with questions. Open ones come oldest first; answered ones newest first.
+      parameters:
+        - { name: status, in: query, required: false, schema: { $ref: "#/components/schemas/ReportStatus" } }
+        - { name: questionId, in: query, required: false, schema: { type: string, format: uuid } }
+        - { name: limit, in: query, required: false, schema: { type: integer, minimum: 1, maximum: 50, default: 20 } }
+        - { name: cursor, in: query, required: false, schema: { type: string, maxLength: 200 } }
+      responses:
+        "200":
+          description: One page of reports.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AdminReportList" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/admin/reports/{reportId}/resolve:
+    parameters:
+      - { name: reportId, in: path, required: true, schema: { type: string, format: uuid } }
+    post:
+      tags: [admin]
+      operationId: resolveAdminReport
+      summary: Reviewers and admins. Answer a report. The answer is shown to the student. A report is answered once.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [outcome, resolution]
+              additionalProperties: false
+              properties:
+                outcome:
+                  type: string
+                  enum: [resolved, rejected]
+                  description: "resolved: something was wrong and has been dealt with. rejected: the question stands."
+                resolution: { type: string, minLength: 1, maxLength: 500 }
+      responses:
+        "200":
+          description: The answered report.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AdminQuestionReport" }
+        default: { $ref: "#/components/responses/Error" }
   /v1/admin/staff:
     get:
       tags: [admin]
@@ -895,7 +992,7 @@ components:
           description: False until the format has been confirmed against the exam body's own documents.
     ExamSubjectDetail:
       type: object
-      required: [exam, subject, topics]
+      required: [exam, subject, topics, years]
       additionalProperties: false
       properties:
         exam: { $ref: "#/components/schemas/Exam" }
@@ -904,6 +1001,17 @@ components:
           type: array
           items: { $ref: "#/components/schemas/Topic" }
         format: { $ref: "#/components/schemas/ExamFormat" }
+        years:
+          type: array
+          description: The years with published past-paper questions for this subject, newest first. Empty until some are published.
+          items: { $ref: "#/components/schemas/PaperYear" }
+    PaperYear:
+      type: object
+      required: [year, publishedQuestions]
+      additionalProperties: false
+      properties:
+        year: { type: integer }
+        publishedQuestions: { type: integer, minimum: 1 }
     Role:
       type: string
       enum: [student, editor, reviewer, admin]
@@ -975,6 +1083,171 @@ components:
       properties:
         missed: { type: integer, description: Questions answered wrongly and not yet answered correctly twice in a row. }
         bookmarked: { type: integer }
+    Progress:
+      type: object
+      required: [totals, streak, activity, subjects, weakTopics, recentMocks, next]
+      additionalProperties: false
+      properties:
+        totals:
+          type: object
+          required: [questionsAnswered, correctAnswers, practiceSetsFinished, mockExamsFinished]
+          additionalProperties: false
+          properties:
+            questionsAnswered: { type: integer, description: "Every marked answer, in practice and in mock exams." }
+            correctAnswers: { type: integer }
+            practiceSetsFinished: { type: integer }
+            mockExamsFinished: { type: integer }
+        streak:
+          type: object
+          required: [currentDays, longestDays, answeredToday]
+          additionalProperties: false
+          properties:
+            currentDays:
+              type: integer
+              description: Days in a row with at least one answer, ending today or yesterday. Days are calendar days in Africa/Lagos.
+            longestDays: { type: integer }
+            answeredToday: { type: integer, description: Zero while a streak that reached yesterday is waiting for today's practice. }
+        activity:
+          type: array
+          description: The last 14 days, oldest first and ending today, with zero for days nothing was answered.
+          items:
+            type: object
+            required: [day, questionsAnswered]
+            additionalProperties: false
+            properties:
+              day: { type: string, format: date }
+              questionsAnswered: { type: integer }
+        subjects:
+          type: array
+          description: Every subject the student has answered in, most recently practised first.
+          items: { $ref: "#/components/schemas/SubjectProgress" }
+        weakTopics:
+          type: array
+          description: Up to five topics with at least three answers of which fewer than 60% were right, weakest first.
+          items: { $ref: "#/components/schemas/WeakTopic" }
+        recentMocks:
+          type: array
+          description: The last six finished mock exams, newest first.
+          items: { $ref: "#/components/schemas/MockScore" }
+        next: { $ref: "#/components/schemas/NextStep" }
+    SubjectProgress:
+      type: object
+      required: [examCode, subjectSlug, subjectName, attempted, correct, missed, lastPractisedAt]
+      additionalProperties: false
+      properties:
+        examCode: { type: string, description: "The exam to practise this subject under: the student's own if it offers the subject." }
+        subjectSlug: { type: string }
+        subjectName: { type: string }
+        attempted: { type: integer }
+        correct: { type: integer }
+        missed: { type: integer, description: Questions waiting in the missed bank. }
+        lastPractisedAt: { type: string, format: date-time }
+    WeakTopic:
+      type: object
+      required: [topicId, topicName, examCode, subjectSlug, subjectName, attempted, correct]
+      additionalProperties: false
+      properties:
+        topicId: { type: string, format: uuid }
+        topicName: { type: string }
+        examCode: { type: string }
+        subjectSlug: { type: string }
+        subjectName: { type: string }
+        attempted: { type: integer }
+        correct: { type: integer }
+    MockScore:
+      type: object
+      required: [id, mode, examCode, subjectNames, score, maxScore, finishedAt]
+      additionalProperties: false
+      properties:
+        id: { type: string, format: uuid }
+        mode: { $ref: "#/components/schemas/MockMode" }
+        examCode: { type: string }
+        subjectNames:
+          type: array
+          items: { type: string }
+        score: { type: number }
+        maxScore: { type: number }
+        finishedAt: { type: string, format: date-time }
+    NextStep:
+      type: object
+      description: |
+        The one thing to do now, chosen in this order: an exam that is running, an unfinished
+        practice set, a subject with five or more missed questions, the weakest topic, and
+        otherwise "start", which names one of the student's own subjects (the first never
+        practised, else the one left longest) when they have chosen any. Only the fields the
+        kind needs are present.
+      required: [kind]
+      additionalProperties: false
+      properties:
+        kind: { type: string, enum: [resume_mock, resume_practice, missed, weak_topic, start] }
+        mockId: { type: string, format: uuid }
+        setId: { type: string, format: uuid }
+        examCode: { type: string }
+        subjectSlug: { type: string }
+        subjectName: { type: string }
+        topicId: { type: string, format: uuid }
+        topicName: { type: string }
+        count: { type: integer, description: "Questions left in the set to resume, or waiting in the missed bank." }
+    ReportReason:
+      type: string
+      enum: [wrong_answer, unclear, typo, bad_explanation, other]
+    ReportStatus:
+      type: string
+      enum: [open, resolved, rejected]
+    QuestionReportCreate:
+      type: object
+      required: [reason]
+      additionalProperties: false
+      properties:
+        reason: { $ref: "#/components/schemas/ReportReason" }
+        note: { type: string, maxLength: 500, description: Required when the reason is other. }
+    QuestionReport:
+      type: object
+      required: [id, questionId, reason, note, status, resolution, createdAt, questionExcerpt, questionLang, questionDir, subjectName]
+      additionalProperties: false
+      properties:
+        id: { type: string, format: uuid }
+        questionId: { type: string, format: uuid }
+        reason: { $ref: "#/components/schemas/ReportReason" }
+        note: { type: string }
+        status: { $ref: "#/components/schemas/ReportStatus" }
+        resolution: { type: string, description: The reviewer's answer. Empty while the report is open. }
+        createdAt: { type: string, format: date-time }
+        resolvedAt: { type: string, format: date-time }
+        questionExcerpt: { type: string, description: The start of the question's text as it is now. }
+        questionLang: { type: string }
+        questionDir: { $ref: "#/components/schemas/Direction" }
+        subjectName: { type: string }
+    AdminQuestionReport:
+      type: object
+      required: [id, questionId, reason, note, status, resolution, createdAt, questionExcerpt, questionLang, questionDir, subjectName, questionStatus, openForQuestion]
+      additionalProperties: false
+      properties:
+        id: { type: string, format: uuid }
+        questionId: { type: string, format: uuid }
+        reason: { $ref: "#/components/schemas/ReportReason" }
+        note: { type: string }
+        status: { $ref: "#/components/schemas/ReportStatus" }
+        resolution: { type: string }
+        createdAt: { type: string, format: date-time }
+        resolvedAt: { type: string, format: date-time }
+        questionExcerpt: { type: string }
+        questionLang: { type: string }
+        questionDir: { $ref: "#/components/schemas/Direction" }
+        subjectName: { type: string }
+        questionStatus: { $ref: "#/components/schemas/QuestionStatus" }
+        reporterName: { type: string, description: First name only. Absent if the account was deleted. }
+        resolverName: { type: string }
+        openForQuestion: { type: integer, description: How many open reports this question has. }
+    AdminReportList:
+      type: object
+      required: [data]
+      additionalProperties: false
+      properties:
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/AdminQuestionReport" }
+        nextCursor: { type: string }
     PracticeSource:
       type: string
       enum: [bank, missed, bookmarks]
@@ -1701,11 +1974,12 @@ components:
         nextCursor: { type: string }
     AdminOverview:
       type: object
-      required: [questions, reviewableByMe, coverage]
+      required: [questions, reviewableByMe, openReports, coverage]
       additionalProperties: false
       properties:
         questions: { $ref: "#/components/schemas/QuestionCounts" }
         reviewableByMe: { type: integer, description: Questions in review that the caller may publish. }
+        openReports: { type: integer, description: Students' reports waiting for an answer. Zero for those who cannot answer them. }
         coverage:
           type: array
           description: For each subject of each exam, the published questions a mock can draw on against the number its format asks for.

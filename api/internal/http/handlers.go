@@ -41,6 +41,8 @@ type handlers struct {
 	profiles  ProfileService
 	practice  PracticeService
 	mock      MockService
+	progress  ProgressService
+	reports   ReportService
 	admin     AdminService
 	media     MediaService
 	checks    []ReadinessCheck
@@ -155,6 +157,10 @@ func (h *handlers) GetExamSubject(ctx context.Context, req api.GetExamSubjectReq
 	body := api.ExamSubjectDetail{Exam: toExam(d.Exam), Subject: toExamSubject(d.Subject), Topics: make([]api.Topic, 0, len(d.Topics))}
 	for _, t := range d.Topics {
 		body.Topics = append(body.Topics, api.Topic{Id: t.ID, Slug: t.Slug, Name: t.Name, PublishedQuestions: t.PublishedQuestions})
+	}
+	body.Years = make([]api.PaperYear, 0, len(d.Years))
+	for _, y := range d.Years {
+		body.Years = append(body.Years, api.PaperYear{Year: y.Year, PublishedQuestions: y.PublishedQuestions})
 	}
 	if d.Format != nil {
 		body.Format = &api.ExamFormat{

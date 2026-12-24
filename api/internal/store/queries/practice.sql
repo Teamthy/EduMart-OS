@@ -209,3 +209,16 @@ SELECT id, kind, storage_path, content_type, byte_size FROM media_assets WHERE i
 
 -- name: LockGuestSessionByID :one
 SELECT id FROM guest_sessions WHERE id = $1 FOR UPDATE;
+
+-- name: MoveGuestUsageToProfile :exec
+-- When a guest trial is claimed, its days of activity become the student's, so the first
+-- day of their streak is the day they actually started.
+WITH moved AS (
+  DELETE FROM daily_usage d WHERE d.guest_session_id = sqlc.arg('guest_session_id')::uuid
+  RETURNING d.day, d.questions_served, d.questions_answered
+)
+INSERT INTO daily_usage (profile_id, day, questions_served, questions_answered)
+SELECT sqlc.arg('profile_id')::uuid, m.day, m.questions_served, m.questions_answered FROM moved m
+ON CONFLICT (profile_id, day) WHERE profile_id IS NOT NULL DO UPDATE
+SET questions_served = daily_usage.questions_served + excluded.questions_served,
+    questions_answered = daily_usage.questions_answered + excluded.questions_answered;

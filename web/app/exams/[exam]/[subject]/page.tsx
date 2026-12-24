@@ -28,6 +28,8 @@ export default async function SubjectPage({ params }: Props) {
   const data = await getExamSubject(exam, subject);
   if (!data) notFound();
   const { format } = data;
+  // An answer cached from before the API listed years has none: treat that as an empty list.
+  const years = (data as Partial<typeof data>).years ?? [];
   return (
     <>
       <SiteHeader />
@@ -62,6 +64,21 @@ export default async function SubjectPage({ params }: Props) {
                 ))}
               </ul>
             </section>
+
+            {years.length > 0 ? (
+              <section className="mt-5" aria-labelledby="years-heading">
+                <h2 id="years-heading" className="title-section">
+                  Past questions by year
+                </h2>
+                <ul className="mt-2.5 flex flex-wrap gap-2" data-testid="years">
+                  {years.map((y) => (
+                    <li key={y.year} className="rounded-full bg-white px-3.5 py-2 text-sm font-semibold">
+                      {y.year} <span className="text-xs font-bold text-muted">· {y.publishedQuestions}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
           </div>
 
           <div className="mt-5 flex flex-col gap-4 lg:sticky lg:top-6 lg:mt-0">

@@ -104,6 +104,8 @@ func (e *env) handler(v edhttp.TokenVerifier, rateLimit int) http.Handler {
 		Profiles:        profiles,
 		Practice:        service.NewPractice(e.st, profiles),
 		Mock:            service.NewMock(e.st, profiles),
+		Progress:        service.NewProgress(e.st, profiles),
+		Reports:         service.NewReports(e.st, profiles),
 		Admin:           service.NewAdmin(e.st, profiles, admins),
 		Media:           service.NewMedia(e.st, seeddata.FS),
 		Verifier:        v,

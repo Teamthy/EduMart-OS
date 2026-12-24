@@ -26,6 +26,7 @@ const SECTIONS: (AdminSection & { roles: StaffRole[] })[] = [
   { href: "/admin", label: "Overview", roles: STAFF_ROLES },
   { href: "/admin/questions", label: "Questions", roles: STAFF_ROLES },
   { href: "/admin/review", label: "Review queue", roles: ["reviewer", "admin"] },
+  { href: "/admin/reports", label: "Reports", roles: ["reviewer", "admin"] },
   { href: "/admin/imports", label: "Imports", roles: ["editor", "admin"] },
   { href: "/admin/staff", label: "Staff", roles: ["admin"] },
   { href: "/admin/audit", label: "Audit log", roles: ["admin"] },

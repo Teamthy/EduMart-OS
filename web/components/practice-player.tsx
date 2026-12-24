@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "@/components/icons";
+import { ReportProblem } from "@/components/report-problem";
 import { RichText } from "@/components/rich-text";
 import { ApiError, unwrap, type PracticeQuestion, type PracticeSet } from "@/lib/api/client";
 import { publicConfig } from "@/lib/config";
@@ -232,6 +233,7 @@ export function PracticePlayer({ initial, signedIn }: Props) {
                   {result.isCorrect ? "Correct" : "Not quite"}
                 </h2>
                 <RichText source={result.explanation} lang={question.lang === "ar" ? "en" : question.lang} className="text-sm leading-[1.55] text-ink-soft" />
+                {signedIn ? <ReportProblem key={question.id} questionId={question.id} /> : null}
               </section>
             ) : null}
             {finished && !result ? <p className="card text-sm font-semibold">You did not answer this question.</p> : null}

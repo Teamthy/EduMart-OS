@@ -45,6 +45,12 @@ type ExamSubjectDetail struct {
 	Subject ExamSubject
 	Topics  []Topic
 	Format  *ExamFormat
+	Years   []PaperYear
+}
+
+// PaperYear is a year the subject has published past-paper questions for.
+type PaperYear struct {
+	Year, PublishedQuestions int
 }
 
 // CatalogueStore is the data the catalogue needs.
@@ -55,6 +61,7 @@ type CatalogueStore interface {
 	GetExamSubjectBySlug(ctx context.Context, arg db.GetExamSubjectBySlugParams) (db.GetExamSubjectBySlugRow, error)
 	ListTopicsForExamSubject(ctx context.Context, examSubjectID uuid.UUID) ([]db.ListTopicsForExamSubjectRow, error)
 	GetActiveExamConfig(ctx context.Context, arg db.GetActiveExamConfigParams) (db.GetActiveExamConfigRow, error)
+	ListPaperYears(ctx context.Context, arg db.ListPaperYearsParams) ([]db.ListPaperYearsRow, error)
 }
 
 // Catalogue answers questions about exams, subjects and topics. It is public.
@@ -135,6 +142,14 @@ func (c *Catalogue) Subject(ctx context.Context, examCode, slug string) (ExamSub
 	d.Topics = make([]Topic, 0, len(topics))
 	for _, t := range topics {
 		d.Topics = append(d.Topics, Topic{ID: t.ID, Slug: t.Slug, Name: t.Name, PublishedQuestions: int(t.PublishedQuestions)})
+	}
+	years, err := c.store.ListPaperYears(ctx, db.ListPaperYearsParams{SubjectID: r.SubjectID, ExamID: &e.ID})
+	if err != nil {
+		return d, fmt.Errorf("list paper years for %q: %w", slug, err)
+	}
+	d.Years = make([]PaperYear, 0, len(years))
+	for _, y := range years {
+		d.Years = append(d.Years, PaperYear{Year: int(y.Year), PublishedQuestions: int(y.PublishedQuestions)})
 	}
 	cfg, err := c.store.GetActiveExamConfig(ctx, db.GetActiveExamConfigParams{ExamID: e.ID, ExamSubjectID: &r.ID})
 	switch {

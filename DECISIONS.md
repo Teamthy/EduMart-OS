@@ -279,7 +279,73 @@ original numbering; this table is the current one.
     design shows "Sign in" alone; wide screens follow it and reach sign-up from "Start
     free"). Available exam cards are links to their subject lists.
 
+## Phase 6 — dashboard (first part)
+
+71. **The dashboard is one call, `GET /v1/me/progress`, built from running totals.** Accuracy,
+    subjects and weak topics come from `topic_stats`, the streak from `daily_usage`, missed
+    counts from `missed_questions`; all three are kept up to date as answers are marked, in
+    practice and in mock exams alike. Nothing scans the answers table.
+72. **A streak is days in a row with at least one answer, on the Lagos calendar, and it is
+    alive until the end of the day after.** A run that reached yesterday still counts this
+    morning, with "Keep it going today"; it is only lost once a whole day passes. "Today"
+    comes from the database clock, the same one that wrote the days.
+73. **A weak topic has three or more answers of which fewer than 60% were right**, and still
+    has questions to practise. Up to five are shown, weakest first. Both numbers are constants
+    in `service/progress.go`.
+74. **The API chooses the one next step; the web app only words it.** The order: an exam on
+    the clock, an unfinished practice set, a subject with five or more missed questions, the
+    weakest topic, and otherwise one of the student's own subjects (the first never practised,
+    else the one left longest). The rule is a pure function with its own tests.
+75. **A suggestion starts the set directly** rather than opening the builder, with a request
+    id so a retry returns the same set. If the set cannot be built the student lands on the
+    builder for that subject, not on an error. Titles promise only what is certain: a missed
+    set says how many questions it has, a weak topic is named without a number because its
+    bank may hold fewer than ten.
+76. **Home and Progress follow the owner's mock-ups** (`Main`, `EmptyHome`, `Progress`): the
+    "Practise next" card, the week strip, the three tiles, accuracy bars and the weak-topic
+    rows. Left out because they are not built: search, the Past questions and Library tiles,
+    learning points and the recent-attempts table. "Attempts" counts finished practice sets
+    and mock exams. Added: how many answers stand behind each figure, and mock scores.
+77. **A claimed guest trial brings its days with it.** The trial's `daily_usage` rows move to
+    the new account, so the streak starts on the day the student actually began.
+
+## Phase 6 — question reporting
+
+78. **A student can report only a question they were given.** The API checks the question was
+    in one of their practice sets or mock exams; an id alone is refused as not found. Guests
+    cannot report: there would be nobody to answer. The link sits under the explanation, in
+    practice and in the mock review, never during a running exam.
+79. **One open report per student per question, twenty open in all.** Reporting again while
+    the first is waiting returns that report. The cap keeps one account from burying the
+    queue; it lifts as reports are answered.
+80. **Reviewers and admins answer; the answer is required and is written to the student.**
+    Outcomes are "fixed" and "no change needed". A report is answered once and every answer
+    is in the audit log (`report.resolve`). Answering does not edit the question: the
+    reviewer changes or retires it first through the normal workflow, so that step stays
+    reviewed and audited as before.
+81. **The student reads the answer under Profile → Your reports.** No e-mail or push yet:
+    the `reporter_notified_at` column stays unused until notifications are built.
+82. **The queue shows waiting reports oldest first**, with how many open reports the same
+    question has, so a question several students flag stands out.
+
+## Phase 6 — past questions by year
+
+83. **Past papers are a filter, not a separate bank.** A question carries its exam and year;
+    the subject's catalogue entry lists the years that have published questions, newest
+    first, and the practice builder offers them as "Past paper". Nothing is shown for a
+    subject with no dated questions, which today is every subject: the seed is original
+    work with no year, and real past papers wait on the licensing gate in the Phase 0 plan.
+    The feature turns on by itself as staff publish or import questions with a year.
+84. **A listed year can always be practised.** The list uses the same rule as the question
+    picker (published, objective, this exam's paper or no exam), so a year is never offered
+    with nothing behind it.
+85. **Screens tolerate an answer without the list.** Public pages are cached, and the web
+    app and the API deploy separately, so a subject answer from before this change is read
+    as "no years" instead of failing.
+
 ### Not yet decided / deferred
+- Sitting a whole past paper as a timed mock (today a year can be practised, not sat).
+- Notifying a student when their report is answered (in-app inbox or e-mail).
 - Hosting region (proposal: Frankfurt) — decided when the first cloud resource is requested.
 - Admin follow-ups: question images and stand-alone passage editing (imports create passages; the
   editor can only pick an existing one by ID), theory and practical questions, a streaming upload
