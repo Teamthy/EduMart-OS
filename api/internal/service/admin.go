@@ -114,7 +114,9 @@ type SubjectCoverage struct {
 type AdminOverview struct {
 	Questions      QuestionCounts
 	ReviewableByMe int
-	Coverage       []SubjectCoverage
+	// OpenReports is students' reports waiting for an answer; zero for those who cannot answer.
+	OpenReports int
+	Coverage    []SubjectCoverage
 }
 
 // Overview returns the counts staff plan their work from.
@@ -146,6 +148,11 @@ func (a *Admin) Overview(ctx context.Context, who auth.Identity) (AdminOverview,
 			return out, fmt.Errorf("count review queue: %w", err)
 		}
 		out.ReviewableByMe = int(n)
+		open, err := a.store.CountOpenReports(ctx)
+		if err != nil {
+			return out, fmt.Errorf("count open reports: %w", err)
+		}
+		out.OpenReports = int(open)
 	}
 	rows, err := a.store.AdminCoverage(ctx)
 	if err != nil {

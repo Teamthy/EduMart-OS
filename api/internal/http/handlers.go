@@ -42,6 +42,7 @@ type handlers struct {
 	practice  PracticeService
 	mock      MockService
 	progress  ProgressService
+	reports   ReportService
 	admin     AdminService
 	media     MediaService
 	checks    []ReadinessCheck

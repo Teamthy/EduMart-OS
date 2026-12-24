@@ -123,6 +123,7 @@ func run() error {
 		Practice:        service.NewPractice(st, profiles),
 		Mock:            service.NewMock(st, profiles),
 		Progress:        service.NewProgress(st, profiles),
+		Reports:         service.NewReports(st, profiles),
 		Admin:           service.NewAdmin(st, profiles, cfg.AdminUserIDs),
 		Media:           service.NewMedia(st, seeddata.FS),
 		Verifier:        verifier,

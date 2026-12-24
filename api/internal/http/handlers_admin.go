@@ -29,6 +29,8 @@ type AdminService interface {
 	ListStaff(ctx context.Context, who auth.Identity) ([]service.StaffMember, error)
 	SetRoles(ctx context.Context, who auth.Identity, profileID uuid.UUID, roles []string) (service.StaffMember, error)
 	AuditLog(ctx context.Context, who auth.Identity, f service.AuditFilter) ([]service.AuditEntry, string, error)
+	Reports(ctx context.Context, who auth.Identity, f service.ReportFilter) ([]service.QuestionReport, string, error)
+	ResolveReport(ctx context.Context, who auth.Identity, id uuid.UUID, outcome, resolution string) (service.QuestionReport, error)
 }
 
 // signedIn reads the verified identity. Admin routes accept a bearer token only, so the
@@ -76,7 +78,7 @@ func (h *handlers) GetAdminOverview(ctx context.Context, _ api.GetAdminOverviewR
 	}
 	out := api.GetAdminOverview200JSONResponse{
 		Questions:      api.QuestionCounts{Draft: o.Questions.Draft, InReview: o.Questions.InReview, Published: o.Questions.Published, Retired: o.Questions.Retired},
-		ReviewableByMe: o.ReviewableByMe, Coverage: make([]api.SubjectCoverage, 0, len(o.Coverage)),
+		ReviewableByMe: o.ReviewableByMe, OpenReports: o.OpenReports, Coverage: make([]api.SubjectCoverage, 0, len(o.Coverage)),
 	}
 	for _, c := range o.Coverage {
 		out.Coverage = append(out.Coverage, api.SubjectCoverage{

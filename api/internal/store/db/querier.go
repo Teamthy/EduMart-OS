@@ -24,11 +24,15 @@ type Querier interface {
 	// The staff view: everything, the answer key included. Never used to answer a student.
 	AdminGetQuestion(ctx context.Context, id uuid.UUID) (AdminGetQuestionRow, error)
 	AdminListQuestions(ctx context.Context, arg AdminListQuestionsParams) ([]AdminListQuestionsRow, error)
+	// The reviewers' queue: open reports oldest first, answered ones newest first.
+	AdminListReports(ctx context.Context, arg AdminListReportsParams) ([]AdminListReportsRow, error)
 	AdminQuestionCounts(ctx context.Context) ([]AdminQuestionCountsRow, error)
 	// Run before re-seeding a question's options so the one-correct-option index never sees two.
 	ClearCorrectOption(ctx context.Context, questionID uuid.UUID) error
 	CountAttemptsForGuest(ctx context.Context, guestSessionID *uuid.UUID) (int32, error)
 	CountListedExamSubjects(ctx context.Context, ids []uuid.UUID) (int32, error)
+	CountOpenReports(ctx context.Context) (int32, error)
+	CountOpenReportsByReporter(ctx context.Context, reporterID uuid.UUID) (int32, error)
 	// Questions in review that this person may publish: not their own, unless they are an admin.
 	CountReviewQueue(ctx context.Context, arg CountReviewQueueParams) (int32, error)
 	CountSampleQuestions(ctx context.Context) (int32, error)
@@ -66,6 +70,7 @@ type Querier interface {
 	GetMediaAsset(ctx context.Context, id uuid.UUID) (GetMediaAssetRow, error)
 	GetMockAttempt(ctx context.Context, id uuid.UUID) (GetMockAttemptRow, error)
 	GetOpenMockForProfile(ctx context.Context, profileID *uuid.UUID) (GetOpenMockForProfileRow, error)
+	GetOpenReportByReporter(ctx context.Context, arg GetOpenReportByReporterParams) (uuid.UUID, error)
 	GetOptionsWithKeys(ctx context.Context, ids []uuid.UUID) ([]GetOptionsWithKeysRow, error)
 	GetPassageSubject(ctx context.Context, id uuid.UUID) (uuid.UUID, error)
 	GetPassagesByIDs(ctx context.Context, ids []uuid.UUID) ([]GetPassagesByIDsRow, error)
@@ -74,6 +79,7 @@ type Querier interface {
 	// The student's dashboard. Everything here reads the running totals kept when answers are
 	// scored (topic_stats, daily_usage, missed_questions); nothing scans attempt_answers.
 	GetProgressTotals(ctx context.Context, profileID uuid.UUID) (GetProgressTotalsRow, error)
+	GetQuestionReport(ctx context.Context, id uuid.UUID) (GetQuestionReportRow, error)
 	// The full record, answer key and explanation included. Only the attempt snapshot is built
 	// from this; nothing reads it to answer a client directly.
 	GetQuestionsWithKeys(ctx context.Context, ids []uuid.UUID) ([]GetQuestionsWithKeysRow, error)
@@ -99,6 +105,7 @@ type Querier interface {
 	InsertMockAttemptSubject(ctx context.Context, arg InsertMockAttemptSubjectParams) error
 	InsertPracticeAttempt(ctx context.Context, arg InsertPracticeAttemptParams) (InsertPracticeAttemptRow, error)
 	InsertQuestion(ctx context.Context, arg InsertQuestionParams) (uuid.UUID, error)
+	InsertQuestionReport(ctx context.Context, arg InsertQuestionReportParams) (uuid.UUID, error)
 	InsertQuestionRevision(ctx context.Context, arg InsertQuestionRevisionParams) error
 	LinkImportRows(ctx context.Context, arg LinkImportRowsParams) error
 	// Until the syllabuses are confirmed, a seeded topic counts for every exam its subject is in.
@@ -129,6 +136,8 @@ type Querier interface {
 	ListQuestionRevisions(ctx context.Context, arg ListQuestionRevisionsParams) ([]ListQuestionRevisionsRow, error)
 	// Finished mock exams, newest first, for the score trend.
 	ListRecentMockScores(ctx context.Context, arg ListRecentMockScoresParams) ([]ListRecentMockScoresRow, error)
+	// A student's own reports, newest first.
+	ListReportsByReporter(ctx context.Context, arg ListReportsByReporterParams) ([]ListReportsByReporterRow, error)
 	ListRoles(ctx context.Context, profileID uuid.UUID) ([]string, error)
 	ListStaff(ctx context.Context) ([]ListStaffRow, error)
 	// One row per subject the student has answered in. A subject is named as the student's own
@@ -147,8 +156,11 @@ type Querier interface {
 	LockGuestSessionByTokenHash(ctx context.Context, tokenHash []byte) (LockGuestSessionByTokenHashRow, error)
 	LockImportBatch(ctx context.Context, id uuid.UUID) (LockImportBatchRow, error)
 	LockMockAttempt(ctx context.Context, id uuid.UUID) (LockMockAttemptRow, error)
+	// Serialises one student's reports, so two taps cannot both pass the checks below.
+	LockProfileForReport(ctx context.Context, id uuid.UUID) error
 	// Every change to a question starts here, so two edits or transitions cannot interleave.
 	LockQuestion(ctx context.Context, id uuid.UUID) (LockQuestionRow, error)
+	LockQuestionReport(ctx context.Context, id uuid.UUID) (LockQuestionReportRow, error)
 	MarkGuestSessionClaimed(ctx context.Context, arg MarkGuestSessionClaimedParams) error
 	MarkMockAnswers(ctx context.Context, arg MarkMockAnswersParams) error
 	MarkQuestionMissed(ctx context.Context, arg MarkQuestionMissedParams) error
@@ -164,6 +176,7 @@ type Querier interface {
 	ReassignGuestAttempts(ctx context.Context, arg ReassignGuestAttemptsParams) error
 	// A practice answer is final once given, because the key is shown straight after it.
 	RecordPracticeAnswer(ctx context.Context, arg RecordPracticeAnswerParams) (int64, error)
+	ResolveQuestionReport(ctx context.Context, arg ResolveQuestionReportParams) (int64, error)
 	RevokeRole(ctx context.Context, arg RevokeRoleParams) (int64, error)
 	// A save carrying a version no newer than the stored one changes nothing, so retried and
 	// reordered requests are harmless.
@@ -174,6 +187,9 @@ type Querier interface {
 	SetImportBatchStatus(ctx context.Context, arg SetImportBatchStatusParams) error
 	SetMockSubjectScore(ctx context.Context, arg SetMockSubjectScoreParams) error
 	SetQuestionStatus(ctx context.Context, arg SetQuestionStatusParams) error
+	// Students report a problem with a question; reviewers answer. The student sees the answer.
+	// Whether the question was ever put in front of this student, in practice or in a mock exam.
+	StudentWasServedQuestion(ctx context.Context, arg StudentWasServedQuestionParams) (bool, error)
 	SubmitMockAttempt(ctx context.Context, arg SubmitMockAttemptParams) (int64, error)
 	UpdateProfile(ctx context.Context, arg UpdateProfileParams) error
 	UpdateQuestion(ctx context.Context, arg UpdateQuestionParams) error

@@ -238,6 +238,8 @@ func TestAdmin(t *testing.T) {
 			{"GET", "/v1/admin/staff", "/v1/admin/staff", nil},
 			{"PUT", "/v1/admin/staff/" + id, "/v1/admin/staff/{profileId}", map[string]any{"roles": []string{"admin"}}},
 			{"GET", "/v1/admin/audit-log", "/v1/admin/audit-log", nil},
+			{"GET", "/v1/admin/reports", "/v1/admin/reports", nil},
+			{"POST", "/v1/admin/reports/" + id + "/resolve", "/v1/admin/reports/{reportId}/resolve", map[string]any{"outcome": "resolved", "resolution": "Fixed."}},
 		}
 
 		// The table must name every admin operation the contract has, so a route added later
