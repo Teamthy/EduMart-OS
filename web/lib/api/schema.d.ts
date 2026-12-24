@@ -790,6 +790,12 @@ export interface components {
             subject: components["schemas"]["ExamSubject"];
             topics: components["schemas"]["Topic"][];
             format?: components["schemas"]["ExamFormat"];
+            /** @description The years with published past-paper questions for this subject, newest first. Empty until some are published. */
+            years: components["schemas"]["PaperYear"][];
+        };
+        PaperYear: {
+            year: number;
+            publishedQuestions: number;
         };
         /** @enum {string} */
         Role: "student" | "editor" | "reviewer" | "admin";

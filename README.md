@@ -4,9 +4,9 @@ Exam practice for Nigerian students preparing for JAMB (UTME) and WAEC (WASSCE).
 installable web app backed by a Go API.
 
 **Status:** Built so far: the foundation, practice mode, the staging copy and the owner's design,
-mock exams, the admin panel, the dashboard (Progress and "Practise next") and question
-reporting. Still to come in that phase: past questions by year. Payments and offline are
-later phases. The phase order is in `DECISIONS.md`; the original plan is
+mock exams, the admin panel, the dashboard (Progress and "Practise next"), question
+reporting and practice by past-paper year (shown once dated questions are published; the
+seed has none). Payments and offline are later phases. The phase order is in `DECISIONS.md`; the original plan is
 [docs/v1/PHASE_0_PLAN.md](docs/v1/PHASE_0_PLAN.md).
 
 A hosted staging copy is described in [docs/v1/STAGING.md](docs/v1/STAGING.md).

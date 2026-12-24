@@ -223,6 +223,48 @@ func (q *Queries) ListExamSubjects(ctx context.Context, examID uuid.UUID) ([]Lis
 	return items, nil
 }
 
+const listPaperYears = `-- name: ListPaperYears :many
+SELECT q.year::int AS year, count(*)::int AS published_questions
+FROM questions q
+WHERE q.subject_id = $1
+  AND q.status = 'published' AND q.type = 'objective' AND q.year IS NOT NULL
+  AND (q.exam_id IS NULL OR q.exam_id = $2)
+GROUP BY q.year
+ORDER BY q.year DESC
+`
+
+type ListPaperYearsParams struct {
+	SubjectID uuid.UUID
+	ExamID    *uuid.UUID
+}
+
+type ListPaperYearsRow struct {
+	Year               int32
+	PublishedQuestions int32
+}
+
+// The years this subject has published past-paper questions for, newest first. The filter
+// matches PickBankQuestionIDs, so a year listed here always has that many to practise.
+func (q *Queries) ListPaperYears(ctx context.Context, arg ListPaperYearsParams) ([]ListPaperYearsRow, error) {
+	rows, err := q.db.Query(ctx, listPaperYears, arg.SubjectID, arg.ExamID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []ListPaperYearsRow{}
+	for rows.Next() {
+		var i ListPaperYearsRow
+		if err := rows.Scan(&i.Year, &i.PublishedQuestions); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listTopicsForExamSubject = `-- name: ListTopicsForExamSubject :many
 SELECT t.id, t.slug, t.name,
        (SELECT count(*) FROM questions q

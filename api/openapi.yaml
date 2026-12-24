@@ -992,7 +992,7 @@ components:
           description: False until the format has been confirmed against the exam body's own documents.
     ExamSubjectDetail:
       type: object
-      required: [exam, subject, topics]
+      required: [exam, subject, topics, years]
       additionalProperties: false
       properties:
         exam: { $ref: "#/components/schemas/Exam" }
@@ -1001,6 +1001,17 @@ components:
           type: array
           items: { $ref: "#/components/schemas/Topic" }
         format: { $ref: "#/components/schemas/ExamFormat" }
+        years:
+          type: array
+          description: The years with published past-paper questions for this subject, newest first. Empty until some are published.
+          items: { $ref: "#/components/schemas/PaperYear" }
+    PaperYear:
+      type: object
+      required: [year, publishedQuestions]
+      additionalProperties: false
+      properties:
+        year: { type: integer }
+        publishedQuestions: { type: integer, minimum: 1 }
     Role:
       type: string
       enum: [student, editor, reviewer, admin]

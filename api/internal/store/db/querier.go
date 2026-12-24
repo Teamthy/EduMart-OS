@@ -131,6 +131,9 @@ type Querier interface {
 	ListMockAnswers(ctx context.Context, attemptID uuid.UUID) ([]ListMockAnswersRow, error)
 	ListMockExams(ctx context.Context, arg ListMockExamsParams) ([]ListMockExamsRow, error)
 	ListOverdueMockIDs(ctx context.Context, arg ListOverdueMockIDsParams) ([]uuid.UUID, error)
+	// The years this subject has published past-paper questions for, newest first. The filter
+	// matches PickBankQuestionIDs, so a year listed here always has that many to practise.
+	ListPaperYears(ctx context.Context, arg ListPaperYearsParams) ([]ListPaperYearsRow, error)
 	ListPracticeSets(ctx context.Context, arg ListPracticeSetsParams) ([]ListPracticeSetsRow, error)
 	ListProfileSubjectIDs(ctx context.Context, profileID uuid.UUID) ([]uuid.UUID, error)
 	ListQuestionRevisions(ctx context.Context, arg ListQuestionRevisionsParams) ([]ListQuestionRevisionsRow, error)

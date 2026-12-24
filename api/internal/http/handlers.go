@@ -158,6 +158,10 @@ func (h *handlers) GetExamSubject(ctx context.Context, req api.GetExamSubjectReq
 	for _, t := range d.Topics {
 		body.Topics = append(body.Topics, api.Topic{Id: t.ID, Slug: t.Slug, Name: t.Name, PublishedQuestions: t.PublishedQuestions})
 	}
+	body.Years = make([]api.PaperYear, 0, len(d.Years))
+	for _, y := range d.Years {
+		body.Years = append(body.Years, api.PaperYear{Year: y.Year, PublishedQuestions: y.PublishedQuestions})
+	}
 	if d.Format != nil {
 		body.Format = &api.ExamFormat{
 			QuestionCount: d.Format.QuestionCount, DurationSeconds: d.Format.DurationSeconds,

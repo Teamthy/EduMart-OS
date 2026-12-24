@@ -49,3 +49,14 @@ LIMIT 1;
 SELECT count(*)::int
 FROM exam_subjects
 WHERE id = ANY(sqlc.arg('ids')::uuid[]) AND is_listed;
+
+-- name: ListPaperYears :many
+-- The years this subject has published past-paper questions for, newest first. The filter
+-- matches PickBankQuestionIDs, so a year listed here always has that many to practise.
+SELECT q.year::int AS year, count(*)::int AS published_questions
+FROM questions q
+WHERE q.subject_id = sqlc.arg('subject_id')
+  AND q.status = 'published' AND q.type = 'objective' AND q.year IS NOT NULL
+  AND (q.exam_id IS NULL OR q.exam_id = sqlc.arg('exam_id'))
+GROUP BY q.year
+ORDER BY q.year DESC;

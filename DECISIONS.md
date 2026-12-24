@@ -328,7 +328,23 @@ original numbering; this table is the current one.
 82. **The queue shows waiting reports oldest first**, with how many open reports the same
     question has, so a question several students flag stands out.
 
+## Phase 6 — past questions by year
+
+83. **Past papers are a filter, not a separate bank.** A question carries its exam and year;
+    the subject's catalogue entry lists the years that have published questions, newest
+    first, and the practice builder offers them as "Past paper". Nothing is shown for a
+    subject with no dated questions, which today is every subject: the seed is original
+    work with no year, and real past papers wait on the licensing gate in the Phase 0 plan.
+    The feature turns on by itself as staff publish or import questions with a year.
+84. **A listed year can always be practised.** The list uses the same rule as the question
+    picker (published, objective, this exam's paper or no exam), so a year is never offered
+    with nothing behind it.
+85. **Screens tolerate an answer without the list.** Public pages are cached, and the web
+    app and the API deploy separately, so a subject answer from before this change is read
+    as "no years" instead of failing.
+
 ### Not yet decided / deferred
+- Sitting a whole past paper as a timed mock (today a year can be practised, not sat).
 - Notifying a student when their report is answered (in-app inbox or e-mail).
 - Hosting region (proposal: Frankfurt) — decided when the first cloud resource is requested.
 - Admin follow-ups: question images and stand-alone passage editing (imports create passages; the

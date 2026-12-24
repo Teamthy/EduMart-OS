@@ -94,6 +94,13 @@ renderer the students get.
 - After the first save, **Likely duplicates** lists questions in the same subject with the same
   or very similar text. If there are any, submitting asks you to confirm.
 
+### Past papers
+
+Set **Exam** and **Year** on a question that comes from a past paper (the import file has
+the same two columns). Once it is published, students see that year under **Past paper**
+when they build a practice set for the subject. Only publish past-paper questions Edumart
+has the right to use, and record the source and licence on each one.
+
 ### Reviewing
 
 **Admin → Review queue** lists what is waiting. Open one to see it as a student will, with the
