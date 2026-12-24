@@ -112,7 +112,8 @@ func TestQuestionReports(t *testing.T) {
 	})
 
 	t.Run("a question met in a mock exam can be reported too", func(t *testing.T) {
-		mock := e.startMock(bisi, map[string]any{"examCode": "utme", "subjectSlugs": []string{"mathematics"}})
+		// Another subject than Tolu's set, so the two students cannot be reporting the same question.
+		mock := e.startMock(bisi, map[string]any{"examCode": "utme", "subjectSlugs": []string{"physics"}})
 		if len(mock.Questions) == 0 {
 			t.Fatalf("the mock has no questions: %+v", mock)
 		}
