@@ -28,6 +28,7 @@ type Deps struct {
 	Profiles        ProfileService
 	Practice        PracticeService
 	Mock            MockService
+	Progress        ProgressService
 	Admin           AdminService
 	Media           MediaService
 	Verifier        TokenVerifier
@@ -62,7 +63,7 @@ func NewRouter(d Deps) (http.Handler, error) {
 	spec.Servers = nil
 	secured := securedOperations(spec)
 
-	h := &handlers{version: d.Version, catalogue: d.Catalogue, profiles: d.Profiles, practice: d.Practice, mock: d.Mock, admin: d.Admin, media: d.Media, checks: d.Readiness}
+	h := &handlers{version: d.Version, catalogue: d.Catalogue, profiles: d.Profiles, practice: d.Practice, mock: d.Mock, progress: d.Progress, admin: d.Admin, media: d.Media, checks: d.Readiness}
 	strict := api.NewStrictHandlerWithOptions(h, nil, api.StrictHTTPServerOptions{
 		RequestErrorHandlerFunc: func(w http.ResponseWriter, r *http.Request, _ error) {
 			writeError(w, r, &service.Error{Code: service.CodeBadRequest, Message: "The request could not be read."})

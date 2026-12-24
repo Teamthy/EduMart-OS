@@ -24,6 +24,12 @@ export type MockExamSummary = components["schemas"]["MockExamSummary"];
 export type MockQuestion = components["schemas"]["MockQuestion"];
 export type MockSubject = components["schemas"]["MockSubject"];
 export type MockSaveResult = components["schemas"]["MockSaveResult"];
+export type Progress = components["schemas"]["Progress"];
+export type NextStep = components["schemas"]["NextStep"];
+export type SubjectProgress = components["schemas"]["SubjectProgress"];
+export type WeakTopic = components["schemas"]["WeakTopic"];
+export type MockScore = components["schemas"]["MockScore"];
+export type PracticeSetCreate = components["schemas"]["PracticeSetCreate"];
 export type ErrorBody = components["schemas"]["ErrorResponse"];
 export type ErrorCode = ErrorBody["error"]["code"];
 

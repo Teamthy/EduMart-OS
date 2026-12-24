@@ -158,6 +158,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/me/progress": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The student's dashboard. Totals, the daily streak, each subject, weak topics, mock scores and one suggested next step. */
+        get: operations["getProgress"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/practice-sets": {
         parameters: {
             query?: never;
@@ -748,6 +765,91 @@ export interface components {
             /** @description Questions answered wrongly and not yet answered correctly twice in a row. */
             missed: number;
             bookmarked: number;
+        };
+        Progress: {
+            totals: {
+                /** @description Every marked answer, in practice and in mock exams. */
+                questionsAnswered: number;
+                correctAnswers: number;
+                practiceSetsFinished: number;
+                mockExamsFinished: number;
+            };
+            streak: {
+                /** @description Days in a row with at least one answer, ending today or yesterday. Days are calendar days in Africa/Lagos. */
+                currentDays: number;
+                longestDays: number;
+                /** @description Zero while a streak that reached yesterday is waiting for today's practice. */
+                answeredToday: number;
+            };
+            /** @description The last 14 days, oldest first and ending today, with zero for days nothing was answered. */
+            activity: {
+                /** Format: date */
+                day: string;
+                questionsAnswered: number;
+            }[];
+            /** @description Every subject the student has answered in, most recently practised first. */
+            subjects: components["schemas"]["SubjectProgress"][];
+            /** @description Up to five topics with at least three answers of which fewer than 60% were right, weakest first. */
+            weakTopics: components["schemas"]["WeakTopic"][];
+            /** @description The last six finished mock exams, newest first. */
+            recentMocks: components["schemas"]["MockScore"][];
+            next: components["schemas"]["NextStep"];
+        };
+        SubjectProgress: {
+            /** @description The exam to practise this subject under: the student's own if it offers the subject. */
+            examCode: string;
+            subjectSlug: string;
+            subjectName: string;
+            attempted: number;
+            correct: number;
+            /** @description Questions waiting in the missed bank. */
+            missed: number;
+            /** Format: date-time */
+            lastPractisedAt: string;
+        };
+        WeakTopic: {
+            /** Format: uuid */
+            topicId: string;
+            topicName: string;
+            examCode: string;
+            subjectSlug: string;
+            subjectName: string;
+            attempted: number;
+            correct: number;
+        };
+        MockScore: {
+            /** Format: uuid */
+            id: string;
+            mode: components["schemas"]["MockMode"];
+            examCode: string;
+            subjectNames: string[];
+            score: number;
+            maxScore: number;
+            /** Format: date-time */
+            finishedAt: string;
+        };
+        /**
+         * @description The one thing to do now, chosen in this order: an exam that is running, an unfinished
+         *     practice set, a subject with five or more missed questions, the weakest topic, and
+         *     otherwise "start", which names one of the student's own subjects (the first never
+         *     practised, else the one left longest) when they have chosen any. Only the fields the
+         *     kind needs are present.
+         */
+        NextStep: {
+            /** @enum {string} */
+            kind: "resume_mock" | "resume_practice" | "missed" | "weak_topic" | "start";
+            /** Format: uuid */
+            mockId?: string;
+            /** Format: uuid */
+            setId?: string;
+            examCode?: string;
+            subjectSlug?: string;
+            subjectName?: string;
+            /** Format: uuid */
+            topicId?: string;
+            topicName?: string;
+            /** @description Questions left in the set to resume, or waiting in the missed bank. */
+            count?: number;
         };
         /**
          * @description Where the questions come from. Guests may only use bank.
@@ -1649,6 +1751,27 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["StudyBank"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    getProgress: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The dashboard. A new student gets zeros, empty lists and the next step "start". */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Progress"];
                 };
             };
             default: components["responses"]["Error"];

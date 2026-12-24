@@ -3,7 +3,7 @@ import { answer, noSidewaysScroll, signUpStudent } from "./helpers";
 
 test("a student practises a set, sees explanations, finishes, and gets the missed question back", async ({ page }, info) => {
   await signUpStudent(page, `practice-${info.project.name}`);
-  await page.getByRole("link", { name: "Start practising" }).click();
+  await page.getByTestId("next-step").getByRole("link", { name: "Start practice" }).click();
   await expect(page).toHaveURL(/\/practice$/);
 
   // Build a three-question Mathematics set from one topic.

@@ -765,6 +765,30 @@ func (q *Queries) MarkQuestionMissed(ctx context.Context, arg MarkQuestionMissed
 	return err
 }
 
+const moveGuestUsageToProfile = `-- name: MoveGuestUsageToProfile :exec
+WITH moved AS (
+  DELETE FROM daily_usage d WHERE d.guest_session_id = $2::uuid
+  RETURNING d.day, d.questions_served, d.questions_answered
+)
+INSERT INTO daily_usage (profile_id, day, questions_served, questions_answered)
+SELECT $1::uuid, m.day, m.questions_served, m.questions_answered FROM moved m
+ON CONFLICT (profile_id, day) WHERE profile_id IS NOT NULL DO UPDATE
+SET questions_served = daily_usage.questions_served + excluded.questions_served,
+    questions_answered = daily_usage.questions_answered + excluded.questions_answered
+`
+
+type MoveGuestUsageToProfileParams struct {
+	ProfileID      uuid.UUID
+	GuestSessionID uuid.UUID
+}
+
+// When a guest trial is claimed, its days of activity become the student's, so the first
+// day of their streak is the day they actually started.
+func (q *Queries) MoveGuestUsageToProfile(ctx context.Context, arg MoveGuestUsageToProfileParams) error {
+	_, err := q.db.Exec(ctx, moveGuestUsageToProfile, arg.ProfileID, arg.GuestSessionID)
+	return err
+}
+
 const pickBankQuestionIDs = `-- name: PickBankQuestionIDs :many
 SELECT q.id
 FROM questions q

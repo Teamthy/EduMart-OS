@@ -71,6 +71,9 @@ type Querier interface {
 	GetPassagesByIDs(ctx context.Context, ids []uuid.UUID) ([]GetPassagesByIDsRow, error)
 	GetProfile(ctx context.Context, id uuid.UUID) (GetProfileRow, error)
 	GetProfileName(ctx context.Context, id uuid.UUID) (string, error)
+	// The student's dashboard. Everything here reads the running totals kept when answers are
+	// scored (topic_stats, daily_usage, missed_questions); nothing scans attempt_answers.
+	GetProgressTotals(ctx context.Context, profileID uuid.UUID) (GetProgressTotalsRow, error)
 	// The full record, answer key and explanation included. Only the attempt snapshot is built
 	// from this; nothing reads it to answer a client directly.
 	GetQuestionsWithKeys(ctx context.Context, ids []uuid.UUID) ([]GetQuestionsWithKeysRow, error)
@@ -100,10 +103,14 @@ type Querier interface {
 	LinkImportRows(ctx context.Context, arg LinkImportRowsParams) error
 	// Until the syllabuses are confirmed, a seeded topic counts for every exam its subject is in.
 	LinkTopicToExamSubjects(ctx context.Context, arg LinkTopicToExamSubjectsParams) error
+	// Days on which the student answered at least one question, newest first.
+	ListActiveDays(ctx context.Context, arg ListActiveDaysParams) ([]ListActiveDaysRow, error)
 	ListActiveExams(ctx context.Context) ([]ListActiveExamsRow, error)
 	ListAttemptAnswers(ctx context.Context, attemptID uuid.UUID) ([]ListAttemptAnswersRow, error)
 	ListAuditLog(ctx context.Context, arg ListAuditLogParams) ([]ListAuditLogRow, error)
 	ListBookmarkedAmong(ctx context.Context, arg ListBookmarkedAmongParams) ([]uuid.UUID, error)
+	// The subjects the student picked at setup that have something to practise, in syllabus order.
+	ListChosenSubjects(ctx context.Context, profileID uuid.UUID) ([]ListChosenSubjectsRow, error)
 	ListCompulsorySubjectSlugs(ctx context.Context, examID uuid.UUID) ([]string, error)
 	// Which exams offer which subjects, for checking a question's exam against its subject.
 	ListExamSubjectPairs(ctx context.Context, subjectIds []uuid.UUID) ([]ListExamSubjectPairsRow, error)
@@ -120,11 +127,19 @@ type Querier interface {
 	ListPracticeSets(ctx context.Context, arg ListPracticeSetsParams) ([]ListPracticeSetsRow, error)
 	ListProfileSubjectIDs(ctx context.Context, profileID uuid.UUID) ([]uuid.UUID, error)
 	ListQuestionRevisions(ctx context.Context, arg ListQuestionRevisionsParams) ([]ListQuestionRevisionsRow, error)
+	// Finished mock exams, newest first, for the score trend.
+	ListRecentMockScores(ctx context.Context, arg ListRecentMockScoresParams) ([]ListRecentMockScoresRow, error)
 	ListRoles(ctx context.Context, profileID uuid.UUID) ([]string, error)
 	ListStaff(ctx context.Context) ([]ListStaffRow, error)
+	// One row per subject the student has answered in. A subject is named as the student's own
+	// exam names it, or failing that as the first exam that lists it does.
+	ListSubjectProgress(ctx context.Context, arg ListSubjectProgressParams) ([]ListSubjectProgressRow, error)
 	ListSubjectsBySlugs(ctx context.Context, slugs []string) ([]ListSubjectsBySlugsRow, error)
 	ListTopicsForExamSubject(ctx context.Context, examSubjectID uuid.UUID) ([]ListTopicsForExamSubjectRow, error)
 	ListTopicsForSubjects(ctx context.Context, subjectIds []uuid.UUID) ([]ListTopicsForSubjectsRow, error)
+	// Topics answered often enough to judge, where fewer than the given share were right, weakest
+	// first. Only topics that still have questions to practise.
+	ListWeakTopics(ctx context.Context, arg ListWeakTopicsParams) ([]ListWeakTopicsRow, error)
 	// Taken before any change to roles, so two admins cannot remove each other at the same time.
 	LockAdminIDs(ctx context.Context) ([]uuid.UUID, error)
 	LockAttempt(ctx context.Context, id uuid.UUID) (LockAttemptRow, error)
@@ -137,6 +152,9 @@ type Querier interface {
 	MarkGuestSessionClaimed(ctx context.Context, arg MarkGuestSessionClaimedParams) error
 	MarkMockAnswers(ctx context.Context, arg MarkMockAnswersParams) error
 	MarkQuestionMissed(ctx context.Context, arg MarkQuestionMissedParams) error
+	// When a guest trial is claimed, its days of activity become the student's, so the first
+	// day of their streak is the day they actually started.
+	MoveGuestUsageToProfile(ctx context.Context, arg MoveGuestUsageToProfileParams) error
 	// Published objective questions for a subject, least-seen by this student first, then random.
 	PickBankQuestionIDs(ctx context.Context, arg PickBankQuestionIDsParams) ([]uuid.UUID, error)
 	PickBookmarkedQuestionIDs(ctx context.Context, arg PickBookmarkedQuestionIDsParams) ([]uuid.UUID, error)

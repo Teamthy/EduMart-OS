@@ -14,6 +14,7 @@ tags:
   - name: profile
   - name: practice
   - name: mock
+  - name: progress
   - name: content
   - name: admin
 paths:
@@ -188,6 +189,18 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/StudyBank" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/me/progress:
+    get:
+      tags: [progress]
+      operationId: getProgress
+      summary: The student's dashboard. Totals, the daily streak, each subject, weak topics, mock scores and one suggested next step.
+      responses:
+        "200":
+          description: The dashboard. A new student gets zeros, empty lists and the next step "start".
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Progress" }
         default: { $ref: "#/components/responses/Error" }
   /v1/practice-sets:
     post:
@@ -975,6 +988,111 @@ components:
       properties:
         missed: { type: integer, description: Questions answered wrongly and not yet answered correctly twice in a row. }
         bookmarked: { type: integer }
+    Progress:
+      type: object
+      required: [totals, streak, activity, subjects, weakTopics, recentMocks, next]
+      additionalProperties: false
+      properties:
+        totals:
+          type: object
+          required: [questionsAnswered, correctAnswers, practiceSetsFinished, mockExamsFinished]
+          additionalProperties: false
+          properties:
+            questionsAnswered: { type: integer, description: "Every marked answer, in practice and in mock exams." }
+            correctAnswers: { type: integer }
+            practiceSetsFinished: { type: integer }
+            mockExamsFinished: { type: integer }
+        streak:
+          type: object
+          required: [currentDays, longestDays, answeredToday]
+          additionalProperties: false
+          properties:
+            currentDays:
+              type: integer
+              description: Days in a row with at least one answer, ending today or yesterday. Days are calendar days in Africa/Lagos.
+            longestDays: { type: integer }
+            answeredToday: { type: integer, description: Zero while a streak that reached yesterday is waiting for today's practice. }
+        activity:
+          type: array
+          description: The last 14 days, oldest first and ending today, with zero for days nothing was answered.
+          items:
+            type: object
+            required: [day, questionsAnswered]
+            additionalProperties: false
+            properties:
+              day: { type: string, format: date }
+              questionsAnswered: { type: integer }
+        subjects:
+          type: array
+          description: Every subject the student has answered in, most recently practised first.
+          items: { $ref: "#/components/schemas/SubjectProgress" }
+        weakTopics:
+          type: array
+          description: Up to five topics with at least three answers of which fewer than 60% were right, weakest first.
+          items: { $ref: "#/components/schemas/WeakTopic" }
+        recentMocks:
+          type: array
+          description: The last six finished mock exams, newest first.
+          items: { $ref: "#/components/schemas/MockScore" }
+        next: { $ref: "#/components/schemas/NextStep" }
+    SubjectProgress:
+      type: object
+      required: [examCode, subjectSlug, subjectName, attempted, correct, missed, lastPractisedAt]
+      additionalProperties: false
+      properties:
+        examCode: { type: string, description: "The exam to practise this subject under: the student's own if it offers the subject." }
+        subjectSlug: { type: string }
+        subjectName: { type: string }
+        attempted: { type: integer }
+        correct: { type: integer }
+        missed: { type: integer, description: Questions waiting in the missed bank. }
+        lastPractisedAt: { type: string, format: date-time }
+    WeakTopic:
+      type: object
+      required: [topicId, topicName, examCode, subjectSlug, subjectName, attempted, correct]
+      additionalProperties: false
+      properties:
+        topicId: { type: string, format: uuid }
+        topicName: { type: string }
+        examCode: { type: string }
+        subjectSlug: { type: string }
+        subjectName: { type: string }
+        attempted: { type: integer }
+        correct: { type: integer }
+    MockScore:
+      type: object
+      required: [id, mode, examCode, subjectNames, score, maxScore, finishedAt]
+      additionalProperties: false
+      properties:
+        id: { type: string, format: uuid }
+        mode: { $ref: "#/components/schemas/MockMode" }
+        examCode: { type: string }
+        subjectNames:
+          type: array
+          items: { type: string }
+        score: { type: number }
+        maxScore: { type: number }
+        finishedAt: { type: string, format: date-time }
+    NextStep:
+      type: object
+      description: |
+        The one thing to do now, chosen in this order: an exam that is running, an unfinished
+        practice set, a subject with five or more missed questions, the weakest topic, and
+        otherwise "start", which names one of the student's own subjects (the first never
+        practised, else the one left longest) when they have chosen any. Only the fields the
+        kind needs are present.
+      required: [kind]
+      additionalProperties: false
+      properties:
+        kind: { type: string, enum: [resume_mock, resume_practice, missed, weak_topic, start] }
+        mockId: { type: string, format: uuid }
+        setId: { type: string, format: uuid }
+        examCode: { type: string }
+        subjectSlug: { type: string }
+        subjectName: { type: string }
+        topicId: { type: string, format: uuid }
+        topicName: { type: string }
+        count: { type: integer, description: "Questions left in the set to resume, or waiting in the missed bank." }
     PracticeSource:
       type: string
       enum: [bank, missed, bookmarks]

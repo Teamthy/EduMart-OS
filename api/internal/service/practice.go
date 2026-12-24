@@ -916,6 +916,9 @@ func (p *Practice) ClaimGuest(ctx context.Context, c Caller, token string) (int,
 		if err := q.ReassignGuestAttempts(ctx, db.ReassignGuestAttemptsParams{GuestSessionID: &g.ID, ProfileID: &profileID}); err != nil {
 			return fmt.Errorf("move guest sets: %w", err)
 		}
+		if err := q.MoveGuestUsageToProfile(ctx, db.MoveGuestUsageToProfileParams{GuestSessionID: g.ID, ProfileID: profileID}); err != nil {
+			return fmt.Errorf("move guest activity: %w", err)
+		}
 		if err := q.MarkGuestSessionClaimed(ctx, db.MarkGuestSessionClaimedParams{ID: g.ID, ClaimedBy: &profileID}); err != nil {
 			return fmt.Errorf("mark guest session claimed: %w", err)
 		}
