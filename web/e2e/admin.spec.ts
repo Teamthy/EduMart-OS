@@ -104,7 +104,7 @@ test("an admin writes a question with a formula, publishes it, a student is give
   await page.goto("/profile");
   await page.getByRole("link", { name: "Admin" }).click();
   await expect(page.getByRole("heading", { name: "Overview" })).toBeVisible();
-  await expect(adminNav(page).getByRole("link")).toHaveText(["Back to the app", "Overview", "Questions", "Review queue", "Imports", "Staff", "Audit log"]);
+  await expect(adminNav(page).getByRole("link")).toHaveText(["Back to the app", "Overview", "Questions", "Review queue", "Reports", "Imports", "Staff", "Audit log"]);
   await expect(page.getByTestId("staff-identity-phone")).toContainText("Ada · Admin");
   await expect(page.getByTestId("counts")).toContainText("Waiting for review");
   await expect(page.getByTestId("coverage").getByRole("row").nth(1)).toContainText(/\d+%/);
@@ -221,7 +221,7 @@ test("an editor cannot publish; a reviewer sends the question back with a note, 
   await signOut(page);
   await signIn(page, reviewerEmail);
   await page.goto("/admin");
-  await expect(adminNav(page).getByRole("link")).toHaveText(["Back to the app", "Overview", "Questions", "Review queue"]);
+  await expect(adminNav(page).getByRole("link")).toHaveText(["Back to the app", "Overview", "Questions", "Review queue", "Reports"]);
   await page.goto("/admin/review");
   await page.getByTestId("queue").getByRole("link", { name: new RegExp(token.split(" ")[0]!) }).click();
   await expect(page).toHaveURL(new RegExp(`/admin/review/${id}$`));

@@ -14,9 +14,9 @@ describe("admin roles", () => {
   it("shows each role only the sections it can use", () => {
     expect(labels(["student"])).toEqual([]);
     expect(labels(["student", "editor"])).toEqual(["Overview", "Questions", "Imports"]);
-    expect(labels(["student", "reviewer"])).toEqual(["Overview", "Questions", "Review queue"]);
-    expect(labels(["editor", "reviewer"])).toEqual(["Overview", "Questions", "Review queue", "Imports"]);
-    expect(labels(["admin"])).toEqual(["Overview", "Questions", "Review queue", "Imports", "Staff", "Audit log"]);
+    expect(labels(["student", "reviewer"])).toEqual(["Overview", "Questions", "Review queue", "Reports"]);
+    expect(labels(["editor", "reviewer"])).toEqual(["Overview", "Questions", "Review queue", "Reports", "Imports"]);
+    expect(labels(["admin"])).toEqual(["Overview", "Questions", "Review queue", "Reports", "Imports", "Staff", "Audit log"]);
   });
 
   it("matches a path to its section, deepest first", () => {
@@ -27,6 +27,8 @@ describe("admin roles", () => {
     expect(canOpen(["editor"], "/admin/review")).toBe(false);
     expect(canOpen(["editor"], "/admin/staff")).toBe(false);
     expect(canOpen(["reviewer"], "/admin/imports")).toBe(false);
+    expect(canOpen(["reviewer"], "/admin/reports")).toBe(true);
+    expect(canOpen(["editor"], "/admin/reports")).toBe(false);
     expect(canOpen(["reviewer"], "/admin/audit")).toBe(false);
     expect(canOpen(["admin"], "/admin/audit")).toBe(true);
     expect(canOpen(["student"], "/admin")).toBe(false);

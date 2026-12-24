@@ -115,6 +115,11 @@ export default function ProfilePage() {
         </Link>
       ) : null}
 
+      <Link href="/profile/reports" className="row min-h-13.5 justify-between">
+        <span className="text-15 font-semibold">Your reports</span>
+        <Icon name="chevron" size={18} className="text-muted" />
+      </Link>
+
       <Link href="/privacy" className="row min-h-13.5 justify-between">
         <span className="text-15 font-semibold">Privacy policy</span>
         <Icon name="chevron" size={18} className="text-muted" />

@@ -48,6 +48,17 @@ export function Overview() {
               </Link>
             </p>
           ) : null}
+          {canReview(roles) && state.data.openReports > 0 ? (
+            <p className="card mt-2.5 flex flex-wrap items-center justify-between gap-3" data-testid="open-reports">
+              <span>
+                <span className="font-display text-17 font-bold">{state.data.openReports.toLocaleString("en-NG")}</span>{" "}
+                {state.data.openReports === 1 ? "report from a student is" : "reports from students are"} waiting for an answer.
+              </span>
+              <Link href="/admin/reports" className="btn-secondary btn-sm">
+                Open reports
+              </Link>
+            </p>
+          ) : null}
 
           <section className="mt-8" aria-labelledby="coverage-heading">
             <h2 id="coverage-heading" className="title-section">

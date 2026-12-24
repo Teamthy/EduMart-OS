@@ -30,6 +30,9 @@ export type SubjectProgress = components["schemas"]["SubjectProgress"];
 export type WeakTopic = components["schemas"]["WeakTopic"];
 export type MockScore = components["schemas"]["MockScore"];
 export type PracticeSetCreate = components["schemas"]["PracticeSetCreate"];
+export type QuestionReport = components["schemas"]["QuestionReport"];
+export type ReportReason = components["schemas"]["ReportReason"];
+export type ReportStatus = components["schemas"]["ReportStatus"];
 export type ErrorBody = components["schemas"]["ErrorResponse"];
 export type ErrorCode = ErrorBody["error"]["code"];
 

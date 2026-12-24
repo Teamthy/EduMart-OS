@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { createContext, useContext, useEffect, useMemo, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, type ReactNode } from "react";
 import { Icon } from "@/components/icons";
 import type { Profile } from "@/lib/api/client";
 import { canOpen, currentSection, ROLE_NAMES, sectionsFor, staffRoles } from "@/lib/admin/roles";
@@ -48,6 +48,18 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const profile = session.status === "ready" ? session.profile : undefined;
   const staff = useMemo(() => (profile ? { profile, roles: staffRoles(profile.roles) } : null), [profile]);
 
+  // On a phone the links scroll sideways: bring the current one into view. Only the list is
+  // scrolled, never the page.
+  const linksRef = useRef<HTMLUListElement>(null);
+  useEffect(() => {
+    const list = linksRef.current;
+    const link = list?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!list || !link) return;
+    const box = list.getBoundingClientRect();
+    const at = link.getBoundingClientRect();
+    list.scrollLeft += at.left - box.left - (box.width - at.width) / 2;
+  }, [pathname, staff]);
+
   if (session.status === "error") {
     return (
       <div className="page py-10" role="alert">
@@ -87,7 +99,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
               Back to the app
             </Link>
           </div>
-          <ul className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-1 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0 lg:pb-0">
+          <ul ref={linksRef} className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-1 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0 lg:pb-0">
             {sections.map((s) => {
               const active = s.href === current;
               return (

@@ -15,3 +15,4 @@ export type StaffMember = S["StaffMember"];
 export type AuditEntry = S["AuditEntry"];
 export type AdminOverview = S["AdminOverview"];
 export type SubjectCoverage = S["SubjectCoverage"];
+export type AdminQuestionReport = S["AdminQuestionReport"];

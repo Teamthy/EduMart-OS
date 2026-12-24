@@ -362,6 +362,42 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/questions/{questionId}/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                questionId: components["parameters"]["QuestionId"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Report a problem with a question the student was given. Reporting it again while the first report is open returns that report. */
+        post: operations["reportQuestion"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The student's own reports and the answers to them, newest first (the last 50). */
+        get: operations["listMyReports"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/media/{mediaId}": {
         parameters: {
             query?: never;
@@ -573,6 +609,42 @@ export interface paths {
         put?: never;
         /** Throw a previewed batch away. Only its creator or an admin may; refused once committed. */
         post: operations["discardAdminImport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Reviewers and admins. Students' reports of problems with questions. Open ones come oldest first; answered ones newest first. */
+        get: operations["listAdminReports"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/reports/{reportId}/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                reportId: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reviewers and admins. Answer a report. The answer is shown to the student. A report is answered once. */
+        post: operations["resolveAdminReport"];
         delete?: never;
         options?: never;
         head?: never;
@@ -850,6 +922,63 @@ export interface components {
             topicName?: string;
             /** @description Questions left in the set to resume, or waiting in the missed bank. */
             count?: number;
+        };
+        /** @enum {string} */
+        ReportReason: "wrong_answer" | "unclear" | "typo" | "bad_explanation" | "other";
+        /** @enum {string} */
+        ReportStatus: "open" | "resolved" | "rejected";
+        QuestionReportCreate: {
+            reason: components["schemas"]["ReportReason"];
+            /** @description Required when the reason is other. */
+            note?: string;
+        };
+        QuestionReport: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            questionId: string;
+            reason: components["schemas"]["ReportReason"];
+            note: string;
+            status: components["schemas"]["ReportStatus"];
+            /** @description The reviewer's answer. Empty while the report is open. */
+            resolution: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            resolvedAt?: string;
+            /** @description The start of the question's text as it is now. */
+            questionExcerpt: string;
+            questionLang: string;
+            questionDir: components["schemas"]["Direction"];
+            subjectName: string;
+        };
+        AdminQuestionReport: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            questionId: string;
+            reason: components["schemas"]["ReportReason"];
+            note: string;
+            status: components["schemas"]["ReportStatus"];
+            resolution: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            resolvedAt?: string;
+            questionExcerpt: string;
+            questionLang: string;
+            questionDir: components["schemas"]["Direction"];
+            subjectName: string;
+            questionStatus: components["schemas"]["QuestionStatus"];
+            /** @description First name only. Absent if the account was deleted. */
+            reporterName?: string;
+            resolverName?: string;
+            /** @description How many open reports this question has. */
+            openForQuestion: number;
+        };
+        AdminReportList: {
+            data: components["schemas"]["AdminQuestionReport"][];
+            nextCursor?: string;
         };
         /**
          * @description Where the questions come from. Guests may only use bank.
@@ -1451,6 +1580,8 @@ export interface components {
             questions: components["schemas"]["QuestionCounts"];
             /** @description Questions in review that the caller may publish. */
             reviewableByMe: number;
+            /** @description Students' reports waiting for an answer. Zero for those who cannot answer them. */
+            openReports: number;
             /** @description For each subject of each exam, the published questions a mock can draw on against the number its format asks for. */
             coverage: components["schemas"]["SubjectCoverage"][];
         };
@@ -2089,6 +2220,56 @@ export interface operations {
             default: components["responses"]["Error"];
         };
     };
+    reportQuestion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                questionId: components["parameters"]["QuestionId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QuestionReportCreate"];
+            };
+        };
+        responses: {
+            /** @description The report, new or already open. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuestionReport"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    listMyReports: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The reports. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["QuestionReport"][];
+                    };
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
     getMedia: {
         parameters: {
             query?: never;
@@ -2441,6 +2622,66 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ImportBatch"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    listAdminReports: {
+        parameters: {
+            query?: {
+                status?: components["schemas"]["ReportStatus"];
+                questionId?: string;
+                limit?: number;
+                cursor?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One page of reports. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminReportList"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    resolveAdminReport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                reportId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /**
+                     * @description resolved: something was wrong and has been dealt with. rejected: the question stands.
+                     * @enum {string}
+                     */
+                    outcome: "resolved" | "rejected";
+                    resolution: string;
+                };
+            };
+        };
+        responses: {
+            /** @description The answered report. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminQuestionReport"];
                 };
             };
             default: components["responses"]["Error"];

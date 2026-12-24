@@ -309,7 +309,27 @@ original numbering; this table is the current one.
 77. **A claimed guest trial brings its days with it.** The trial's `daily_usage` rows move to
     the new account, so the streak starts on the day the student actually began.
 
+## Phase 6 — question reporting
+
+78. **A student can report only a question they were given.** The API checks the question was
+    in one of their practice sets or mock exams; an id alone is refused as not found. Guests
+    cannot report: there would be nobody to answer. The link sits under the explanation, in
+    practice and in the mock review, never during a running exam.
+79. **One open report per student per question, twenty open in all.** Reporting again while
+    the first is waiting returns that report. The cap keeps one account from burying the
+    queue; it lifts as reports are answered.
+80. **Reviewers and admins answer; the answer is required and is written to the student.**
+    Outcomes are "fixed" and "no change needed". A report is answered once and every answer
+    is in the audit log (`report.resolve`). Answering does not edit the question: the
+    reviewer changes or retires it first through the normal workflow, so that step stays
+    reviewed and audited as before.
+81. **The student reads the answer under Profile → Your reports.** No e-mail or push yet:
+    the `reporter_notified_at` column stays unused until notifications are built.
+82. **The queue shows waiting reports oldest first**, with how many open reports the same
+    question has, so a question several students flag stands out.
+
 ### Not yet decided / deferred
+- Notifying a student when their report is answered (in-app inbox or e-mail).
 - Hosting region (proposal: Frankfurt) — decided when the first cloud resource is requested.
 - Admin follow-ups: question images and stand-alone passage editing (imports create passages; the
   editor can only pick an existing one by ID), theory and practical questions, a streaming upload
