@@ -240,6 +240,11 @@ func TestAdmin(t *testing.T) {
 			{"GET", "/v1/admin/audit-log", "/v1/admin/audit-log", nil},
 			{"GET", "/v1/admin/reports", "/v1/admin/reports", nil},
 			{"POST", "/v1/admin/reports/" + id + "/resolve", "/v1/admin/reports/{reportId}/resolve", map[string]any{"outcome": "resolved", "resolution": "Fixed."}},
+			{"GET", "/v1/admin/payments", "/v1/admin/payments", nil},
+			{"GET", "/v1/admin/payments/" + id, "/v1/admin/payments/{paymentId}", nil},
+			{"POST", "/v1/admin/payments/" + id + "/reconcile", "/v1/admin/payments/{paymentId}/reconcile", nil},
+			{"GET", "/v1/admin/wallets/" + id, "/v1/admin/wallets/{profileId}", nil},
+			{"POST", "/v1/admin/wallets/" + id + "/adjust", "/v1/admin/wallets/{profileId}/adjust", map[string]any{"deltaPoints": 500, "note": "A gift nobody may give"}},
 		}
 
 		// The table must name every admin operation the contract has, so a route added later
@@ -271,7 +276,8 @@ func TestAdmin(t *testing.T) {
 		var g api.GuestSession
 		r.decode(t, &g)
 		studentWithGuestToken := map[string]string{"Authorization": student["Authorization"], "X-Guest-Token": g.Token}
-		before := e.count(`SELECT count(*) FROM audit_log`) + e.count(`SELECT count(*) FROM questions`) + e.count(`SELECT count(*) FROM import_batches`)
+		before := e.count(`SELECT count(*) FROM audit_log`) + e.count(`SELECT count(*) FROM questions`) + e.count(`SELECT count(*) FROM import_batches`) +
+			e.count(`SELECT count(*) FROM wallet_entries`) + e.count(`SELECT coalesce(sum(balance), 0) FROM wallets`)
 
 		for _, rt := range routes {
 			name := rt.method + " " + rt.pattern
@@ -292,7 +298,8 @@ func TestAdmin(t *testing.T) {
 				t.Errorf("%s as a student who also holds a guest token: %d %s", name, r.status, r.body)
 			}
 		}
-		after := e.count(`SELECT count(*) FROM audit_log`) + e.count(`SELECT count(*) FROM questions`) + e.count(`SELECT count(*) FROM import_batches`)
+		after := e.count(`SELECT count(*) FROM audit_log`) + e.count(`SELECT count(*) FROM questions`) + e.count(`SELECT count(*) FROM import_batches`) +
+			e.count(`SELECT count(*) FROM wallet_entries`) + e.count(`SELECT coalesce(sum(balance), 0) FROM wallets`)
 		if after != before {
 			t.Fatalf("refused requests changed the database: %d rows before, %d after", before, after)
 		}
