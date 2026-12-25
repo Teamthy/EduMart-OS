@@ -7,7 +7,10 @@ export function nextPath(search: string, origin: string): string {
   if (!next || !next.startsWith("/")) return "/home";
   try {
     const url = new URL(next, origin);
-    return url.origin === origin ? url.pathname + url.search : "/home";
+    const path = url.pathname + url.search;
+    // Judge what is returned, not only what came in: "/.//evil.example" is of this site, but its
+    // path is "//evil.example", which a browser reads as another site.
+    return url.origin === origin && !path.startsWith("//") ? path : "/home";
   } catch {
     return "/home";
   }

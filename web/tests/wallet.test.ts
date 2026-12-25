@@ -189,7 +189,7 @@ describe("where to go after signing in", () => {
   it("follows only addresses of this site", () => {
     expect(nextPath("?next=%2Fwallet%2Freturn%3Freference%3Dabc", origin)).toBe("/wallet/return?reference=abc");
     expect(nextPath("", origin)).toBe("/home");
-    for (const bad of ["https://evil.example/x", "//evil.example", "/\\evil.example", "javascript:alert(1)", "/\t/evil.example"]) {
+    for (const bad of ["https://evil.example/x", "//evil.example", "/\\evil.example", "javascript:alert(1)", "/\t/evil.example", "/.//evil.example", "/x/..//evil.example", "/%2e//evil.example"]) {
       expect(nextPath(`?next=${encodeURIComponent(bad)}`, origin)).toBe("/home");
     }
   });
