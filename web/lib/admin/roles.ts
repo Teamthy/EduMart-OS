@@ -22,15 +22,21 @@ function has(roles: readonly string[], ...any: StaffRole[]): boolean {
 
 export type AdminSection = { href: string; label: string };
 
-const SECTIONS: (AdminSection & { roles: StaffRole[] })[] = [
+/** `also` holds paths that belong to the section but live elsewhere. */
+const SECTIONS: (AdminSection & { roles: StaffRole[]; also?: string[] })[] = [
   { href: "/admin", label: "Overview", roles: STAFF_ROLES },
   { href: "/admin/questions", label: "Questions", roles: STAFF_ROLES },
   { href: "/admin/review", label: "Review queue", roles: ["reviewer", "admin"] },
   { href: "/admin/reports", label: "Reports", roles: ["reviewer", "admin"] },
   { href: "/admin/imports", label: "Imports", roles: ["editor", "admin"] },
+  { href: "/admin/payments", label: "Payments", roles: ["admin"], also: ["/admin/wallets"] },
   { href: "/admin/staff", label: "Staff", roles: ["admin"] },
   { href: "/admin/audit", label: "Audit log", roles: ["admin"] },
 ];
+
+function sectionOf(pathname: string) {
+  return [...SECTIONS].reverse().find((s) => [s.href, ...(s.also ?? [])].some((href) => pathname === href || pathname.startsWith(`${href}/`)));
+}
 
 /** The sections of the admin area this person can use. */
 export function sectionsFor(roles: readonly string[]): AdminSection[] {
@@ -39,14 +45,13 @@ export function sectionsFor(roles: readonly string[]): AdminSection[] {
 
 /** Whether a path inside /admin belongs to a section this person can use. */
 export function canOpen(roles: readonly string[], pathname: string): boolean {
-  const section = [...SECTIONS].reverse().find((s) => pathname === s.href || pathname.startsWith(`${s.href}/`));
+  const section = sectionOf(pathname);
   return section ? has(roles, ...section.roles) : false;
 }
 
 /** The section a path belongs to, for marking the current link. */
 export function currentSection(pathname: string): string {
-  const section = [...SECTIONS].reverse().find((s) => pathname === s.href || pathname.startsWith(`${s.href}/`));
-  return section?.href ?? "/admin";
+  return sectionOf(pathname)?.href ?? "/admin";
 }
 
 export const canWrite = (roles: readonly string[]) => has(roles, "editor", "admin");

@@ -16,7 +16,7 @@ describe("admin roles", () => {
     expect(labels(["student", "editor"])).toEqual(["Overview", "Questions", "Imports"]);
     expect(labels(["student", "reviewer"])).toEqual(["Overview", "Questions", "Review queue", "Reports"]);
     expect(labels(["editor", "reviewer"])).toEqual(["Overview", "Questions", "Review queue", "Reports", "Imports"]);
-    expect(labels(["admin"])).toEqual(["Overview", "Questions", "Review queue", "Reports", "Imports", "Staff", "Audit log"]);
+    expect(labels(["admin"])).toEqual(["Overview", "Questions", "Review queue", "Reports", "Imports", "Payments", "Staff", "Audit log"]);
   });
 
   it("matches a path to its section, deepest first", () => {
@@ -32,6 +32,11 @@ describe("admin roles", () => {
     expect(canOpen(["reviewer"], "/admin/audit")).toBe(false);
     expect(canOpen(["admin"], "/admin/audit")).toBe(true);
     expect(canOpen(["student"], "/admin")).toBe(false);
+    // Wallets belong to Payments: admins only, though the path is not under /admin/payments.
+    expect(currentSection("/admin/wallets/abc")).toBe("/admin/payments");
+    expect(canOpen(["admin"], "/admin/wallets/abc")).toBe(true);
+    expect(canOpen(["editor", "reviewer"], "/admin/wallets/abc")).toBe(false);
+    expect(canOpen(["editor", "reviewer"], "/admin/payments")).toBe(false);
   });
 
   it("offers an editor writing and submitting, never publishing", () => {
