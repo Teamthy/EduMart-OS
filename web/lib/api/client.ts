@@ -33,6 +33,11 @@ export type PracticeSetCreate = components["schemas"]["PracticeSetCreate"];
 export type QuestionReport = components["schemas"]["QuestionReport"];
 export type ReportReason = components["schemas"]["ReportReason"];
 export type ReportStatus = components["schemas"]["ReportStatus"];
+export type Pricing = components["schemas"]["Pricing"];
+export type Wallet = components["schemas"]["Wallet"];
+export type WalletEntry = components["schemas"]["WalletEntry"];
+export type Payment = components["schemas"]["Payment"];
+export type PaymentStatus = components["schemas"]["PaymentStatus"];
 export type ErrorBody = components["schemas"]["ErrorResponse"];
 export type ErrorCode = ErrorBody["error"]["code"];
 
@@ -44,6 +49,10 @@ export class ApiError extends Error {
   /** Every field message in the order sent. A field can have more than one; `fields` keeps the last. */
   readonly problems: { field: string; message: string }[];
   readonly requestId?: string;
+  /** With the refusals about points: what the request would cost, what the student holds, and when free questions return. */
+  readonly costPoints?: number;
+  readonly balancePoints?: number;
+  readonly resetsAt?: string;
 
   constructor(status: number, body: unknown) {
     const parsed = parseErrorBody(body);
@@ -52,6 +61,9 @@ export class ApiError extends Error {
     this.status = status;
     this.code = parsed?.code ?? (status === 0 ? "network" : "internal");
     this.requestId = parsed?.requestId;
+    this.costPoints = parsed?.costPoints;
+    this.balancePoints = parsed?.balancePoints;
+    this.resetsAt = parsed?.resetsAt;
     this.problems = parsed?.fields ?? [];
     this.fields = Object.fromEntries(this.problems.map((f) => [f.field, f.message]));
   }
