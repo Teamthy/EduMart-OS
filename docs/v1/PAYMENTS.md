@@ -4,10 +4,10 @@ Edumart's money is **points**. A student tops up in naira through Paystack, is c
 points, and spends points on what goes beyond the free allowance. There are no plans and no
 subscriptions.
 
-Every number on this page is a **placeholder the owner has still to confirm**. They are data,
-in the one row of the `pricing` table, and can be changed without new code.
+The owner confirmed these numbers on 25 December 2026. They are data, in the one row of the
+`pricing` table, and can be changed without new code.
 
-| | Placeholder |
+| | Price or limit |
 |---|---|
 | Rate | ₦1 = 1 point |
 | Top-up | any whole naira from ₦200 to ₦20,000; the screen offers ₦200, ₦500, ₦1,000, ₦2,000 |
