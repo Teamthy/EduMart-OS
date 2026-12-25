@@ -857,6 +857,25 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/payments/{paymentId}/resolve-review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                paymentId: components["parameters"]["PaymentId"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Admins only. Take a payment off the list of those to check, saying what was done. Changes no money and no points. Recorded in the audit log. */
+        post: operations["resolveAdminPaymentReview"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/wallets/{profileId}": {
         parameters: {
             query?: never;
@@ -3426,6 +3445,37 @@ export interface operations {
             default: components["responses"]["Error"];
         };
     };
+    resolveAdminPaymentReview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                paymentId: components["parameters"]["PaymentId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description The reason that was looked at. If another has come since the answer is conflict. */
+                    reviewReason: string;
+                    note: string;
+                };
+            };
+        };
+        responses: {
+            /** @description The payment, no longer to be checked. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPaymentDetail"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
     getAdminWallet: {
         parameters: {
             query?: {
@@ -3470,6 +3520,11 @@ export interface operations {
                      */
                     deltaPoints: number;
                     note: string;
+                    /**
+                     * Format: uuid
+                     * @description Chosen by the browser. Sending the same change again with it makes the change once.
+                     */
+                    clientRequestId?: string;
                 };
             };
         };

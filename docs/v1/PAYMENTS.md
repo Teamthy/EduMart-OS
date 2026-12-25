@@ -183,8 +183,11 @@ either way, and the note is required: it is kept in the ledger and in the audit 
 
 A wallet shows the balance and its ledger, with who adjusted it and why. It opens from a
 payment, or by account ID at the top of **Admin → Payments**. If no answer comes back after an
-adjustment, look at the ledger before sending it again: the API cannot tell a repeat from a
-second adjustment.
+adjustment, press the button again: the browser sends the same `clientRequestId`, and the
+change is made once.
+
+**Done with a payment.** Open it and press **Mark as dealt with**, saying what was done. It leaves
+the list; no money or points move. Only something new, such as a dispute, brings it back.
 
 ## Changing a price
 

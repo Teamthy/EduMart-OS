@@ -49,12 +49,17 @@ export function ConfirmDialog({
   );
 }
 
-/** Sending a question back needs a reason: the editor reads it on the draft. */
+/** Asks for a note before an action. By default for sending a question back, where the editor reads it on the draft. */
 export function NoteDialog({
   open,
   title,
   busy = false,
   error,
+  label = "What needs to change?",
+  hint = "The writer sees this note on the draft.",
+  confirmLabel = "Send back",
+  missingText = "Say what needs to change.",
+  maxLength = 1000,
   onSubmit,
   onCancel,
 }: {
@@ -62,13 +67,18 @@ export function NoteDialog({
   title: string;
   busy?: boolean;
   error?: string | null;
+  label?: string;
+  hint?: string;
+  confirmLabel?: string;
+  missingText?: string;
+  maxLength?: number;
   onSubmit: (note: string) => void;
   onCancel: () => void;
 }) {
   const id = useId();
   const [note, setNote] = useState("");
   const [missing, setMissing] = useState(false);
-  const problem = missing ? "Say what needs to change." : error;
+  const problem = missing ? missingText : error;
 
   function submit(event: FormEvent) {
     event.preventDefault();
@@ -89,13 +99,13 @@ export function NoteDialog({
         </h2>
         <div>
           <label htmlFor={`${id}-note`} className="label">
-            What needs to change?
+            {label}
           </label>
           <textarea
             id={`${id}-note`}
             className="field py-3"
             rows={4}
-            maxLength={1000}
+            maxLength={maxLength}
             value={note}
             onChange={(e) => {
               setNote(e.target.value);
@@ -106,7 +116,7 @@ export function NoteDialog({
             autoFocus
           />
           <p id={`${id}-hint`} className="mt-1 text-xs text-muted">
-            The writer sees this note on the draft.
+            {hint}
           </p>
           {problem ? (
             <p id={`${id}-error`} role="alert" className="mt-1 text-13 font-semibold text-wrong">
@@ -119,7 +129,7 @@ export function NoteDialog({
             Cancel
           </button>
           <button type="submit" className="btn-primary btn-sm" disabled={busy}>
-            {busy ? "Sending…" : "Send back"}
+            {busy ? "Sending…" : confirmLabel}
           </button>
         </div>
       </form>

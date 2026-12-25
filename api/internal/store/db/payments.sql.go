@@ -395,6 +395,28 @@ func (q *Queries) GetWalletBalance(ctx context.Context, profileID uuid.UUID) (in
 	return balance, err
 }
 
+const getWalletEntryByRequest = `-- name: GetWalletEntryByRequest :one
+SELECT delta, note FROM wallet_entries
+WHERE profile_id = $1 AND client_request_id = $2::uuid
+`
+
+type GetWalletEntryByRequestParams struct {
+	ProfileID       uuid.UUID
+	ClientRequestID uuid.UUID
+}
+
+type GetWalletEntryByRequestRow struct {
+	Delta int64
+	Note  string
+}
+
+func (q *Queries) GetWalletEntryByRequest(ctx context.Context, arg GetWalletEntryByRequestParams) (GetWalletEntryByRequestRow, error) {
+	row := q.db.QueryRow(ctx, getWalletEntryByRequest, arg.ProfileID, arg.ClientRequestID)
+	var i GetWalletEntryByRequestRow
+	err := row.Scan(&i.Delta, &i.Note)
+	return i, err
+}
+
 const insertPayment = `-- name: InsertPayment :one
 
 INSERT INTO payments (profile_id, reference, amount_kobo, currency, points, client_request_id)
@@ -458,21 +480,22 @@ func (q *Queries) InsertPaymentEvent(ctx context.Context, arg InsertPaymentEvent
 }
 
 const insertWalletEntry = `-- name: InsertWalletEntry :one
-INSERT INTO wallet_entries (profile_id, delta, balance_after, kind, payment_id, attempt_id, actor_id, note)
+INSERT INTO wallet_entries (profile_id, delta, balance_after, kind, payment_id, attempt_id, actor_id, note, client_request_id)
 VALUES ($1, $2, $3, $4,
-        $5, $6, $7, $8)
+        $5, $6, $7, $8, $9)
 RETURNING id
 `
 
 type InsertWalletEntryParams struct {
-	ProfileID    uuid.UUID
-	Delta        int64
-	BalanceAfter int64
-	Kind         string
-	PaymentID    *uuid.UUID
-	AttemptID    *uuid.UUID
-	ActorID      *uuid.UUID
-	Note         string
+	ProfileID       uuid.UUID
+	Delta           int64
+	BalanceAfter    int64
+	Kind            string
+	PaymentID       *uuid.UUID
+	AttemptID       *uuid.UUID
+	ActorID         *uuid.UUID
+	Note            string
+	ClientRequestID *uuid.UUID
 }
 
 func (q *Queries) InsertWalletEntry(ctx context.Context, arg InsertWalletEntryParams) (int64, error) {
@@ -485,6 +508,7 @@ func (q *Queries) InsertWalletEntry(ctx context.Context, arg InsertWalletEntryPa
 		arg.AttemptID,
 		arg.ActorID,
 		arg.Note,
+		arg.ClientRequestID,
 	)
 	var id int64
 	err := row.Scan(&id)
@@ -650,7 +674,7 @@ func (q *Queries) ListPaymentsToReconcile(ctx context.Context, arg ListPaymentsT
 }
 
 const listWalletEntries = `-- name: ListWalletEntries :many
-SELECT id, profile_id, delta, balance_after, kind, payment_id, attempt_id, actor_id, note, created_at FROM wallet_entries
+SELECT id, profile_id, delta, balance_after, kind, payment_id, attempt_id, actor_id, note, created_at, client_request_id FROM wallet_entries
 WHERE profile_id = $1
   AND ($2::bigint IS NULL OR id < $2)
 ORDER BY id DESC
@@ -683,6 +707,7 @@ func (q *Queries) ListWalletEntries(ctx context.Context, arg ListWalletEntriesPa
 			&i.ActorID,
 			&i.Note,
 			&i.CreatedAt,
+			&i.ClientRequestID,
 		); err != nil {
 			return nil, err
 		}
@@ -844,6 +869,24 @@ func (q *Queries) MarkPaymentSucceeded(ctx context.Context, arg MarkPaymentSucce
 		arg.ID,
 	)
 	return err
+}
+
+const resolvePaymentReview = `-- name: ResolvePaymentReview :execrows
+UPDATE payments SET needs_review = false, review_reason = ''
+WHERE id = $1 AND needs_review AND review_reason = $2
+`
+
+type ResolvePaymentReviewParams struct {
+	ID           uuid.UUID
+	ReviewReason string
+}
+
+func (q *Queries) ResolvePaymentReview(ctx context.Context, arg ResolvePaymentReviewParams) (int64, error) {
+	result, err := q.db.Exec(ctx, resolvePaymentReview, arg.ID, arg.ReviewReason)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
 }
 
 const setPaymentAuthorization = `-- name: SetPaymentAuthorization :execrows

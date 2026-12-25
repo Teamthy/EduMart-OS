@@ -361,6 +361,20 @@ test("an admin finds a payment, adjusts the wallet, and the student sees it; oth
   await expect(page.getByTestId("checked")).toContainText("The points are in the wallet.");
   await noSidewaysScroll(page);
 
+  // One that needs a look is marked as dealt with, with a note, and leaves the list.
+  expect(sql(`UPDATE payments SET needs_review = true, review_reason = 'refund.processed' WHERE profile_id = '${id}'`)).toBe(true);
+  await page.reload();
+  await expect(page.getByTestId("review-reason")).toContainText("Paystack reported a refund");
+  await page.getByRole("button", { name: "Mark as dealt with" }).click();
+  const dealt = page.getByRole("dialog", { name: "Mark this payment as dealt with?" });
+  await dealt.getByRole("button", { name: "Mark as dealt with" }).click();
+  await expect(dealt.getByRole("alert")).toHaveText("Say what was done.");
+  await dealt.getByLabel("What was done?").fill("Took the points back");
+  await noSidewaysScroll(page);
+  await dealt.getByRole("button", { name: "Mark as dealt with" }).click();
+  await expect(page.getByTestId("review-reason")).toHaveCount(0);
+  await expect(page.getByTestId("checked")).toHaveText("Marked as dealt with.");
+
   // The wallet opens by account ID. A change needs a reason and a confirmation that names it.
   await nav.getByRole("link", { name: "Payments" }).click();
   await page.getByLabel("Open a student’s wallet by account ID").fill(id);
@@ -375,6 +389,13 @@ test("an admin finds a payment, adjusts the wallet, and the student sees it; oth
   await page.getByRole("button", { name: "Review the change" }).click();
   const confirm = page.getByRole("dialog", { name: "Take away 50 points?" });
   await expect(confirm).toContainText("will hold 150 points");
+  // The first reply is lost on the way back. Pressing again makes the change once.
+  await page.route("**/adjust", async (route) => {
+    await route.fetch();
+    await route.abort();
+  }, { times: 1 });
+  await confirm.getByRole("button", { name: "Take away 50 points" }).click();
+  await expect(confirm.getByRole("alert")).toContainText("only once");
   await confirm.getByRole("button", { name: "Take away 50 points" }).click();
   await expect(page.getByTestId("admin-balance")).toHaveText("150 points");
   await expect(page.getByTestId("ledger-row")).toHaveCount(2);

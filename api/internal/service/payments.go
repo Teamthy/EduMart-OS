@@ -543,6 +543,8 @@ func settleTx(ctx context.Context, q db.Querier, reference string, v paystack.Tr
 		payload = json.RawMessage(`{}`)
 	}
 	fail := func(reason string, flag bool) (settlement, error) {
+		// The same mismatch seen again is not news: an admin may have dealt with it already.
+		flag = flag && (pay.Status != PaymentFailed || pay.FailureReason != reason)
 		if err := q.MarkPaymentFailed(ctx, db.MarkPaymentFailedParams{ID: pay.ID, FailureReason: reason, ProviderPayload: payload}); err != nil {
 			return out, fmt.Errorf("mark payment failed: %w", err)
 		}

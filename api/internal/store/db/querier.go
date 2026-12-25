@@ -112,6 +112,7 @@ type Querier interface {
 	GetTopupEntryIDForPayment(ctx context.Context, paymentID uuid.UUID) (int64, error)
 	// ---- Wallet ----
 	GetWalletBalance(ctx context.Context, profileID uuid.UUID) (int64, error)
+	GetWalletEntryByRequest(ctx context.Context, arg GetWalletEntryByRequestParams) (GetWalletEntryByRequestRow, error)
 	// Reports whether the role was newly granted, so the caller audits a grant exactly once.
 	GrantRole(ctx context.Context, arg GrantRoleParams) (int64, error)
 	InsertAttemptAnswers(ctx context.Context, arg InsertAttemptAnswersParams) error
@@ -235,6 +236,7 @@ type Querier interface {
 	ReassignGuestAttempts(ctx context.Context, arg ReassignGuestAttemptsParams) error
 	// A practice answer is final once given, because the key is shown straight after it.
 	RecordPracticeAnswer(ctx context.Context, arg RecordPracticeAnswerParams) (int64, error)
+	ResolvePaymentReview(ctx context.Context, arg ResolvePaymentReviewParams) (int64, error)
 	ResolveQuestionReport(ctx context.Context, arg ResolveQuestionReportParams) (int64, error)
 	RevokeRole(ctx context.Context, arg RevokeRoleParams) (int64, error)
 	// A save carrying a version no newer than the stored one changes nothing, so retried and

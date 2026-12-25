@@ -243,6 +243,7 @@ func TestAdmin(t *testing.T) {
 			{"GET", "/v1/admin/payments", "/v1/admin/payments", nil},
 			{"GET", "/v1/admin/payments/" + id, "/v1/admin/payments/{paymentId}", nil},
 			{"POST", "/v1/admin/payments/" + id + "/reconcile", "/v1/admin/payments/{paymentId}/reconcile", nil},
+			{"POST", "/v1/admin/payments/" + id + "/resolve-review", "/v1/admin/payments/{paymentId}/resolve-review", map[string]any{"reviewReason": "refund.processed", "note": "Done"}},
 			{"GET", "/v1/admin/wallets/" + id, "/v1/admin/wallets/{profileId}", nil},
 			{"POST", "/v1/admin/wallets/" + id + "/adjust", "/v1/admin/wallets/{profileId}/adjust", map[string]any{"deltaPoints": 500, "note": "A gift nobody may give"}},
 		}

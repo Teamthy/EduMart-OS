@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { Icon } from "@/components/icons";
 import { ApiError, unwrap, type WalletEntry } from "@/lib/api/client";
 import { formatDateTime } from "@/lib/admin/format";
@@ -10,6 +10,7 @@ import type { AdminWallet } from "@/lib/admin/types";
 import { formatPoints } from "@/lib/format";
 import { api } from "@/lib/session";
 import { signed } from "@/lib/wallet/entries";
+import { requestIds } from "@/lib/wallet/request-id";
 import { ConfirmDialog } from "./dialogs";
 import { ErrorNote, errorMessage, Loading, PageTitle, TableBox, TD, TH, useLoad } from "./ui";
 
@@ -55,7 +56,7 @@ export function WalletAdmin({ profileId }: { profileId: string }) {
                 This person’s payments
               </Link>
             </section>
-            <AdjustForm wallet={wallet} onDone={set} onUnsure={() => void reload()} />
+            <AdjustForm wallet={wallet} onDone={set} />
           </div>
           <Ledger wallet={wallet} busy={more.busy} error={more.error} onMore={() => void loadMore(wallet)} />
         </>
@@ -64,13 +65,15 @@ export function WalletAdmin({ profileId }: { profileId: string }) {
   );
 }
 
-function AdjustForm({ wallet, onDone, onUnsure }: { wallet: AdminWallet; onDone: (wallet: AdminWallet) => void; onUnsure: () => void }) {
+function AdjustForm({ wallet, onDone }: { wallet: AdminWallet; onDone: (wallet: AdminWallet) => void }) {
   const [form, setForm] = useState<Adjustment>(EMPTY);
   const [errors, setErrors] = useState<AdjustmentErrors>({});
   const [asking, setAsking] = useState<{ deltaPoints: number; note: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState("");
+  // The same change sent again after a lost reply keeps its id, so it is made once.
+  const ids = useRef(requestIds());
 
   function change(patch: Partial<Adjustment>) {
     setForm((f) => ({ ...f, ...patch }));
@@ -98,7 +101,8 @@ function AdjustForm({ wallet, onDone, onUnsure }: { wallet: AdminWallet; onDone:
     setBusy(true);
     setError(null);
     try {
-      const after = await unwrap(api.POST("/v1/admin/wallets/{profileId}/adjust", { params: { path: { profileId: wallet.profileId } }, body: asking }));
+      const after = await unwrap(api.POST("/v1/admin/wallets/{profileId}/adjust", { params: { path: { profileId: wallet.profileId } }, body: { ...asking, clientRequestId: ids.current.idFor(JSON.stringify(asking)) } }));
+      ids.current.clear();
       onDone(after);
       setDone(`Done: ${formatPoints(Math.abs(asking.deltaPoints))} ${asking.deltaPoints < 0 ? "taken away" : "added"}. The balance is now ${formatPoints(after.balance)}.`);
       setForm(EMPTY);
@@ -112,10 +116,7 @@ function AdjustForm({ wallet, onDone, onUnsure }: { wallet: AdminWallet; onDone:
       } else if (err instanceof ApiError && err.code !== "network" && err.status < 500) {
         setError(err.message);
       } else {
-        // The change may have been made though no answer came, and sending it again would make it twice.
-        setAsking(null);
-        setErrors({ points: "No answer came, so the change may or may not have been made. Look at the ledger below before you try again." });
-        onUnsure();
+        setError("No answer came. Press again: the change is made only once.");
       }
     }
     setBusy(false);

@@ -460,6 +460,11 @@ original numbering; this table is the current one.
     `maxPoints`, the price the student agreed to. If the cost has gone up since, nothing is
     created or charged and the student is asked again with the new price. A lower cost is
     simply charged.
+119. **A payment to check is closed by a person, with a note** in the audit log. The request names
+    the reason that was looked at, so something newer is not waved away, and the same mismatch
+    seen again does not reopen it.
+120. **An admin's adjustment carries a request id** kept in the ledger, so sending it again after
+    a lost reply moves the points once.
 
 ### Not yet decided / deferred
 - Sitting a whole past paper as a timed mock (today a year can be practised, not sat).
