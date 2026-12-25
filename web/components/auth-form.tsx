@@ -11,6 +11,7 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const isSignUp = mode === "sign-up";
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -66,16 +67,32 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
           <label htmlFor="password" className="label">
             Password
           </label>
-          <input
-            id="password"
-            name="password"
-            type="password"
-            className="field"
-            autoComplete={isSignUp ? "new-password" : "current-password"}
-            required
-            minLength={isSignUp ? 8 : undefined}
-            aria-describedby={isSignUp ? "password-hint" : undefined}
-          />
+          <div className="relative">
+            <input
+              id="password"
+              name="password"
+              type={showPassword ? "text" : "password"}
+              className="field pe-18"
+              autoComplete={isSignUp ? "new-password" : "current-password"}
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
+              required
+              minLength={isSignUp ? 8 : undefined}
+              aria-describedby={isSignUp ? "password-hint" : undefined}
+            />
+            {/* The name comes from the button's own text, so "Password" still names only the field. */}
+            <button
+              type="button"
+              aria-pressed={showPassword}
+              aria-controls="password"
+              onClick={() => setShowPassword((v) => !v)}
+              className="absolute inset-y-0 end-0 flex min-w-16 items-center justify-center rounded-e-field px-3 text-13 font-semibold text-violet"
+            >
+              {showPassword ? "Hide" : "Show"}
+              <span className="sr-only"> password</span>
+            </button>
+          </div>
           {isSignUp ? (
             <p id="password-hint" className="mt-1.5 text-xs text-muted">
               At least 8 characters.
