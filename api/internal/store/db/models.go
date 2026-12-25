@@ -511,14 +511,15 @@ type Wallet struct {
 }
 
 type WalletEntry struct {
-	ID           int64
-	ProfileID    uuid.UUID
-	Delta        int64
-	BalanceAfter int64
-	Kind         string
-	PaymentID    *uuid.UUID
-	AttemptID    *uuid.UUID
-	ActorID      *uuid.UUID
-	Note         string
-	CreatedAt    time.Time
+	ID              int64
+	ProfileID       uuid.UUID
+	Delta           int64
+	BalanceAfter    int64
+	Kind            string
+	PaymentID       *uuid.UUID
+	AttemptID       *uuid.UUID
+	ActorID         *uuid.UUID
+	Note            string
+	CreatedAt       time.Time
+	ClientRequestID *uuid.UUID
 }

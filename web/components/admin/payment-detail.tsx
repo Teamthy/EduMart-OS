@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { Icon } from "@/components/icons";
-import { unwrap } from "@/lib/api/client";
+import { ApiError, unwrap } from "@/lib/api/client";
 import { formatDateTime } from "@/lib/admin/format";
 import { PAYMENT_STATUS_NAMES, reviewText } from "@/lib/admin/payments";
 import { formatKobo, formatPoints } from "@/lib/format";
 import { api } from "@/lib/session";
+import { NoteDialog } from "./dialogs";
 import { PaymentPill } from "./payment-list";
 import { ErrorNote, errorMessage, Loading, PageTitle, TableBox, TD, TH, useLoad } from "./ui";
 
@@ -18,6 +19,7 @@ export function PaymentDetail({ id }: { id: string }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState("");
+  const [resolving, setResolving] = useState<{ error?: string } | null>(null);
 
   async function check() {
     setBusy(true);
@@ -29,6 +31,26 @@ export function PaymentDetail({ id }: { id: string }) {
       setDone(`Paystack was asked. Status: ${PAYMENT_STATUS_NAMES[after.payment.status].toLowerCase()}. ${after.credited ? "The points are in the wallet." : "No points have been added."}`);
     } catch (err) {
       setError(errorMessage(err));
+    }
+    setBusy(false);
+  }
+
+  async function resolve(reviewReason: string, note: string) {
+    setBusy(true);
+    setDone("");
+    try {
+      set(await unwrap(api.POST("/v1/admin/payments/{paymentId}/resolve-review", { ...path, body: { reviewReason, note } })));
+      setResolving(null);
+      setDone("Marked as dealt with.");
+    } catch (err) {
+      if (err instanceof ApiError && err.code === "conflict") {
+        // Something new arrived, or someone else dealt with it: show what is true now.
+        setResolving(null);
+        setError(err.message);
+        void reload();
+      } else {
+        setResolving({ error: errorMessage(err) });
+      }
     }
     setBusy(false);
   }
@@ -84,9 +106,12 @@ export function PaymentDetail({ id }: { id: string }) {
       </PageTitle>
 
       {p.needsReview ? (
-        <p className="mt-4 max-w-2xl rounded-field bg-notice-tint p-3 text-sm font-semibold text-notice" data-testid="review-reason">
-          To check: {reviewText(p.reviewReason)}
-        </p>
+        <div className="mt-4 flex max-w-2xl flex-col items-start gap-2 rounded-field bg-notice-tint p-3 text-sm font-semibold text-notice" data-testid="review-reason">
+          <p>To check: {reviewText(p.reviewReason)}</p>
+          <button type="button" className="btn-secondary btn-sm min-h-12!" disabled={busy} onClick={() => setResolving({})}>
+            Mark as dealt with
+          </button>
+        </div>
       ) : null}
 
       <dl className="mt-4 max-w-2xl rounded-row bg-white px-4 text-sm">
@@ -108,6 +133,24 @@ export function PaymentDetail({ id }: { id: string }) {
         </p>
         {error ? <ErrorNote message={error} /> : null}
       </div>
+
+      {resolving ? (
+        <NoteDialog
+          open
+          title="Mark this payment as dealt with?"
+          label="What was done?"
+          hint="Kept in the audit log. This moves no money and no points."
+          missingText="Say what was done."
+          confirmLabel="Mark as dealt with"
+          maxLength={500}
+          busy={busy}
+          error={resolving.error}
+          onCancel={() => {
+            if (!busy) setResolving(null);
+          }}
+          onSubmit={(note) => void resolve(p.reviewReason ?? "", note)}
+        />
+      ) : null}
 
       <section className="mt-8 max-w-2xl" aria-labelledby="events-heading">
         <h2 id="events-heading" className="title-section">

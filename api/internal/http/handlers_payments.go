@@ -247,6 +247,21 @@ func (h *handlers) ReconcileAdminPayment(ctx context.Context, req api.ReconcileA
 	return api.ReconcileAdminPayment200JSONResponse(toAdminPaymentDetail(p)), nil
 }
 
+func (h *handlers) ResolveAdminPaymentReview(ctx context.Context, req api.ResolveAdminPaymentReviewRequestObject) (api.ResolveAdminPaymentReviewResponseObject, error) {
+	who, err := signedIn(ctx)
+	if err != nil {
+		return nil, err
+	}
+	if req.Body == nil {
+		return nil, errBodyRequired
+	}
+	p, err := h.admin.ResolveReview(ctx, who, req.PaymentId, req.Body.ReviewReason, req.Body.Note)
+	if err != nil {
+		return nil, err
+	}
+	return api.ResolveAdminPaymentReview200JSONResponse(toAdminPaymentDetail(p)), nil
+}
+
 func (h *handlers) GetAdminWallet(ctx context.Context, req api.GetAdminWalletRequestObject) (api.GetAdminWalletResponseObject, error) {
 	who, err := signedIn(ctx)
 	if err != nil {
@@ -267,7 +282,7 @@ func (h *handlers) AdjustAdminWallet(ctx context.Context, req api.AdjustAdminWal
 	if req.Body == nil {
 		return nil, errBodyRequired
 	}
-	w, err := h.admin.AdjustWallet(ctx, who, req.ProfileId, req.Body.DeltaPoints, req.Body.Note)
+	w, err := h.admin.AdjustWallet(ctx, who, req.ProfileId, req.Body.DeltaPoints, req.Body.Note, req.Body.ClientRequestId)
 	if err != nil {
 		return nil, err
 	}

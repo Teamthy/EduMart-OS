@@ -1276,6 +1276,96 @@ func TestPayments(t *testing.T) {
 		}
 	})
 
+	scenario("an adjustment sent twice, one after the other or at once, is made once", func(t *testing.T) {
+		id, me := e.student()
+		path := "/v1/admin/wallets/" + id.String() + "/adjust"
+		body := map[string]any{"deltaPoints": 70, "note": " Bank transfer 9 ", "clientRequestId": uuid.New()}
+		var wg sync.WaitGroup
+		for range 8 {
+			wg.Add(1)
+			go func() {
+				defer wg.Done()
+				if r := e.call("POST", path, body, e.admin); r.status != 200 {
+					t.Errorf("adjust: %d %s", r.status, r.body)
+				}
+			}()
+		}
+		wg.Wait()
+		r := e.call("POST", path, body, e.admin)
+		var w api.AdminWallet
+		r.decode(t, &w)
+		if r.status != 200 || w.Balance != 70 || len(w.Entries) != 1 {
+			t.Fatalf("a repeat: %d %s", r.status, r.body)
+		}
+		if log := e.auditLog(e.admin, "?action=wallet.adjust&entityId="+id.String()); len(log) != 1 {
+			t.Fatalf("%d audit entries, want 1", len(log))
+		}
+		// The same id for something else is refused; a new id is a new change.
+		body["deltaPoints"] = 71
+		if r := e.call("POST", path, body, e.admin); r.status != 409 {
+			t.Fatalf("a used id for another change: %d %s", r.status, r.body)
+		}
+		body["deltaPoints"], body["clientRequestId"] = 70, uuid.New()
+		if r := e.call("POST", path, body, e.admin); r.status != 200 {
+			t.Fatalf("a second change: %d %s", r.status, r.body)
+		}
+		if got := e.wallet(me); got.Balance != 140 {
+			t.Fatalf("balance %d", got.Balance)
+		}
+	})
+
+	scenario("a payment that was dealt with leaves the list to check, and only something new brings it back", func(t *testing.T) {
+		_, me := e.student()
+		p := e.checkout(me, topup(500))
+		resolve := func(reason, note string) response {
+			return e.call("POST", "/v1/admin/payments/"+p.Id.String()+"/resolve-review", map[string]any{"reviewReason": reason, "note": note}, e.admin)
+		}
+		if r := resolve("amount_mismatch", "Nothing to do"); r.status != 409 {
+			t.Fatalf("not waiting to be checked: %d %s", r.status, r.body)
+		}
+		e.fake.set(p.Reference, func(tx *fakeTx) { tx.Status, tx.AmountKobo = "success", 100 })
+		if r := e.deliver(event("charge.success", nextEventID(), p.Reference)); r.status != 200 {
+			t.Fatalf("webhook: %d %s", r.status, r.body)
+		}
+		if got := e.adminPayment(p.Id); !got.Payment.NeedsReview {
+			t.Fatalf("not flagged: %+v", got.Payment)
+		}
+		if r := resolve("amount_mismatch", "   "); r.status != 422 {
+			t.Fatalf("no note: %d %s", r.status, r.body)
+		}
+		if r := resolve("refund.processed", "Looked at something else"); r.status != 409 {
+			t.Fatalf("another reason: %d %s", r.status, r.body)
+		}
+		r := resolve("amount_mismatch", "Refunded the ₦1 in Paystack")
+		var got api.AdminPaymentDetail
+		r.decode(t, &got)
+		if r.status != 200 || got.Payment.NeedsReview || got.Credited || got.Payment.Status != api.PaymentStatusFailed {
+			t.Fatalf("resolve: %d %s", r.status, r.body)
+		}
+		log := e.auditLog(e.admin, "?action=payment.resolve_review&entityId="+p.Id.String())
+		if len(log) != 1 || (*log[0].After)["note"] != "Refunded the ₦1 in Paystack" || (*log[0].Before)["reviewReason"] != "amount_mismatch" {
+			t.Fatalf("the audit log: %+v", log)
+		}
+		// The job and the admin's own check see the same mismatch again: that is not news.
+		e.exec(`UPDATE payments SET created_at = now() - interval '20 minutes' WHERE id = $1`, p.Id)
+		if _, err := e.payments.Reconcile(context.Background(), 0); err != nil {
+			t.Fatal(err)
+		}
+		if r := e.call("POST", "/v1/admin/payments/"+p.Id.String()+"/reconcile", nil, e.admin); r.status != 200 {
+			t.Fatalf("admin reconcile: %d %s", r.status, r.body)
+		}
+		if got := e.adminPayment(p.Id); got.Payment.NeedsReview {
+			t.Fatalf("flagged again for the same thing: %+v", got.Payment)
+		}
+		// A dispute is.
+		if r := e.deliver(event("charge.dispute.create", nextEventID(), p.Reference)); r.status != 200 {
+			t.Fatalf("dispute: %d %s", r.status, r.body)
+		}
+		if got := e.adminPayment(p.Id); !got.Payment.NeedsReview || *got.Payment.ReviewReason != "charge.dispute.create" {
+			t.Fatalf("a dispute after the first was dealt with: %+v", got.Payment)
+		}
+	})
+
 	scenario("only an admin may touch payments and wallets: editors and reviewers are refused", func(t *testing.T) {
 		id, me := e.student()
 		p := e.checkout(me, topup(500))
@@ -1289,6 +1379,7 @@ func TestPayments(t *testing.T) {
 				{"GET", "/v1/admin/payments", nil},
 				{"GET", "/v1/admin/payments/" + p.Id.String(), nil},
 				{"POST", "/v1/admin/payments/" + p.Id.String() + "/reconcile", nil},
+				{"POST", "/v1/admin/payments/" + p.Id.String() + "/resolve-review", map[string]any{"reviewReason": "x", "note": "y"}},
 				{"GET", "/v1/admin/wallets/" + id.String(), nil},
 				{"POST", "/v1/admin/wallets/" + id.String() + "/adjust", map[string]any{"deltaPoints": 50, "note": "For a friend"}},
 			}

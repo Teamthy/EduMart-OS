@@ -166,6 +166,46 @@ func (a *Admin) ReconcilePayment(ctx context.Context, who auth.Identity, id uuid
 	return after, err
 }
 
+// ResolveReview takes a payment off the list of those to check, once a person has dealt with
+// it. reason is the one the admin was looking at: if something new has happened to the payment
+// since, the request is refused so that it is not waved away unseen. It changes no money and
+// no points. Admins only; the note is kept in the audit log.
+func (a *Admin) ResolveReview(ctx context.Context, who auth.Identity, id uuid.UUID, reason, note string) (AdminPayment, error) {
+	actor, role, err := a.staff(ctx, who, RoleAdmin)
+	if err != nil {
+		return AdminPayment{}, err
+	}
+	note = strings.TrimSpace(note)
+	if note == "" || utf8.RuneCountInString(note) > 500 {
+		return AdminPayment{}, Invalid(FieldError{Field: "note", Message: "Say what was done, in up to 500 characters. It is kept in the audit log."})
+	}
+	var out AdminPayment
+	err = a.store.InTx(ctx, func(q db.Querier) error {
+		n, err := q.ResolvePaymentReview(ctx, db.ResolvePaymentReviewParams{ID: id, ReviewReason: reason})
+		if err != nil {
+			return fmt.Errorf("resolve payment review: %w", err)
+		}
+		if out, err = a.loadPayment(ctx, q, id); err != nil {
+			return err
+		}
+		if n == 0 {
+			if out.NeedsReview {
+				return &Error{Code: CodeConflict, Message: "Something new has happened to this payment. Load it again and look at it first."}
+			}
+			return &Error{Code: CodeConflict, Message: "This payment is not waiting to be checked."}
+		}
+		return audit(ctx, q, auditEntry{
+			Actor: &actor.ID, Role: role, Action: "payment.resolve_review", EntityType: "payment", EntityID: id.String(),
+			Before: map[string]any{"needsReview": true, "reviewReason": reason},
+			After:  map[string]any{"needsReview": false, "note": note},
+		})
+	})
+	if err != nil {
+		return AdminPayment{}, err
+	}
+	return out, nil
+}
+
 // AdminWallet is a person's wallet as an admin sees it.
 type AdminWallet struct {
 	ProfileID uuid.UUID
@@ -203,8 +243,9 @@ func (a *Admin) loadAdminWallet(ctx context.Context, q db.Querier, profileID uui
 // AdjustWallet adds points to a person's wallet or takes them away: to make good a payment
 // that went wrong, or to take back points after a refund made in Paystack. The note is
 // required and kept. It never takes a balance below zero. Admins only; recorded in the audit
-// log as well as in the ledger.
-func (a *Admin) AdjustWallet(ctx context.Context, who auth.Identity, profileID uuid.UUID, delta int64, note string) (AdminWallet, error) {
+// log as well as in the ledger. requestID, chosen by the browser, makes a repeat safe: the
+// change is made once and the repeat is answered with the wallet as it is.
+func (a *Admin) AdjustWallet(ctx context.Context, who auth.Identity, profileID uuid.UUID, delta int64, note string, requestID *uuid.UUID) (AdminWallet, error) {
 	actor, role, err := a.staff(ctx, who, RoleAdmin)
 	if err != nil {
 		return AdminWallet{}, err
@@ -223,7 +264,23 @@ func (a *Admin) AdjustWallet(ctx context.Context, who auth.Identity, profileID u
 		} else if err != nil {
 			return fmt.Errorf("get profile %s: %w", profileID, err)
 		}
-		after, err := moveWallet(ctx, q, walletMove{ProfileID: profileID, Delta: delta, Kind: EntryAdjustment, ActorID: &actor.ID, Note: note})
+		if requestID != nil {
+			// The wallet is locked first, so two copies of one request go one after the other.
+			if _, err := q.LockWallet(ctx, profileID); err != nil {
+				return fmt.Errorf("lock wallet: %w", err)
+			}
+			switch made, err := q.GetWalletEntryByRequest(ctx, db.GetWalletEntryByRequestParams{ProfileID: profileID, ClientRequestID: *requestID}); {
+			case store.NotFound(err):
+			case err != nil:
+				return fmt.Errorf("find repeated adjustment: %w", err)
+			case made.Delta != delta || made.Note != note:
+				return &Error{Code: CodeConflict, Message: "This request was already used for a different change. Load the wallet again."}
+			default:
+				out, err = a.loadAdminWallet(ctx, q, profileID, 20, "")
+				return err
+			}
+		}
+		after, err := moveWallet(ctx, q, walletMove{ProfileID: profileID, Delta: delta, Kind: EntryAdjustment, ActorID: &actor.ID, Note: note, RequestID: requestID})
 		if errors.Is(err, errNegativeBalance) {
 			return &Error{Code: CodeConflict, Message: fmt.Sprintf("This wallet holds %d points. A balance cannot go below zero.", after)}
 		}

@@ -143,6 +143,8 @@ type walletMove struct {
 	AttemptID *uuid.UUID
 	ActorID   *uuid.UUID
 	Note      string
+	// RequestID, where set, lets a repeat of the same request be recognised.
+	RequestID *uuid.UUID
 }
 
 // moveWallet is the only code that changes a balance. It must run inside a transaction. It
@@ -162,7 +164,7 @@ func moveWallet(ctx context.Context, q db.Querier, m walletMove) (balance int64,
 	}
 	if _, err := q.InsertWalletEntry(ctx, db.InsertWalletEntryParams{
 		ProfileID: m.ProfileID, Delta: m.Delta, BalanceAfter: after, Kind: m.Kind,
-		PaymentID: m.PaymentID, AttemptID: m.AttemptID, ActorID: m.ActorID, Note: m.Note,
+		PaymentID: m.PaymentID, AttemptID: m.AttemptID, ActorID: m.ActorID, Note: m.Note, ClientRequestID: m.RequestID,
 	}); err != nil {
 		return before, fmt.Errorf("write wallet entry: %w", err)
 	}

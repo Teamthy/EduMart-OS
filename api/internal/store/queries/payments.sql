@@ -42,10 +42,14 @@ RETURNING balance;
 UPDATE wallets SET balance = sqlc.arg('balance') WHERE profile_id = sqlc.arg('profile_id');
 
 -- name: InsertWalletEntry :one
-INSERT INTO wallet_entries (profile_id, delta, balance_after, kind, payment_id, attempt_id, actor_id, note)
+INSERT INTO wallet_entries (profile_id, delta, balance_after, kind, payment_id, attempt_id, actor_id, note, client_request_id)
 VALUES (sqlc.arg('profile_id'), sqlc.arg('delta'), sqlc.arg('balance_after'), sqlc.arg('kind'),
-        sqlc.narg('payment_id'), sqlc.narg('attempt_id'), sqlc.narg('actor_id'), sqlc.arg('note'))
+        sqlc.narg('payment_id'), sqlc.narg('attempt_id'), sqlc.narg('actor_id'), sqlc.arg('note'), sqlc.narg('client_request_id'))
 RETURNING id;
+
+-- name: GetWalletEntryByRequest :one
+SELECT delta, note FROM wallet_entries
+WHERE profile_id = sqlc.arg('profile_id') AND client_request_id = sqlc.arg('client_request_id')::uuid;
 
 -- name: ListWalletEntries :many
 SELECT * FROM wallet_entries
@@ -137,6 +141,10 @@ UPDATE payments SET needs_review = true, review_reason = sqlc.arg('review_reason
 
 -- name: FlagPaymentForReviewByReference :execrows
 UPDATE payments SET needs_review = true, review_reason = sqlc.arg('review_reason') WHERE reference = sqlc.arg('reference');
+
+-- name: ResolvePaymentReview :execrows
+UPDATE payments SET needs_review = false, review_reason = ''
+WHERE id = sqlc.arg('id') AND needs_review AND review_reason = sqlc.arg('review_reason');
 
 -- name: ClearPaymentReview :exec
 UPDATE payments SET needs_review = false, review_reason = '' WHERE id = $1;
