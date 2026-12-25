@@ -53,6 +53,8 @@ services:
     image: supabase/gotrue:v2.177.0
     depends_on:
       db: { condition: service_healthy }
+      # Password-reset and confirmation emails fail without somewhere to send them.
+      mailpit: { condition: service_healthy }
     environment:
       GOTRUE_API_HOST: 0.0.0.0
       GOTRUE_API_PORT: "9999"
