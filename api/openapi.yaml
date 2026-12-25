@@ -17,6 +17,7 @@ tags:
   - name: progress
   - name: reports
   - name: content
+  - name: payments
   - name: admin
 paths:
   /healthz:
@@ -135,6 +136,129 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Profile" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/pricing:
+    get:
+      tags: [payments]
+      operationId: getPricing
+      summary: What a naira buys, what is free, and what things cost in points. Public.
+      security: []
+      responses:
+        "200":
+          description: The pricing in force now. Every number comes from the database and may change.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Pricing" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/me/wallet:
+    get:
+      tags: [payments]
+      operationId: getWallet
+      summary: The signed-in student's points, and what is left of today's free questions and of the free mock exam.
+      responses:
+        "200":
+          description: The wallet, worked out from the database clock at the moment of the request.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Wallet" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/me/wallet/entries:
+    get:
+      tags: [payments]
+      operationId: listWalletEntries
+      summary: Every change to the student's points, newest first.
+      parameters:
+        - { name: limit, in: query, required: false, schema: { type: integer, minimum: 1, maximum: 50, default: 20 } }
+        - { name: cursor, in: query, required: false, schema: { type: string, maxLength: 200 } }
+      responses:
+        "200":
+          description: One page of entries.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/WalletEntryList" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/payments:
+    post:
+      tags: [payments]
+      operationId: createPayment
+      summary: Open a top-up and get the address of Paystack's page to pay it on.
+      description: >
+        The body carries an amount in whole naira and a request id, and nothing else: the
+        limits, the rate and so the points are the server's. Sending the same clientRequestId
+        again returns the same payment and never opens a second transaction; the same id with
+        another amount is refused with 409. Points are credited only after the server has
+        asked Paystack and the amount paid matches; nothing a browser sends can credit them.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PaymentCreate" }
+      responses:
+        "201":
+          description: The payment, pending, with its checkout address. Also the answer to a repeated request.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Payment" }
+        default: { $ref: "#/components/responses/Error" }
+    get:
+      tags: [payments]
+      operationId: listPayments
+      summary: The student's own payments, newest first.
+      parameters:
+        - name: reference
+          in: query
+          required: false
+          description: Only the payment with this reference. Paystack sends the student back with it.
+          schema: { type: string, minLength: 1, maxLength: 100 }
+        - { name: limit, in: query, required: false, schema: { type: integer, minimum: 1, maximum: 50, default: 20 } }
+        - { name: cursor, in: query, required: false, schema: { type: string, maxLength: 200 } }
+      responses:
+        "200":
+          description: One page of payments.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PaymentList" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/payments/{paymentId}:
+    parameters:
+      - { $ref: "#/components/parameters/PaymentId" }
+    get:
+      tags: [payments]
+      operationId: getPayment
+      summary: One of the student's own payments. While it is pending the server may ask Paystack about it.
+      responses:
+        "200":
+          description: The payment as the server knows it now.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Payment" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/webhooks/paystack:
+    post:
+      tags: [payments]
+      operationId: receivePaystackWebhook
+      summary: For Paystack only. Events about payments, signed by Paystack.
+      description: >
+        The body is whatever Paystack sends; it is read only after the signature over its exact
+        bytes has been checked (HMAC-SHA512 with the secret key, in hex, in X-Paystack-Signature).
+        A wrong or missing signature is answered 401 and nothing is kept. Each event is recorded
+        once; sending it again does nothing. A payment is never marked paid on an event's word
+        alone: the server asks Paystack and compares the amount. 503 means the event was
+        recorded but could not be confirmed yet, and should be sent again.
+      security: []
+      parameters:
+        - { name: X-Paystack-Signature, in: header, required: false, schema: { type: string, maxLength: 512 } }
+      responses:
+        "200":
+          description: The event was accepted, now or earlier.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [received]
+                additionalProperties: false
+                properties:
+                  received: { type: boolean }
         default: { $ref: "#/components/responses/Error" }
   /v1/guest-sessions:
     post:
@@ -793,6 +917,95 @@ paths:
             application/json:
               schema: { $ref: "#/components/schemas/StaffMember" }
         default: { $ref: "#/components/responses/Error" }
+  /v1/admin/payments:
+    get:
+      tags: [admin]
+      operationId: listAdminPayments
+      summary: Admins only. Payments, newest first.
+      parameters:
+        - { name: status, in: query, required: false, schema: { $ref: "#/components/schemas/PaymentStatus" } }
+        - { name: profileId, in: query, required: false, schema: { type: string, format: uuid } }
+        - { name: reference, in: query, required: false, schema: { type: string, minLength: 1, maxLength: 100 } }
+        - { name: needsReview, in: query, required: false, schema: { type: boolean } }
+        - { name: limit, in: query, required: false, schema: { type: integer, minimum: 1, maximum: 50, default: 20 } }
+        - { name: cursor, in: query, required: false, schema: { type: string, maxLength: 200 } }
+      responses:
+        "200":
+          description: One page of payments.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AdminPaymentList" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/admin/payments/{paymentId}:
+    parameters:
+      - { $ref: "#/components/parameters/PaymentId" }
+    get:
+      tags: [admin]
+      operationId: getAdminPayment
+      summary: Admins only. One payment with the events Paystack sent about it.
+      responses:
+        "200":
+          description: The payment.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AdminPaymentDetail" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/admin/payments/{paymentId}/reconcile:
+    parameters:
+      - { $ref: "#/components/parameters/PaymentId" }
+    post:
+      tags: [admin]
+      operationId: reconcileAdminPayment
+      summary: Admins only. Ask Paystack about this payment now and apply the answer. Recorded in the audit log.
+      responses:
+        "200":
+          description: The payment after the check.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AdminPaymentDetail" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/admin/wallets/{profileId}:
+    parameters:
+      - { name: profileId, in: path, required: true, schema: { type: string, format: uuid } }
+    get:
+      tags: [admin]
+      operationId: getAdminWallet
+      summary: Admins only. A person's points and the latest entries of their ledger.
+      parameters:
+        - { name: limit, in: query, required: false, schema: { type: integer, minimum: 1, maximum: 50, default: 20 } }
+        - { name: cursor, in: query, required: false, schema: { type: string, maxLength: 200 } }
+      responses:
+        "200":
+          description: The wallet.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AdminWallet" }
+        default: { $ref: "#/components/responses/Error" }
+  /v1/admin/wallets/{profileId}/adjust:
+    parameters:
+      - { name: profileId, in: path, required: true, schema: { type: string, format: uuid } }
+    post:
+      tags: [admin]
+      operationId: adjustAdminWallet
+      summary: Admins only. Add points to a wallet or take them away, with a reason. Never below zero. Recorded in the ledger and the audit log.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [deltaPoints, note]
+              additionalProperties: false
+              properties:
+                deltaPoints: { type: integer, format: int64, minimum: -100000, maximum: 100000, description: Not zero. Negative takes points away. }
+                note: { type: string, minLength: 1, maxLength: 500 }
+      responses:
+        "200":
+          description: The wallet after the change.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AdminWallet" }
+        default: { $ref: "#/components/responses/Error" }
   /v1/admin/audit-log:
     get:
       tags: [admin]
@@ -846,6 +1059,11 @@ components:
       in: path
       required: true
       schema: { type: string, format: uuid }
+    PaymentId:
+      name: paymentId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
     ImportId:
       name: importId
       in: path
@@ -891,8 +1109,25 @@ components:
                 - conflict
                 - rate_limited
                 - internal
+                - daily_limit_reached
+                - points_required
+                - insufficient_points
+                - payments_unavailable
+                - payment_provider_error
             message: { type: string }
             requestId: { type: string }
+            resetsAt:
+              type: string
+              format: date-time
+              description: With daily_limit_reached, when the next day's free questions start (midnight in Nigeria).
+            costPoints:
+              type: integer
+              format: int64
+              description: With daily_limit_reached, points_required and insufficient_points, what the request would cost in points.
+            balancePoints:
+              type: integer
+              format: int64
+              description: With the same three codes, the points the student holds.
             fields:
               type: array
               items:
@@ -1019,9 +1254,186 @@ components:
       type: object
       required: [code, name]
       additionalProperties: false
+      description: >
+        Legacy. Kept so that clients written before points keep working. There are no plans to be on:
+        everyone has the same free allowance and pays for more with points. It is always the
+        free plan. Use `wallet`, GET /v1/me/wallet and GET /v1/pricing.
       properties:
         code: { type: string }
         name: { type: string }
+    Pricing:
+      type: object
+      required: [currency, pointsPerNaira, topupMinNaira, topupMaxNaira, topupPresetsNaira, freeQuestionsPerDay, freeMockExams,
+                 pointsPerExtraQuestion, pointsPerSittingMock, pointsPerSubjectMock, purchasable]
+      additionalProperties: false
+      properties:
+        currency: { type: string, enum: [NGN] }
+        pointsPerNaira: { type: integer, description: Points credited for each naira paid. }
+        topupMinNaira: { type: integer }
+        topupMaxNaira: { type: integer }
+        topupPresetsNaira:
+          type: array
+          description: Amounts to offer as buttons. The student may also type any whole amount within the limits.
+          items: { type: integer }
+        freeQuestionsPerDay: { type: integer, description: Practice questions every student gets each day by Nigeria's calendar without points. }
+        freeMockExams: { type: integer, description: Mock exams every student may start without points; in all and not per day. }
+        pointsPerExtraQuestion: { type: integer, description: The price of each practice question beyond the day's free ones. }
+        pointsPerSittingMock: { type: integer, description: The price of a whole-sitting mock exam once the free one is used. }
+        pointsPerSubjectMock: { type: integer, description: The price of a single-subject mock exam once the free one is used. }
+        purchasable: { type: boolean, description: False while payments are switched off on this server. Top-ups then answer 503. }
+    Wallet:
+      type: object
+      required: [balance, freeQuestionsPerDay, questionsServedToday, freeQuestionsLeftToday, freeMocksLeft, staff, resetsAt]
+      additionalProperties: false
+      properties:
+        balance: { type: integer, format: int64, minimum: 0, description: Points. They do not expire. }
+        freeQuestionsPerDay: { type: integer }
+        questionsServedToday: { type: integer, description: Practice questions served today by Nigeria's calendar; free and paid. }
+        freeQuestionsLeftToday: { type: integer, minimum: 0 }
+        freeMocksLeft: { type: integer, minimum: 0 }
+        staff: { type: boolean, description: True for staff. Nothing is counted against them and nothing is charged. }
+        resetsAt: { type: string, format: date-time, description: The next midnight in Nigeria. The free questions start again then. }
+    WalletSummary:
+      type: object
+      required: [balance]
+      additionalProperties: false
+      description: The balance only. GET /v1/me/wallet has the rest.
+      properties:
+        balance: { type: integer, format: int64, minimum: 0 }
+    WalletEntryKind:
+      type: string
+      enum: [topup, spend, refund, adjustment]
+    WalletEntry:
+      type: object
+      required: [id, delta, balanceAfter, kind, createdAt]
+      additionalProperties: false
+      properties:
+        id: { type: integer, format: int64 }
+        delta: { type: integer, format: int64, description: Points added (positive) or taken (negative). Never zero. }
+        balanceAfter: { type: integer, format: int64, minimum: 0 }
+        kind: { $ref: "#/components/schemas/WalletEntryKind" }
+        paymentId: { type: string, format: uuid, description: The top-up that was credited. }
+        attemptId: { type: string, format: uuid, description: The practice set or mock exam that was paid for. }
+        actorId: { type: string, format: uuid, description: Shown to admins only. The admin who made an adjustment. }
+        note: { type: string, description: Shown to admins only. Why an adjustment was made. }
+        createdAt: { type: string, format: date-time }
+    WalletEntryList:
+      type: object
+      required: [data]
+      additionalProperties: false
+      properties:
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/WalletEntry" }
+        nextCursor: { type: string }
+    PaymentCreate:
+      type: object
+      required: [amountNaira, clientRequestId]
+      additionalProperties: false
+      properties:
+        amountNaira:
+          type: integer
+          minimum: 1
+          maximum: 1000000
+          description: Whole naira. The limits in force are in GET /v1/pricing; an amount outside them is refused with 422.
+        clientRequestId:
+          type: string
+          format: uuid
+          description: Chosen by the client, new for each top-up. Repeating it returns the payment already opened.
+    PaymentStatus:
+      type: string
+      enum: [pending, success, failed, abandoned, refunded]
+    Payment:
+      type: object
+      required: [id, reference, amountKobo, currency, points, status, createdAt]
+      additionalProperties: false
+      properties:
+        id: { type: string, format: uuid }
+        reference: { type: string }
+        amountKobo: { type: integer, format: int64 }
+        currency: { type: string }
+        points: { type: integer, format: int64, description: The points this payment credits when it succeeds. Fixed when the payment was opened. }
+        status: { $ref: "#/components/schemas/PaymentStatus" }
+        authorizationUrl: { type: string, description: Paystack's page for this payment. Present only while it is pending. }
+        failureReason: { type: string }
+        createdAt: { type: string, format: date-time }
+        paidAt: { type: string, format: date-time }
+    PaymentList:
+      type: object
+      required: [data]
+      additionalProperties: false
+      properties:
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/Payment" }
+        nextCursor: { type: string }
+    AdminPayment:
+      type: object
+      required: [id, reference, amountKobo, currency, points, status, needsReview, createdAt, updatedAt]
+      additionalProperties: false
+      properties:
+        id: { type: string, format: uuid }
+        profileId: { type: string, format: uuid, description: Absent once the account has been deleted. }
+        reference: { type: string }
+        amountKobo: { type: integer, format: int64 }
+        currency: { type: string }
+        points: { type: integer, format: int64 }
+        status: { $ref: "#/components/schemas/PaymentStatus" }
+        channel: { type: string }
+        failureReason: { type: string }
+        needsReview: { type: boolean, description: True when a person has to look. Money that does not match or a refund or a dispute. }
+        reviewReason: { type: string }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+        paidAt: { type: string, format: date-time }
+        lastCheckedAt: { type: string, format: date-time, description: When the server last asked Paystack about it. }
+    AdminPaymentList:
+      type: object
+      required: [data]
+      additionalProperties: false
+      properties:
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/AdminPayment" }
+        nextCursor: { type: string }
+    PaymentEvent:
+      type: object
+      required: [id, type, receivedAt]
+      additionalProperties: false
+      properties:
+        id: { type: integer, format: int64 }
+        type: { type: string, example: charge.success }
+        receivedAt: { type: string, format: date-time }
+        processedAt: { type: string, format: date-time }
+    AdminPaymentDetail:
+      type: object
+      required: [payment, events, credited]
+      additionalProperties: false
+      properties:
+        payment: { $ref: "#/components/schemas/AdminPayment" }
+        events:
+          type: array
+          items: { $ref: "#/components/schemas/PaymentEvent" }
+        credited: { type: boolean, description: True when the payment's points are in the wallet's ledger. }
+    AdminWallet:
+      type: object
+      required: [profileId, firstName, balance, entries]
+      additionalProperties: false
+      properties:
+        profileId: { type: string, format: uuid }
+        firstName: { type: string }
+        balance: { type: integer, format: int64, minimum: 0 }
+        entries:
+          type: array
+          items: { $ref: "#/components/schemas/WalletEntry" }
+        nextCursor: { type: string }
+    PaymentCounts:
+      type: object
+      required: [pending, needsReview]
+      additionalProperties: false
+      properties:
+        pending: { type: integer }
+        needsReview: { type: integer }
     ProfileSettings:
       type: object
       required: [fontScale, dataSaver]
@@ -1048,6 +1460,7 @@ components:
           type: array
           items: { $ref: "#/components/schemas/Role" }
         plan: { $ref: "#/components/schemas/Plan" }
+        wallet: { $ref: "#/components/schemas/WalletSummary" }
         settings: { $ref: "#/components/schemas/ProfileSettings" }
         onboarded: { type: boolean }
     ProfileUpdate:
@@ -1272,6 +1685,14 @@ components:
           type: string
           format: uuid
           description: Chosen by the client. Repeating it returns the set already created instead of a new one.
+        usePoints:
+          type: boolean
+          description: >
+            Leaving it out means false.
+            Agree to pay for questions beyond the day's free ones. Points are never spent
+            without it: the set is then cut to the free questions left, or refused with
+            daily_limit_reached when none are. With it and too few points the answer is
+            insufficient_points and nothing is served or charged.
     PracticeSetStatus:
       type: string
       enum: [in_progress, submitted, abandoned]
@@ -1324,6 +1745,10 @@ components:
           type: array
           description: Score by topic, counting answered questions only.
           items: { $ref: "#/components/schemas/TopicScore" }
+        shortenedByLimit:
+          type: boolean
+          description: True when the day's free questions ran out before the set was full and usePoints was not sent. Absent otherwise.
+        pointsCharged: { type: integer, format: int64, description: What the set cost in points. Absent when it cost nothing. }
     TopicScore:
       type: object
       required: [topicId, name, total, answered, correct]
@@ -1419,6 +1844,13 @@ components:
           maxItems: 9
           items: { type: string, pattern: "^[a-z0-9-]+$", maxLength: 80 }
         clientRequestId: { type: string, format: uuid, description: Chosen by the device so a retried start does not start a second exam. }
+        usePoints:
+          type: boolean
+          description: >
+            Leaving it out means false.
+            Agree to pay for a mock exam that is not free. Points are never spent without it:
+            the start is refused with points_required. With it and too few points the answer
+            is insufficient_points and no exam is started.
     MockPlanSubject:
       type: object
       required: [slug, name, questionCount, fullQuestionCount, maxScore]
@@ -1445,6 +1877,9 @@ components:
         fullDurationSeconds: { type: integer }
         maxScore: { type: number }
         shortened: { type: boolean, description: True when the bank holds fewer questions than the real format; the clock is scaled to match. }
+        costPoints: { type: integer, format: int64, description: What starting this exam would cost now. Zero while a free mock exam is left and for staff. }
+        balancePoints: { type: integer, format: int64, description: The points the student holds. }
+        freeMocksLeft: { type: integer, description: Mock exams the student may still start without points. }
     MockStatus:
       type: string
       enum: [in_progress, submitted, auto_submitted]
@@ -1517,6 +1952,7 @@ components:
         correctCount: { type: integer, description: Present once the exam is submitted. }
         score: { type: number, description: Present once the exam is submitted. }
         maxScore: { type: number }
+        pointsCharged: { type: integer, format: int64, description: What starting the exam cost in points. Absent when it was free. }
         subjects:
           type: array
           items: { $ref: "#/components/schemas/MockSubject" }
@@ -1980,6 +2416,7 @@ components:
         questions: { $ref: "#/components/schemas/QuestionCounts" }
         reviewableByMe: { type: integer, description: Questions in review that the caller may publish. }
         openReports: { type: integer, description: Students' reports waiting for an answer. Zero for those who cannot answer them. }
+        payments: { $ref: "#/components/schemas/PaymentCounts" }
         coverage:
           type: array
           description: For each subject of each exam, the published questions a mock can draw on against the number its format asks for.
