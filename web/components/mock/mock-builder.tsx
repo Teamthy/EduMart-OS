@@ -1,13 +1,16 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { ApiError, unwrap, type ExamFormat, type ExamSubject, type MockMode, type MockPlan } from "@/lib/api/client";
-import { formatScore } from "@/lib/format";
+import { formatPoints, formatScore } from "@/lib/format";
 import { inCatalogueOrder, initialSitting, SITTING_SIZE, toggleSitting } from "@/lib/mock/sitting";
 import { formatLength } from "@/lib/mock/timer";
 import { api } from "@/lib/session";
 import { useExamSubjects } from "@/lib/use-catalogue";
+import { shortfall } from "@/lib/wallet/cost";
+import { usePointsGate } from "@/lib/wallet/use-points-gate";
 
 type Review = { plan: MockPlan; slugs: string[]; clientRequestId: string };
 
@@ -21,8 +24,9 @@ function message(err: unknown): string {
  * Choose the subjects, look at what the exam will contain, then start it. What a sitting is,
  * and whether this exam has one, comes from the catalogue; the API checks the choice.
  */
-export function MockBuilder({ examCode, savedSubjectIds, onConflict }: { examCode: string; savedSubjectIds: readonly string[]; onConflict: () => void }) {
+export function MockBuilder({ examCode, savedSubjectIds, staff, onConflict }: { examCode: string; savedSubjectIds: readonly string[]; staff: boolean; onConflict: () => void }) {
   const router = useRouter();
+  const { start: startThroughGate, dialog } = usePointsGate();
   const subjects = useExamSubjects(examCode);
   const list = subjects.status === "ready" ? subjects.data : undefined;
 
@@ -96,8 +100,13 @@ export function MockBuilder({ examCode, savedSubjectIds, onConflict }: { examCod
     setBusy(true);
     setError(null);
     try {
-      const exam = await unwrap(api.POST("/v1/mock-exams", { body: { examCode, subjectSlugs: review.slugs, clientRequestId: review.clientRequestId } }));
-      router.push(`/mock/${exam.id}`);
+      const { slugs: subjectSlugs, clientRequestId } = review;
+      const exam = await startThroughGate({
+        what: "mock",
+        send: (usePoints) => unwrap(api.POST("/v1/mock-exams", { body: { examCode, subjectSlugs, clientRequestId, ...(usePoints ? { usePoints } : {}) } })),
+      });
+      if (exam) router.push(`/mock/${exam.id}`);
+      else setBusy(false);
     } catch (err) {
       setError(message(err));
       setBusy(false);
@@ -106,7 +115,14 @@ export function MockBuilder({ examCode, savedSubjectIds, onConflict }: { examCod
     }
   }
 
-  if (review) return <PlanReview review={review} busy={busy} error={error} onStart={() => void start()} onBack={() => setReview(null)} />;
+  if (review) {
+    return (
+      <>
+        <PlanReview review={review} staff={staff} busy={busy} error={error} onStart={() => void start()} onBack={() => setReview(null)} />
+        {dialog}
+      </>
+    );
+  }
 
   return (
     <form onSubmit={plan} className="mt-5 flex flex-col gap-4 lg:max-w-xl">
@@ -184,7 +200,43 @@ function SubjectBox({ subject, checked, full, onToggle }: { subject: ExamSubject
   );
 }
 
-function PlanReview({ review, busy, error, onStart, onBack }: { review: Review; busy: boolean; error: string | null; onStart: () => void; onBack: () => void }) {
+/** What starting will cost, from the plan itself. An API from before points sends no cost. */
+function PlanCost({ plan }: { plan: MockPlan }) {
+  const { costPoints: cost, balancePoints: balance = 0, freeMocksLeft = 0 } = plan;
+  if (cost === undefined || (cost === 0 && freeMocksLeft === 0)) return null;
+  if (cost === 0) {
+    return (
+      <p className="alert-info" data-testid="plan-cost">
+        {freeMocksLeft === 1 ? "This is your free mock exam. The next one costs points." : `Free. You have ${freeMocksLeft} free mock exams left.`}
+      </p>
+    );
+  }
+  const missing = shortfall({ cost, balance });
+  return (
+    <div className="rounded-row bg-white px-4 text-sm" data-testid="plan-cost">
+      <dl>
+        <div className="flex min-h-12 items-center justify-between gap-3 border-b border-line">
+          <dt className="text-muted">Cost</dt>
+          <dd className="font-bold">{formatPoints(cost)}</dd>
+        </div>
+        <div className="flex min-h-12 items-center justify-between gap-3">
+          <dt className="text-muted">You have</dt>
+          <dd className="font-bold">{formatPoints(balance)}</dd>
+        </div>
+      </dl>
+      {missing > 0 ? (
+        <p className="flex flex-wrap items-center justify-between gap-x-3 border-t border-line py-1">
+          <span>You need {formatPoints(missing)} more.</span>
+          <Link href="/wallet" className="inline-flex min-h-12 items-center font-semibold text-violet underline">
+            Top up
+          </Link>
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+function PlanReview({ review, staff, busy, error, onStart, onBack }: { review: Review; staff: boolean; busy: boolean; error: string | null; onStart: () => void; onBack: () => void }) {
   const { plan } = review;
   const facts: [string, string][] = [
     ["Questions", String(plan.questionCount)],
@@ -222,6 +274,8 @@ function PlanReview({ review, busy, error, onStart, onBack }: { review: Review; 
           Shortened mock: the question bank is still small, so this has {plan.questionCount} questions instead of {plan.fullQuestionCount} and the time is scaled to match.
         </p>
       ) : null}
+
+      {staff ? null : <PlanCost plan={plan} />}
 
       <div>
         <h3 className="label">The rules</h3>

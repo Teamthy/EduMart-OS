@@ -143,7 +143,7 @@ function Stat({ colour, value, label }: { colour: string; value: string; label: 
 }
 
 function WeakTopics({ topics }: { topics: WeakTopic[] }) {
-  const { start, busy } = useStartSet();
+  const { start, busy, dialog } = useStartSet();
   return (
     <section aria-labelledby="weak-heading" data-testid="weak-topics">
       <div className="flex items-baseline justify-between">
@@ -186,6 +186,7 @@ function WeakTopics({ topics }: { topics: WeakTopic[] }) {
           })}
         </ul>
       )}
+      {dialog}
     </section>
   );
 }
