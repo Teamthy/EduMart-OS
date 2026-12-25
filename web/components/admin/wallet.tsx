@@ -100,7 +100,7 @@ function AdjustForm({ wallet, onDone, onUnsure }: { wallet: AdminWallet; onDone:
     try {
       const after = await unwrap(api.POST("/v1/admin/wallets/{profileId}/adjust", { params: { path: { profileId: wallet.profileId } }, body: asking }));
       onDone(after);
-      setDone(`Done: ${adjustmentText(asking.deltaPoints).toLowerCase()}. The balance is now ${formatPoints(after.balance)}.`);
+      setDone(`Done: ${formatPoints(Math.abs(asking.deltaPoints))} ${asking.deltaPoints < 0 ? "taken away" : "added"}. The balance is now ${formatPoints(after.balance)}.`);
       setForm(EMPTY);
       setAsking(null);
     } catch (err) {
@@ -228,8 +228,8 @@ function Ledger({ wallet, busy, error, onMore }: { wallet: AdminWallet; busy: bo
               <tr>
                 <th scope="col" className={TH}>When</th>
                 <th scope="col" className={TH}>What</th>
-                <th scope="col" className={`${TH} text-end`}>Points</th>
-                <th scope="col" className={`${TH} text-end`}>Balance after</th>
+                <th scope="col" className={`${TH} text-end!`}>Points</th>
+                <th scope="col" className={`${TH} text-end!`}>Balance after</th>
                 <th scope="col" className={TH}>Note</th>
                 <th scope="col" className={TH}>Made by</th>
               </tr>

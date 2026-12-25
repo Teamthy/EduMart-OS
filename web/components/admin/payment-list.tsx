@@ -154,8 +154,8 @@ export function PaymentList() {
               <tr>
                 <th scope="col" className={TH}>Reference</th>
                 <th scope="col" className={TH}>Opened</th>
-                <th scope="col" className={`${TH} text-end`}>Amount</th>
-                <th scope="col" className={`${TH} text-end`}>Points</th>
+                <th scope="col" className={`${TH} text-end!`}>Amount</th>
+                <th scope="col" className={`${TH} text-end!`}>Points</th>
                 <th scope="col" className={TH}>Status</th>
                 <th scope="col" className={TH}>Student</th>
               </tr>
