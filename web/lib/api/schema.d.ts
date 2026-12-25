@@ -107,6 +107,117 @@ export interface paths {
         patch: operations["updateMe"];
         trace?: never;
     };
+    "/v1/pricing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What a naira buys, what is free, and what things cost in points. Public. */
+        get: operations["getPricing"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/wallet": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The signed-in student's points, and what is left of today's free questions and of the free mock exam. */
+        get: operations["getWallet"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/wallet/entries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Every change to the student's points, newest first. */
+        get: operations["listWalletEntries"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The student's own payments, newest first. */
+        get: operations["listPayments"];
+        put?: never;
+        /**
+         * Open a top-up and get the address of Paystack's page to pay it on.
+         * @description The body carries an amount in whole naira and a request id, and nothing else: the limits, the rate and so the points are the server's. Sending the same clientRequestId again returns the same payment and never opens a second transaction; the same id with another amount is refused with 409. Points are credited only after the server has asked Paystack and the amount paid matches; nothing a browser sends can credit them.
+         */
+        post: operations["createPayment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/payments/{paymentId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                paymentId: components["parameters"]["PaymentId"];
+            };
+            cookie?: never;
+        };
+        /** One of the student's own payments. While it is pending the server may ask Paystack about it. */
+        get: operations["getPayment"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/webhooks/paystack": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * For Paystack only. Events about payments, signed by Paystack.
+         * @description The body is whatever Paystack sends; it is read only after the signature over its exact bytes has been checked (HMAC-SHA512 with the secret key, in hex, in X-Paystack-Signature). A wrong or missing signature is answered 401 and nothing is kept. Each event is recorded once; sending it again does nothing. A payment is never marked paid on an event's word alone: the server asks Paystack and compares the amount. 503 means the event was recorded but could not be confirmed yet, and should be sent again.
+         */
+        post: operations["receivePaystackWebhook"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/guest-sessions": {
         parameters: {
             query?: never;
@@ -691,6 +802,99 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Admins only. Payments, newest first. */
+        get: operations["listAdminPayments"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/payments/{paymentId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                paymentId: components["parameters"]["PaymentId"];
+            };
+            cookie?: never;
+        };
+        /** Admins only. One payment with the events Paystack sent about it. */
+        get: operations["getAdminPayment"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/payments/{paymentId}/reconcile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                paymentId: components["parameters"]["PaymentId"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Admins only. Ask Paystack about this payment now and apply the answer. Recorded in the audit log. */
+        post: operations["reconcileAdminPayment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/wallets/{profileId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                profileId: string;
+            };
+            cookie?: never;
+        };
+        /** Admins only. A person's points and the latest entries of their ledger. */
+        get: operations["getAdminWallet"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/wallets/{profileId}/adjust": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                profileId: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Admins only. Add points to a wallet or take them away, with a reason. Never below zero. Recorded in the ledger and the audit log. */
+        post: operations["adjustAdminWallet"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/audit-log": {
         parameters: {
             query?: never;
@@ -715,9 +919,24 @@ export interface components {
         ErrorResponse: {
             error: {
                 /** @enum {string} */
-                code: "bad_request" | "validation_failed" | "unauthenticated" | "forbidden" | "account_suspended" | "not_found" | "conflict" | "rate_limited" | "internal";
+                code: "bad_request" | "validation_failed" | "unauthenticated" | "forbidden" | "account_suspended" | "not_found" | "conflict" | "rate_limited" | "internal" | "daily_limit_reached" | "points_required" | "insufficient_points" | "payments_unavailable" | "payment_provider_error";
                 message: string;
                 requestId: string;
+                /**
+                 * Format: date-time
+                 * @description With daily_limit_reached, when the next day's free questions start (midnight in Nigeria).
+                 */
+                resetsAt?: string;
+                /**
+                 * Format: int64
+                 * @description With daily_limit_reached, points_required and insufficient_points, what the request would cost in points.
+                 */
+                costPoints?: number;
+                /**
+                 * Format: int64
+                 * @description With the same three codes, the points the student holds.
+                 */
+                balancePoints?: number;
                 fields?: {
                     field: string;
                     message: string;
@@ -799,9 +1018,194 @@ export interface components {
         };
         /** @enum {string} */
         Role: "student" | "editor" | "reviewer" | "admin";
+        /** @description Legacy. Kept so that clients written before points keep working. There are no plans to be on: everyone has the same free allowance and pays for more with points. It is always the free plan. Use `wallet`, GET /v1/me/wallet and GET /v1/pricing. */
         Plan: {
             code: string;
             name: string;
+        };
+        Pricing: {
+            /** @enum {string} */
+            currency: "NGN";
+            /** @description Points credited for each naira paid. */
+            pointsPerNaira: number;
+            topupMinNaira: number;
+            topupMaxNaira: number;
+            /** @description Amounts to offer as buttons. The student may also type any whole amount within the limits. */
+            topupPresetsNaira: number[];
+            /** @description Practice questions every student gets each day by Nigeria's calendar without points. */
+            freeQuestionsPerDay: number;
+            /** @description Mock exams every student may start without points; in all and not per day. */
+            freeMockExams: number;
+            /** @description The price of each practice question beyond the day's free ones. */
+            pointsPerExtraQuestion: number;
+            /** @description The price of a whole-sitting mock exam once the free one is used. */
+            pointsPerSittingMock: number;
+            /** @description The price of a single-subject mock exam once the free one is used. */
+            pointsPerSubjectMock: number;
+            /** @description False while payments are switched off on this server. Top-ups then answer 503. */
+            purchasable: boolean;
+        };
+        Wallet: {
+            /**
+             * Format: int64
+             * @description Points. They do not expire.
+             */
+            balance: number;
+            freeQuestionsPerDay: number;
+            /** @description Practice questions served today by Nigeria's calendar; free and paid. */
+            questionsServedToday: number;
+            freeQuestionsLeftToday: number;
+            freeMocksLeft: number;
+            /** @description True for staff. Nothing is counted against them and nothing is charged. */
+            staff: boolean;
+            /**
+             * Format: date-time
+             * @description The next midnight in Nigeria. The free questions start again then.
+             */
+            resetsAt: string;
+        };
+        /** @description The balance only. GET /v1/me/wallet has the rest. */
+        WalletSummary: {
+            /** Format: int64 */
+            balance: number;
+        };
+        /** @enum {string} */
+        WalletEntryKind: "topup" | "spend" | "refund" | "adjustment";
+        WalletEntry: {
+            /** Format: int64 */
+            id: number;
+            /**
+             * Format: int64
+             * @description Points added (positive) or taken (negative). Never zero.
+             */
+            delta: number;
+            /** Format: int64 */
+            balanceAfter: number;
+            kind: components["schemas"]["WalletEntryKind"];
+            /**
+             * Format: uuid
+             * @description The top-up that was credited.
+             */
+            paymentId?: string;
+            /**
+             * Format: uuid
+             * @description The practice set or mock exam that was paid for.
+             */
+            attemptId?: string;
+            /**
+             * Format: uuid
+             * @description Shown to admins only. The admin who made an adjustment.
+             */
+            actorId?: string;
+            /** @description Shown to admins only. Why an adjustment was made. */
+            note?: string;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        WalletEntryList: {
+            data: components["schemas"]["WalletEntry"][];
+            nextCursor?: string;
+        };
+        PaymentCreate: {
+            /** @description Whole naira. The limits in force are in GET /v1/pricing; an amount outside them is refused with 422. */
+            amountNaira: number;
+            /**
+             * Format: uuid
+             * @description Chosen by the client, new for each top-up. Repeating it returns the payment already opened.
+             */
+            clientRequestId: string;
+        };
+        /** @enum {string} */
+        PaymentStatus: "pending" | "success" | "failed" | "abandoned" | "refunded";
+        Payment: {
+            /** Format: uuid */
+            id: string;
+            reference: string;
+            /** Format: int64 */
+            amountKobo: number;
+            currency: string;
+            /**
+             * Format: int64
+             * @description The points this payment credits when it succeeds. Fixed when the payment was opened.
+             */
+            points: number;
+            status: components["schemas"]["PaymentStatus"];
+            /** @description Paystack's page for this payment. Present only while it is pending. */
+            authorizationUrl?: string;
+            failureReason?: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            paidAt?: string;
+        };
+        PaymentList: {
+            data: components["schemas"]["Payment"][];
+            nextCursor?: string;
+        };
+        AdminPayment: {
+            /** Format: uuid */
+            id: string;
+            /**
+             * Format: uuid
+             * @description Absent once the account has been deleted.
+             */
+            profileId?: string;
+            reference: string;
+            /** Format: int64 */
+            amountKobo: number;
+            currency: string;
+            /** Format: int64 */
+            points: number;
+            status: components["schemas"]["PaymentStatus"];
+            channel?: string;
+            failureReason?: string;
+            /** @description True when a person has to look. Money that does not match or a refund or a dispute. */
+            needsReview: boolean;
+            reviewReason?: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+            /** Format: date-time */
+            paidAt?: string;
+            /**
+             * Format: date-time
+             * @description When the server last asked Paystack about it.
+             */
+            lastCheckedAt?: string;
+        };
+        AdminPaymentList: {
+            data: components["schemas"]["AdminPayment"][];
+            nextCursor?: string;
+        };
+        PaymentEvent: {
+            /** Format: int64 */
+            id: number;
+            /** @example charge.success */
+            type: string;
+            /** Format: date-time */
+            receivedAt: string;
+            /** Format: date-time */
+            processedAt?: string;
+        };
+        AdminPaymentDetail: {
+            payment: components["schemas"]["AdminPayment"];
+            events: components["schemas"]["PaymentEvent"][];
+            /** @description True when the payment's points are in the wallet's ledger. */
+            credited: boolean;
+        };
+        AdminWallet: {
+            /** Format: uuid */
+            profileId: string;
+            firstName: string;
+            /** Format: int64 */
+            balance: number;
+            entries: components["schemas"]["WalletEntry"][];
+            nextCursor?: string;
+        };
+        PaymentCounts: {
+            pending: number;
+            needsReview: number;
         };
         ProfileSettings: {
             fontScale: number;
@@ -820,6 +1224,7 @@ export interface components {
             subjectIds: string[];
             roles: components["schemas"]["Role"][];
             plan: components["schemas"]["Plan"];
+            wallet?: components["schemas"]["WalletSummary"];
             settings: components["schemas"]["ProfileSettings"];
             onboarded: boolean;
         };
@@ -1004,6 +1409,8 @@ export interface components {
              * @description Chosen by the client. Repeating it returns the set already created instead of a new one.
              */
             clientRequestId?: string;
+            /** @description Leaving it out means false. Agree to pay for questions beyond the day's free ones. Points are never spent without it: the set is then cut to the free questions left, or refused with daily_limit_reached when none are. With it and too few points the answer is insufficient_points and nothing is served or charged. */
+            usePoints?: boolean;
         };
         /** @enum {string} */
         PracticeSetStatus: "in_progress" | "submitted" | "abandoned";
@@ -1045,6 +1452,13 @@ export interface components {
             passages: components["schemas"]["Passage"][];
             /** @description Score by topic, counting answered questions only. */
             topics: components["schemas"]["TopicScore"][];
+            /** @description True when the day's free questions ran out before the set was full and usePoints was not sent. Absent otherwise. */
+            shortenedByLimit?: boolean;
+            /**
+             * Format: int64
+             * @description What the set cost in points. Absent when it cost nothing.
+             */
+            pointsCharged?: number;
         };
         TopicScore: {
             /** Format: uuid */
@@ -1131,6 +1545,8 @@ export interface components {
              * @description Chosen by the device so a retried start does not start a second exam.
              */
             clientRequestId?: string;
+            /** @description Leaving it out means false. Agree to pay for a mock exam that is not free. Points are never spent without it: the start is refused with points_required. With it and too few points the answer is insufficient_points and no exam is started. */
+            usePoints?: boolean;
         };
         MockPlanSubject: {
             slug: string;
@@ -1151,6 +1567,18 @@ export interface components {
             maxScore: number;
             /** @description True when the bank holds fewer questions than the real format; the clock is scaled to match. */
             shortened: boolean;
+            /**
+             * Format: int64
+             * @description What starting this exam would cost now. Zero while a free mock exam is left and for staff.
+             */
+            costPoints?: number;
+            /**
+             * Format: int64
+             * @description The points the student holds.
+             */
+            balancePoints?: number;
+            /** @description Mock exams the student may still start without points. */
+            freeMocksLeft?: number;
         };
         /** @enum {string} */
         MockStatus: "in_progress" | "submitted" | "auto_submitted";
@@ -1227,6 +1655,11 @@ export interface components {
             /** @description Present once the exam is submitted. */
             score?: number;
             maxScore: number;
+            /**
+             * Format: int64
+             * @description What starting the exam cost in points. Absent when it was free.
+             */
+            pointsCharged?: number;
             subjects: components["schemas"]["MockSubject"][];
             questions: components["schemas"]["MockQuestion"][];
             passages: components["schemas"]["Passage"][];
@@ -1588,6 +2021,7 @@ export interface components {
             reviewableByMe: number;
             /** @description Students' reports waiting for an answer. Zero for those who cannot answer them. */
             openReports: number;
+            payments?: components["schemas"]["PaymentCounts"];
             /** @description For each subject of each exam, the published questions a mock can draw on against the number its format asks for. */
             coverage: components["schemas"]["SubjectCoverage"][];
         };
@@ -1632,6 +2066,7 @@ export interface components {
         SetId: string;
         MockId: string;
         QuestionId: string;
+        PaymentId: string;
         ImportId: string;
         IfNoneMatch: string;
     };
@@ -1814,6 +2249,171 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Profile"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    getPricing: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The pricing in force now. Every number comes from the database and may change. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Pricing"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    getWallet: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The wallet, worked out from the database clock at the moment of the request. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Wallet"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    listWalletEntries: {
+        parameters: {
+            query?: {
+                limit?: number;
+                cursor?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One page of entries. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WalletEntryList"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    listPayments: {
+        parameters: {
+            query?: {
+                /** @description Only the payment with this reference. Paystack sends the student back with it. */
+                reference?: string;
+                limit?: number;
+                cursor?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One page of payments. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentList"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    createPayment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PaymentCreate"];
+            };
+        };
+        responses: {
+            /** @description The payment, pending, with its checkout address. Also the answer to a repeated request. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Payment"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    getPayment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                paymentId: components["parameters"]["PaymentId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The payment as the server knows it now. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Payment"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    receivePaystackWebhook: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Paystack-Signature"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The event was accepted, now or earlier. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        received: boolean;
+                    };
                 };
             };
             default: components["responses"]["Error"];
@@ -2737,6 +3337,140 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["StaffMember"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    listAdminPayments: {
+        parameters: {
+            query?: {
+                status?: components["schemas"]["PaymentStatus"];
+                profileId?: string;
+                reference?: string;
+                needsReview?: boolean;
+                limit?: number;
+                cursor?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One page of payments. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPaymentList"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    getAdminPayment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                paymentId: components["parameters"]["PaymentId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The payment. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPaymentDetail"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    reconcileAdminPayment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                paymentId: components["parameters"]["PaymentId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The payment after the check. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPaymentDetail"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    getAdminWallet: {
+        parameters: {
+            query?: {
+                limit?: number;
+                cursor?: string;
+            };
+            header?: never;
+            path: {
+                profileId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The wallet. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminWallet"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    adjustAdminWallet: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                profileId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /**
+                     * Format: int64
+                     * @description Not zero. Negative takes points away.
+                     */
+                    deltaPoints: number;
+                    note: string;
+                };
+            };
+        };
+        responses: {
+            /** @description The wallet after the change. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminWallet"];
                 };
             };
             default: components["responses"]["Error"];

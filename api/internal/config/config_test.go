@@ -86,6 +86,42 @@ func TestLoad(t *testing.T) {
 			wantErr: `"not-a-uuid" is not a user ID`,
 		},
 		{
+			name: "payments are off without a key",
+			env:  map[string]string{"DATABASE_URL": "postgres://x"},
+			check: func(t *testing.T, c Config) {
+				if c.PaymentsEnabled() || c.PaystackBaseURL != "https://api.paystack.co" {
+					t.Fatalf("payments: enabled=%v base=%s", c.PaymentsEnabled(), c.PaystackBaseURL)
+				}
+			},
+		},
+		{
+			name: "a test key with a callback page",
+			env: map[string]string{"DATABASE_URL": "postgres://x", "PAYSTACK_SECRET_KEY": "sk_test_abc",
+				"PAYMENT_CALLBACK_URL": "http://localhost:3000/pay/return"},
+			check: func(t *testing.T, c Config) {
+				if !c.PaymentsEnabled() || c.PaymentCallbackURL != "http://localhost:3000/pay/return" {
+					t.Fatalf("payments: %+v", c.PaymentsEnabled())
+				}
+			},
+		},
+		{
+			name:    "a key needs a callback page",
+			env:     map[string]string{"DATABASE_URL": "postgres://x", "PAYSTACK_SECRET_KEY": "sk_test_abc"},
+			wantErr: "PAYMENT_CALLBACK_URL is required",
+		},
+		{
+			name: "a live key is refused outside production",
+			env: map[string]string{"DATABASE_URL": "postgres://x", "EDUMART_ENV": "staging", "PAYSTACK_SECRET_KEY": "sk_live_abc",
+				"PAYMENT_CALLBACK_URL": "https://staging.example/pay/return"},
+			wantErr: "only production may use one",
+		},
+		{
+			name: "a test key is refused in production",
+			env: map[string]string{"DATABASE_URL": "postgres://x", "EDUMART_ENV": "production", "PAYSTACK_SECRET_KEY": "sk_test_abc",
+				"PAYMENT_CALLBACK_URL": "https://app.example/pay/return"},
+			wantErr: "must be a live key",
+		},
+		{
 			name: "render style port",
 			env:  map[string]string{"DATABASE_URL": "postgres://x", "PORT": "10000"},
 			check: func(t *testing.T, c Config) {
@@ -96,7 +132,8 @@ func TestLoad(t *testing.T) {
 		},
 	}
 	keys := []string{"DATABASE_URL", "ALLOWED_ORIGINS", "DB_MAX_CONNS", "EDUMART_ENV", "PORT",
-		"EDUMART_HTTP_ADDR", "WORKER_DATABASE_URL", "RATE_LIMIT_PER_MINUTE", "TRUST_PROXY", "SHUTDOWN_TIMEOUT", "PREPARE_ON_START", "ADMIN_USER_IDS"}
+		"EDUMART_HTTP_ADDR", "WORKER_DATABASE_URL", "RATE_LIMIT_PER_MINUTE", "TRUST_PROXY", "SHUTDOWN_TIMEOUT", "PREPARE_ON_START", "ADMIN_USER_IDS",
+		"PAYSTACK_SECRET_KEY", "PAYSTACK_BASE_URL", "PAYMENT_CALLBACK_URL"}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			for _, k := range keys {

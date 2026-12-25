@@ -29,6 +29,15 @@ of auth user IDs (Supabase → Authentication → Users → the user's UID), not
 user becomes an admin the next time they sign in and can then give roles to others in the
 admin panel.
 
+**Payments** are off on staging until the owner has a Paystack account: with no
+`PAYSTACK_SECRET_KEY` the app runs, `GET /v1/pricing` says `purchasable: false`, a top-up
+answers 503 and so does the webhook. To switch them on, set on Render (dashboard only, they
+are secrets) `PAYSTACK_SECRET_KEY` to the **test** secret key (`sk_test_…`; staging refuses a
+live key) and `PAYMENT_CALLBACK_URL=https://edumart-os.vercel.app/wallet/return`, then in
+Paystack → Settings → API Keys & Webhooks set the test webhook URL to
+`https://edumart-api-staging.onrender.com/v1/webhooks/paystack`. The steps and what to try
+are in [PAYMENTS.md](PAYMENTS.md).
+
 **Supabase**: Authentication → URL Configuration → Site URL `https://edumart-os.vercel.app`,
 redirect URL `https://edumart-os.vercel.app/**`.
 
@@ -36,7 +45,9 @@ redirect URL `https://edumart-os.vercel.app/**`.
 
 - Migrations and seed data are applied when the API starts, not in a release step.
 - Requests are counted in memory, not in Redis.
-- The background worker does not run.
+- The background worker does not run. For payments that means no reconciliation job: a
+  missed webhook is made good when the student looks at the payment, or when an admin presses
+  "check with Paystack"; unpaid payments are not marked abandoned.
 - Supabase's built-in email sends only a few messages an hour.
 
 Production refuses the first two by configuration. See decisions 45 and 46 in `DECISIONS.md`.

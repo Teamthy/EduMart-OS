@@ -4,6 +4,7 @@ package config
 import (
 	"errors"
 	"fmt"
+	"net/url"
 	"os"
 	"strconv"
 	"strings"
@@ -45,26 +46,39 @@ type Config struct {
 	// token's `sub`), not emails, because an unconfirmed email proves nothing.
 	AdminUserIDs []uuid.UUID
 
+	// Payments. With no secret key payments are switched off: nothing can be bought and the
+	// webhook answers 503. The key is never logged.
+	PaystackSecretKey string
+	PaystackBaseURL   string
+	// PaymentCallbackURL is the web page a student returns to after paying.
+	PaymentCallbackURL string
+
 	SentryDSN       string
 	OTLPEndpoint    string
 	ShutdownTimeout time.Duration
 }
 
+// PaymentsEnabled reports whether a payment provider is configured.
+func (c Config) PaymentsEnabled() bool { return c.PaystackSecretKey != "" }
+
 // Load reads and validates the environment.
 func Load() (Config, error) {
 	c := Config{
-		Env:               get("EDUMART_ENV", "development"),
-		Version:           get("EDUMART_VERSION", "dev"),
-		HTTPAddr:          get("EDUMART_HTTP_ADDR", ":"+get("PORT", "8080")),
-		DatabaseURL:       os.Getenv("DATABASE_URL"),
-		WorkerDatabaseURL: os.Getenv("WORKER_DATABASE_URL"),
-		RedisURL:          os.Getenv("REDIS_URL"),
-		AuthJWKSURL:       os.Getenv("AUTH_JWKS_URL"),
-		AuthJWTSecret:     os.Getenv("AUTH_JWT_SECRET"),
-		AuthIssuer:        os.Getenv("AUTH_ISSUER"),
-		AuthAudience:      get("AUTH_AUDIENCE", "authenticated"),
-		SentryDSN:         os.Getenv("SENTRY_DSN"),
-		OTLPEndpoint:      os.Getenv("OTEL_EXPORTER_OTLP_ENDPOINT"),
+		Env:                get("EDUMART_ENV", "development"),
+		Version:            get("EDUMART_VERSION", "dev"),
+		HTTPAddr:           get("EDUMART_HTTP_ADDR", ":"+get("PORT", "8080")),
+		DatabaseURL:        os.Getenv("DATABASE_URL"),
+		WorkerDatabaseURL:  os.Getenv("WORKER_DATABASE_URL"),
+		RedisURL:           os.Getenv("REDIS_URL"),
+		AuthJWKSURL:        os.Getenv("AUTH_JWKS_URL"),
+		AuthJWTSecret:      os.Getenv("AUTH_JWT_SECRET"),
+		AuthIssuer:         os.Getenv("AUTH_ISSUER"),
+		AuthAudience:       get("AUTH_AUDIENCE", "authenticated"),
+		PaystackSecretKey:  strings.TrimSpace(os.Getenv("PAYSTACK_SECRET_KEY")),
+		PaystackBaseURL:    get("PAYSTACK_BASE_URL", "https://api.paystack.co"),
+		PaymentCallbackURL: os.Getenv("PAYMENT_CALLBACK_URL"),
+		SentryDSN:          os.Getenv("SENTRY_DSN"),
+		OTLPEndpoint:       os.Getenv("OTEL_EXPORTER_OTLP_ENDPOINT"),
 	}
 	if c.WorkerDatabaseURL == "" {
 		c.WorkerDatabaseURL = c.DatabaseURL
@@ -118,12 +132,37 @@ func Load() (Config, error) {
 	if c.RateLimitPerMin < 1 {
 		errs = append(errs, errors.New("RATE_LIMIT_PER_MINUTE must be at least 1"))
 	}
+	errs = append(errs, c.validatePayments()...)
 	for _, o := range c.AllowedOrigins {
 		if o == "*" {
 			errs = append(errs, errors.New("ALLOWED_ORIGINS must list origins; * is not allowed"))
 		}
 	}
 	return c, errors.Join(errs...)
+}
+
+// validatePayments checks the payment settings. The messages never repeat the key.
+func (c Config) validatePayments() []error {
+	var errs []error
+	if !c.PaymentsEnabled() {
+		return nil
+	}
+	// A live key outside production would take real money on a test copy; a test key in
+	// production would hand out access for pretend payments.
+	live := strings.HasPrefix(c.PaystackSecretKey, "sk_live_")
+	switch {
+	case c.IsProduction() && !live:
+		errs = append(errs, errors.New("PAYSTACK_SECRET_KEY must be a live key (sk_live_...) in production"))
+	case !c.IsProduction() && live:
+		errs = append(errs, errors.New("PAYSTACK_SECRET_KEY is a live key; only production may use one. Use a test key (sk_test_...)"))
+	}
+	if u, err := url.Parse(c.PaystackBaseURL); err != nil || u.Host == "" || (u.Scheme != "https" && (u.Scheme != "http" || c.IsProduction())) {
+		errs = append(errs, errors.New("PAYSTACK_BASE_URL must be an https address"))
+	}
+	if u, err := url.Parse(c.PaymentCallbackURL); err != nil || u.Host == "" || (u.Scheme != "https" && (u.Scheme != "http" || c.IsProduction())) {
+		errs = append(errs, errors.New("PAYMENT_CALLBACK_URL is required when PAYSTACK_SECRET_KEY is set: the https address of the web page a student returns to after paying"))
+	}
+	return errs
 }
 
 // ValidateAuth checks the settings only the API needs. The worker and the one-off commands

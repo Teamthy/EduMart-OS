@@ -147,3 +147,8 @@ an admin, can import or discard it.
 **Admin → Audit log** (admins only) lists every change made in the admin area: when, who, under
 which role, and what was different afterwards. It can be filtered by the kind of thing, its ID,
 or the account that made the change. Entries cannot be edited or deleted.
+
+## Payments and wallets
+
+Finding a payment, checking it with Paystack, refunds and adjusting a student's points are
+admin-only and described in [PAYMENTS.md](PAYMENTS.md).

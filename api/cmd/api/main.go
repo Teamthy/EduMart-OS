@@ -18,6 +18,7 @@ import (
 	"github.com/teamthy/edumart/api/internal/config"
 	edhttp "github.com/teamthy/edumart/api/internal/http"
 	"github.com/teamthy/edumart/api/internal/jobs"
+	"github.com/teamthy/edumart/api/internal/paystack"
 	"github.com/teamthy/edumart/api/internal/platform"
 	"github.com/teamthy/edumart/api/internal/seed"
 	"github.com/teamthy/edumart/api/internal/service"
@@ -115,6 +116,20 @@ func run() error {
 		log.Info("bootstrap admins configured", "count", len(cfg.AdminUserIDs))
 	}
 	profiles := service.NewProfiles(st, service.WithBootstrapAdmins(cfg.AdminUserIDs))
+	paymentsCfg := service.PaymentsConfig{}
+	if cfg.PaymentsEnabled() {
+		client, err := paystack.New(cfg.PaystackSecretKey, cfg.PaystackBaseURL)
+		if err != nil {
+			return err
+		}
+		paymentsCfg = service.PaymentsConfig{Client: client, SecretKey: cfg.PaystackSecretKey, CallbackURL: cfg.PaymentCallbackURL}
+		log.Info("payments are on", "provider", "paystack")
+	} else {
+		log.Warn("PAYSTACK_SECRET_KEY is not set: payments are off; nothing can be bought and the webhook answers 503")
+	}
+	payments := service.NewPayments(st, profiles, log, paymentsCfg)
+	admin := service.NewAdmin(st, profiles, cfg.AdminUserIDs)
+	admin.UsePayments(payments)
 	handler, err := edhttp.NewRouter(edhttp.Deps{
 		Log:             log,
 		Version:         cfg.Version,
@@ -124,7 +139,8 @@ func run() error {
 		Mock:            service.NewMock(st, profiles),
 		Progress:        service.NewProgress(st, profiles),
 		Reports:         service.NewReports(st, profiles),
-		Admin:           service.NewAdmin(st, profiles, cfg.AdminUserIDs),
+		Admin:           admin,
+		Payments:        payments,
 		Media:           service.NewMedia(st, seeddata.FS),
 		Verifier:        verifier,
 		Limiter:         limiter,

@@ -31,6 +31,7 @@ type Deps struct {
 	Progress        ProgressService
 	Reports         ReportService
 	Admin           AdminService
+	Payments        PaymentService
 	Media           MediaService
 	Verifier        TokenVerifier
 	Limiter         Limiter
@@ -38,7 +39,11 @@ type Deps struct {
 	AllowedOrigins  []string
 	TrustProxy      bool
 	RateLimitPerMin int
-	HSTS            bool
+	// WebhookPerMin and CheckoutPerMin are the two routes with limits of their own. Zero
+	// means the default.
+	WebhookPerMin  int
+	CheckoutPerMin int
+	HSTS           bool
 }
 
 // maxBodyBytes bounds every request body but one. maxImportBodyBytes is for the question
@@ -64,7 +69,7 @@ func NewRouter(d Deps) (http.Handler, error) {
 	spec.Servers = nil
 	secured := securedOperations(spec)
 
-	h := &handlers{version: d.Version, catalogue: d.Catalogue, profiles: d.Profiles, practice: d.Practice, mock: d.Mock, progress: d.Progress, reports: d.Reports, admin: d.Admin, media: d.Media, checks: d.Readiness}
+	h := &handlers{version: d.Version, catalogue: d.Catalogue, profiles: d.Profiles, practice: d.Practice, mock: d.Mock, progress: d.Progress, reports: d.Reports, admin: d.Admin, payments: d.Payments, media: d.Media, checks: d.Readiness}
 	strict := api.NewStrictHandlerWithOptions(h, nil, api.StrictHTTPServerOptions{
 		RequestErrorHandlerFunc: func(w http.ResponseWriter, r *http.Request, _ error) {
 			writeError(w, r, &service.Error{Code: service.CodeBadRequest, Message: "The request could not be read."})
@@ -121,19 +126,33 @@ func NewRouter(d Deps) (http.Handler, error) {
 
 	// Per-route middleware. The generated wrapper applies these last-to-first, so the order a
 	// request sees is: limit by address, authenticate, limit by caller, validate.
+	if d.WebhookPerMin < 1 {
+		d.WebhookPerMin = DefaultWebhookPerMin
+	}
+	if d.CheckoutPerMin < 1 {
+		d.CheckoutPerMin = DefaultCheckoutPerMin
+	}
 	routeMW := []api.MiddlewareFunc{
 		validator,
+		captureRawBody,
+		rateLimitRoute(d.Limiter, d.Log, checkoutRoute, "pay", d.CheckoutPerMin),
 		rateLimitCaller(d.Limiter, d.Log, d.RateLimitPerMin),
 		authenticate(d.Verifier, secured, d.Log),
 		func(next http.Handler) http.Handler {
 			limited := rateLimitAddress(d.Limiter, d.Log, d.RateLimitPerMin, d.TrustProxy)(next)
+			webhook := rateLimitSource(d.Limiter, d.Log, "wh", d.WebhookPerMin, d.TrustProxy)(next)
 			return http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
-				// Probes are called by the platform every few seconds and must never be limited.
-				if !strings.HasPrefix(req.URL.Path, "/v1/") {
+				switch {
+				case !strings.HasPrefix(req.URL.Path, "/v1/"):
+					// Probes are called by the platform every few seconds and must never be limited.
 					next.ServeHTTP(w, req)
-					return
+				case req.Method+" "+chi.RouteContext(req.Context()).RoutePattern() == webhookRoute:
+					// The provider's events have their own allowance, counted per sending
+					// address and apart from everyone else's requests.
+					webhook.ServeHTTP(w, req)
+				default:
+					limited.ServeHTTP(w, req)
 				}
-				limited.ServeHTTP(w, req)
 			})
 		},
 	}

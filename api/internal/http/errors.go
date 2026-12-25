@@ -19,6 +19,12 @@ var statusByCode = map[service.Code]int{
 	service.CodeConflict:         http.StatusConflict,
 	service.CodeRateLimited:      http.StatusTooManyRequests,
 	service.CodeInternal:         http.StatusInternalServerError,
+
+	service.CodeDailyLimit:          http.StatusForbidden,
+	service.CodePointsRequired:      http.StatusForbidden,
+	service.CodeInsufficientPoints:  http.StatusForbidden,
+	service.CodePaymentsUnavailable: http.StatusServiceUnavailable,
+	service.CodePaymentProvider:     http.StatusBadGateway,
 }
 
 // envelope converts any error to the one error shape the API returns. Anything that is not a
@@ -32,6 +38,8 @@ func envelope(r *http.Request, err error) (int, api.ErrorResponse) {
 	body.Error.Code = api.ErrorResponseErrorCode(se.Code)
 	body.Error.Message = se.Message
 	body.Error.RequestId = RequestID(r.Context())
+	body.Error.ResetsAt = se.ResetsAt
+	body.Error.CostPoints, body.Error.BalancePoints = se.CostPoints, se.BalancePoints
 	if len(se.Fields) > 0 {
 		fields := make([]struct {
 			Field   string `json:"field"`

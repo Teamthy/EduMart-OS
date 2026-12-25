@@ -44,6 +44,7 @@ type handlers struct {
 	progress  ProgressService
 	reports   ReportService
 	admin     AdminService
+	payments  PaymentService
 	media     MediaService
 	checks    []ReadinessCheck
 }
@@ -230,6 +231,7 @@ func toProfile(p service.Profile) api.Profile {
 		Id: p.ID, FirstName: p.FirstName, TargetExam: p.TargetExam, ExamYear: p.ExamYear, IsUnder18: p.IsUnder18,
 		GuardianConsent: p.GuardianConsent, TermsAccepted: p.TermsAccepted, Onboarded: p.Onboarded,
 		Plan:       api.Plan{Code: p.Plan.Code, Name: p.Plan.Name},
+		Wallet:     &api.WalletSummary{Balance: p.Points},
 		Settings:   api.ProfileSettings{FontScale: float32(p.Settings.FontScale), DataSaver: p.Settings.DataSaver},
 		SubjectIds: append([]openapi_types.UUID{}, p.SubjectIDs...),
 		Roles:      make([]api.Role, 0, len(p.Roles)),

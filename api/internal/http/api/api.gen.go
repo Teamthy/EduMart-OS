@@ -43,15 +43,20 @@ func (e Direction) Valid() bool {
 
 // Defines values for ErrorResponseErrorCode.
 const (
-	AccountSuspended ErrorResponseErrorCode = "account_suspended"
-	BadRequest       ErrorResponseErrorCode = "bad_request"
-	Conflict         ErrorResponseErrorCode = "conflict"
-	Forbidden        ErrorResponseErrorCode = "forbidden"
-	Internal         ErrorResponseErrorCode = "internal"
-	NotFound         ErrorResponseErrorCode = "not_found"
-	RateLimited      ErrorResponseErrorCode = "rate_limited"
-	Unauthenticated  ErrorResponseErrorCode = "unauthenticated"
-	ValidationFailed ErrorResponseErrorCode = "validation_failed"
+	AccountSuspended     ErrorResponseErrorCode = "account_suspended"
+	BadRequest           ErrorResponseErrorCode = "bad_request"
+	Conflict             ErrorResponseErrorCode = "conflict"
+	DailyLimitReached    ErrorResponseErrorCode = "daily_limit_reached"
+	Forbidden            ErrorResponseErrorCode = "forbidden"
+	InsufficientPoints   ErrorResponseErrorCode = "insufficient_points"
+	Internal             ErrorResponseErrorCode = "internal"
+	NotFound             ErrorResponseErrorCode = "not_found"
+	PaymentProviderError ErrorResponseErrorCode = "payment_provider_error"
+	PaymentsUnavailable  ErrorResponseErrorCode = "payments_unavailable"
+	PointsRequired       ErrorResponseErrorCode = "points_required"
+	RateLimited          ErrorResponseErrorCode = "rate_limited"
+	Unauthenticated      ErrorResponseErrorCode = "unauthenticated"
+	ValidationFailed     ErrorResponseErrorCode = "validation_failed"
 )
 
 // Valid indicates whether the value is a known member of the ErrorResponseErrorCode enum.
@@ -63,11 +68,21 @@ func (e ErrorResponseErrorCode) Valid() bool {
 		return true
 	case Conflict:
 		return true
+	case DailyLimitReached:
+		return true
 	case Forbidden:
+		return true
+	case InsufficientPoints:
 		return true
 	case Internal:
 		return true
 	case NotFound:
+		return true
+	case PaymentProviderError:
+		return true
+	case PaymentsUnavailable:
+		return true
+	case PointsRequired:
 		return true
 	case RateLimited:
 		return true
@@ -299,6 +314,33 @@ func (e OptionLabel) Valid() bool {
 	}
 }
 
+// Defines values for PaymentStatus.
+const (
+	PaymentStatusAbandoned PaymentStatus = "abandoned"
+	PaymentStatusFailed    PaymentStatus = "failed"
+	PaymentStatusPending   PaymentStatus = "pending"
+	PaymentStatusRefunded  PaymentStatus = "refunded"
+	PaymentStatusSuccess   PaymentStatus = "success"
+)
+
+// Valid indicates whether the value is a known member of the PaymentStatus enum.
+func (e PaymentStatus) Valid() bool {
+	switch e {
+	case PaymentStatusAbandoned:
+		return true
+	case PaymentStatusFailed:
+		return true
+	case PaymentStatusPending:
+		return true
+	case PaymentStatusRefunded:
+		return true
+	case PaymentStatusSuccess:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PracticeSetStatus.
 const (
 	PracticeSetStatusAbandoned  PracticeSetStatus = "abandoned"
@@ -335,6 +377,21 @@ func (e PracticeSource) Valid() bool {
 	case PracticeSourceBookmarks:
 		return true
 	case PracticeSourceMissed:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PricingCurrency.
+const (
+	NGN PricingCurrency = "NGN"
+)
+
+// Valid indicates whether the value is a known member of the PricingCurrency enum.
+func (e PricingCurrency) Valid() bool {
+	switch e {
+	case NGN:
 		return true
 	default:
 		return false
@@ -515,6 +572,30 @@ func (e StaffRole) Valid() bool {
 	}
 }
 
+// Defines values for WalletEntryKind.
+const (
+	Adjustment WalletEntryKind = "adjustment"
+	Refund     WalletEntryKind = "refund"
+	Spend      WalletEntryKind = "spend"
+	Topup      WalletEntryKind = "topup"
+)
+
+// Valid indicates whether the value is a known member of the WalletEntryKind enum.
+func (e WalletEntryKind) Valid() bool {
+	switch e {
+	case Adjustment:
+		return true
+	case Refund:
+		return true
+	case Spend:
+		return true
+	case Topup:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GetAdminImportParamsRows.
 const (
 	GetAdminImportParamsRowsAll        GetAdminImportParamsRows = "all"
@@ -603,10 +684,50 @@ type AdminOverview struct {
 
 	// OpenReports Students' reports waiting for an answer. Zero for those who cannot answer them.
 	OpenReports int            `json:"openReports"`
+	Payments    *PaymentCounts `json:"payments,omitempty"`
 	Questions   QuestionCounts `json:"questions"`
 
 	// ReviewableByMe Questions in review that the caller may publish.
 	ReviewableByMe int `json:"reviewableByMe"`
+}
+
+// AdminPayment defines model for AdminPayment.
+type AdminPayment struct {
+	AmountKobo    int64              `json:"amountKobo"`
+	Channel       *string            `json:"channel,omitempty"`
+	CreatedAt     time.Time          `json:"createdAt"`
+	Currency      string             `json:"currency"`
+	FailureReason *string            `json:"failureReason,omitempty"`
+	Id            openapi_types.UUID `json:"id"`
+
+	// LastCheckedAt When the server last asked Paystack about it.
+	LastCheckedAt *time.Time `json:"lastCheckedAt,omitempty"`
+
+	// NeedsReview True when a person has to look. Money that does not match or a refund or a dispute.
+	NeedsReview bool       `json:"needsReview"`
+	PaidAt      *time.Time `json:"paidAt,omitempty"`
+	Points      int64      `json:"points"`
+
+	// ProfileId Absent once the account has been deleted.
+	ProfileId    *openapi_types.UUID `json:"profileId,omitempty"`
+	Reference    string              `json:"reference"`
+	ReviewReason *string             `json:"reviewReason,omitempty"`
+	Status       PaymentStatus       `json:"status"`
+	UpdatedAt    time.Time           `json:"updatedAt"`
+}
+
+// AdminPaymentDetail defines model for AdminPaymentDetail.
+type AdminPaymentDetail struct {
+	// Credited True when the payment's points are in the wallet's ledger.
+	Credited bool           `json:"credited"`
+	Events   []PaymentEvent `json:"events"`
+	Payment  AdminPayment   `json:"payment"`
+}
+
+// AdminPaymentList defines model for AdminPaymentList.
+type AdminPaymentList struct {
+	Data       []AdminPayment `json:"data"`
+	NextCursor *string        `json:"nextCursor,omitempty"`
 }
 
 // AdminQuestion The staff view of a question. It includes the answer key and is never sent to students.
@@ -726,6 +847,15 @@ type AdminReportList struct {
 	NextCursor *string               `json:"nextCursor,omitempty"`
 }
 
+// AdminWallet defines model for AdminWallet.
+type AdminWallet struct {
+	Balance    int64              `json:"balance"`
+	Entries    []WalletEntry      `json:"entries"`
+	FirstName  string             `json:"firstName"`
+	NextCursor *string            `json:"nextCursor,omitempty"`
+	ProfileId  openapi_types.UUID `json:"profileId"`
+}
+
 // AuditEntry defines model for AuditEntry.
 type AuditEntry struct {
 	Action    string              `json:"action"`
@@ -767,13 +897,21 @@ type Direction string
 // ErrorResponse defines model for ErrorResponse.
 type ErrorResponse struct {
 	Error struct {
-		Code   ErrorResponseErrorCode `json:"code"`
-		Fields *[]struct {
+		// BalancePoints With the same three codes, the points the student holds.
+		BalancePoints *int64                 `json:"balancePoints,omitempty"`
+		Code          ErrorResponseErrorCode `json:"code"`
+
+		// CostPoints With daily_limit_reached, points_required and insufficient_points, what the request would cost in points.
+		CostPoints *int64 `json:"costPoints,omitempty"`
+		Fields     *[]struct {
 			Field   string `json:"field"`
 			Message string `json:"message"`
 		} `json:"fields,omitempty"`
 		Message   string `json:"message"`
 		RequestId string `json:"requestId"`
+
+		// ResetsAt With daily_limit_reached, when the next day's free questions start (midnight in Nigeria).
+		ResetsAt *time.Time `json:"resetsAt,omitempty"`
 	} `json:"error"`
 }
 
@@ -1006,8 +1144,11 @@ type MockExam struct {
 	MaxScore            float32            `json:"maxScore"`
 
 	// Mode A full sitting of several subjects on one clock, or one subject's paper.
-	Mode             MockMode       `json:"mode"`
-	Passages         []Passage      `json:"passages"`
+	Mode     MockMode  `json:"mode"`
+	Passages []Passage `json:"passages"`
+
+	// PointsCharged What starting the exam cost in points. Absent when it was free.
+	PointsCharged    *int64         `json:"pointsCharged,omitempty"`
 	QuestionCount    int            `json:"questionCount"`
 	Questions        []MockQuestion `json:"questions"`
 	RemainingSeconds int            `json:"remainingSeconds"`
@@ -1034,6 +1175,9 @@ type MockExamCreate struct {
 	ClientRequestId *openapi_types.UUID `json:"clientRequestId,omitempty"`
 	ExamCode        string              `json:"examCode"`
 	SubjectSlugs    []string            `json:"subjectSlugs"`
+
+	// UsePoints Leaving it out means false. Agree to pay for a mock exam that is not free. Points are never spent without it: the start is refused with points_required. With it and too few points the answer is insufficient_points and no exam is started.
+	UsePoints *bool `json:"usePoints,omitempty"`
 }
 
 // MockExamList defines model for MockExamList.
@@ -1074,8 +1218,16 @@ type MockMode string
 
 // MockPlan defines model for MockPlan.
 type MockPlan struct {
-	DurationSeconds     int     `json:"durationSeconds"`
-	ExamCode            string  `json:"examCode"`
+	// BalancePoints The points the student holds.
+	BalancePoints *int64 `json:"balancePoints,omitempty"`
+
+	// CostPoints What starting this exam would cost now. Zero while a free mock exam is left and for staff.
+	CostPoints      *int64 `json:"costPoints,omitempty"`
+	DurationSeconds int    `json:"durationSeconds"`
+	ExamCode        string `json:"examCode"`
+
+	// FreeMocksLeft Mock exams the student may still start without points.
+	FreeMocksLeft       *int    `json:"freeMocksLeft,omitempty"`
 	FullDurationSeconds int     `json:"fullDurationSeconds"`
 	FullQuestionCount   int     `json:"fullQuestionCount"`
 	MaxScore            float32 `json:"maxScore"`
@@ -1204,13 +1356,65 @@ type Passage struct {
 	Title string             `json:"title"`
 }
 
+// Payment defines model for Payment.
+type Payment struct {
+	AmountKobo int64 `json:"amountKobo"`
+
+	// AuthorizationUrl Paystack's page for this payment. Present only while it is pending.
+	AuthorizationUrl *string            `json:"authorizationUrl,omitempty"`
+	CreatedAt        time.Time          `json:"createdAt"`
+	Currency         string             `json:"currency"`
+	FailureReason    *string            `json:"failureReason,omitempty"`
+	Id               openapi_types.UUID `json:"id"`
+	PaidAt           *time.Time         `json:"paidAt,omitempty"`
+
+	// Points The points this payment credits when it succeeds. Fixed when the payment was opened.
+	Points    int64         `json:"points"`
+	Reference string        `json:"reference"`
+	Status    PaymentStatus `json:"status"`
+}
+
+// PaymentCounts defines model for PaymentCounts.
+type PaymentCounts struct {
+	NeedsReview int `json:"needsReview"`
+	Pending     int `json:"pending"`
+}
+
+// PaymentCreate defines model for PaymentCreate.
+type PaymentCreate struct {
+	// AmountNaira Whole naira. The limits in force are in GET /v1/pricing; an amount outside them is refused with 422.
+	AmountNaira int `json:"amountNaira"`
+
+	// ClientRequestId Chosen by the client, new for each top-up. Repeating it returns the payment already opened.
+	ClientRequestId openapi_types.UUID `json:"clientRequestId"`
+}
+
+// PaymentEvent defines model for PaymentEvent.
+type PaymentEvent struct {
+	Id          int64      `json:"id"`
+	ProcessedAt *time.Time `json:"processedAt,omitempty"`
+	ReceivedAt  time.Time  `json:"receivedAt"`
+
+	// Type Example: charge.success
+	Type string `json:"type"`
+}
+
+// PaymentList defines model for PaymentList.
+type PaymentList struct {
+	Data       []Payment `json:"data"`
+	NextCursor *string   `json:"nextCursor,omitempty"`
+}
+
+// PaymentStatus defines model for PaymentStatus.
+type PaymentStatus string
+
 // PersonRef defines model for PersonRef.
 type PersonRef struct {
 	FirstName string             `json:"firstName"`
 	Id        openapi_types.UUID `json:"id"`
 }
 
-// Plan defines model for Plan.
+// Plan Legacy. Kept so that clients written before points keep working. There are no plans to be on: everyone has the same free allowance and pays for more with points. It is always the free plan. Use `wallet`, GET /v1/me/wallet and GET /v1/pricing.
 type Plan struct {
 	Code string `json:"code"`
 	Name string `json:"name"`
@@ -1276,12 +1480,18 @@ type PracticeSet struct {
 	FinishedAt    *time.Time         `json:"finishedAt,omitempty"`
 	Id            openapi_types.UUID `json:"id"`
 	Passages      []Passage          `json:"passages"`
+
+	// PointsCharged What the set cost in points. Absent when it cost nothing.
+	PointsCharged *int64             `json:"pointsCharged,omitempty"`
 	QuestionCount int                `json:"questionCount"`
 	Questions     []PracticeQuestion `json:"questions"`
-	StartedAt     time.Time          `json:"startedAt"`
-	Status        PracticeSetStatus  `json:"status"`
-	SubjectName   string             `json:"subjectName"`
-	SubjectSlug   string             `json:"subjectSlug"`
+
+	// ShortenedByLimit True when the day's free questions ran out before the set was full and usePoints was not sent. Absent otherwise.
+	ShortenedByLimit *bool             `json:"shortenedByLimit,omitempty"`
+	StartedAt        time.Time         `json:"startedAt"`
+	Status           PracticeSetStatus `json:"status"`
+	SubjectName      string            `json:"subjectName"`
+	SubjectSlug      string            `json:"subjectSlug"`
 
 	// Topics Score by topic, counting answered questions only.
 	Topics []TopicScore `json:"topics"`
@@ -1300,7 +1510,10 @@ type PracticeSetCreate struct {
 
 	// TopicIds Empty or omitted means every topic.
 	TopicIds *[]openapi_types.UUID `json:"topicIds,omitempty"`
-	Year     *int                  `json:"year,omitempty"`
+
+	// UsePoints Leaving it out means false. Agree to pay for questions beyond the day's free ones. Points are never spent without it: the set is then cut to the free questions left, or refused with daily_limit_reached when none are. With it and too few points the answer is insufficient_points and nothing is served or charged.
+	UsePoints *bool `json:"usePoints,omitempty"`
+	Year      *int  `json:"year,omitempty"`
 }
 
 // PracticeSetList defines model for PracticeSetList.
@@ -1331,6 +1544,40 @@ type PracticeSetSummary struct {
 // PracticeSource Where the questions come from. Guests may only use bank.
 type PracticeSource string
 
+// Pricing defines model for Pricing.
+type Pricing struct {
+	Currency PricingCurrency `json:"currency"`
+
+	// FreeMockExams Mock exams every student may start without points; in all and not per day.
+	FreeMockExams int `json:"freeMockExams"`
+
+	// FreeQuestionsPerDay Practice questions every student gets each day by Nigeria's calendar without points.
+	FreeQuestionsPerDay int `json:"freeQuestionsPerDay"`
+
+	// PointsPerExtraQuestion The price of each practice question beyond the day's free ones.
+	PointsPerExtraQuestion int `json:"pointsPerExtraQuestion"`
+
+	// PointsPerNaira Points credited for each naira paid.
+	PointsPerNaira int `json:"pointsPerNaira"`
+
+	// PointsPerSittingMock The price of a whole-sitting mock exam once the free one is used.
+	PointsPerSittingMock int `json:"pointsPerSittingMock"`
+
+	// PointsPerSubjectMock The price of a single-subject mock exam once the free one is used.
+	PointsPerSubjectMock int `json:"pointsPerSubjectMock"`
+
+	// Purchasable False while payments are switched off on this server. Top-ups then answer 503.
+	Purchasable   bool `json:"purchasable"`
+	TopupMaxNaira int  `json:"topupMaxNaira"`
+	TopupMinNaira int  `json:"topupMinNaira"`
+
+	// TopupPresetsNaira Amounts to offer as buttons. The student may also type any whole amount within the limits.
+	TopupPresetsNaira []int `json:"topupPresetsNaira"`
+}
+
+// PricingCurrency defines model for Pricing.Currency.
+type PricingCurrency string
+
 // Problem Why one item of a bulk request was refused. The code is one of the error codes.
 type Problem struct {
 	Code    string `json:"code"`
@@ -1339,20 +1586,25 @@ type Problem struct {
 
 // Profile defines model for Profile.
 type Profile struct {
-	ExamYear        *int                 `json:"examYear,omitempty"`
-	FirstName       string               `json:"firstName"`
-	GuardianConsent bool                 `json:"guardianConsent"`
-	Id              openapi_types.UUID   `json:"id"`
-	IsUnder18       *bool                `json:"isUnder18,omitempty"`
-	Onboarded       bool                 `json:"onboarded"`
-	Plan            Plan                 `json:"plan"`
-	Roles           []Role               `json:"roles"`
-	Settings        ProfileSettings      `json:"settings"`
-	SubjectIds      []openapi_types.UUID `json:"subjectIds"`
+	ExamYear        *int               `json:"examYear,omitempty"`
+	FirstName       string             `json:"firstName"`
+	GuardianConsent bool               `json:"guardianConsent"`
+	Id              openapi_types.UUID `json:"id"`
+	IsUnder18       *bool              `json:"isUnder18,omitempty"`
+	Onboarded       bool               `json:"onboarded"`
+
+	// Plan Legacy. Kept so that clients written before points keep working. There are no plans to be on: everyone has the same free allowance and pays for more with points. It is always the free plan. Use `wallet`, GET /v1/me/wallet and GET /v1/pricing.
+	Plan       Plan                 `json:"plan"`
+	Roles      []Role               `json:"roles"`
+	Settings   ProfileSettings      `json:"settings"`
+	SubjectIds []openapi_types.UUID `json:"subjectIds"`
 
 	// TargetExam Exam code.
 	TargetExam    *string `json:"targetExam,omitempty"`
 	TermsAccepted bool    `json:"termsAccepted"`
+
+	// Wallet The balance only. GET /v1/me/wallet has the rest.
+	Wallet *WalletSummary `json:"wallet,omitempty"`
 }
 
 // ProfileSettings defines model for ProfileSettings.
@@ -1626,6 +1878,60 @@ type TopicScore struct {
 	Total    int                `json:"total"`
 }
 
+// Wallet defines model for Wallet.
+type Wallet struct {
+	// Balance Points. They do not expire.
+	Balance                int64 `json:"balance"`
+	FreeMocksLeft          int   `json:"freeMocksLeft"`
+	FreeQuestionsLeftToday int   `json:"freeQuestionsLeftToday"`
+	FreeQuestionsPerDay    int   `json:"freeQuestionsPerDay"`
+
+	// QuestionsServedToday Practice questions served today by Nigeria's calendar; free and paid.
+	QuestionsServedToday int `json:"questionsServedToday"`
+
+	// ResetsAt The next midnight in Nigeria. The free questions start again then.
+	ResetsAt time.Time `json:"resetsAt"`
+
+	// Staff True for staff. Nothing is counted against them and nothing is charged.
+	Staff bool `json:"staff"`
+}
+
+// WalletEntry defines model for WalletEntry.
+type WalletEntry struct {
+	// ActorId Shown to admins only. The admin who made an adjustment.
+	ActorId *openapi_types.UUID `json:"actorId,omitempty"`
+
+	// AttemptId The practice set or mock exam that was paid for.
+	AttemptId    *openapi_types.UUID `json:"attemptId,omitempty"`
+	BalanceAfter int64               `json:"balanceAfter"`
+	CreatedAt    time.Time           `json:"createdAt"`
+
+	// Delta Points added (positive) or taken (negative). Never zero.
+	Delta int64           `json:"delta"`
+	Id    int64           `json:"id"`
+	Kind  WalletEntryKind `json:"kind"`
+
+	// Note Shown to admins only. Why an adjustment was made.
+	Note *string `json:"note,omitempty"`
+
+	// PaymentId The top-up that was credited.
+	PaymentId *openapi_types.UUID `json:"paymentId,omitempty"`
+}
+
+// WalletEntryKind defines model for WalletEntryKind.
+type WalletEntryKind string
+
+// WalletEntryList defines model for WalletEntryList.
+type WalletEntryList struct {
+	Data       []WalletEntry `json:"data"`
+	NextCursor *string       `json:"nextCursor,omitempty"`
+}
+
+// WalletSummary The balance only. GET /v1/me/wallet has the rest.
+type WalletSummary struct {
+	Balance int64 `json:"balance"`
+}
+
 // WeakTopic defines model for WeakTopic.
 type WeakTopic struct {
 	Attempted   int                `json:"attempted"`
@@ -1648,6 +1954,9 @@ type ImportId = openapi_types.UUID
 
 // MockId defines model for MockId.
 type MockId = openapi_types.UUID
+
+// PaymentId defines model for PaymentId.
+type PaymentId = openapi_types.UUID
 
 // QuestionId defines model for QuestionId.
 type QuestionId = openapi_types.UUID
@@ -1682,6 +1991,16 @@ type GetAdminImportParams struct {
 
 // GetAdminImportParamsRows defines parameters for GetAdminImport.
 type GetAdminImportParamsRows string
+
+// ListAdminPaymentsParams defines parameters for ListAdminPayments.
+type ListAdminPaymentsParams struct {
+	Status      *PaymentStatus      `form:"status,omitempty" json:"status,omitempty"`
+	ProfileId   *openapi_types.UUID `form:"profileId,omitempty" json:"profileId,omitempty"`
+	Reference   *string             `form:"reference,omitempty" json:"reference,omitempty"`
+	NeedsReview *bool               `form:"needsReview,omitempty" json:"needsReview,omitempty"`
+	Limit       *int                `form:"limit,omitempty" json:"limit,omitempty"`
+	Cursor      *string             `form:"cursor,omitempty" json:"cursor,omitempty"`
+}
 
 // ListAdminQuestionsParams defines parameters for ListAdminQuestions.
 type ListAdminQuestionsParams struct {
@@ -1718,6 +2037,19 @@ type ResolveAdminReportJSONBody struct {
 // ResolveAdminReportJSONBodyOutcome defines model for ResolveAdminReportJSONBody.Outcome.
 type ResolveAdminReportJSONBodyOutcome string
 
+// GetAdminWalletParams defines parameters for GetAdminWallet.
+type GetAdminWalletParams struct {
+	Limit  *int    `form:"limit,omitempty" json:"limit,omitempty"`
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+}
+
+// AdjustAdminWalletJSONBody defines body for AdjustAdminWallet for application/json ContentType.
+type AdjustAdminWalletJSONBody struct {
+	// DeltaPoints Not zero. Negative takes points away.
+	DeltaPoints int64  `json:"deltaPoints"`
+	Note        string `json:"note"`
+}
+
 // ListExamsParams defines parameters for ListExams.
 type ListExamsParams struct {
 	IfNoneMatch *IfNoneMatch `json:"If-None-Match,omitempty"`
@@ -1744,10 +2076,24 @@ type GetStudyBankParams struct {
 	SubjectSlug string `form:"subjectSlug" json:"subjectSlug"`
 }
 
+// ListWalletEntriesParams defines parameters for ListWalletEntries.
+type ListWalletEntriesParams struct {
+	Limit  *int    `form:"limit,omitempty" json:"limit,omitempty"`
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+}
+
 // ListMockExamsParams defines parameters for ListMockExams.
 type ListMockExamsParams struct {
 	Limit  *int    `form:"limit,omitempty" json:"limit,omitempty"`
 	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+}
+
+// ListPaymentsParams defines parameters for ListPayments.
+type ListPaymentsParams struct {
+	// Reference Only the payment with this reference. Paystack sends the student back with it.
+	Reference *string `form:"reference,omitempty" json:"reference,omitempty"`
+	Limit     *int    `form:"limit,omitempty" json:"limit,omitempty"`
+	Cursor    *string `form:"cursor,omitempty" json:"cursor,omitempty"`
 }
 
 // ListPracticeSetsParams defines parameters for ListPracticeSets.
@@ -1759,6 +2105,11 @@ type ListPracticeSetsParams struct {
 
 // ListPracticeSetsParamsStatus defines parameters for ListPracticeSets.
 type ListPracticeSetsParamsStatus string
+
+// ReceivePaystackWebhookParams defines parameters for ReceivePaystackWebhook.
+type ReceivePaystackWebhookParams struct {
+	XPaystackSignature *string `json:"X-Paystack-Signature,omitempty"`
+}
 
 // CreateAdminImportJSONRequestBody defines body for CreateAdminImport for application/json ContentType.
 type CreateAdminImportJSONRequestBody = ImportCreate
@@ -1784,6 +2135,9 @@ type ResolveAdminReportJSONRequestBody ResolveAdminReportJSONBody
 // SetAdminStaffRolesJSONRequestBody defines body for SetAdminStaffRoles for application/json ContentType.
 type SetAdminStaffRolesJSONRequestBody = StaffRolesUpdate
 
+// AdjustAdminWalletJSONRequestBody defines body for AdjustAdminWallet for application/json ContentType.
+type AdjustAdminWalletJSONRequestBody AdjustAdminWalletJSONBody
+
 // UpdateMeJSONRequestBody defines body for UpdateMe for application/json ContentType.
 type UpdateMeJSONRequestBody = ProfileUpdate
 
@@ -1798,6 +2152,9 @@ type PlanMockExamJSONRequestBody = MockExamCreate
 
 // SaveMockAnswersJSONRequestBody defines body for SaveMockAnswers for application/json ContentType.
 type SaveMockAnswersJSONRequestBody = MockAnswerSave
+
+// CreatePaymentJSONRequestBody defines body for CreatePayment for application/json ContentType.
+type CreatePaymentJSONRequestBody = PaymentCreate
 
 // CreatePracticeSetJSONRequestBody defines body for CreatePracticeSet for application/json ContentType.
 type CreatePracticeSetJSONRequestBody = PracticeSetCreate
@@ -1837,6 +2194,15 @@ type ServerInterface interface {
 	// GetAdminOverview Staff only. Question counts by status, the review queue, and how full each subject's bank is.
 	// (GET /v1/admin/overview)
 	GetAdminOverview(w http.ResponseWriter, r *http.Request)
+	// ListAdminPayments Admins only. Payments, newest first.
+	// (GET /v1/admin/payments)
+	ListAdminPayments(w http.ResponseWriter, r *http.Request, params ListAdminPaymentsParams)
+	// GetAdminPayment Admins only. One payment with the events Paystack sent about it.
+	// (GET /v1/admin/payments/{paymentId})
+	GetAdminPayment(w http.ResponseWriter, r *http.Request, paymentId PaymentId)
+	// ReconcileAdminPayment Admins only. Ask Paystack about this payment now and apply the answer. Recorded in the audit log.
+	// (POST /v1/admin/payments/{paymentId}/reconcile)
+	ReconcileAdminPayment(w http.ResponseWriter, r *http.Request, paymentId PaymentId)
 	// ListAdminQuestions Staff only. Questions in any status, most recently changed first.
 	// (GET /v1/admin/questions)
 	ListAdminQuestions(w http.ResponseWriter, r *http.Request, params ListAdminQuestionsParams)
@@ -1870,6 +2236,12 @@ type ServerInterface interface {
 	// SetAdminStaffRoles Admins only. Set exactly which staff roles a person holds. An empty list removes them all.
 	// (PUT /v1/admin/staff/{profileId})
 	SetAdminStaffRoles(w http.ResponseWriter, r *http.Request, profileId openapi_types.UUID)
+	// GetAdminWallet Admins only. A person's points and the latest entries of their ledger.
+	// (GET /v1/admin/wallets/{profileId})
+	GetAdminWallet(w http.ResponseWriter, r *http.Request, profileId openapi_types.UUID, params GetAdminWalletParams)
+	// AdjustAdminWallet Admins only. Add points to a wallet or take them away, with a reason. Never below zero. Recorded in the ledger and the audit log.
+	// (POST /v1/admin/wallets/{profileId}/adjust)
+	AdjustAdminWallet(w http.ResponseWriter, r *http.Request, profileId openapi_types.UUID)
 	// DeleteBookmark Remove a saved question.
 	// (DELETE /v1/bookmarks/{questionId})
 	DeleteBookmark(w http.ResponseWriter, r *http.Request, questionId openapi_types.UUID)
@@ -1906,6 +2278,12 @@ type ServerInterface interface {
 	// GetStudyBank How many missed and saved questions the student has in one subject.
 	// (GET /v1/me/study-bank)
 	GetStudyBank(w http.ResponseWriter, r *http.Request, params GetStudyBankParams)
+	// GetWallet The signed-in student's points, and what is left of today's free questions and of the free mock exam.
+	// (GET /v1/me/wallet)
+	GetWallet(w http.ResponseWriter, r *http.Request)
+	// ListWalletEntries Every change to the student's points, newest first.
+	// (GET /v1/me/wallet/entries)
+	ListWalletEntries(w http.ResponseWriter, r *http.Request, params ListWalletEntriesParams)
 	// GetMedia An image used by a question.
 	// (GET /v1/media/{mediaId})
 	GetMedia(w http.ResponseWriter, r *http.Request, mediaId openapi_types.UUID)
@@ -1927,6 +2305,15 @@ type ServerInterface interface {
 	// SubmitMockExam Score the exam on the server and return the result. Calling it again returns the same result.
 	// (POST /v1/mock-exams/{mockId}/submit)
 	SubmitMockExam(w http.ResponseWriter, r *http.Request, mockId MockId)
+	// ListPayments The student's own payments, newest first.
+	// (GET /v1/payments)
+	ListPayments(w http.ResponseWriter, r *http.Request, params ListPaymentsParams)
+	// CreatePayment Open a top-up and get the address of Paystack's page to pay it on.
+	// (POST /v1/payments)
+	CreatePayment(w http.ResponseWriter, r *http.Request)
+	// GetPayment One of the student's own payments. While it is pending the server may ask Paystack about it.
+	// (GET /v1/payments/{paymentId})
+	GetPayment(w http.ResponseWriter, r *http.Request, paymentId PaymentId)
 	// ListPracticeSets The student's practice sets, newest first.
 	// (GET /v1/practice-sets)
 	ListPracticeSets(w http.ResponseWriter, r *http.Request, params ListPracticeSetsParams)
@@ -1942,9 +2329,15 @@ type ServerInterface interface {
 	// FinishPracticeSet Close the set and get the summary. Calling it again returns the same result.
 	// (POST /v1/practice-sets/{setId}/finish)
 	FinishPracticeSet(w http.ResponseWriter, r *http.Request, setId SetId)
+	// GetPricing What a naira buys, what is free, and what things cost in points. Public.
+	// (GET /v1/pricing)
+	GetPricing(w http.ResponseWriter, r *http.Request)
 	// ReportQuestion Report a problem with a question the student was given. Reporting it again while the first report is open returns that report.
 	// (POST /v1/questions/{questionId}/reports)
 	ReportQuestion(w http.ResponseWriter, r *http.Request, questionId QuestionId)
+	// ReceivePaystackWebhook For Paystack only. Events about payments, signed by Paystack.
+	// (POST /v1/webhooks/paystack)
+	ReceivePaystackWebhook(w http.ResponseWriter, r *http.Request, params ReceivePaystackWebhookParams)
 }
 
 // Unimplemented server implementation that returns http.StatusNotImplemented for each endpoint.
@@ -2001,6 +2394,24 @@ func (_ Unimplemented) DiscardAdminImport(w http.ResponseWriter, r *http.Request
 // GetAdminOverview Staff only. Question counts by status, the review queue, and how full each subject's bank is.
 // (GET /v1/admin/overview)
 func (_ Unimplemented) GetAdminOverview(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ListAdminPayments Admins only. Payments, newest first.
+// (GET /v1/admin/payments)
+func (_ Unimplemented) ListAdminPayments(w http.ResponseWriter, r *http.Request, params ListAdminPaymentsParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetAdminPayment Admins only. One payment with the events Paystack sent about it.
+// (GET /v1/admin/payments/{paymentId})
+func (_ Unimplemented) GetAdminPayment(w http.ResponseWriter, r *http.Request, paymentId PaymentId) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ReconcileAdminPayment Admins only. Ask Paystack about this payment now and apply the answer. Recorded in the audit log.
+// (POST /v1/admin/payments/{paymentId}/reconcile)
+func (_ Unimplemented) ReconcileAdminPayment(w http.ResponseWriter, r *http.Request, paymentId PaymentId) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -2067,6 +2478,18 @@ func (_ Unimplemented) ListAdminStaff(w http.ResponseWriter, r *http.Request) {
 // SetAdminStaffRoles Admins only. Set exactly which staff roles a person holds. An empty list removes them all.
 // (PUT /v1/admin/staff/{profileId})
 func (_ Unimplemented) SetAdminStaffRoles(w http.ResponseWriter, r *http.Request, profileId openapi_types.UUID) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetAdminWallet Admins only. A person's points and the latest entries of their ledger.
+// (GET /v1/admin/wallets/{profileId})
+func (_ Unimplemented) GetAdminWallet(w http.ResponseWriter, r *http.Request, profileId openapi_types.UUID, params GetAdminWalletParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// AdjustAdminWallet Admins only. Add points to a wallet or take them away, with a reason. Never below zero. Recorded in the ledger and the audit log.
+// (POST /v1/admin/wallets/{profileId}/adjust)
+func (_ Unimplemented) AdjustAdminWallet(w http.ResponseWriter, r *http.Request, profileId openapi_types.UUID) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -2142,6 +2565,18 @@ func (_ Unimplemented) GetStudyBank(w http.ResponseWriter, r *http.Request, para
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
+// GetWallet The signed-in student's points, and what is left of today's free questions and of the free mock exam.
+// (GET /v1/me/wallet)
+func (_ Unimplemented) GetWallet(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ListWalletEntries Every change to the student's points, newest first.
+// (GET /v1/me/wallet/entries)
+func (_ Unimplemented) ListWalletEntries(w http.ResponseWriter, r *http.Request, params ListWalletEntriesParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
 // GetMedia An image used by a question.
 // (GET /v1/media/{mediaId})
 func (_ Unimplemented) GetMedia(w http.ResponseWriter, r *http.Request, mediaId openapi_types.UUID) {
@@ -2184,6 +2619,24 @@ func (_ Unimplemented) SubmitMockExam(w http.ResponseWriter, r *http.Request, mo
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
+// ListPayments The student's own payments, newest first.
+// (GET /v1/payments)
+func (_ Unimplemented) ListPayments(w http.ResponseWriter, r *http.Request, params ListPaymentsParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// CreatePayment Open a top-up and get the address of Paystack's page to pay it on.
+// (POST /v1/payments)
+func (_ Unimplemented) CreatePayment(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetPayment One of the student's own payments. While it is pending the server may ask Paystack about it.
+// (GET /v1/payments/{paymentId})
+func (_ Unimplemented) GetPayment(w http.ResponseWriter, r *http.Request, paymentId PaymentId) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
 // ListPracticeSets The student's practice sets, newest first.
 // (GET /v1/practice-sets)
 func (_ Unimplemented) ListPracticeSets(w http.ResponseWriter, r *http.Request, params ListPracticeSetsParams) {
@@ -2214,9 +2667,21 @@ func (_ Unimplemented) FinishPracticeSet(w http.ResponseWriter, r *http.Request,
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
+// GetPricing What a naira buys, what is free, and what things cost in points. Public.
+// (GET /v1/pricing)
+func (_ Unimplemented) GetPricing(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
 // ReportQuestion Report a problem with a question the student was given. Reporting it again while the first report is open returns that report.
 // (POST /v1/questions/{questionId}/reports)
 func (_ Unimplemented) ReportQuestion(w http.ResponseWriter, r *http.Request, questionId QuestionId) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ReceivePaystackWebhook For Paystack only. Events about payments, signed by Paystack.
+// (POST /v1/webhooks/paystack)
+func (_ Unimplemented) ReceivePaystackWebhook(w http.ResponseWriter, r *http.Request, params ReceivePaystackWebhookParams) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -2527,6 +2992,156 @@ func (siw *ServerInterfaceWrapper) GetAdminOverview(w http.ResponseWriter, r *ht
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.GetAdminOverview(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListAdminPayments operation middleware
+func (siw *ServerInterfaceWrapper) ListAdminPayments(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListAdminPaymentsParams
+
+	// ------------- Optional query parameter "status" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "status", r.URL.Query(), &params.Status, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "status"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "status", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "profileId" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "profileId", r.URL.Query(), &params.ProfileId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "profileId"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "profileId", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "reference" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "reference", r.URL.Query(), &params.Reference, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "reference"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "reference", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "needsReview" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "needsReview", r.URL.Query(), &params.NeedsReview, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "needsReview"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "needsReview", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "cursor" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "cursor"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cursor", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListAdminPayments(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetAdminPayment operation middleware
+func (siw *ServerInterfaceWrapper) GetAdminPayment(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "paymentId" -------------
+	var paymentId PaymentId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "paymentId", chi.URLParam(r, "paymentId"), &paymentId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "paymentId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetAdminPayment(w, r, paymentId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ReconcileAdminPayment operation middleware
+func (siw *ServerInterfaceWrapper) ReconcileAdminPayment(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "paymentId" -------------
+	var paymentId PaymentId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "paymentId", chi.URLParam(r, "paymentId"), &paymentId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "paymentId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ReconcileAdminPayment(w, r, paymentId)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -2943,6 +3558,87 @@ func (siw *ServerInterfaceWrapper) SetAdminStaffRoles(w http.ResponseWriter, r *
 	handler.ServeHTTP(w, r)
 }
 
+// GetAdminWallet operation middleware
+func (siw *ServerInterfaceWrapper) GetAdminWallet(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "profileId" -------------
+	var profileId openapi_types.UUID
+
+	err = runtime.BindStyledParameterWithOptions("simple", "profileId", chi.URLParam(r, "profileId"), &profileId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "profileId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetAdminWalletParams
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "cursor" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "cursor"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cursor", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetAdminWallet(w, r, profileId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// AdjustAdminWallet operation middleware
+func (siw *ServerInterfaceWrapper) AdjustAdminWallet(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "profileId" -------------
+	var profileId openapi_types.UUID
+
+	err = runtime.BindStyledParameterWithOptions("simple", "profileId", chi.URLParam(r, "profileId"), &profileId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "profileId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.AdjustAdminWallet(w, r, profileId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // DeleteBookmark operation middleware
 func (siw *ServerInterfaceWrapper) DeleteBookmark(w http.ResponseWriter, r *http.Request) {
 
@@ -3275,6 +3971,66 @@ func (siw *ServerInterfaceWrapper) GetStudyBank(w http.ResponseWriter, r *http.R
 	handler.ServeHTTP(w, r)
 }
 
+// GetWallet operation middleware
+func (siw *ServerInterfaceWrapper) GetWallet(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetWallet(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListWalletEntries operation middleware
+func (siw *ServerInterfaceWrapper) ListWalletEntries(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListWalletEntriesParams
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "cursor" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "cursor"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cursor", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListWalletEntries(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // GetMedia operation middleware
 func (siw *ServerInterfaceWrapper) GetMedia(w http.ResponseWriter, r *http.Request) {
 
@@ -3453,6 +4209,105 @@ func (siw *ServerInterfaceWrapper) SubmitMockExam(w http.ResponseWriter, r *http
 	handler.ServeHTTP(w, r)
 }
 
+// ListPayments operation middleware
+func (siw *ServerInterfaceWrapper) ListPayments(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListPaymentsParams
+
+	// ------------- Optional query parameter "reference" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "reference", r.URL.Query(), &params.Reference, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "reference"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "reference", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "cursor" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "cursor"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cursor", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListPayments(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreatePayment operation middleware
+func (siw *ServerInterfaceWrapper) CreatePayment(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreatePayment(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetPayment operation middleware
+func (siw *ServerInterfaceWrapper) GetPayment(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "paymentId" -------------
+	var paymentId PaymentId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "paymentId", chi.URLParam(r, "paymentId"), &paymentId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "paymentId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetPayment(w, r, paymentId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // ListPracticeSets operation middleware
 func (siw *ServerInterfaceWrapper) ListPracticeSets(w http.ResponseWriter, r *http.Request) {
 
@@ -3604,6 +4459,20 @@ func (siw *ServerInterfaceWrapper) FinishPracticeSet(w http.ResponseWriter, r *h
 	handler.ServeHTTP(w, r)
 }
 
+// GetPricing operation middleware
+func (siw *ServerInterfaceWrapper) GetPricing(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetPricing(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // ReportQuestion operation middleware
 func (siw *ServerInterfaceWrapper) ReportQuestion(w http.ResponseWriter, r *http.Request) {
 
@@ -3621,6 +4490,47 @@ func (siw *ServerInterfaceWrapper) ReportQuestion(w http.ResponseWriter, r *http
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.ReportQuestion(w, r, questionId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ReceivePaystackWebhook operation middleware
+func (siw *ServerInterfaceWrapper) ReceivePaystackWebhook(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ReceivePaystackWebhookParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "X-Paystack-Signature" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Paystack-Signature")]; found {
+		var XPaystackSignature string
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Paystack-Signature", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Paystack-Signature", valueList[0], &XPaystackSignature, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Paystack-Signature", Err: err})
+			return
+		}
+
+		params.XPaystackSignature = &XPaystackSignature
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ReceivePaystackWebhook(w, r, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -3766,6 +4676,27 @@ func HandlerWithOptions(si ServerInterface, options ChiServerOptions) http.Handl
 		r.Patch(options.BaseURL+"/v1/me", wrapper.UpdateMe)
 	})
 	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/pricing", wrapper.GetPricing)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/me/wallet", wrapper.GetWallet)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/me/wallet/entries", wrapper.ListWalletEntries)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/payments", wrapper.ListPayments)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/v1/payments", wrapper.CreatePayment)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/payments/{paymentId}", wrapper.GetPayment)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/v1/webhooks/paystack", wrapper.ReceivePaystackWebhook)
+	})
+	r.Group(func(r chi.Router) {
 		r.Post(options.BaseURL+"/v1/guest-sessions", wrapper.CreateGuestSession)
 	})
 	r.Group(func(r chi.Router) {
@@ -3875,6 +4806,21 @@ func HandlerWithOptions(si ServerInterface, options ChiServerOptions) http.Handl
 	})
 	r.Group(func(r chi.Router) {
 		r.Put(options.BaseURL+"/v1/admin/staff/{profileId}", wrapper.SetAdminStaffRoles)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/admin/payments", wrapper.ListAdminPayments)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/admin/payments/{paymentId}", wrapper.GetAdminPayment)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/v1/admin/payments/{paymentId}/reconcile", wrapper.ReconcileAdminPayment)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/v1/admin/wallets/{profileId}", wrapper.GetAdminWallet)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/v1/admin/wallets/{profileId}/adjust", wrapper.AdjustAdminWallet)
 	})
 	r.Group(func(r chi.Router) {
 		r.Get(options.BaseURL+"/v1/admin/audit-log", wrapper.ListAdminAuditLog)
@@ -4207,6 +5153,123 @@ type GetAdminOverviewdefaultJSONResponse struct {
 }
 
 func (response GetAdminOverviewdefaultJSONResponse) VisitGetAdminOverviewResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListAdminPaymentsRequestObject struct {
+	Params ListAdminPaymentsParams
+}
+
+type ListAdminPaymentsResponseObject interface {
+	VisitListAdminPaymentsResponse(w http.ResponseWriter) error
+}
+
+type ListAdminPayments200JSONResponse AdminPaymentList
+
+func (response ListAdminPayments200JSONResponse) VisitListAdminPaymentsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListAdminPaymentsdefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response ListAdminPaymentsdefaultJSONResponse) VisitListAdminPaymentsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetAdminPaymentRequestObject struct {
+	PaymentId PaymentId `json:"paymentId"`
+}
+
+type GetAdminPaymentResponseObject interface {
+	VisitGetAdminPaymentResponse(w http.ResponseWriter) error
+}
+
+type GetAdminPayment200JSONResponse AdminPaymentDetail
+
+func (response GetAdminPayment200JSONResponse) VisitGetAdminPaymentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetAdminPaymentdefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response GetAdminPaymentdefaultJSONResponse) VisitGetAdminPaymentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ReconcileAdminPaymentRequestObject struct {
+	PaymentId PaymentId `json:"paymentId"`
+}
+
+type ReconcileAdminPaymentResponseObject interface {
+	VisitReconcileAdminPaymentResponse(w http.ResponseWriter) error
+}
+
+type ReconcileAdminPayment200JSONResponse AdminPaymentDetail
+
+func (response ReconcileAdminPayment200JSONResponse) VisitReconcileAdminPaymentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ReconcileAdminPaymentdefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response ReconcileAdminPaymentdefaultJSONResponse) VisitReconcileAdminPaymentResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
@@ -4639,6 +5702,86 @@ type SetAdminStaffRolesdefaultJSONResponse struct {
 }
 
 func (response SetAdminStaffRolesdefaultJSONResponse) VisitSetAdminStaffRolesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetAdminWalletRequestObject struct {
+	ProfileId openapi_types.UUID `json:"profileId"`
+	Params    GetAdminWalletParams
+}
+
+type GetAdminWalletResponseObject interface {
+	VisitGetAdminWalletResponse(w http.ResponseWriter) error
+}
+
+type GetAdminWallet200JSONResponse AdminWallet
+
+func (response GetAdminWallet200JSONResponse) VisitGetAdminWalletResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetAdminWalletdefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response GetAdminWalletdefaultJSONResponse) VisitGetAdminWalletResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AdjustAdminWalletRequestObject struct {
+	ProfileId openapi_types.UUID `json:"profileId"`
+	Body      *AdjustAdminWalletJSONRequestBody
+}
+
+type AdjustAdminWalletResponseObject interface {
+	VisitAdjustAdminWalletResponse(w http.ResponseWriter) error
+}
+
+type AdjustAdminWallet200JSONResponse AdminWallet
+
+func (response AdjustAdminWallet200JSONResponse) VisitAdjustAdminWalletResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AdjustAdminWalletdefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response AdjustAdminWalletdefaultJSONResponse) VisitAdjustAdminWalletResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
@@ -5178,6 +6321,83 @@ func (response GetStudyBankdefaultJSONResponse) VisitGetStudyBankResponse(w http
 	return err
 }
 
+type GetWalletRequestObject struct {
+}
+
+type GetWalletResponseObject interface {
+	VisitGetWalletResponse(w http.ResponseWriter) error
+}
+
+type GetWallet200JSONResponse Wallet
+
+func (response GetWallet200JSONResponse) VisitGetWalletResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetWalletdefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response GetWalletdefaultJSONResponse) VisitGetWalletResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListWalletEntriesRequestObject struct {
+	Params ListWalletEntriesParams
+}
+
+type ListWalletEntriesResponseObject interface {
+	VisitListWalletEntriesResponse(w http.ResponseWriter) error
+}
+
+type ListWalletEntries200JSONResponse WalletEntryList
+
+func (response ListWalletEntries200JSONResponse) VisitListWalletEntriesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListWalletEntriesdefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response ListWalletEntriesdefaultJSONResponse) VisitListWalletEntriesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type GetMediaRequestObject struct {
 	MediaId openapi_types.UUID `json:"mediaId"`
 }
@@ -5560,6 +6780,123 @@ func (response SubmitMockExamdefaultJSONResponse) VisitSubmitMockExamResponse(w 
 	return err
 }
 
+type ListPaymentsRequestObject struct {
+	Params ListPaymentsParams
+}
+
+type ListPaymentsResponseObject interface {
+	VisitListPaymentsResponse(w http.ResponseWriter) error
+}
+
+type ListPayments200JSONResponse PaymentList
+
+func (response ListPayments200JSONResponse) VisitListPaymentsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListPaymentsdefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response ListPaymentsdefaultJSONResponse) VisitListPaymentsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreatePaymentRequestObject struct {
+	Body *CreatePaymentJSONRequestBody
+}
+
+type CreatePaymentResponseObject interface {
+	VisitCreatePaymentResponse(w http.ResponseWriter) error
+}
+
+type CreatePayment201JSONResponse Payment
+
+func (response CreatePayment201JSONResponse) VisitCreatePaymentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreatePaymentdefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response CreatePaymentdefaultJSONResponse) VisitCreatePaymentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetPaymentRequestObject struct {
+	PaymentId PaymentId `json:"paymentId"`
+}
+
+type GetPaymentResponseObject interface {
+	VisitGetPaymentResponse(w http.ResponseWriter) error
+}
+
+type GetPayment200JSONResponse Payment
+
+func (response GetPayment200JSONResponse) VisitGetPaymentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetPaymentdefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response GetPaymentdefaultJSONResponse) VisitGetPaymentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type ListPracticeSetsRequestObject struct {
 	Params ListPracticeSetsParams
 }
@@ -5756,6 +7093,44 @@ func (response FinishPracticeSetdefaultJSONResponse) VisitFinishPracticeSetRespo
 	return err
 }
 
+type GetPricingRequestObject struct {
+}
+
+type GetPricingResponseObject interface {
+	VisitGetPricingResponse(w http.ResponseWriter) error
+}
+
+type GetPricing200JSONResponse Pricing
+
+func (response GetPricing200JSONResponse) VisitGetPricingResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetPricingdefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response GetPricingdefaultJSONResponse) VisitGetPricingResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type ReportQuestionRequestObject struct {
 	QuestionId QuestionId `json:"questionId"`
 	Body       *ReportQuestionJSONRequestBody
@@ -5796,6 +7171,47 @@ func (response ReportQuestiondefaultJSONResponse) VisitReportQuestionResponse(w 
 	return err
 }
 
+type ReceivePaystackWebhookRequestObject struct {
+	Params ReceivePaystackWebhookParams
+}
+
+type ReceivePaystackWebhookResponseObject interface {
+	VisitReceivePaystackWebhookResponse(w http.ResponseWriter) error
+}
+
+type ReceivePaystackWebhook200JSONResponse struct {
+	Received bool `json:"received"`
+}
+
+func (response ReceivePaystackWebhook200JSONResponse) VisitReceivePaystackWebhookResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ReceivePaystackWebhookdefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response ReceivePaystackWebhookdefaultJSONResponse) VisitReceivePaystackWebhookResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 // StrictServerInterface represents all server handlers.
 type StrictServerInterface interface {
 	// GetHealth Liveness. Checks nothing outside the process.
@@ -5825,6 +7241,15 @@ type StrictServerInterface interface {
 	// GetAdminOverview Staff only. Question counts by status, the review queue, and how full each subject's bank is.
 	// (GET /v1/admin/overview)
 	GetAdminOverview(ctx context.Context, request GetAdminOverviewRequestObject) (GetAdminOverviewResponseObject, error)
+	// ListAdminPayments Admins only. Payments, newest first.
+	// (GET /v1/admin/payments)
+	ListAdminPayments(ctx context.Context, request ListAdminPaymentsRequestObject) (ListAdminPaymentsResponseObject, error)
+	// GetAdminPayment Admins only. One payment with the events Paystack sent about it.
+	// (GET /v1/admin/payments/{paymentId})
+	GetAdminPayment(ctx context.Context, request GetAdminPaymentRequestObject) (GetAdminPaymentResponseObject, error)
+	// ReconcileAdminPayment Admins only. Ask Paystack about this payment now and apply the answer. Recorded in the audit log.
+	// (POST /v1/admin/payments/{paymentId}/reconcile)
+	ReconcileAdminPayment(ctx context.Context, request ReconcileAdminPaymentRequestObject) (ReconcileAdminPaymentResponseObject, error)
 	// ListAdminQuestions Staff only. Questions in any status, most recently changed first.
 	// (GET /v1/admin/questions)
 	ListAdminQuestions(ctx context.Context, request ListAdminQuestionsRequestObject) (ListAdminQuestionsResponseObject, error)
@@ -5858,6 +7283,12 @@ type StrictServerInterface interface {
 	// SetAdminStaffRoles Admins only. Set exactly which staff roles a person holds. An empty list removes them all.
 	// (PUT /v1/admin/staff/{profileId})
 	SetAdminStaffRoles(ctx context.Context, request SetAdminStaffRolesRequestObject) (SetAdminStaffRolesResponseObject, error)
+	// GetAdminWallet Admins only. A person's points and the latest entries of their ledger.
+	// (GET /v1/admin/wallets/{profileId})
+	GetAdminWallet(ctx context.Context, request GetAdminWalletRequestObject) (GetAdminWalletResponseObject, error)
+	// AdjustAdminWallet Admins only. Add points to a wallet or take them away, with a reason. Never below zero. Recorded in the ledger and the audit log.
+	// (POST /v1/admin/wallets/{profileId}/adjust)
+	AdjustAdminWallet(ctx context.Context, request AdjustAdminWalletRequestObject) (AdjustAdminWalletResponseObject, error)
 	// DeleteBookmark Remove a saved question.
 	// (DELETE /v1/bookmarks/{questionId})
 	DeleteBookmark(ctx context.Context, request DeleteBookmarkRequestObject) (DeleteBookmarkResponseObject, error)
@@ -5894,6 +7325,12 @@ type StrictServerInterface interface {
 	// GetStudyBank How many missed and saved questions the student has in one subject.
 	// (GET /v1/me/study-bank)
 	GetStudyBank(ctx context.Context, request GetStudyBankRequestObject) (GetStudyBankResponseObject, error)
+	// GetWallet The signed-in student's points, and what is left of today's free questions and of the free mock exam.
+	// (GET /v1/me/wallet)
+	GetWallet(ctx context.Context, request GetWalletRequestObject) (GetWalletResponseObject, error)
+	// ListWalletEntries Every change to the student's points, newest first.
+	// (GET /v1/me/wallet/entries)
+	ListWalletEntries(ctx context.Context, request ListWalletEntriesRequestObject) (ListWalletEntriesResponseObject, error)
 	// GetMedia An image used by a question.
 	// (GET /v1/media/{mediaId})
 	GetMedia(ctx context.Context, request GetMediaRequestObject) (GetMediaResponseObject, error)
@@ -5915,6 +7352,15 @@ type StrictServerInterface interface {
 	// SubmitMockExam Score the exam on the server and return the result. Calling it again returns the same result.
 	// (POST /v1/mock-exams/{mockId}/submit)
 	SubmitMockExam(ctx context.Context, request SubmitMockExamRequestObject) (SubmitMockExamResponseObject, error)
+	// ListPayments The student's own payments, newest first.
+	// (GET /v1/payments)
+	ListPayments(ctx context.Context, request ListPaymentsRequestObject) (ListPaymentsResponseObject, error)
+	// CreatePayment Open a top-up and get the address of Paystack's page to pay it on.
+	// (POST /v1/payments)
+	CreatePayment(ctx context.Context, request CreatePaymentRequestObject) (CreatePaymentResponseObject, error)
+	// GetPayment One of the student's own payments. While it is pending the server may ask Paystack about it.
+	// (GET /v1/payments/{paymentId})
+	GetPayment(ctx context.Context, request GetPaymentRequestObject) (GetPaymentResponseObject, error)
 	// ListPracticeSets The student's practice sets, newest first.
 	// (GET /v1/practice-sets)
 	ListPracticeSets(ctx context.Context, request ListPracticeSetsRequestObject) (ListPracticeSetsResponseObject, error)
@@ -5930,9 +7376,15 @@ type StrictServerInterface interface {
 	// FinishPracticeSet Close the set and get the summary. Calling it again returns the same result.
 	// (POST /v1/practice-sets/{setId}/finish)
 	FinishPracticeSet(ctx context.Context, request FinishPracticeSetRequestObject) (FinishPracticeSetResponseObject, error)
+	// GetPricing What a naira buys, what is free, and what things cost in points. Public.
+	// (GET /v1/pricing)
+	GetPricing(ctx context.Context, request GetPricingRequestObject) (GetPricingResponseObject, error)
 	// ReportQuestion Report a problem with a question the student was given. Reporting it again while the first report is open returns that report.
 	// (POST /v1/questions/{questionId}/reports)
 	ReportQuestion(ctx context.Context, request ReportQuestionRequestObject) (ReportQuestionResponseObject, error)
+	// ReceivePaystackWebhook For Paystack only. Events about payments, signed by Paystack.
+	// (POST /v1/webhooks/paystack)
+	ReceivePaystackWebhook(ctx context.Context, request ReceivePaystackWebhookRequestObject) (ReceivePaystackWebhookResponseObject, error)
 }
 
 // StrictHandlerFunc and StrictMiddlewareFunc are type aliases rather than
@@ -6214,6 +7666,84 @@ func (sh *strictHandler) GetAdminOverview(w http.ResponseWriter, r *http.Request
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(GetAdminOverviewResponseObject); ok {
 		if err := validResponse.VisitGetAdminOverviewResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListAdminPayments operation middleware
+func (sh *strictHandler) ListAdminPayments(w http.ResponseWriter, r *http.Request, params ListAdminPaymentsParams) {
+	var request ListAdminPaymentsRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.ListAdminPayments(ctx, request.(ListAdminPaymentsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListAdminPayments")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListAdminPaymentsResponseObject); ok {
+		if err := validResponse.VisitListAdminPaymentsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetAdminPayment operation middleware
+func (sh *strictHandler) GetAdminPayment(w http.ResponseWriter, r *http.Request, paymentId PaymentId) {
+	var request GetAdminPaymentRequestObject
+
+	request.PaymentId = paymentId
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.GetAdminPayment(ctx, request.(GetAdminPaymentRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetAdminPayment")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetAdminPaymentResponseObject); ok {
+		if err := validResponse.VisitGetAdminPaymentResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ReconcileAdminPayment operation middleware
+func (sh *strictHandler) ReconcileAdminPayment(w http.ResponseWriter, r *http.Request, paymentId PaymentId) {
+	var request ReconcileAdminPaymentRequestObject
+
+	request.PaymentId = paymentId
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.ReconcileAdminPayment(ctx, request.(ReconcileAdminPaymentRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ReconcileAdminPayment")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ReconcileAdminPaymentResponseObject); ok {
+		if err := validResponse.VisitReconcileAdminPaymentResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -6543,6 +8073,66 @@ func (sh *strictHandler) SetAdminStaffRoles(w http.ResponseWriter, r *http.Reque
 	}
 }
 
+// GetAdminWallet operation middleware
+func (sh *strictHandler) GetAdminWallet(w http.ResponseWriter, r *http.Request, profileId openapi_types.UUID, params GetAdminWalletParams) {
+	var request GetAdminWalletRequestObject
+
+	request.ProfileId = profileId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.GetAdminWallet(ctx, request.(GetAdminWalletRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetAdminWallet")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetAdminWalletResponseObject); ok {
+		if err := validResponse.VisitGetAdminWalletResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// AdjustAdminWallet operation middleware
+func (sh *strictHandler) AdjustAdminWallet(w http.ResponseWriter, r *http.Request, profileId openapi_types.UUID) {
+	var request AdjustAdminWalletRequestObject
+
+	request.ProfileId = profileId
+
+	var body AdjustAdminWalletJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.AdjustAdminWallet(ctx, request.(AdjustAdminWalletRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "AdjustAdminWallet")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(AdjustAdminWalletResponseObject); ok {
+		if err := validResponse.VisitAdjustAdminWalletResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // DeleteBookmark operation middleware
 func (sh *strictHandler) DeleteBookmark(w http.ResponseWriter, r *http.Request, questionId openapi_types.UUID) {
 	var request DeleteBookmarkRequestObject
@@ -6860,6 +8450,56 @@ func (sh *strictHandler) GetStudyBank(w http.ResponseWriter, r *http.Request, pa
 	}
 }
 
+// GetWallet operation middleware
+func (sh *strictHandler) GetWallet(w http.ResponseWriter, r *http.Request) {
+	var request GetWalletRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.GetWallet(ctx, request.(GetWalletRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetWallet")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetWalletResponseObject); ok {
+		if err := validResponse.VisitGetWalletResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListWalletEntries operation middleware
+func (sh *strictHandler) ListWalletEntries(w http.ResponseWriter, r *http.Request, params ListWalletEntriesParams) {
+	var request ListWalletEntriesRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.ListWalletEntries(ctx, request.(ListWalletEntriesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListWalletEntries")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListWalletEntriesResponseObject); ok {
+		if err := validResponse.VisitListWalletEntriesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // GetMedia operation middleware
 func (sh *strictHandler) GetMedia(w http.ResponseWriter, r *http.Request, mediaId openapi_types.UUID) {
 	var request GetMediaRequestObject
@@ -7059,6 +8699,89 @@ func (sh *strictHandler) SubmitMockExam(w http.ResponseWriter, r *http.Request, 
 	}
 }
 
+// ListPayments operation middleware
+func (sh *strictHandler) ListPayments(w http.ResponseWriter, r *http.Request, params ListPaymentsParams) {
+	var request ListPaymentsRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.ListPayments(ctx, request.(ListPaymentsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListPayments")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListPaymentsResponseObject); ok {
+		if err := validResponse.VisitListPaymentsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreatePayment operation middleware
+func (sh *strictHandler) CreatePayment(w http.ResponseWriter, r *http.Request) {
+	var request CreatePaymentRequestObject
+
+	var body CreatePaymentJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.CreatePayment(ctx, request.(CreatePaymentRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreatePayment")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreatePaymentResponseObject); ok {
+		if err := validResponse.VisitCreatePaymentResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetPayment operation middleware
+func (sh *strictHandler) GetPayment(w http.ResponseWriter, r *http.Request, paymentId PaymentId) {
+	var request GetPaymentRequestObject
+
+	request.PaymentId = paymentId
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.GetPayment(ctx, request.(GetPaymentRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetPayment")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetPaymentResponseObject); ok {
+		if err := validResponse.VisitGetPaymentResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // ListPracticeSets operation middleware
 func (sh *strictHandler) ListPracticeSets(w http.ResponseWriter, r *http.Request, params ListPracticeSetsParams) {
 	var request ListPracticeSetsRequestObject
@@ -7201,6 +8924,30 @@ func (sh *strictHandler) FinishPracticeSet(w http.ResponseWriter, r *http.Reques
 	}
 }
 
+// GetPricing operation middleware
+func (sh *strictHandler) GetPricing(w http.ResponseWriter, r *http.Request) {
+	var request GetPricingRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.GetPricing(ctx, request.(GetPricingRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetPricing")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetPricingResponseObject); ok {
+		if err := validResponse.VisitGetPricingResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // ReportQuestion operation middleware
 func (sh *strictHandler) ReportQuestion(w http.ResponseWriter, r *http.Request, questionId QuestionId) {
 	var request ReportQuestionRequestObject
@@ -7234,202 +8981,283 @@ func (sh *strictHandler) ReportQuestion(w http.ResponseWriter, r *http.Request, 
 	}
 }
 
+// ReceivePaystackWebhook operation middleware
+func (sh *strictHandler) ReceivePaystackWebhook(w http.ResponseWriter, r *http.Request, params ReceivePaystackWebhookParams) {
+	var request ReceivePaystackWebhookRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.ReceivePaystackWebhook(ctx, request.(ReceivePaystackWebhookRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ReceivePaystackWebhook")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ReceivePaystackWebhookResponseObject); ok {
+		if err := validResponse.VisitReceivePaystackWebhookResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // Base64 encoded, compressed with deflate, json marshaled OpenAPI spec.
 // Stored as a slice of fixed-width chunks rather than one concatenated
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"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",
-	"wikd+gQ/2USq27e3/38A",
+	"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",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

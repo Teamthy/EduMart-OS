@@ -343,6 +343,102 @@ original numbering; this table is the current one.
     app and the API deploy separately, so a subject answer from before this change is read
     as "no years" instead of failing.
 
+## Phase 7 — payments, points and the free allowance
+
+90. **Money is points, pay as you go** (owner's choice). A student tops up in naira through
+    Paystack, is credited points, and spends them on what goes beyond the free allowance.
+    There are no plans to buy and no subscriptions. The `plans` and `subscriptions` tables
+    from migration 5 are left in place, unused; `payments.plan_id` is now optional.
+91. **Every number is a placeholder for the owner to confirm, and is data.** ₦1 = 1 point;
+    top-ups of any whole naira from ₦200 to ₦20,000, with ₦200/₦500/₦1,000/₦2,000 offered
+    as buttons; 20 free practice questions per Africa/Lagos day and one free mock exam ever;
+    then 1 point per extra practice question, 20 points for a single-subject mock and 50 for
+    a full sitting. All of it lives in the one row of the `pricing` table and none of it is
+    a constant in code. Points never expire (owner's choice).
+92. **The points a payment credits are fixed when it is opened** and stored on the payment,
+    so changing the rate never alters a payment already under way.
+93. **Spending needs an explicit flag (`usePoints: true`).** Without it the server never
+    takes a point: a practice set is cut to the free questions left (and says so), or is
+    refused with `daily_limit_reached`; a second mock exam is refused with
+    `points_required`. Both refusals carry the cost and the balance so the screen can ask.
+    Why: money must never be spent by accident. A retry, a stale tab, an old version of the
+    app or a mis-tap would otherwise charge a student who believed the thing was free, and
+    a student's trust in the balance is worth more than one saved tap.
+94. **Too few points serves nothing and charges nothing** (`insufficient_points`): never a
+    partly paid set.
+95. **A charge is made in the transaction that creates what is paid for.** If the set or
+    exam is not created, nothing is charged; the ledger also allows one charge per set or
+    exam. Opening it again is free, and a repeated request (same `clientRequestId`) returns
+    the first result and is charged once.
+96. **A mock exam is charged when it starts and is not refunded** if it is abandoned, handed
+    in early or auto-submitted. Mock questions do not count against the day's free practice
+    questions; questions retried from the missed or saved bank do.
+97. **One stored balance per person and an append-only ledger beside it.** Every change
+    locks the wallet row, writes the ledger entry (with the balance it left) and the balance
+    in one transaction. No query updates or deletes a ledger row. A balance cannot go below
+    zero: the code refuses and a CHECK constraint does too. The tests assert after every
+    scenario that each balance equals the sum of its entries.
+98. **Staff are exempt** from the allowance and from charges, so they can try what they
+    manage. **Guests** keep the one free trial set and cannot hold points.
+99. **Payments are verified on the server, never from the client.** A webhook is accepted
+    only if its HMAC-SHA512 signature over the exact bytes received matches; the body is not
+    parsed before that. Even then the event is not believed: the server asks Paystack's
+    verify endpoint, and credits only for `success`, in NGN, for exactly the kobo it asked
+    for. A mismatch marks the payment failed and flags it for an admin.
+100. **Each event is processed exactly once**: events are stored under a unique key
+    (provider, event type and the provider's id) before anything is done, the payment row is
+    locked while it is settled, and the ledger has a unique index on the payment for
+    top-ups. The webhook, the student's status check, the reconciliation job and an admin's
+    check all end in the same settle function.
+101. **A reconciliation job** (worker, every 5 minutes) asks Paystack about payments pending
+    for 10 minutes or more, and closes those still unpaid after 24 hours as abandoned. A
+    payment closed that way and paid later is still honoured: the money is real. A failed
+    payment is asked about for its first 24 hours too, since another card can be tried on the
+    same checkout page. Nothing is closed when Paystack refuses our key: only its "no such
+    transaction" counts as unpaid.
+102. **When Paystack cannot be reached during a webhook, the answer is 503** and the event
+    stays recorded but unprocessed, so Paystack retries it. The alternative, answering 200
+    and relying on the job alone, would delay the points by up to ten minutes for nothing.
+103. **The student's status check may ask Paystack**, at most once every 10 seconds per
+    payment, so points appear even where no webhook arrives (and on staging, where the
+    worker does not run). It grants nothing Paystack does not confirm.
+104. **Idempotency by a client-chosen id** (`clientRequestId`, unique per student), the same
+    way practice sets and mock exams already do it, not through the generic
+    `idempotency_keys` table. The same id returns the same payment and never opens a second
+    Paystack transaction; the same id with another amount is a 409. Separately, an
+    unfinished top-up for the same amount opened in the last 30 minutes is handed back
+    instead of opening another, and a student may have at most 5 unfinished payments.
+105. **Checkout stores the payment first and calls Paystack second.** If Paystack fails, the
+    row is deleted, so nothing blocks a retry. Paystack unreachable or erroring is a 503
+    (`payments_unavailable`); Paystack refusing the request is a 502
+    (`payment_provider_error`). Its own words are logged, not shown.
+106. **With no key, payments are off, not broken**: prices are served with
+    `purchasable: false`, a top-up and the webhook answer 503, and everything else works.
+    A live key is refused outside production and a test key is refused in production, so
+    test money and real money cannot be mixed up. The callback URL is required with a key.
+107. **The key and card details are never logged or stored.** Logs carry references, statuses
+    and error kinds only (a test reads a debug-level log buffer for the key, bearer headers,
+    signatures, card authorisations, emails and checkout addresses). Before a provider
+    answer or event is stored, the reusable card authorisation and the customer are removed.
+108. **Refunds and disputes are flagged, not acted on.** The event marks the payment
+    `needsReview`; no points are taken automatically, because the student may have spent
+    them and a balance cannot go negative. An admin refunds in Paystack and debits what is
+    left with an adjustment. The ledger kind `refund` exists for a later automatic flow and
+    is not written today.
+109. **Admins can adjust a wallet** by up to ±100,000 points with a required note; it is a
+    ledger entry of kind `adjustment`, is written to the audit log, and is refused if it
+    would take the balance below zero. Payment list, detail and "check with Paystack" are
+    admin-only and audited. Staff are not shown a student's checkout address, and a student
+    is not shown which admin adjusted their balance or the note.
+110. **Limits of their own for the two payment routes**: opening a top-up is limited to 10 a
+    minute per student, and the webhook to 600 a minute per sending address (far above what
+    Paystack sends; it keeps a flood of forged events away from the signature check).
+111. **`/v1/me` keeps `plan` and gains `wallet`.** `plan` is always the free plan and is
+    described as legacy in the contract; it stays so that the deployed web app, which reads
+    it, keeps working until its screens move to `wallet`. It can be removed once they have.
+112. **A whole number of naira only.** Kobo amounts would add nothing for a student and
+    invite rounding questions against the points rate.
+
 ### Not yet decided / deferred
 - Sitting a whole past paper as a timed mock (today a year can be practised, not sat).
 - Notifying a student when their report is answered (in-app inbox or e-mail).
@@ -351,6 +447,9 @@ original numbering; this table is the current one.
   editor can only pick an existing one by ID), theory and practical questions, a streaming upload
   for files beyond 2 MB, and whether re-running the seed should leave an edited sample question alone.
 - Mock exam follow-ups for hardening: time left in the history list, a light clock re-sync call, and exposing the sitting size in the catalogue.
+- Payments follow-ups: confirming every assumption about Paystack against a real test key
+  (listed in `docs/v1/PAYMENTS.md`), a screen for changing prices, an automatic refund flow,
+  receipts by e-mail, and removing the legacy `plan` from `/v1/me`.
 - Service worker and offline: Phase 7. Phase 1 ships the installable shell (manifest, icons) only.
 - Brotli (the API gzips today), Sentry/OpenTelemetry endpoints (wired, off until configured).
 - The wider roadmap in the "Full Project Conversation Record" (native Expo app, NECO, Post-UTME,

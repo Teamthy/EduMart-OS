@@ -69,6 +69,7 @@ func (h *handlers) CreatePracticeSet(ctx context.Context, req api.CreatePractice
 	n := service.NewPracticeSet{
 		ExamCode: req.Body.ExamCode, SubjectSlug: req.Body.SubjectSlug, Year: req.Body.Year,
 		Count: req.Body.Count, ClientRequestID: req.Body.ClientRequestId,
+		UsePoints: req.Body.UsePoints != nil && *req.Body.UsePoints,
 	}
 	if req.Body.TopicIds != nil {
 		n.TopicIDs = *req.Body.TopicIds
@@ -230,6 +231,12 @@ func toPracticeSet(s service.PracticeSet) api.PracticeSet {
 			aq.Result = &r
 		}
 		out.Questions = append(out.Questions, aq)
+	}
+	if s.ShortenedByLimit {
+		out.ShortenedByLimit = &s.ShortenedByLimit
+	}
+	if s.PointsCharged > 0 {
+		out.PointsCharged = &s.PointsCharged
 	}
 	return out
 }

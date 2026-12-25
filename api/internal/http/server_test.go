@@ -44,6 +44,13 @@ type env struct {
 	server *httptest.Server
 	spec   *openapi3.T
 	router routers.Router
+	// verifier and rateLimit let a test rebuild the server with another payment set-up.
+	// payments is the service behind the running server, for the work the worker does.
+	verifier  edhttp.TokenVerifier
+	rateLimit int
+	payments  *service.Payments
+	// checkoutPerMin is the per-student limit on opening top-ups; zero is the default of 10.
+	checkoutPerMin int
 }
 
 func newEnv(t *testing.T, rateLimit int) *env {
@@ -60,6 +67,14 @@ func newEnv(t *testing.T, rateLimit int) *env {
 	if _, err := seed.Run(ctx, st, seeddata.FS); err != nil {
 		t.Fatal(err)
 	}
+	// The pricing as shipped gives 20 free practice questions a day and one free mock exam.
+	// Most of these suites start far more than that for one student, to test other things.
+	// The allowance is data, so this environment's is simply a generous one; the code under
+	// test is the same and has no test mode. limits_test.go and payments_test.go call
+	// shippedPricing to put the real numbers back and test them.
+	if _, err := st.Pool().Exec(ctx, `UPDATE pricing SET free_questions_per_day = 100000, free_mock_exams = 100000`); err != nil {
+		t.Fatal(err)
+	}
 	opts, err := redis.ParseURL(testutil.Redis(t))
 	if err != nil {
 		t.Fatal(err)
@@ -71,7 +86,7 @@ func newEnv(t *testing.T, rateLimit int) *env {
 	if err != nil {
 		t.Fatal(err)
 	}
-	e := &env{t: t, st: st, rdb: rdb}
+	e := &env{t: t, st: st, rdb: rdb, verifier: verifier, rateLimit: rateLimit}
 	e.server = httptest.NewServer(e.handler(verifier, rateLimit))
 	t.Cleanup(e.server.Close)
 
@@ -94,11 +109,30 @@ func newEnv(t *testing.T, rateLimit int) *env {
 // ADMIN_USER_IDS does in a deployment.
 var bootstrapAdminID = uuid.MustParse("0b0b0b0b-0000-4000-8000-0000000000ad")
 
+// shippedPricing gives the pricing row the free allowance the migration ships it with.
+func (e *env) shippedPricing() {
+	e.t.Helper()
+	if _, err := e.st.Pool().Exec(context.Background(), `UPDATE pricing SET free_questions_per_day = 20, free_mock_exams = 1`); err != nil {
+		e.t.Fatal(err)
+	}
+}
+
 func (e *env) handler(v edhttp.TokenVerifier, rateLimit int) http.Handler {
+	return e.handlerWith(v, rateLimit, slog.New(slog.NewTextHandler(io.Discard, nil)), service.PaymentsConfig{})
+}
+
+// handlerWith builds the service with a chosen logger and payment set-up. The zero
+// PaymentsConfig is a deployment with no payment key.
+func (e *env) handlerWith(v edhttp.TokenVerifier, rateLimit int, log *slog.Logger, pay service.PaymentsConfig) http.Handler {
 	admins := []uuid.UUID{bootstrapAdminID}
 	profiles := service.NewProfiles(e.st, service.WithBootstrapAdmins(admins))
+	payments := service.NewPayments(e.st, profiles, log, pay)
+	admin := service.NewAdmin(e.st, profiles, admins)
+	admin.UsePayments(payments)
+	e.payments = payments
 	h, err := edhttp.NewRouter(edhttp.Deps{
-		Log:             slog.New(slog.NewTextHandler(io.Discard, nil)),
+		Log:             log,
+		Payments:        payments,
 		Version:         "test",
 		Catalogue:       service.NewCatalogue(e.st),
 		Profiles:        profiles,
@@ -106,12 +140,13 @@ func (e *env) handler(v edhttp.TokenVerifier, rateLimit int) http.Handler {
 		Mock:            service.NewMock(e.st, profiles),
 		Progress:        service.NewProgress(e.st, profiles),
 		Reports:         service.NewReports(e.st, profiles),
-		Admin:           service.NewAdmin(e.st, profiles, admins),
+		Admin:           admin,
 		Media:           service.NewMedia(e.st, seeddata.FS),
 		Verifier:        v,
 		Limiter:         edhttp.NewRedisLimiter(e.rdb),
 		AllowedOrigins:  []string{webOrigin},
 		RateLimitPerMin: rateLimit,
+		CheckoutPerMin:  e.checkoutPerMin,
 		Readiness: []edhttp.ReadinessCheck{
 			{Name: "database", Check: e.st.Ping},
 			{Name: "redis", Check: func(ctx context.Context) error { return e.rdb.Ping(ctx).Err() }},

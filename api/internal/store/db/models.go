@@ -275,20 +275,26 @@ type Passage struct {
 }
 
 type Payment struct {
-	ID              uuid.UUID
-	ProfileID       *uuid.UUID
-	PlanID          uuid.UUID
-	Provider        string
-	Reference       string
-	AmountKobo      int64
-	Currency        string
-	Channel         string
-	Status          string
-	ProviderPayload []byte
-	PaidAt          *time.Time
-	LastCheckedAt   *time.Time
-	CreatedAt       time.Time
-	UpdatedAt       time.Time
+	ID               uuid.UUID
+	ProfileID        *uuid.UUID
+	PlanID           *uuid.UUID
+	Provider         string
+	Reference        string
+	AmountKobo       int64
+	Currency         string
+	Channel          string
+	Status           string
+	ProviderPayload  []byte
+	PaidAt           *time.Time
+	LastCheckedAt    *time.Time
+	CreatedAt        time.Time
+	UpdatedAt        time.Time
+	Points           int64
+	ClientRequestID  *uuid.UUID
+	AuthorizationUrl string
+	FailureReason    string
+	NeedsReview      bool
+	ReviewReason     string
 }
 
 type PaymentEvent struct {
@@ -317,6 +323,20 @@ type Plan struct {
 	SortOrder          int32
 	CreatedAt          time.Time
 	UpdatedAt          time.Time
+}
+
+type Pricing struct {
+	ID                     bool
+	PointsPerNaira         int32
+	TopupMinNaira          int32
+	TopupMaxNaira          int32
+	TopupPresetsNaira      []int32
+	FreeQuestionsPerDay    int32
+	FreeMockExams          int32
+	PointsPerExtraQuestion int32
+	PointsPerSittingMock   int32
+	PointsPerSubjectMock   int32
+	UpdatedAt              time.Time
 }
 
 type Profile struct {
@@ -481,4 +501,24 @@ type TopicStat struct {
 	Attempted       int32
 	Correct         int32
 	LastPractisedAt *time.Time
+}
+
+type Wallet struct {
+	ProfileID uuid.UUID
+	Balance   int64
+	CreatedAt time.Time
+	UpdatedAt time.Time
+}
+
+type WalletEntry struct {
+	ID           int64
+	ProfileID    uuid.UUID
+	Delta        int64
+	BalanceAfter int64
+	Kind         string
+	PaymentID    *uuid.UUID
+	AttemptID    *uuid.UUID
+	ActorID      *uuid.UUID
+	Note         string
+	CreatedAt    time.Time
 }

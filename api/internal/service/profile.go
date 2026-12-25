@@ -31,7 +31,8 @@ type Settings struct {
 // DefaultSettings apply until the student changes them.
 var DefaultSettings = Settings{FontScale: 1, DataSaver: false}
 
-// Plan is the student's current plan. Until payments exist everyone is on the free plan.
+// Plan is kept for clients written before points: there are no plans to be on any more, and
+// everyone gets the same free allowance. See Profile.Points for what a student holds.
 type Plan struct {
 	Code, Name string
 }
@@ -48,8 +49,10 @@ type Profile struct {
 	SubjectIDs      []uuid.UUID
 	Roles           []string
 	Plan            Plan
-	Settings        Settings
-	Onboarded       bool
+	// Points is the wallet balance.
+	Points    int64
+	Settings  Settings
+	Onboarded bool
 }
 
 // HasRole reports whether the profile holds a role.
@@ -184,7 +187,10 @@ func (s *Profiles) load(ctx context.Context, q db.Querier, id uuid.UUID) (Profil
 		ID: row.ID, FirstName: row.FirstName, TargetExam: row.TargetExamCode, IsUnder18: row.IsUnder18,
 		GuardianConsent: row.GuardianConsentAt != nil, TermsAccepted: row.TermsAcceptedAt != nil,
 		Onboarded: row.OnboardedAt != nil, Settings: DefaultSettings,
-		Plan: Plan{Code: "free", Name: "Free"},
+	}
+	p.Plan = Plan{Code: "free", Name: "Free"}
+	if p.Points, err = q.GetWalletBalance(ctx, id); err != nil {
+		return Profile{}, fmt.Errorf("get wallet balance: %w", err)
 	}
 	if row.ExamYear != nil {
 		y := int(*row.ExamYear)

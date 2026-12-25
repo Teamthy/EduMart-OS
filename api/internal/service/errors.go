@@ -2,7 +2,10 @@
 // rules themselves, and every authorisation decision, live here.
 package service
 
-import "fmt"
+import (
+	"fmt"
+	"time"
+)
 
 // Code is a stable, client-visible error category.
 type Code string
@@ -18,6 +21,16 @@ const (
 	CodeConflict         Code = "conflict"
 	CodeRateLimited      Code = "rate_limited"
 	CodeInternal         Code = "internal"
+	// CodeDailyLimit: today's free questions are used up. The error says when more come.
+	CodeDailyLimit Code = "daily_limit_reached"
+	// CodePointsRequired: this costs points and the request did not say to spend them.
+	CodePointsRequired Code = "points_required"
+	// CodeInsufficientPoints: the request said to spend points and the wallet has too few.
+	CodeInsufficientPoints Code = "insufficient_points"
+	// CodePaymentsUnavailable: payments are switched off here, or the provider cannot be reached.
+	CodePaymentsUnavailable Code = "payments_unavailable"
+	// CodePaymentProvider: the provider answered and refused.
+	CodePaymentProvider Code = "payment_provider_error"
 )
 
 // FieldError says what is wrong with one input field.
@@ -31,6 +44,11 @@ type Error struct {
 	Code    Code
 	Message string
 	Fields  []FieldError
+	// ResetsAt is set on daily_limit_reached: when the next day's questions start.
+	ResetsAt *time.Time
+	// CostPoints and BalancePoints are set on the three errors about points: what the request
+	// would cost, and what the student has.
+	CostPoints, BalancePoints *int64
 }
 
 func (e *Error) Error() string { return fmt.Sprintf("%s: %s", e.Code, e.Message) }
