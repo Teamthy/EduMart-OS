@@ -29,7 +29,7 @@ export function useStartSet() {
       try {
         const set = await startThroughGate({
           what: "practice",
-          send: (usePoints) => unwrap(api.POST("/v1/practice-sets", { body: { ...action.body, clientRequestId: id, ...(usePoints ? { usePoints } : {}) } })),
+          send: (agreed) => unwrap(api.POST("/v1/practice-sets", { body: { ...action.body, clientRequestId: id, ...agreed } })),
         });
         if (set) router.push(`/practice/${set.id}`);
         else setBusy(null);

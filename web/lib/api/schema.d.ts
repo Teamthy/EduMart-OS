@@ -1411,6 +1411,11 @@ export interface components {
             clientRequestId?: string;
             /** @description Leaving it out means false. Agree to pay for questions beyond the day's free ones. Points are never spent without it: the set is then cut to the free questions left, or refused with daily_limit_reached when none are. With it and too few points the answer is insufficient_points and nothing is served or charged. */
             usePoints?: boolean;
+            /**
+             * Format: int64
+             * @description The most the student agreed to pay, with usePoints. If it would cost more, for example because the price changed meanwhile, nothing is created or charged and the answer is points_required with the cost now. Left out, there is no such limit.
+             */
+            maxPoints?: number;
         };
         /** @enum {string} */
         PracticeSetStatus: "in_progress" | "submitted" | "abandoned";
@@ -1547,6 +1552,11 @@ export interface components {
             clientRequestId?: string;
             /** @description Leaving it out means false. Agree to pay for a mock exam that is not free. Points are never spent without it: the start is refused with points_required. With it and too few points the answer is insufficient_points and no exam is started. */
             usePoints?: boolean;
+            /**
+             * Format: int64
+             * @description The most the student agreed to pay, with usePoints. If it would cost more, for example because the price changed meanwhile, nothing is created or charged and the answer is points_required with the cost now. Left out, there is no such limit.
+             */
+            maxPoints?: number;
         };
         MockPlanSubject: {
             slug: string;

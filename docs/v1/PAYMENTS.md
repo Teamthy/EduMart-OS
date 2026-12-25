@@ -77,7 +77,8 @@ The balance always equals the sum of the entries; the tests assert that after ev
 
 ## Spending is never silent
 
-Points are spent only when the request says `usePoints: true`.
+Points are spent only when the request says `usePoints: true`, and never more than its
+`maxPoints`: if the cost has gone up, the answer is `points_required` with the price now.
 
 | Request | Without `usePoints` | With `usePoints` |
 |---|---|---|

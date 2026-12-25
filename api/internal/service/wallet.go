@@ -172,12 +172,16 @@ func moveWallet(ctx context.Context, q db.Querier, m walletMove) (balance int64,
 	return after, nil
 }
 
-// holdPoints locks the wallet and checks it can pay cost. The charge itself is made with
+// holdPoints locks the wallet and checks that cost is no more than the student agreed to
+// (maxPoints, where they named a limit) and that the wallet can pay it. The charge itself is made with
 // spendPoints once the thing being paid for exists; the lock is held in between.
-func holdPoints(ctx context.Context, q db.Querier, profileID uuid.UUID, cost int64) error {
+func holdPoints(ctx context.Context, q db.Querier, profileID uuid.UUID, cost int64, maxPoints *int64) error {
 	balance, err := q.LockWallet(ctx, profileID)
 	if err != nil {
 		return fmt.Errorf("lock wallet: %w", err)
+	}
+	if maxPoints != nil && cost > *maxPoints {
+		return pointsError(CodePointsRequired, "This now costs more than you agreed to. Nothing was charged; confirm the new price to go on.", cost, balance)
 	}
 	if balance < cost {
 		return errInsufficientPoints(cost, balance)
@@ -202,7 +206,7 @@ func spendPoints(ctx context.Context, q db.Querier, profileID, attemptID uuid.UU
 // student's count for today, so sets started at the same moment are counted one after the
 // other, and returns how many questions to serve and what to charge for them. When there is a
 // charge the wallet is locked and known to cover it.
-func reserveQuestions(ctx context.Context, q db.Querier, profileID uuid.UUID, requested int, usePoints bool) (serve int, cost int64, err error) {
+func reserveQuestions(ctx context.Context, q db.Querier, profileID uuid.UUID, requested int, usePoints bool, maxPoints *int64) (serve int, cost int64, err error) {
 	staff, err := isStaff(ctx, q, profileID)
 	if err != nil {
 		return 0, 0, err
@@ -230,7 +234,7 @@ func reserveQuestions(ctx context.Context, q db.Querier, profileID uuid.UUID, re
 		return 0, 0, e
 	}
 	if quote.Cost > 0 {
-		if err := holdPoints(ctx, q, profileID, quote.Cost); err != nil {
+		if err := holdPoints(ctx, q, profileID, quote.Cost, maxPoints); err != nil {
 			return 0, 0, err
 		}
 	}
@@ -268,7 +272,7 @@ func quoteMock(ctx context.Context, q db.Querier, profileID uuid.UUID, mode stri
 // reserveMock is called inside the transaction that starts a mock exam. It locks the profile,
 // so two starts at once cannot both take the free mock, and returns what to charge. When
 // there is a charge the wallet is locked and known to cover it.
-func reserveMock(ctx context.Context, q db.Querier, profileID uuid.UUID, mode string, usePoints bool) (int64, error) {
+func reserveMock(ctx context.Context, q db.Querier, profileID uuid.UUID, mode string, usePoints bool, maxPoints *int64) (int64, error) {
 	if _, err := q.LockProfile(ctx, profileID); err != nil {
 		return 0, fmt.Errorf("lock profile: %w", err)
 	}
@@ -283,7 +287,7 @@ func reserveMock(ctx context.Context, q db.Querier, profileID uuid.UUID, mode st
 		}
 		return 0, pointsError(CodePointsRequired, "You have used your free mock exam. Another one costs points; confirm to use them.", quote.Cost, balance)
 	}
-	if err := holdPoints(ctx, q, profileID, quote.Cost); err != nil {
+	if err := holdPoints(ctx, q, profileID, quote.Cost, maxPoints); err != nil {
 		return 0, err
 	}
 	return quote.Cost, nil

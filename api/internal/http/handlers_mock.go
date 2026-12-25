@@ -56,7 +56,7 @@ func (h *handlers) StartMockExam(ctx context.Context, req api.StartMockExamReque
 	}
 	m, err := h.mock.Start(ctx, caller(ctx), service.NewMockExam{
 		ExamCode: req.Body.ExamCode, SubjectSlugs: req.Body.SubjectSlugs, ClientRequestID: req.Body.ClientRequestId,
-		UsePoints: req.Body.UsePoints != nil && *req.Body.UsePoints,
+		UsePoints: req.Body.UsePoints != nil && *req.Body.UsePoints, MaxPoints: req.Body.MaxPoints,
 	})
 	if err != nil {
 		return nil, err

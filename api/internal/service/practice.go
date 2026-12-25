@@ -212,6 +212,8 @@ type NewPracticeSet struct {
 	ClientRequestID       *uuid.UUID
 	// UsePoints says the student agreed to pay for questions beyond the day's free ones.
 	UsePoints bool
+	// MaxPoints is the most they agreed to, or nil for no limit of their own.
+	MaxPoints *int64
 }
 
 // AnswerResult is the reply to one answer.
@@ -404,7 +406,7 @@ func (p *Practice) Create(ctx context.Context, c Caller, n NewPracticeSet) (Prac
 			// The free questions and the price of going past them are applied here, under a
 			// lock on today's count, so the questions served, the count of them and any
 			// charge are saved together or not at all.
-			serve, charge, err := reserveQuestions(ctx, q, *o.profileID, len(snap.Questions), n.UsePoints)
+			serve, charge, err := reserveQuestions(ctx, q, *o.profileID, len(snap.Questions), n.UsePoints, n.MaxPoints)
 			if err != nil {
 				return err
 			}

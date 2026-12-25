@@ -109,7 +109,7 @@ function PracticeBuilder() {
           const now = await refresh();
           return askBeforeSet(now.wallet, now.pricing, size);
         },
-        send: (usePoints) => unwrap(api.POST("/v1/practice-sets", { body: { ...wanted, clientRequestId, ...(usePoints ? { usePoints } : {}) } })),
+        send: (agreed) => unwrap(api.POST("/v1/practice-sets", { body: { ...wanted, clientRequestId, ...agreed } })),
       });
       if (set) router.push(`/practice/${set.id}`);
       else setBusy(false);
