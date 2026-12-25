@@ -70,6 +70,34 @@ type snapshot struct {
 	Source        string         `json:"source"`
 	Passages      []Passage      `json:"passages"`
 	Questions     []snapQuestion `json:"questions"`
+	// ShortenedByLimit records that the day's free questions ran out before the set was full
+	// and the student had not said to spend points. PointsCharged is what the set cost.
+	ShortenedByLimit bool  `json:"shortenedByLimit,omitempty"`
+	PointsCharged    int64 `json:"pointsCharged,omitempty"`
+}
+
+// trimmed returns the snapshot cut down to its first n questions, with only the passages
+// those questions use.
+func (s snapshot) trimmed(n int) snapshot {
+	if n >= len(s.Questions) {
+		return s
+	}
+	s.Questions = s.Questions[:n]
+	used := map[uuid.UUID]bool{}
+	for _, q := range s.Questions {
+		if q.PassageID != nil {
+			used[*q.PassageID] = true
+		}
+	}
+	passages := []Passage{}
+	for _, p := range s.Passages {
+		if used[p.ID] {
+			passages = append(passages, p)
+		}
+	}
+	s.Passages = passages
+	s.ShortenedByLimit = true
+	return s
 }
 
 type snapQuestion struct {
@@ -158,6 +186,10 @@ type PracticeSet struct {
 	Questions                                  []PracticeQuestion
 	Passages                                   []Passage
 	Topics                                     []TopicScore
+	// ShortenedByLimit is true when the day's free questions ran out before the set was full.
+	// PointsCharged is what the set cost its owner.
+	ShortenedByLimit bool
+	PointsCharged    int64
 }
 
 // PracticeSetSummary is one row of the student's list of sets.
@@ -178,6 +210,8 @@ type NewPracticeSet struct {
 	Count                 int
 	Source                string
 	ClientRequestID       *uuid.UUID
+	// UsePoints says the student agreed to pay for questions beyond the day's free ones.
+	UsePoints bool
 }
 
 // AnswerResult is the reply to one answer.
@@ -344,20 +378,11 @@ func (p *Practice) Create(ctx context.Context, c Caller, n NewPracticeSet) (Prac
 	if err != nil {
 		return PracticeSet{}, err
 	}
-	raw, err := json.Marshal(snap)
-	if err != nil {
-		return PracticeSet{}, fmt.Errorf("encode snapshot: %w", err)
-	}
-	ordered := make([]uuid.UUID, len(snap.Questions))
-	for i, q := range snap.Questions {
-		ordered[i] = q.ID
-	}
 	var year *int32
 	if n.Year != nil {
 		y := int32(*n.Year) //nolint:gosec // bounded by the request schema
 		year = &y
 	}
-	count := int32(len(ordered)) //nolint:gosec // at most MaxPracticeQuestions
 
 	var id uuid.UUID
 	err = p.store.InTx(ctx, func(q db.Querier) error {
@@ -374,6 +399,27 @@ func (p *Practice) Create(ctx context.Context, c Caller, n NewPracticeSet) (Prac
 				return errGuestUsed
 			}
 		}
+		var cost int64
+		if o.profileID != nil {
+			// The free questions and the price of going past them are applied here, under a
+			// lock on today's count, so the questions served, the count of them and any
+			// charge are saved together or not at all.
+			serve, charge, err := reserveQuestions(ctx, q, *o.profileID, len(snap.Questions), n.UsePoints)
+			if err != nil {
+				return err
+			}
+			snap = snap.trimmed(serve)
+			cost, snap.PointsCharged = charge, charge
+		}
+		raw, err := json.Marshal(snap)
+		if err != nil {
+			return fmt.Errorf("encode snapshot: %w", err)
+		}
+		ordered := make([]uuid.UUID, len(snap.Questions))
+		for i, sq := range snap.Questions {
+			ordered[i] = sq.ID
+		}
+		count := int32(len(ordered)) //nolint:gosec // at most MaxPracticeQuestions
 		row, err := q.InsertPracticeAttempt(ctx, db.InsertPracticeAttemptParams{
 			ProfileID: o.profileID, GuestSessionID: o.guestID, ExamID: ref.examID, Year: year,
 			Snapshot: raw, QuestionCount: count, ClientAttemptID: n.ClientRequestID,
@@ -382,6 +428,11 @@ func (p *Practice) Create(ctx context.Context, c Caller, n NewPracticeSet) (Prac
 			return fmt.Errorf("insert practice set: %w", err)
 		}
 		id = row.ID
+		if o.profileID != nil {
+			if err := spendPoints(ctx, q, *o.profileID, id, cost); err != nil {
+				return err
+			}
+		}
 		if err := q.InsertAttemptSubject(ctx, db.InsertAttemptSubjectParams{AttemptID: id, ExamSubjectID: ref.examSubjectID, QuestionCount: count}); err != nil {
 			return fmt.Errorf("insert set subject: %w", err)
 		}
@@ -399,9 +450,12 @@ func (p *Practice) Create(ctx context.Context, c Caller, n NewPracticeSet) (Prac
 		return nil
 	})
 	if err != nil {
-		// Two copies of the same request raced; the other one created the set.
+		// Two copies of the same request raced; the other one created the set, and may have
+		// taken the last of today's free questions, or of the points, doing it.
 		var pgErr *pgconn.PgError
-		if errors.As(err, &pgErr) && pgErr.Code == "23505" && o.profileID != nil && n.ClientRequestID != nil {
+		var se *Error
+		raced := errors.As(err, &pgErr) && pgErr.Code == "23505" || errors.As(err, &se) && (se.Code == CodeDailyLimit || se.Code == CodeInsufficientPoints)
+		if raced && o.profileID != nil && n.ClientRequestID != nil {
 			existing, lookupErr := p.store.GetAttemptByClientID(ctx, db.GetAttemptByClientIDParams{ProfileID: o.profileID, ClientAttemptID: n.ClientRequestID})
 			if lookupErr == nil {
 				return p.load(ctx, p.store, o, existing)
@@ -605,6 +659,7 @@ func view(a attemptRow, snap snapshot, answers []db.ListAttemptAnswersRow, bookm
 		ID: a.ID, Status: a.Status, ExamCode: snap.ExamCode, SubjectSlug: snap.SubjectSlug, SubjectName: snap.SubjectName,
 		QuestionCount: len(snap.Questions), StartedAt: a.StartedAt, FinishedAt: a.SubmittedAt,
 		Questions: make([]PracticeQuestion, 0, len(snap.Questions)), Passages: snap.Passages, Topics: []TopicScore{},
+		ShortenedByLimit: snap.ShortenedByLimit, PointsCharged: snap.PointsCharged,
 	}
 	if set.Passages == nil {
 		set.Passages = []Passage{}

@@ -10,6 +10,7 @@ import (
 
 	"github.com/teamthy/edumart/api/internal/config"
 	"github.com/teamthy/edumart/api/internal/jobs"
+	"github.com/teamthy/edumart/api/internal/paystack"
 	"github.com/teamthy/edumart/api/internal/platform"
 	"github.com/teamthy/edumart/api/internal/service"
 	"github.com/teamthy/edumart/api/internal/store"
@@ -44,8 +45,20 @@ func run() error {
 	}
 	defer st.Close()
 
+	paymentsCfg, err := paymentsConfig(cfg)
+	if err != nil {
+		return err
+	}
+	if paymentsCfg.Client == nil {
+		log.Warn("PAYSTACK_SECRET_KEY is not set: payments are off and there is nothing to reconcile")
+	}
+	payments := service.NewPayments(st, nil, log, paymentsCfg)
 	client, err := jobs.NewClient(st.Pool(), func(ctx context.Context, limit int) (int, error) {
 		return service.SubmitOverdue(ctx, st, limit)
+	}, func(ctx context.Context) ([]any, bool, error) {
+		r, err := payments.Reconcile(ctx, service.MaxReconcileBatch)
+		return []any{"checked", r.Checked, "succeeded", r.Succeeded, "failed", r.Failed, "abandoned", r.Abandoned, "errors", r.Errors},
+			r.Succeeded+r.Failed+r.Abandoned+r.Errors > 0, err
 	}, log)
 	if err != nil {
 		return err
@@ -65,4 +78,16 @@ func run() error {
 	}
 	log.Info("stopped")
 	return nil
+}
+
+// paymentsConfig builds the payment provider's client, or none when no key is set.
+func paymentsConfig(cfg config.Config) (service.PaymentsConfig, error) {
+	if !cfg.PaymentsEnabled() {
+		return service.PaymentsConfig{}, nil
+	}
+	client, err := paystack.New(cfg.PaystackSecretKey, cfg.PaystackBaseURL)
+	if err != nil {
+		return service.PaymentsConfig{}, err
+	}
+	return service.PaymentsConfig{Client: client, SecretKey: cfg.PaystackSecretKey, CallbackURL: cfg.PaymentCallbackURL}, nil
 }

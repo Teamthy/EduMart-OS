@@ -36,8 +36,9 @@ func TestWorkerPurgesExpiredGuestSessions(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	var swept atomic.Int32
-	client, err := jobs.NewClient(st.Pool(), func(context.Context, int) (int, error) { swept.Add(1); return 0, nil }, slog.New(slog.NewTextHandler(io.Discard, nil)))
+	var swept, reconciled atomic.Int32
+	client, err := jobs.NewClient(st.Pool(), func(context.Context, int) (int, error) { swept.Add(1); return 0, nil },
+		func(context.Context) ([]any, bool, error) { reconciled.Add(1); return nil, false, nil }, slog.New(slog.NewTextHandler(io.Discard, nil)))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -60,14 +61,14 @@ func TestWorkerPurgesExpiredGuestSessions(t *testing.T) {
 			FROM guest_sessions`).Scan(&expired, &live); err != nil {
 			t.Fatal(err)
 		}
-		if expired == 0 && swept.Load() > 0 {
+		if expired == 0 && swept.Load() > 0 && reconciled.Load() > 0 {
 			if live != 1 {
 				t.Fatalf("the job removed a session that had not expired (live=%d)", live)
 			}
 			return
 		}
 		if time.Now().After(deadline) {
-			t.Fatalf("within 30 seconds: expired guest sessions left %d, overdue-mock sweeps run %d", expired, swept.Load())
+			t.Fatalf("within 30 seconds: expired guest sessions left %d, overdue-mock sweeps run %d, payment reconciliations run %d", expired, swept.Load(), reconciled.Load())
 		}
 		time.Sleep(200 * time.Millisecond)
 	}

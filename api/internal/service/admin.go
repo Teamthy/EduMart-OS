@@ -28,6 +28,7 @@ type Admin struct {
 	store     AdminStore
 	profiles  ProfileResolver
 	bootstrap map[uuid.UUID]bool
+	payments  *Payments
 }
 
 // NewAdmin builds the service. bootstrapAdmins are the accounts the configuration makes
@@ -116,7 +117,9 @@ type AdminOverview struct {
 	ReviewableByMe int
 	// OpenReports is students' reports waiting for an answer; zero for those who cannot answer.
 	OpenReports int
-	Coverage    []SubjectCoverage
+	// Payments is the payments work waiting; nil for those who are not admins.
+	Payments *PaymentCounts
+	Coverage []SubjectCoverage
 }
 
 // Overview returns the counts staff plan their work from.
@@ -153,6 +156,13 @@ func (a *Admin) Overview(ctx context.Context, who auth.Identity) (AdminOverview,
 			return out, fmt.Errorf("count open reports: %w", err)
 		}
 		out.OpenReports = int(open)
+	}
+	if p.HasRole(RoleAdmin) {
+		pc, err := a.store.AdminPaymentCounts(ctx)
+		if err != nil {
+			return out, fmt.Errorf("count payments: %w", err)
+		}
+		out.Payments = &PaymentCounts{Pending: int(pc.Pending), NeedsReview: int(pc.NeedsReview)}
 	}
 	rows, err := a.store.AdminCoverage(ctx)
 	if err != nil {

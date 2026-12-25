@@ -53,6 +53,8 @@ type mockSnapshot struct {
 	FullDurationSeconds int           `json:"fullDurationSeconds"`
 	Subjects            []mockSubject `json:"subjects"`
 	Passages            []Passage     `json:"passages"`
+	// PointsCharged is what starting the exam cost; zero for the free one.
+	PointsCharged int64 `json:"pointsCharged,omitempty"`
 }
 
 type mockSubject struct {
@@ -70,6 +72,8 @@ type NewMockExam struct {
 	ExamCode        string
 	SubjectSlugs    []string
 	ClientRequestID *uuid.UUID
+	// UsePoints says the student agreed to pay for an exam that is not free.
+	UsePoints bool
 }
 
 // MockPlanSubject is one subject of a planned mock.
@@ -89,6 +93,10 @@ type MockPlan struct {
 	MaxScore                             float64
 	// Shortened is true when the bank holds fewer questions than the real format asks for.
 	Shortened bool
+	// CostPoints is what starting this exam would cost the caller now: zero while a free
+	// mock exam is left. BalancePoints is what they hold.
+	CostPoints, BalancePoints int64
+	FreeMocksLeft             int
 }
 
 // MockKey is what a student learns about a question once the exam is scored.
@@ -130,6 +138,8 @@ type MockSubjectView struct {
 
 // MockExam is a mock exam as sent to its owner.
 type MockExam struct {
+	// PointsCharged is what starting the exam cost its owner; zero for the free one.
+	PointsCharged                        int64
 	ID                                   uuid.UUID
 	Status                               string
 	Mode                                 string
@@ -418,7 +428,16 @@ func (m *Mock) Plan(ctx context.Context, c Caller, n NewMockExam) (MockPlan, err
 	if err != nil {
 		return MockPlan{}, err
 	}
-	return planOf(snap), nil
+	out := planOf(snap)
+	quote, err := quoteMock(ctx, m.store, profileID, snap.Mode)
+	if err != nil {
+		return MockPlan{}, err
+	}
+	out.CostPoints, out.FreeMocksLeft = quote.Cost, quote.FreeMocksLeft
+	if out.BalancePoints, err = m.store.GetWalletBalance(ctx, profileID); err != nil {
+		return MockPlan{}, fmt.Errorf("get wallet balance: %w", err)
+	}
+	return out, nil
 }
 
 // Start sets the paper and starts the clock.
@@ -451,10 +470,6 @@ func (m *Mock) Start(ctx context.Context, c Caller, n NewMockExam) (MockExam, er
 	if err != nil {
 		return MockExam{}, err
 	}
-	raw, err := json.Marshal(snap)
-	if err != nil {
-		return MockExam{}, fmt.Errorf("encode snapshot: %w", err)
-	}
 	total := 0
 	for _, s := range snap.Subjects {
 		total += len(s.Questions)
@@ -462,6 +477,17 @@ func (m *Mock) Start(ctx context.Context, c Caller, n NewMockExam) (MockExam, er
 
 	var id uuid.UUID
 	err = m.store.InTx(ctx, func(q db.Querier) error {
+		// The free mock exam, or the charge for another, is decided here under a lock, and
+		// the charge is made in this transaction: if the exam is not created nothing is paid.
+		cost, err := reserveMock(ctx, q, profileID, snap.Mode, n.UsePoints)
+		if err != nil {
+			return err
+		}
+		snap.PointsCharged = cost
+		raw, err := json.Marshal(snap)
+		if err != nil {
+			return fmt.Errorf("encode snapshot: %w", err)
+		}
 		id, err = q.InsertMockAttempt(ctx, db.InsertMockAttemptParams{
 			ProfileID: &profileID, ExamID: p.examID, Snapshot: raw, ClientAttemptID: n.ClientRequestID,
 			QuestionCount:   int32(total),                //nolint:gosec // bounded by the formats
@@ -469,6 +495,9 @@ func (m *Mock) Start(ctx context.Context, c Caller, n NewMockExam) (MockExam, er
 		})
 		if err != nil {
 			return fmt.Errorf("insert mock exam: %w", err)
+		}
+		if err := spendPoints(ctx, q, profileID, id, cost); err != nil {
+			return err
 		}
 		offset := 0
 		for i, s := range snap.Subjects {
@@ -489,16 +518,23 @@ func (m *Mock) Start(ctx context.Context, c Caller, n NewMockExam) (MockExam, er
 			}
 			offset += len(ids)
 		}
-		return addUsage(ctx, q, owner{profileID: &profileID}, int32(total), 0) //nolint:gosec // small
+		// A mock exam's questions are not counted against the day's free practice questions:
+		// mock exams have an allowance and a price of their own.
+		return nil
 	})
 	if err != nil {
+		// Two copies of the same request raced; the other one started the exam, and may have
+		// used the free mock or the points doing it.
 		var pgErr *pgconn.PgError
-		if errors.As(err, &pgErr) && pgErr.Code == "23505" {
-			if n.ClientRequestID != nil {
-				if existing, lookupErr := m.store.GetAttemptByClientID(ctx, db.GetAttemptByClientIDParams{ProfileID: &profileID, ClientAttemptID: n.ClientRequestID}); lookupErr == nil {
-					return m.Get(ctx, c, existing)
-				}
+		var se *Error
+		unique := errors.As(err, &pgErr) && pgErr.Code == "23505"
+		short := errors.As(err, &se) && (se.Code == CodePointsRequired || se.Code == CodeInsufficientPoints)
+		if (unique || short) && n.ClientRequestID != nil {
+			if existing, lookupErr := m.store.GetAttemptByClientID(ctx, db.GetAttemptByClientIDParams{ProfileID: &profileID, ClientAttemptID: n.ClientRequestID}); lookupErr == nil {
+				return m.Get(ctx, c, existing)
 			}
+		}
+		if unique {
 			return MockExam{}, errMockOpen
 		}
 		return MockExam{}, err
@@ -636,6 +672,7 @@ func mockView(r mockRow, answers []db.ListMockAnswersRow) MockExam {
 		DurationSeconds: r.snap.DurationSeconds, FullDurationSeconds: r.snap.FullDurationSeconds,
 		StartedAt: r.StartedAt, DeadlineAt: *r.DeadlineAt, ServerTime: r.ServerTime, SubmittedAt: r.SubmittedAt,
 		Passages: r.snap.Passages, Questions: []MockQuestion{}, Topics: []TopicScore{},
+		PointsCharged: r.snap.PointsCharged,
 	}
 	if out.Passages == nil {
 		out.Passages = []Passage{}

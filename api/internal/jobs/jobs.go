@@ -62,6 +62,38 @@ func (w *submitOverdueMocksWorker) Work(ctx context.Context, _ *river.Job[Submit
 	return nil
 }
 
+// ReconcilePaymentsArgs asks the payment provider about payments whose webhook never came.
+type ReconcilePaymentsArgs struct{}
+
+// Kind names the job in the queue.
+func (ReconcilePaymentsArgs) Kind() string { return "reconcile_payments" }
+
+// PaymentReconciler settles pending payments by asking the provider, and reports what it did
+// as log attributes. It does nothing where payments are switched off.
+type PaymentReconciler func(ctx context.Context) (summary []any, changed bool, err error)
+
+type reconcilePaymentsWorker struct {
+	river.WorkerDefaults[ReconcilePaymentsArgs]
+	reconcile PaymentReconciler
+	log       *slog.Logger
+}
+
+// Timeout bounds one run: a batch asks the provider about each payment in turn.
+func (w *reconcilePaymentsWorker) Timeout(*river.Job[ReconcilePaymentsArgs]) time.Duration {
+	return 4 * time.Minute
+}
+
+func (w *reconcilePaymentsWorker) Work(ctx context.Context, _ *river.Job[ReconcilePaymentsArgs]) error {
+	summary, changed, err := w.reconcile(ctx)
+	if err != nil {
+		return fmt.Errorf("reconcile payments: %w", err)
+	}
+	if changed {
+		w.log.InfoContext(ctx, "reconciled payments", summary...)
+	}
+	return nil
+}
+
 // MigrateQueue creates or upgrades River's own tables.
 func MigrateQueue(ctx context.Context, pool *pgxpool.Pool) error {
 	m, err := rivermigrate.New(riverpgxv5.New(pool), nil)
@@ -75,12 +107,15 @@ func MigrateQueue(ctx context.Context, pool *pgxpool.Pool) error {
 }
 
 // NewClient builds the River client with every worker and schedule registered.
-func NewClient(pool *pgxpool.Pool, submitOverdue OverdueSubmitter, log *slog.Logger) (*river.Client[pgx.Tx], error) {
+func NewClient(pool *pgxpool.Pool, submitOverdue OverdueSubmitter, reconcile PaymentReconciler, log *slog.Logger) (*river.Client[pgx.Tx], error) {
 	workers := river.NewWorkers()
 	if err := river.AddWorkerSafely(workers, &purgeGuestSessionsWorker{pool: pool, log: log}); err != nil {
 		return nil, fmt.Errorf("register worker: %w", err)
 	}
 	if err := river.AddWorkerSafely(workers, &submitOverdueMocksWorker{submit: submitOverdue, log: log}); err != nil {
+		return nil, fmt.Errorf("register worker: %w", err)
+	}
+	if err := river.AddWorkerSafely(workers, &reconcilePaymentsWorker{reconcile: reconcile, log: log}); err != nil {
 		return nil, fmt.Errorf("register worker: %w", err)
 	}
 	client, err := river.NewClient(riverpgxv5.New(pool), &river.Config{
@@ -96,6 +131,11 @@ func NewClient(pool *pgxpool.Pool, submitOverdue OverdueSubmitter, log *slog.Log
 			river.NewPeriodicJob(
 				river.PeriodicInterval(time.Minute),
 				func() (river.JobArgs, *river.InsertOpts) { return SubmitOverdueMocksArgs{}, nil },
+				&river.PeriodicJobOpts{RunOnStart: true},
+			),
+			river.NewPeriodicJob(
+				river.PeriodicInterval(5*time.Minute),
+				func() (river.JobArgs, *river.InsertOpts) { return ReconcilePaymentsArgs{}, nil },
 				&river.PeriodicJobOpts{RunOnStart: true},
 			),
 		},
