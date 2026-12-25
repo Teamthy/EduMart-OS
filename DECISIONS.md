@@ -392,7 +392,10 @@ original numbering; this table is the current one.
     check all end in the same settle function.
 101. **A reconciliation job** (worker, every 5 minutes) asks Paystack about payments pending
     for 10 minutes or more, and closes those still unpaid after 24 hours as abandoned. A
-    payment closed that way and paid later is still honoured: the money is real.
+    payment closed that way and paid later is still honoured: the money is real. A failed
+    payment is asked about for its first 24 hours too, since another card can be tried on the
+    same checkout page. Nothing is closed when Paystack refuses our key: only its "no such
+    transaction" counts as unpaid.
 102. **When Paystack cannot be reached during a webhook, the answer is 503** and the event
     stays recorded but unprocessed, so Paystack retries it. The alternative, answering 200
     and relying on the job alone, would delay the points by up to ten minutes for nothing.

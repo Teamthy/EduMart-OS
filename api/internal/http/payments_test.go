@@ -877,6 +877,57 @@ func TestPayments(t *testing.T) {
 		}
 	})
 
+	scenario("a card that worked after one that failed is found by reconciliation when its webhook is lost", func(t *testing.T) {
+		_, me := e.student()
+		p := e.checkout(me, topup(800))
+		e.fake.set(p.Reference, func(tx *fakeTx) { tx.Status, tx.Gateway = "failed", strings.Repeat("₦", 100) })
+		if r := e.deliver(event("charge.failed", nextEventID(), p.Reference)); r.status != 200 {
+			t.Fatalf("webhook: %d %s", r.status, r.body)
+		}
+		if got := e.adminPayment(p.Id).Payment.Status; got != api.PaymentStatusFailed {
+			t.Fatalf("status %s", got)
+		}
+		e.exec(`UPDATE payments SET created_at = now() - interval '20 minutes' WHERE id = $1`, p.Id)
+		if _, err := e.payments.Reconcile(context.Background(), 0); err != nil {
+			t.Fatal(err)
+		}
+		if w := e.wallet(me); w.Balance != 0 {
+			t.Fatalf("a failed payment credited %d", w.Balance)
+		}
+		e.fake.pay(p.Reference)
+		if _, err := e.payments.Reconcile(context.Background(), 0); err != nil {
+			t.Fatal(err)
+		}
+		if w := e.wallet(me); w.Balance != 800 || e.topups(p.Id) != 1 {
+			t.Fatalf("balance %d, %d top-up entries", w.Balance, e.topups(p.Id))
+		}
+	})
+
+	scenario("nothing is closed as unpaid while the provider refuses our key", func(t *testing.T) {
+		_, me := e.student()
+		p := e.checkout(me, topup(900))
+		e.exec(`UPDATE payments SET created_at = now() - interval '25 hours' WHERE id = $1`, p.Id)
+		e.fake.pay(p.Reference)
+		e.fake.down(0, 401)
+		res, err := e.payments.Reconcile(context.Background(), 0)
+		if err != nil || res.Errors == 0 || res.Abandoned != 0 {
+			t.Fatalf("reconcile with a refused key: %+v %v", res, err)
+		}
+		if r := e.call("POST", "/v1/admin/payments/"+p.Id.String()+"/reconcile", nil, e.admin); r.status != 503 {
+			t.Fatalf("admin reconcile with a refused key: %d %s", r.status, r.body)
+		}
+		if got := e.adminPayment(p.Id).Payment.Status; got != api.PaymentStatusPending {
+			t.Fatalf("status %s", got)
+		}
+		e.fake.down(0, 0)
+		if _, err := e.payments.Reconcile(context.Background(), 0); err != nil {
+			t.Fatal(err)
+		}
+		if w := e.wallet(me); w.Balance != 900 {
+			t.Fatalf("balance %d", w.Balance)
+		}
+	})
+
 	scenario("reconciliation leaves fresh payments alone, closes old unpaid ones, and a late payment is still honoured", func(t *testing.T) {
 		_, me := e.student()
 		fresh := e.checkout(me, topup(300))

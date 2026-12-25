@@ -171,8 +171,9 @@ type Querier interface {
 	ListPaperYears(ctx context.Context, arg ListPaperYearsParams) ([]ListPaperYearsRow, error)
 	ListPaymentEventsByReference(ctx context.Context, reference string) ([]ListPaymentEventsByReferenceRow, error)
 	ListPaymentsForProfile(ctx context.Context, arg ListPaymentsForProfileParams) ([]Payment, error)
-	// Pending payments old enough that their webhook is overdue. Least recently checked first, so
-	// one that keeps failing cannot hold the others up.
+	// Pending payments old enough that their webhook is overdue, and for the first day failed ones
+	// too: the student may have paid with another card on the same checkout page. Least recently
+	// checked first, so one that keeps failing cannot hold the others up.
 	ListPaymentsToReconcile(ctx context.Context, arg ListPaymentsToReconcileParams) ([]ListPaymentsToReconcileRow, error)
 	ListPracticeSets(ctx context.Context, arg ListPracticeSetsParams) ([]ListPracticeSetsRow, error)
 	ListProfileSubjectIDs(ctx context.Context, profileID uuid.UUID) ([]uuid.UUID, error)

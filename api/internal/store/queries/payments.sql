@@ -147,12 +147,16 @@ WHERE id = sqlc.arg('id') AND status = 'pending'
   AND created_at < now() - make_interval(secs => sqlc.arg('min_age_seconds')::int);
 
 -- name: ListPaymentsToReconcile :many
--- Pending payments old enough that their webhook is overdue. Least recently checked first, so
--- one that keeps failing cannot hold the others up.
-SELECT id, reference,
+-- Pending payments old enough that their webhook is overdue, and for the first day failed ones
+-- too: the student may have paid with another card on the same checkout page. Least recently
+-- checked first, so one that keeps failing cannot hold the others up.
+SELECT id, reference, status,
        (created_at < now() - make_interval(secs => sqlc.arg('abandon_after_seconds')::int))::boolean AS is_stale
 FROM payments
-WHERE status = 'pending' AND created_at < now() - make_interval(secs => sqlc.arg('min_age_seconds')::int)
+WHERE created_at < now() - make_interval(secs => sqlc.arg('min_age_seconds')::int)
+  AND (status = 'pending'
+       OR (status = 'failed' AND NOT needs_review
+           AND created_at > now() - make_interval(secs => sqlc.arg('abandon_after_seconds')::int)))
 ORDER BY last_checked_at NULLS FIRST, created_at
 LIMIT sqlc.arg('max_rows');
 

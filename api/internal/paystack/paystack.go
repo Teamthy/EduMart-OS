@@ -88,6 +88,14 @@ func IsRejected(err error) bool {
 	return errors.As(err, &pe) && pe.Kind == Rejected
 }
 
+// IsUnknown reports whether err is Paystack saying it has no such transaction. Any other
+// refusal, such as a key it does not accept, says nothing about whether a payment was made.
+func IsUnknown(err error) bool {
+	var pe *Error
+	return errors.As(err, &pe) && pe.Kind == Rejected &&
+		(pe.Status == http.StatusNotFound || pe.Status == http.StatusBadRequest)
+}
+
 // Client calls Paystack with one secret key.
 type Client struct {
 	baseURL string

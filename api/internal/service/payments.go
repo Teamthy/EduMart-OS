@@ -587,7 +587,7 @@ func settleTx(ctx context.Context, q db.Querier, reference string, v paystack.Tr
 		return out, nil
 	case paystack.StatusFailed:
 		if pay.Status != PaymentPending {
-			return out, nil
+			break
 		}
 		reason := clipText(v.GatewayResponse, 200)
 		if reason == "" {
@@ -607,11 +607,13 @@ func settleTx(ctx context.Context, q db.Querier, reference string, v paystack.Tr
 	return out, nil
 }
 
+// clipText bounds text from the provider to n bytes. What comes back is always text Postgres
+// accepts: a character cut in half, or a NUL, would make it refuse the whole row.
 func clipText(s string, n int) string {
 	if len(s) > n {
-		return s[:n]
+		s = s[:n]
 	}
-	return s
+	return strings.ReplaceAll(strings.ToValidUTF8(s, ""), "\x00", "")
 }
 
 // ---- Webhook ----
@@ -749,7 +751,9 @@ type ReconcileResult struct {
 
 // Reconcile asks the provider about payments that have been pending for ten minutes or more,
 // which is how a missed webhook is made good. A payment still unpaid a day after it was
-// opened is closed as abandoned. One payment's failure does not stop the rest.
+// opened is closed as abandoned. A payment whose last attempt failed is asked about for that
+// first day too, because the student can try another card on the same checkout page. One
+// payment's failure does not stop the rest.
 func (p *Payments) Reconcile(ctx context.Context, limit int) (ReconcileResult, error) {
 	var res ReconcileResult
 	if !p.Enabled() {
@@ -779,7 +783,9 @@ func (p *Payments) Reconcile(ctx context.Context, limit int) (ReconcileResult, e
 		case "succeeded":
 			res.Succeeded++
 		case PaymentFailed:
-			res.Failed++
+			if r.Status == PaymentPending {
+				res.Failed++
+			}
 		case PaymentAbandoned:
 			res.Abandoned++
 		}
@@ -788,18 +794,19 @@ func (p *Payments) Reconcile(ctx context.Context, limit int) (ReconcileResult, e
 }
 
 func (p *Payments) reconcileOne(ctx context.Context, r db.ListPaymentsToReconcileRow) (string, error) {
-	status := PaymentPending
+	status := r.Status
 	done, err := p.verifyAndSettle(ctx, r.Reference)
 	switch {
 	case err == nil:
 		status = done.Status
-	case paystack.IsRejected(err):
+	case paystack.IsUnknown(err):
 		// The provider has no such transaction, so nothing was paid.
 		if terr := p.store.TouchPaymentChecked(ctx, r.ID); terr != nil {
 			return "", fmt.Errorf("record payment check: %w", terr)
 		}
 	default:
-		// Unreachable: leave it for the next run, and do not abandon what could not be checked.
+		// Unreachable, or our key was refused: leave it for the next run, and do not abandon
+		// what could not be checked.
 		if terr := p.store.TouchPaymentChecked(ctx, r.ID); terr != nil {
 			return "", fmt.Errorf("record payment check: %w", terr)
 		}

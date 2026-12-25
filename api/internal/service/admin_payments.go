@@ -145,8 +145,8 @@ func (a *Admin) ReconcilePayment(ctx context.Context, who auth.Identity, id uuid
 	}
 	answer := "checked"
 	if _, err := a.payments.verifyAndSettle(ctx, before.Reference); err != nil {
-		if !paystack.IsRejected(err) {
-			a.payments.log.WarnContext(ctx, "admin reconcile could not reach the provider", "reference", before.Reference, "error", err.Error())
+		if !paystack.IsUnknown(err) {
+			a.payments.log.WarnContext(ctx, "admin reconcile got no answer from the provider", "reference", before.Reference, "error", err.Error())
 			return AdminPayment{}, errPaymentsDown
 		}
 		// The provider has no transaction with this reference: nothing was paid.

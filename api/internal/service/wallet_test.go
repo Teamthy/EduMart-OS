@@ -121,3 +121,20 @@ func TestNewPaymentReference(t *testing.T) {
 		seen[ref] = true
 	}
 }
+
+func TestClipTextIsAlwaysStorable(t *testing.T) {
+	for _, c := range []struct {
+		in   string
+		n    int
+		want string
+	}{
+		{"Declined", 200, "Declined"},
+		{"₦₦", 4, "₦"},
+		{"a\x00b", 10, "ab"},
+		{"\xff!", 10, "!"},
+	} {
+		if got := clipText(c.in, c.n); got != c.want {
+			t.Errorf("clipText(%q, %d) = %q, want %q", c.in, c.n, got, c.want)
+		}
+	}
+}

@@ -597,10 +597,13 @@ func (q *Queries) ListPaymentsForProfile(ctx context.Context, arg ListPaymentsFo
 }
 
 const listPaymentsToReconcile = `-- name: ListPaymentsToReconcile :many
-SELECT id, reference,
+SELECT id, reference, status,
        (created_at < now() - make_interval(secs => $1::int))::boolean AS is_stale
 FROM payments
-WHERE status = 'pending' AND created_at < now() - make_interval(secs => $2::int)
+WHERE created_at < now() - make_interval(secs => $2::int)
+  AND (status = 'pending'
+       OR (status = 'failed' AND NOT needs_review
+           AND created_at > now() - make_interval(secs => $1::int)))
 ORDER BY last_checked_at NULLS FIRST, created_at
 LIMIT $3
 `
@@ -614,11 +617,13 @@ type ListPaymentsToReconcileParams struct {
 type ListPaymentsToReconcileRow struct {
 	ID        uuid.UUID
 	Reference string
+	Status    string
 	IsStale   bool
 }
 
-// Pending payments old enough that their webhook is overdue. Least recently checked first, so
-// one that keeps failing cannot hold the others up.
+// Pending payments old enough that their webhook is overdue, and for the first day failed ones
+// too: the student may have paid with another card on the same checkout page. Least recently
+// checked first, so one that keeps failing cannot hold the others up.
 func (q *Queries) ListPaymentsToReconcile(ctx context.Context, arg ListPaymentsToReconcileParams) ([]ListPaymentsToReconcileRow, error) {
 	rows, err := q.db.Query(ctx, listPaymentsToReconcile, arg.AbandonAfterSeconds, arg.MinAgeSeconds, arg.MaxRows)
 	if err != nil {
@@ -628,7 +633,12 @@ func (q *Queries) ListPaymentsToReconcile(ctx context.Context, arg ListPaymentsT
 	items := []ListPaymentsToReconcileRow{}
 	for rows.Next() {
 		var i ListPaymentsToReconcileRow
-		if err := rows.Scan(&i.ID, &i.Reference, &i.IsStale); err != nil {
+		if err := rows.Scan(
+			&i.ID,
+			&i.Reference,
+			&i.Status,
+			&i.IsStale,
+		); err != nil {
 			return nil, err
 		}
 		items = append(items, i)
