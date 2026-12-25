@@ -87,8 +87,8 @@ SELECT id, title, body, lang, dir FROM passages WHERE id = ANY (sqlc.arg('ids'):
 SELECT EXISTS (SELECT 1 FROM questions WHERE id = $1 AND status = 'published');
 
 -- name: InsertPracticeAttempt :one
-INSERT INTO attempts (profile_id, guest_session_id, kind, exam_id, year, snapshot, question_count, client_attempt_id)
-VALUES ($1, $2, 'practice', $3, $4, $5, $6, $7)
+INSERT INTO attempts (profile_id, guest_session_id, kind, exam_id, year, snapshot, question_count, client_attempt_id, origin)
+VALUES ($1, $2, 'practice', $3, $4, $5, $6, $7, $8)
 RETURNING id, started_at;
 
 -- name: GetAttemptByClientID :one
@@ -139,10 +139,12 @@ WHERE a.id = s.attempt_id AND s.attempt_id = $1;
 
 -- name: AbandonSurplusPracticeSets :exec
 -- A student keeps at most a handful of unfinished sets; the oldest beyond that are closed.
+-- Sets on a phone are left alone: their answers are still to come.
 UPDATE attempts SET status = 'abandoned'
 WHERE id IN (
   SELECT a.id FROM attempts a
   WHERE a.profile_id = sqlc.arg('profile_id') AND a.kind = 'practice' AND a.status = 'in_progress'
+    AND a.origin = 'online'
   ORDER BY a.started_at DESC, a.id DESC
   OFFSET sqlc.arg('keep')
 );
@@ -158,6 +160,8 @@ JOIN exam_subjects es ON es.id = s.exam_subject_id
 JOIN subjects sub ON sub.id = es.subject_id
 WHERE a.profile_id = sqlc.arg('profile_id') AND a.kind = 'practice'
   AND a.status = ANY (sqlc.arg('statuses')::text[])
+  -- One still being done on a phone is carried on there, not here.
+  AND (a.origin = 'online' OR a.status <> 'in_progress')
   AND (sqlc.narg('before_started_at')::timestamptz IS NULL
        OR (a.started_at, a.id) < (sqlc.narg('before_started_at')::timestamptz, sqlc.narg('before_id')::uuid))
 ORDER BY a.started_at DESC, a.id DESC

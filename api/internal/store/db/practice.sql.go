@@ -18,6 +18,7 @@ UPDATE attempts SET status = 'abandoned'
 WHERE id IN (
   SELECT a.id FROM attempts a
   WHERE a.profile_id = $1 AND a.kind = 'practice' AND a.status = 'in_progress'
+    AND a.origin = 'online'
   ORDER BY a.started_at DESC, a.id DESC
   OFFSET $2
 )
@@ -29,6 +30,7 @@ type AbandonSurplusPracticeSetsParams struct {
 }
 
 // A student keeps at most a handful of unfinished sets; the oldest beyond that are closed.
+// Sets on a phone are left alone: their answers are still to come.
 func (q *Queries) AbandonSurplusPracticeSets(ctx context.Context, arg AbandonSurplusPracticeSetsParams) error {
 	_, err := q.db.Exec(ctx, abandonSurplusPracticeSets, arg.ProfileID, arg.Keep)
 	return err
@@ -467,8 +469,8 @@ func (q *Queries) InsertAttemptSubject(ctx context.Context, arg InsertAttemptSub
 }
 
 const insertPracticeAttempt = `-- name: InsertPracticeAttempt :one
-INSERT INTO attempts (profile_id, guest_session_id, kind, exam_id, year, snapshot, question_count, client_attempt_id)
-VALUES ($1, $2, 'practice', $3, $4, $5, $6, $7)
+INSERT INTO attempts (profile_id, guest_session_id, kind, exam_id, year, snapshot, question_count, client_attempt_id, origin)
+VALUES ($1, $2, 'practice', $3, $4, $5, $6, $7, $8)
 RETURNING id, started_at
 `
 
@@ -480,6 +482,7 @@ type InsertPracticeAttemptParams struct {
 	Snapshot        json.RawMessage
 	QuestionCount   int32
 	ClientAttemptID *uuid.UUID
+	Origin          string
 }
 
 type InsertPracticeAttemptRow struct {
@@ -496,6 +499,7 @@ func (q *Queries) InsertPracticeAttempt(ctx context.Context, arg InsertPracticeA
 		arg.Snapshot,
 		arg.QuestionCount,
 		arg.ClientAttemptID,
+		arg.Origin,
 	)
 	var i InsertPracticeAttemptRow
 	err := row.Scan(&i.ID, &i.StartedAt)
@@ -607,6 +611,8 @@ JOIN exam_subjects es ON es.id = s.exam_subject_id
 JOIN subjects sub ON sub.id = es.subject_id
 WHERE a.profile_id = $1 AND a.kind = 'practice'
   AND a.status = ANY ($2::text[])
+  -- One still being done on a phone is carried on there, not here.
+  AND (a.origin = 'online' OR a.status <> 'in_progress')
   AND ($3::timestamptz IS NULL
        OR (a.started_at, a.id) < ($3::timestamptz, $4::uuid))
 ORDER BY a.started_at DESC, a.id DESC
