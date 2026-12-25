@@ -72,4 +72,13 @@ All configuration is environment variables: [api/.env.example](api/.env.example)
 [web/.env.example](web/.env.example). Anything prefixed `NEXT_PUBLIC_` ships to the browser and
 must never be a secret.
 
+Payments are off until the API and the worker are given a Paystack key
+([docs/v1/PAYMENTS.md](docs/v1/PAYMENTS.md)):
+
+| Variable | What it is |
+|---|---|
+| `PAYSTACK_SECRET_KEY` | The Paystack secret key. Server only. Unset: the app works, prices are shown, top-ups answer 503. A test key (`sk_test_…`) everywhere but production; production accepts only a live key. |
+| `PAYSTACK_BASE_URL` | Paystack's API. Leave unset (`https://api.paystack.co`). |
+| `PAYMENT_CALLBACK_URL` | The web page a student returns to after paying. Required when the key is set. |
+
 Why things are the way they are: [DECISIONS.md](DECISIONS.md).
