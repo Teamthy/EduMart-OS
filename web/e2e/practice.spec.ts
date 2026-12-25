@@ -91,7 +91,7 @@ test("a saved question can be practised again", async ({ page }, info) => {
   await expect(page.getByTestId("stem")).toHaveText(stem);
 });
 
-test("passages, right-to-left text and diacritics render correctly", async ({ page }, info) => {
+test("passages and right-to-left text render correctly", async ({ page }, info) => {
   await signUpStudent(page, `content-${info.project.name}`);
 
   // English: three questions share one passage and stay together.
@@ -127,6 +127,11 @@ test("passages, right-to-left text and diacritics render correctly", async ({ pa
   }
   expect(rtl).toBeGreaterThan(0);
   await noSidewaysScroll(page);
+});
+
+// A student of its own: the two sets above use up a free student's questions for the day.
+test("diacritics render correctly", async ({ page }, info) => {
+  await signUpStudent(page, `diacritics-${info.project.name}`);
 
   // Yoruba: letters with dots below and tone marks arrive intact.
   await page.goto("/practice?subject=yoruba");
