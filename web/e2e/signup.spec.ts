@@ -10,6 +10,13 @@ test("a new student can sign up, finish setup and see the seeded subjects", asyn
   await page.getByLabel("First name").fill("Ngozi");
   await page.getByLabel("Email address").fill(email);
   await page.getByLabel("Password").fill("correct-horse-battery");
+  // The password can be shown to check it, and hidden again.
+  await expect(page.getByLabel("Password")).toHaveAttribute("type", "password");
+  await page.getByRole("button", { name: "Show password" }).click();
+  await expect(page.getByLabel("Password")).toHaveAttribute("type", "text");
+  await expect(page.getByLabel("Password")).toHaveValue("correct-horse-battery");
+  await page.getByRole("button", { name: "Hide password" }).click();
+  await expect(page.getByLabel("Password")).toHaveAttribute("type", "password");
   await page.getByRole("button", { name: "Create account" }).click();
 
   // A new account must finish setup before it reaches the app.
