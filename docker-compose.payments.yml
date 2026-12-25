@@ -1,0 +1,37 @@
+# Adds a stand-in for Paystack, so top-ups can be tried and tested on one machine. No money
+# moves and no Paystack account is needed. CI's end-to-end job uses it.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.payments.yml up --build
+#
+# The key below is a placeholder that only the stand-in accepts.
+x-paystack-env: &paystack-env
+  PAYSTACK_SECRET_KEY: sk_test_local_stand_in
+  PAYSTACK_BASE_URL: http://paystack:4010
+  PAYMENT_CALLBACK_URL: http://localhost:3000/wallet/return
+
+services:
+  paystack:
+    image: node:22-alpine
+    command: ["node", "/stand-in.mjs"]
+    environment:
+      PORT: "4010"
+      # The browser opens the checkout page from outside the compose network.
+      PUBLIC_URL: http://localhost:4010
+    volumes:
+      - ./web/e2e/paystack-stand-in.mjs:/stand-in.mjs:ro
+    ports: ["4010:4010"]
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:4010/health"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  api:
+    environment: *paystack-env
+    depends_on:
+      paystack: { condition: service_healthy }
+
+  worker:
+    environment: *paystack-env
+    depends_on:
+      paystack: { condition: service_healthy }

@@ -153,6 +153,8 @@ export function PracticePlayer({ initial, signedIn }: Props) {
             {question.year ? <span className="tag">{question.year}</span> : null}
           </div>
 
+          {index === 0 && !finished ? <SetNote set={set} /> : null}
+
           {passage ? (
             <details open className="rounded-[1.25rem] bg-sky px-4 py-3.5" data-testid="passage">
               <summary className="min-h-6 cursor-pointer text-xs font-bold">{passage.title || "Read the passage"}</summary>
@@ -288,6 +290,25 @@ export function PracticePlayer({ initial, signedIn }: Props) {
   );
 }
 
+/** What the day's limit did to this set: fewer questions than asked for, or points spent. */
+function SetNote({ set }: { set: PracticeSet }) {
+  if (set.shortenedByLimit) {
+    return (
+      <p className="alert-info" data-testid="set-shortened">
+        This set is shorter than you asked for: {set.questionCount === 1 ? "1 free question was" : `${set.questionCount} free questions were`} left for the day. More come at midnight.
+      </p>
+    );
+  }
+  if (set.pointsCharged) {
+    return (
+      <p className="alert-info" data-testid="set-charged">
+        This set cost {set.pointsCharged === 1 ? "1 point" : `${set.pointsCharged} points`}.
+      </p>
+    );
+  }
+  return null;
+}
+
 function Summary({ set, signedIn, onReview }: { set: PracticeSet; signedIn: boolean; onReview: () => void }) {
   const percent = set.questionCount ? Math.round((set.correctCount / set.questionCount) * 100) : 0;
   const skipped = set.questionCount - set.answeredCount;
@@ -302,6 +323,8 @@ function Summary({ set, signedIn, onReview }: { set: PracticeSet; signedIn: bool
           {set.subjectName} · {percent}% correct{skipped > 0 ? ` · ${skipped} not answered` : ""}
         </p>
       </section>
+
+      <SetNote set={set} />
 
       <section aria-labelledby="by-topic">
         <h2 id="by-topic" className="title-section">

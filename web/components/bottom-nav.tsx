@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icon, type IconName } from "@/components/icons";
+import { formatPoints } from "@/lib/format";
 import { useSession } from "@/lib/session";
 
 const TABS: { href: string; label: string; icon: IconName }[] = [
@@ -47,15 +48,15 @@ export function BottomNav() {
         })}
       </ul>
       {profile ? (
-        <div className="mt-auto hidden items-center gap-2.5 rounded-[1.375rem] bg-ink-soft p-2.5 lg:flex">
+        <Link href="/wallet" className="mt-auto hidden min-h-13 items-center gap-2.5 rounded-[1.375rem] bg-ink-soft p-2.5 text-white no-underline lg:flex" data-testid="nav-balance">
           <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-orange font-display text-15 font-bold text-ink">
             {profile.firstName.charAt(0).toUpperCase()}
           </span>
           <span className="flex min-w-0 flex-col">
             <span className="truncate text-13 font-semibold">{profile.firstName}</span>
-            <span className="truncate text-xs text-nav-idle">{profile.plan.name}</span>
+            <span className="truncate text-xs text-nav-idle">{formatPoints(profile.wallet?.balance ?? 0)}</span>
           </span>
-        </div>
+        </Link>
       ) : null}
     </nav>
   );

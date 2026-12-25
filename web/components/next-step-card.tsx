@@ -8,7 +8,7 @@ import { useStartSet } from "@/lib/use-start-set";
 /** The hero card: the one thing the API suggests doing now. */
 export function NextStepCard({ progress }: { progress: Progress }) {
   const card = describeNext(progress);
-  const { start, busy } = useStartSet();
+  const { start, busy, dialog } = useStartSet();
   const { action } = card;
   return (
     <section className="flex flex-col gap-2 rounded-hero bg-lavender p-4.5 lg:gap-2.5 lg:rounded-[1.75rem] lg:p-7" aria-labelledby="next-heading" data-testid="next-step" data-kind={progress.next.kind}>
@@ -28,6 +28,7 @@ export function NextStepCard({ progress }: { progress: Progress }) {
           </button>
         )}
       </div>
+      {dialog}
     </section>
   );
 }

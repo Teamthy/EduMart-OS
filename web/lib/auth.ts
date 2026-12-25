@@ -88,10 +88,10 @@ export async function resendConfirmation(email: string): Promise<AuthResult> {
   return { ok: true, session: null };
 }
 
-export async function signInWithGoogle(): Promise<AuthResult> {
+export async function signInWithGoogle(next = "/home"): Promise<AuthResult> {
   const { error } = await authClient().signInWithOAuth({
     provider: "google",
-    options: { redirectTo: `${window.location.origin}/home` },
+    options: { redirectTo: `${window.location.origin}${next}` },
   });
   if (error) return { ok: false, message: friendly(error.message, error.status) };
   return { ok: true, session: null };

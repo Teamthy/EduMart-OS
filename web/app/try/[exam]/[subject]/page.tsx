@@ -7,6 +7,7 @@ import { ApiError, unwrap } from "@/lib/api/client";
 import { accessToken } from "@/lib/auth";
 import { guestToken, saveGuestToken } from "@/lib/guest";
 import { api } from "@/lib/session";
+import { askFromRefusal } from "@/lib/wallet/cost";
 
 // Starts the free trial: one practice set with no account. A signed-in student who lands
 // here simply gets a normal set.
@@ -28,6 +29,11 @@ export default function TryPage() {
         const set = await unwrap(api.POST("/v1/practice-sets", { body: { examCode: exam, subjectSlug: subject, count: 10 } }));
         router.replace(`/practice/${set.id}`);
       } catch (err) {
+        // A signed-in student out of free questions: the builder is where the price is asked about.
+        if (askFromRefusal(err, "practice")) {
+          router.replace(`/practice?subject=${encodeURIComponent(subject)}`);
+          return;
+        }
         const used = err instanceof ApiError && (err.code === "forbidden" || err.code === "unauthenticated");
         setError({ message: err instanceof Error ? err.message : "Something went wrong.", used });
       }

@@ -16,3 +16,6 @@ export type AuditEntry = S["AuditEntry"];
 export type AdminOverview = S["AdminOverview"];
 export type SubjectCoverage = S["SubjectCoverage"];
 export type AdminQuestionReport = S["AdminQuestionReport"];
+export type AdminPayment = S["AdminPayment"];
+export type AdminPaymentDetail = S["AdminPaymentDetail"];
+export type AdminWallet = S["AdminWallet"];

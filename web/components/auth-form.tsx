@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { resendConfirmation, signIn, signInWithGoogle, signUp } from "@/lib/auth";
 import { publicConfig } from "@/lib/config";
+import { nextPath } from "@/lib/next-path";
 
 export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
   const router = useRouter();
@@ -41,7 +42,7 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
       setNotice("Check your email and tap the link we sent to finish creating your account.");
       return;
     }
-    router.replace("/home");
+    router.replace(nextPath(window.location.search, window.location.origin));
   }
 
   async function onResend() {
@@ -60,7 +61,7 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
 
   async function onGoogle() {
     setError(null);
-    const result = await signInWithGoogle();
+    const result = await signInWithGoogle(nextPath(window.location.search, window.location.origin));
     if (!result.ok) setError(result.message);
   }
 

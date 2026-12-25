@@ -439,9 +439,27 @@ original numbering; this table is the current one.
 112. **A whole number of naira only.** Kobo amounts would add nothing for a student and
     invite rounding questions against the points rate.
 
+### The screens
+
+113. **The API is asked first, then the student.** Every start goes out without `usePoints`, and
+    the price in the dialog is the one in the API's refusal. The one exception is a practice
+    set when some free questions are left: the API would cut it without a word, so the app
+    works the price out from the wallet and the prices, asks, and looks again just before
+    paying. If the price moved, the student is asked again.
+114. **One request id per attempt, kept until something changes.** The same choices (or the same
+    amount) pressed again send the same id; another amount takes a new one. If the earlier
+    payment turns out to be paid, the app says so and waits for another tap.
+115. **The return page sits outside the signed-in area** so that a student whose sign-in ran out
+    is told so and comes back to it. Signing in follows a `next` address only within this site.
+116. **A spent entry is named with the help of the student's own list of mock exams**, because
+    the ledger says which attempt was paid for but not what kind it was. Where that list does not
+    reach back far enough the entry reads "Practice or mock exam".
+117. **CI tests top-ups against a stand-in for Paystack**, added by a second compose file.
+    A plain `docker compose up` still runs with payments off, as a server without a key does.
+
 ## Account basics
 
-113. **A forgotten password is reset by an emailed link.** Sign-in links to "Forgot your
+118. **A forgotten password is reset by an emailed link.** Sign-in links to "Forgot your
      password?"; the link in the email signs the browser in and lands on a page for the new
      password. The request answers the same whether or not the address has an account. The
      link works only in the browser that asked for it (the sign-in flow is PKCE), and the

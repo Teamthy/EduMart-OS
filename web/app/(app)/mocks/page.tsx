@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { Icon } from "@/components/icons";
 import { MockBuilder } from "@/components/mock/mock-builder";
+import { isStaff } from "@/lib/admin/roles";
 import { unwrap, type MockExamSummary } from "@/lib/api/client";
 import { formatScore } from "@/lib/format";
 import { api, useSession } from "@/lib/session";
@@ -48,7 +49,7 @@ export default function MocksPage() {
       ) : running ? (
         <ContinueCard exam={running} />
       ) : profile.targetExam ? (
-        <MockBuilder examCode={profile.targetExam} savedSubjectIds={profile.subjectIds} onConflict={() => void load()} />
+        <MockBuilder examCode={profile.targetExam} savedSubjectIds={profile.subjectIds} staff={isStaff(profile.roles)} onConflict={() => void load()} />
       ) : null}
 
       {history.status !== "loading" ? (
