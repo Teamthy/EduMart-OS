@@ -74,6 +74,8 @@ type NewMockExam struct {
 	ClientRequestID *uuid.UUID
 	// UsePoints says the student agreed to pay for an exam that is not free.
 	UsePoints bool
+	// MaxPoints is the most they agreed to, or nil for no limit of their own.
+	MaxPoints *int64
 }
 
 // MockPlanSubject is one subject of a planned mock.
@@ -479,7 +481,7 @@ func (m *Mock) Start(ctx context.Context, c Caller, n NewMockExam) (MockExam, er
 	err = m.store.InTx(ctx, func(q db.Querier) error {
 		// The free mock exam, or the charge for another, is decided here under a lock, and
 		// the charge is made in this transaction: if the exam is not created nothing is paid.
-		cost, err := reserveMock(ctx, q, profileID, snap.Mode, n.UsePoints)
+		cost, err := reserveMock(ctx, q, profileID, snap.Mode, n.UsePoints, n.MaxPoints)
 		if err != nil {
 			return err
 		}

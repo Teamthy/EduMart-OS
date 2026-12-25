@@ -9,8 +9,8 @@ const dialog = (page: Page) => page.getByTestId("points-dialog");
 const result = (page: Page) => page.getByTestId("return");
 
 /** Every request that opens a payment, a practice set or a mock exam, as it was sent. */
-function record(page: Page, path: string): { usePoints?: boolean; clientRequestId?: string }[] {
-  const bodies: { usePoints?: boolean; clientRequestId?: string }[] = [];
+function record(page: Page, path: string): { usePoints?: boolean; maxPoints?: number; clientRequestId?: string }[] {
+  const bodies: { usePoints?: boolean; maxPoints?: number; clientRequestId?: string }[] = [];
   page.on("request", (r: Request) => {
     if (r.method() === "POST" && r.url().endsWith(path)) bodies.push(r.postDataJSON());
   });
@@ -167,6 +167,7 @@ test("a student out of free questions is asked before any point is spent", async
   const [asked, confirmed] = sent.slice(-2);
   expect(asked?.usePoints).toBeUndefined();
   expect(confirmed?.usePoints).toBe(true);
+  expect(confirmed?.maxPoints).toBe(10);
   expect(confirmed?.clientRequestId).toBe(asked?.clientRequestId);
   await expectBalance(page, "15 points");
   const latest = page.getByTestId("history").getByRole("listitem").first();
@@ -197,6 +198,28 @@ test("with some free questions left the student chooses the free ones or all of 
   await expect(dialog(page).getByRole("alert")).toContainText("The price changed");
   await dialog(page).getByRole("button", { name: "All 10 for 7 points" }).click();
   await expect(page.getByRole("heading", { name: "Question 1 of 10" })).toBeVisible();
+  await expectBalance(page, "13 points");
+});
+
+test("a price that goes up after the last look is refused by the API and asked about again", async ({ page }, info) => {
+  await signUpStudent(page, `ceiling-${info.project.name}`);
+  const id = await accountId(page);
+  test.skip(!setQuestionsServedToday(id, 16) || !givePoints(id, 20), NEEDS_DB);
+
+  // Another device takes a free question while the paid request is on its way.
+  let moved = false;
+  await page.route("**/v1/practice-sets", async (route) => {
+    if (!moved && route.request().method() === "POST" && route.request().postDataJSON().usePoints) {
+      moved = true;
+      expect(setQuestionsServedToday(id, 17)).toBe(true);
+    }
+    await route.continue();
+  });
+  await askForTen(page);
+  await dialog(page).getByRole("button", { name: "All 10 for 6 points" }).click();
+  await expect(dialog(page).getByRole("alert")).toContainText("The price changed");
+  await dialog(page).getByRole("button", { name: "All 10 for 7 points" }).click();
+  await expect(page.getByTestId("set-charged")).toHaveText("This set cost 7 points.");
   await expectBalance(page, "13 points");
 });
 

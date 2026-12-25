@@ -456,6 +456,10 @@ original numbering; this table is the current one.
     reach back far enough the entry reads "Practice or mock exam".
 117. **CI tests top-ups against a stand-in for Paystack**, added by a second compose file.
     A plain `docker compose up` still runs with payments off, as a server without a key does.
+118. **The API never charges more than the button said.** With `usePoints` the app sends
+    `maxPoints`, the price the student agreed to. If the cost has gone up since, nothing is
+    created or charged and the student is asked again with the new price. A lower cost is
+    simply charged.
 
 ### Not yet decided / deferred
 - Sitting a whole past paper as a timed mock (today a year can be practised, not sat).

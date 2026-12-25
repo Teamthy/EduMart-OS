@@ -255,6 +255,54 @@ func TestFreeAllowanceAndPoints(t *testing.T) {
 		}
 	})
 
+	scenario("a set or exam that costs more than the student agreed to is refused with the price now, and charges nothing", func(t *testing.T) {
+		id, me := e.student()
+		e.give(admin, id, 100)
+		e.newSet(me, setOf("physics", 9))
+		e.newSet(me, setOf("chemistry", 9))
+		// The student saw "8 points" for ten questions; another device has since taken a free one.
+		e.newSet(me, setOf("biology", 1))
+		body := with(paidSetOf("mathematics", 10), map[string]any{"maxPoints": 8, "clientRequestId": uuid.New()})
+		r := e.call("POST", "/v1/practice-sets", body, me)
+		if r.status != 403 || r.errorCode(t) != "points_required" {
+			t.Fatalf("over the limit: %d %s", r.status, r.body)
+		}
+		if cost, balance, _ := pointsError(t, r); cost != 9 || balance != 100 {
+			t.Fatalf("cost %d, balance %d", cost, balance)
+		}
+		if w := e.wallet(me); w.Balance != 100 || w.FreeQuestionsLeftToday != 1 {
+			t.Fatalf("a refused set changed the wallet: %+v", w)
+		}
+		// Agreeing to the new price goes through under the same request id, at exactly that price.
+		body["maxPoints"] = 9
+		if set := e.newSet(me, body); set.QuestionCount != 10 || set.PointsCharged == nil || *set.PointsCharged != 9 {
+			t.Fatalf("after agreeing: %+v", set)
+		}
+
+		r = e.call("POST", "/v1/mock-exams", paper, me)
+		if r.status != 201 {
+			t.Fatalf("the free mock: %d %s", r.status, r.body)
+		}
+		var free api.MockExam
+		r.decode(t, &free)
+		if r := e.call("POST", "/v1/mock-exams/"+free.Id.String()+"/submit", nil, me); r.status != 200 {
+			t.Fatalf("submit: %d %s", r.status, r.body)
+		}
+		r = e.call("POST", "/v1/mock-exams", with(paper, map[string]any{"usePoints": true, "maxPoints": 19}), me)
+		if r.status != 403 || r.errorCode(t) != "points_required" {
+			t.Fatalf("a mock over the limit: %d %s", r.status, r.body)
+		}
+		if w := e.wallet(me); w.Balance != 91 {
+			t.Fatalf("balance %d", w.Balance)
+		}
+		if r := e.call("POST", "/v1/mock-exams", with(paper, map[string]any{"usePoints": true, "maxPoints": 20}), me); r.status != 201 {
+			t.Fatalf("a mock at the limit: %d %s", r.status, r.body)
+		}
+		if w := e.wallet(me); w.Balance != 71 {
+			t.Fatalf("balance %d", w.Balance)
+		}
+	})
+
 	scenario("too few points: nothing is served and nothing is charged", func(t *testing.T) {
 		id, me := e.student()
 		e.give(admin, id, 3)

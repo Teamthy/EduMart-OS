@@ -103,7 +103,7 @@ export function MockBuilder({ examCode, savedSubjectIds, staff, onConflict }: { 
       const { slugs: subjectSlugs, clientRequestId } = review;
       const exam = await startThroughGate({
         what: "mock",
-        send: (usePoints) => unwrap(api.POST("/v1/mock-exams", { body: { examCode, subjectSlugs, clientRequestId, ...(usePoints ? { usePoints } : {}) } })),
+        send: (agreed) => unwrap(api.POST("/v1/mock-exams", { body: { examCode, subjectSlugs, clientRequestId, ...agreed } })),
       });
       if (exam) router.push(`/mock/${exam.id}`);
       else setBusy(false);

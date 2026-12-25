@@ -7,12 +7,17 @@ import { askFromRefusal, sameAsk, type PointsAsk, type What } from "./cost";
 
 type Request<T> = {
   what: What;
-  /** Sends the request. The same request id must be used every time it is called. */
-  send: (usePoints: boolean) => Promise<T>;
+  /**
+   * Sends the request. The same request id must be used every time it is called. The fields given
+   * hold the student's agreement: empty, or permission to spend up to what the button named.
+   */
+  send: (agreed: Agreement) => Promise<T>;
   /** Something to ask before the first request, and how to look again just before paying. */
   before?: PointsAsk | null;
   lookAgain?: () => Promise<PointsAsk | null>;
 };
+
+export type Agreement = { usePoints?: true; maxPoints?: number };
 
 type Shown = { ask: PointsAsk; problem?: string; working?: PointsChoice };
 
@@ -78,12 +83,15 @@ export function usePointsGate(): { start: <T>(request: Request<T>) => Promise<T 
         }
       }
       try {
-        return await send(usePoints);
+        return await send(usePoints && ask ? { usePoints: true, maxPoints: ask.cost } : {});
       } catch (err) {
         const refusal = askFromRefusal(err, what);
         if (refusal) {
-          ask = refusal;
-          problem = undefined;
+          // Refused though the student agreed to a price: it went up in between.
+          const moved = usePoints && err instanceof ApiError && err.code === "points_required";
+          const partly = moved && ask?.choice && lookAgain ? await lookAgain().catch(() => null) : null;
+          ask = partly ?? refusal;
+          problem = moved ? CHANGED : undefined;
           continue;
         }
         // A reply that never came: the student may try the same thing again from the dialog.
