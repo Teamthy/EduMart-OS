@@ -65,6 +65,9 @@ jobs:
   e2e:
     runs-on: ubuntu-latest
     needs: [api, web]
+    env:
+      # The second file adds a stand-in for Paystack, so top-ups can be tested without an account.
+      COMPOSE_FILE: docker-compose.yml:docker-compose.payments.yml
     steps:
       - uses: actions/checkout@v4
       - name: Start the back end

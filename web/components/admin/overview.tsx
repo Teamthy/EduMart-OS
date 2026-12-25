@@ -60,6 +60,15 @@ export function Overview() {
             </p>
           ) : null}
 
+          {state.data.payments && state.data.payments.needsReview > 0 ? (
+            <p className="card mt-2.5 flex flex-wrap items-center justify-between gap-3" data-testid="payments-to-check">
+              <span className="font-display text-17 font-bold">Payments to check: {state.data.payments.needsReview.toLocaleString("en-NG")}</span>
+              <Link href="/admin/payments?needsReview=true" className="btn-secondary btn-sm">
+                Open payments
+              </Link>
+            </p>
+          ) : null}
+
           <section className="mt-8" aria-labelledby="coverage-heading">
             <h2 id="coverage-heading" className="title-section">
               How full each subject is

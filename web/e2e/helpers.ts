@@ -86,3 +86,30 @@ export function giveRoles(profileId: string, ...roles: ("editor" | "reviewer" | 
   const values = roles.map((r) => `('${profileId}', '${r}')`).join(", ");
   return sql(`INSERT INTO roles (profile_id, role) VALUES ${values} ON CONFLICT DO NOTHING`);
 }
+
+/** Like `sql`, but a statement the database refuses fails the test instead of skipping it. */
+function mustRun(statement: string): boolean {
+  if (!sql("SELECT 1")) return false;
+  if (!sql(statement)) throw new Error(`the database refused: ${statement}`);
+  return true;
+}
+
+function checkId(profileId: string) {
+  if (!/^[0-9a-f-]{36}$/.test(profileId)) throw new Error(`not an account ID: ${profileId}`);
+}
+
+/** Puts points in a wallet the way an adjustment does: a ledger entry and the balance together. */
+export function givePoints(profileId: string, points: number): boolean {
+  checkId(profileId);
+  return mustRun(`WITH w AS (INSERT INTO wallets (profile_id, balance) VALUES ('${profileId}', ${points})
+      ON CONFLICT (profile_id) DO UPDATE SET balance = wallets.balance + EXCLUDED.balance RETURNING profile_id, balance)
+    SELECT 1 FROM w; INSERT INTO wallet_entries (profile_id, delta, balance_after, kind, note)
+      SELECT profile_id, ${points}, balance, 'adjustment', 'given by a test' FROM wallets WHERE profile_id = '${profileId}'`);
+}
+
+/** Sets how many practice questions a student has been given today. */
+export function setQuestionsServedToday(profileId: string, served: number): boolean {
+  checkId(profileId);
+  return mustRun(`INSERT INTO daily_usage (profile_id, day, questions_served) VALUES ('${profileId}', (now() AT TIME ZONE 'Africa/Lagos')::date, ${served})
+    ON CONFLICT (profile_id, day) WHERE profile_id IS NOT NULL DO UPDATE SET questions_served = EXCLUDED.questions_served`);
+}

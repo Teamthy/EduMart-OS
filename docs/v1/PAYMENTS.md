@@ -101,6 +101,38 @@ before it charges. A set or exam says what it cost in `pointsCharged`.
 - Questions retried from the missed or saved bank count like any others.
 - Mock exam questions are not taken out of the day's 20 free practice questions.
 
+## The screens
+
+The app decides nothing about money. It shows what the API says and asks before spending.
+
+| Where | What it does |
+|---|---|
+| **Points** (`/wallet`), from Profile and the desktop side menu | The balance, what is free today, what points buy, the top-up form, unfinished payments and the history. Every number is read from `/v1/pricing` and `/v1/me/wallet`. While `purchasable` is false it says "Top-ups are not open yet" and has no pay button. |
+| **Your top-up** (`/wallet/return`), where Paystack sends the student | Finds the payment by its reference and shows the API's status. It looks again after 2, 3 and 5 seconds and then every 10, for about two minutes, and then says that the points will appear by themselves. Signed out, it offers to sign in and comes back. |
+| **The points dialog**, on every way to start a set or a mock exam | The request goes first without `usePoints`. If the API answers with a price, the dialog states the cost, the balance and what would be left; "Use 10 points" sends the same request again with `usePoints`. With too few points there is no such button, only **Top up**. |
+| **Practice builder** | If some free questions are left but fewer than asked for, the student chooses first: "Use the 4 free ones" or "All 10 for 6 points". |
+| **Mock exam review** | The cost and the balance, or that this one is free, before **Start**. |
+| **Admin → Payments** and a person's wallet | See "For admins" below. |
+
+A double tap or a retry after a lost reply sends the same `clientRequestId`, so it never opens
+a second payment, set or exam.
+
+## Trying top-ups without Paystack
+
+`web/e2e/paystack-stand-in.mjs` is a small stand-in for Paystack: it opens a transaction, draws
+a checkout page with **Pay** and **Decline**, and answers the verify call. No money moves and
+it sends no webhook, so points arrive through the status check. From the repository root:
+
+```sh
+docker compose -f docker-compose.yml -f docker-compose.payments.yml up --build
+```
+
+Or, with the API running outside Docker, start `node web/e2e/paystack-stand-in.mjs` and give
+the API `PAYSTACK_SECRET_KEY=sk_test_local_stand_in`,
+`PAYSTACK_BASE_URL=http://localhost:4010` and
+`PAYMENT_CALLBACK_URL=http://localhost:3000/wallet/return`. The end-to-end tests in
+`web/e2e/wallet.spec.ts` need one of the two; CI uses the first.
+
 ## Setting up Paystack (test mode)
 
 Nothing here needs code. Payments stay off until the key is set.
@@ -129,27 +161,29 @@ production.
 
 Admin role only; every action below is written to the audit log.
 
-**"I paid and got no points."** Find the payment (`GET /v1/admin/payments?reference=…` or
-`?profileId=…`), then `POST /v1/admin/payments/{id}/reconcile`. The server asks Paystack and
+**"I paid and got no points."** Open **Admin → Payments**, find the payment by its reference or
+the student's account ID, open it and press **Check with Paystack again**. The server asks Paystack and
 applies the answer exactly as the job would. If Paystack says it was paid, the points arrive;
 if not, nothing was paid and nothing changes. The detail view shows the events Paystack sent
 and whether the points were credited.
 
-**Payments to look at.** `GET /v1/admin/payments?needsReview=true` lists payments where money
+**Payments to look at.** Tick **Only payments to check** (`needsReview`) to list payments where money
 did not match, or that were refunded or disputed. The admin overview counts them.
 
 **Refunds.** Refund the student in the Paystack dashboard. Paystack's refund event flags the
 payment here; it does not touch the wallet. Then take the points back by hand:
-`POST /v1/admin/wallets/{profileId}/adjust` with a negative `deltaPoints` and a note. A
+open the student's wallet from the payment, choose **Take points away** and say why. A
 balance cannot go below zero, so if the student has already spent some of the points, only
 what is left can be taken; the request for more is refused and says what the wallet holds.
 
-**Putting something right.** The same adjustment with a positive `deltaPoints` gives points,
+**Putting something right.** **Add points** in the same form gives points,
 for example for a payment made outside Paystack. One adjustment is at most 100,000 points
 either way, and the note is required: it is kept in the ledger and in the audit log.
 
-`GET /v1/admin/wallets/{profileId}` shows a balance and its ledger, with who adjusted it and
-why.
+A wallet shows the balance and its ledger, with who adjusted it and why. It opens from a
+payment, or by account ID at the top of **Admin → Payments**. If no answer comes back after an
+adjustment, look at the ledger before sending it again: the API cannot tell a repeat from a
+second adjustment.
 
 ## Changing a price
 

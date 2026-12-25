@@ -2,11 +2,15 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useState, type FormEvent } from "react";
+import { Suspense, useEffect, useRef, useState, type FormEvent } from "react";
 import { Icon } from "@/components/icons";
 import { ApiError, unwrap, type ExamSubjectDetail, type PracticeSetSummary, type PracticeSource, type StudyBank } from "@/lib/api/client";
 import { api, useSession } from "@/lib/session";
 import { useExamSubjects } from "@/lib/use-catalogue";
+import { askBeforeSet, reachable } from "@/lib/wallet/cost";
+import { requestIds } from "@/lib/wallet/request-id";
+import { useAllowance } from "@/lib/wallet/use-allowance";
+import { usePointsGate } from "@/lib/wallet/use-points-gate";
 
 const COUNTS = [5, 10, 20, 40];
 
@@ -35,6 +39,10 @@ function PracticeBuilder() {
   const [open, setOpen] = useState<PracticeSetSummary[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const { allowance, refresh } = useAllowance();
+  const { start: startThroughGate, dialog } = usePointsGate();
+  // The same choices pressed again are the same request, so a lost reply never builds a second set.
+  const ids = useRef(requestIds());
 
   useEffect(() => {
     void unwrap(api.GET("/v1/practice-sets", { params: { query: { status: "in_progress" } } })).then(
@@ -69,25 +77,42 @@ function PracticeBuilder() {
 
   if (session.status !== "ready" || !examCode) return null;
 
+  /** How many questions the bank holds for the choices made, as far as the page knows. */
+  function bankSizes(): (number | undefined)[] {
+    if (source === "missed") return [bank?.missed];
+    if (source === "bookmarks") return [bank?.bookmarked];
+    if (!detail) return [];
+    const inTopics = detail.topics.filter((t) => topics.length === 0 || topics.includes(t.id)).reduce((sum, t) => sum + t.publishedQuestions, 0);
+    return [inTopics, years.find((y) => y.year === year)?.publishedQuestions];
+  }
+
   async function start(event: FormEvent) {
     event.preventDefault();
     setBusy(true);
     setError(null);
+    const wanted = {
+      examCode: examCode!,
+      subjectSlug: subject,
+      count,
+      source,
+      topicIds: source === "bank" && topics.length > 0 ? topics : undefined,
+      year: source === "bank" && year !== null ? year : undefined,
+    };
+    const clientRequestId = ids.current.idFor(JSON.stringify(wanted));
+    // A set never holds more than the bank does, so the price asked about counts only those.
+    const size = reachable(count, ...bankSizes());
     try {
-      const set = await unwrap(
-        api.POST("/v1/practice-sets", {
-          body: {
-            examCode: examCode!,
-            subjectSlug: subject,
-            count,
-            source,
-            topicIds: source === "bank" && topics.length > 0 ? topics : undefined,
-            year: source === "bank" && year !== null ? year : undefined,
-            clientRequestId: crypto.randomUUID(),
-          },
-        }),
-      );
-      router.push(`/practice/${set.id}`);
+      const set = await startThroughGate({
+        what: "practice",
+        before: allowance ? askBeforeSet(allowance.wallet, allowance.pricing, size) : null,
+        lookAgain: async () => {
+          const now = await refresh();
+          return askBeforeSet(now.wallet, now.pricing, size);
+        },
+        send: (usePoints) => unwrap(api.POST("/v1/practice-sets", { body: { ...wanted, clientRequestId, ...(usePoints ? { usePoints } : {}) } })),
+      });
+      if (set) router.push(`/practice/${set.id}`);
+      else setBusy(false);
     } catch (err) {
       const fieldMessage = err instanceof ApiError ? Object.values(err.fields)[0] : undefined;
       setError(fieldMessage ?? (err instanceof Error ? err.message : "Something went wrong."));
@@ -218,10 +243,18 @@ function PracticeBuilder() {
             {error}
           </p>
         ) : null}
+        {allowance && !allowance.wallet.staff ? (
+          <p className="text-xs text-muted lg:col-start-1" data-testid="free-left">
+            {allowance.wallet.freeQuestionsLeftToday > 0
+              ? `${allowance.wallet.freeQuestionsLeftToday} free ${allowance.wallet.freeQuestionsLeftToday === 1 ? "question" : "questions"} left today.`
+              : "You have used today’s free questions. You will see the price before a set starts."}
+          </p>
+        ) : null}
         <button type="submit" className="btn-primary mt-1 w-full lg:col-start-1" disabled={busy || !subject}>
           {busy ? "Building your set…" : "Start practice"}
         </button>
       </form>
+      {dialog}
     </>
   );
 }

@@ -122,7 +122,9 @@ export function AuditLog() {
             <option value="question">Question</option>
             <option value="import">Import</option>
             <option value="profile">Person (roles)</option>
-            {draft.entityType && !["question", "import", "profile"].includes(draft.entityType) ? <option value={draft.entityType}>{draft.entityType}</option> : null}
+            <option value="payment">Payment</option>
+            <option value="wallet">Wallet</option>
+            {draft.entityType && !["question", "import", "profile", "payment", "wallet"].includes(draft.entityType) ? <option value={draft.entityType}>{draft.entityType}</option> : null}
           </select>
         </div>
         <div>
@@ -225,6 +227,10 @@ export function AuditLog() {
                           ) : e.entityType === "import" ? (
                             <Link href={`/admin/imports/${e.entityId}`} className="text-ink underline">
                               import
+                            </Link>
+                          ) : e.entityType === "payment" || e.entityType === "wallet" ? (
+                            <Link href={`/admin/${e.entityType}s/${e.entityId}`} className="text-ink underline">
+                              {e.entityType}
                             </Link>
                           ) : (
                             e.entityType

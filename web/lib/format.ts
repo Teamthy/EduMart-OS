@@ -19,3 +19,22 @@ export function examYearOptions(now: Date = new Date()): number[] {
 export function formatScore(value: number): string {
   return String(Math.round(value * 100) / 100);
 }
+
+// Marked pure so a screen that shows no money (the mock exam) does not download it.
+const whole = /* @__PURE__ */ new Intl.NumberFormat("en-NG", { maximumFractionDigits: 0 });
+
+/** 1500 → "₦1,500". Prices are whole naira. */
+export function formatNaira(naira: number): string {
+  return `₦${whole.format(naira)}`;
+}
+
+/** 150000 kobo → "₦1,500". Kobo are shown only if there are any. */
+export function formatKobo(kobo: number): string {
+  if (kobo % 100 === 0) return formatNaira(kobo / 100);
+  return `₦${whole.format(Math.trunc(kobo / 100))}.${String(Math.abs(kobo) % 100).padStart(2, "0")}`;
+}
+
+/** "1 point", "1,500 points". */
+export function formatPoints(points: number): string {
+  return `${whole.format(points)} ${points === 1 ? "point" : "points"}`;
+}

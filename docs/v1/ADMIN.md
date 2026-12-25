@@ -19,6 +19,7 @@ only hides what a person cannot use; every rule below is enforced by the API on 
 | Send a question back with a note | no | yes | yes |
 | Correct a published question, retire it, return a retired one to draft | no | yes | yes |
 | Answer students' reports about questions | no | yes | yes |
+| See payments and wallets, check a payment with Paystack, adjust points | no | no | yes |
 | Give and take staff roles | no | no | yes |
 | Read the audit log | no | no | yes |
 
@@ -150,5 +151,14 @@ or the account that made the change. Entries cannot be edited or deleted.
 
 ## Payments and wallets
 
-Finding a payment, checking it with Paystack, refunds and adjusting a student's points are
-admin-only and described in [PAYMENTS.md](PAYMENTS.md).
+Admins only. What to do about a missing top-up, a refund or a dispute is described in
+[PAYMENTS.md](PAYMENTS.md).
+
+- **Admin → Payments** lists top-ups, newest first. Filter by status, reference or the
+  student's account ID, or tick **Only payments to check**. The overview says how many there are
+  to check.
+- **A payment** shows the amount, whether its points were added, why it needs a look, and the
+  messages Paystack sent. **Check with Paystack again** asks Paystack now.
+- **A wallet** opens from a payment, or by account ID at the top of the Payments page. It shows
+  the balance and every change to it. To add points or take them away, give the number and the
+  reason, and confirm. The student sees "Adjustment by Edumart", not the reason.
