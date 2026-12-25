@@ -21,6 +21,11 @@ type PracticeService interface {
 	Answer(ctx context.Context, c service.Caller, setID, questionID, optionID uuid.UUID, timeSpentMs int) (service.AnswerResult, error)
 	Finish(ctx context.Context, c service.Caller, id uuid.UUID) (service.PracticeSet, error)
 	StudyBank(ctx context.Context, c service.Caller, examCode, subjectSlug string) (missed, bookmarked int, err error)
+	DownloadOptions(ctx context.Context, c service.Caller) (allowed bool, options []service.DownloadOption, err error)
+	Downloads(ctx context.Context, c service.Caller) ([]service.Download, error)
+	CreateDownload(ctx context.Context, c service.Caller, n service.NewPracticeSet) (service.DownloadContent, error)
+	DownloadContent(ctx context.Context, c service.Caller, id uuid.UUID) (service.DownloadContent, error)
+	SyncOffline(ctx context.Context, c service.Caller, results []service.OfflineResult) ([]service.SyncOutcome, error)
 	SetBookmark(ctx context.Context, c service.Caller, questionID uuid.UUID, saved bool) error
 }
 

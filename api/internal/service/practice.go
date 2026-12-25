@@ -367,18 +367,28 @@ func (p *Practice) Create(ctx context.Context, c Caller, n NewPracticeSet) (Prac
 			return PracticeSet{}, fmt.Errorf("look up repeated request: %w", err)
 		}
 	}
-	ref, err := p.subject(ctx, n.ExamCode, n.SubjectSlug)
+	id, err := p.create(ctx, o, n, "online", nil)
 	if err != nil {
 		return PracticeSet{}, err
+	}
+	return p.load(ctx, p.store, o, id)
+}
+
+// create builds a set and returns its attempt. The request has been checked and is not known
+// to be a repeat. also, if given, runs in the same transaction once the set exists.
+func (p *Practice) create(ctx context.Context, o owner, n NewPracticeSet, origin string, also func(q db.Querier, id uuid.UUID, ref subjectRef, snap snapshot) error) (uuid.UUID, error) {
+	ref, err := p.subject(ctx, n.ExamCode, n.SubjectSlug)
+	if err != nil {
+		return uuid.Nil, err
 	}
 
 	ids, err := p.pick(ctx, o, ref, n)
 	if err != nil {
-		return PracticeSet{}, err
+		return uuid.Nil, err
 	}
 	snap, err := p.buildSnapshot(ctx, ref, n.Source, ids)
 	if err != nil {
-		return PracticeSet{}, err
+		return uuid.Nil, err
 	}
 	var year *int32
 	if n.Year != nil {
@@ -421,10 +431,10 @@ func (p *Practice) Create(ctx context.Context, c Caller, n NewPracticeSet) (Prac
 		for i, sq := range snap.Questions {
 			ordered[i] = sq.ID
 		}
-		count := int32(len(ordered)) //nolint:gosec // at most MaxPracticeQuestions
+		count := int32(len(ordered)) //nolint:gosec // at most MaxDownloadQuestions
 		row, err := q.InsertPracticeAttempt(ctx, db.InsertPracticeAttemptParams{
 			ProfileID: o.profileID, GuestSessionID: o.guestID, ExamID: ref.examID, Year: year,
-			Snapshot: raw, QuestionCount: count, ClientAttemptID: n.ClientRequestID,
+			Snapshot: raw, QuestionCount: count, ClientAttemptID: n.ClientRequestID, Origin: origin,
 		})
 		if err != nil {
 			return fmt.Errorf("insert practice set: %w", err)
@@ -449,6 +459,9 @@ func (p *Practice) Create(ctx context.Context, c Caller, n NewPracticeSet) (Prac
 				return fmt.Errorf("close old sets: %w", err)
 			}
 		}
+		if also != nil {
+			return also(q, id, ref, snap)
+		}
 		return nil
 	})
 	if err != nil {
@@ -460,12 +473,12 @@ func (p *Practice) Create(ctx context.Context, c Caller, n NewPracticeSet) (Prac
 		if raced && o.profileID != nil && n.ClientRequestID != nil {
 			existing, lookupErr := p.store.GetAttemptByClientID(ctx, db.GetAttemptByClientIDParams{ProfileID: o.profileID, ClientAttemptID: n.ClientRequestID})
 			if lookupErr == nil {
-				return p.load(ctx, p.store, o, existing)
+				return existing, nil
 			}
 		}
-		return PracticeSet{}, err
+		return uuid.Nil, err
 	}
-	return p.load(ctx, p.store, o, id)
+	return id, nil
 }
 
 func addUsage(ctx context.Context, q db.Querier, o owner, served, answered int32) error {

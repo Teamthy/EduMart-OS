@@ -465,6 +465,17 @@ original numbering; this table is the current one.
     seen again does not reopen it.
 120. **An admin's adjustment carries a request id** kept in the ledger, so sending it again after
     a lost reply moves the points once.
+121. **Offline practice opens after one top-up** (owner's choice, 25 December 2026), replacing
+    "paid plan" in the brief and the designs. Staff may use it too. Points given by an admin do
+    not open it, only a payment that went through.
+122. **A download is an ordinary practice set with origin `offline`.** It uses the day's free
+    questions, then points, by the same code and the same lock as a set built online. It lasts
+    30 days, holds at most 500 questions, and offers a subject whole or one year's paper.
+123. **`DownloadContent` is the only reply that holds answers not yet given.** It is refused
+    while a mock exam is running, and mock exams cannot be taken offline.
+124. **Results from a phone are marked on the server.** The phone sends the options chosen and
+    when, never whether they were right. First answer stands, repeats change nothing, times are
+    held between the download and now, and results are still taken after a download expires.
 
 ### Not yet decided / deferred
 - Sitting a whole past paper as a timed mock (today a year can be practised, not sat).

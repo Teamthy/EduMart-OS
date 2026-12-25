@@ -14,7 +14,11 @@ import (
 
 type Querier interface {
 	// A student keeps at most a handful of unfinished sets; the oldest beyond that are closed.
+	// Sets on a phone are left alone: their answers are still to come.
 	AbandonSurplusPracticeSets(ctx context.Context, arg AbandonSurplusPracticeSetsParams) error
+	// Answers given without a connection count for the day they were given, so practising offline
+	// keeps a streak.
+	AddAnsweredOn(ctx context.Context, arg AddAnsweredOnParams) error
 	AddDailyUsageForGuest(ctx context.Context, arg AddDailyUsageForGuestParams) error
 	AddDailyUsageForProfile(ctx context.Context, arg AddDailyUsageForProfileParams) error
 	AddProfileSubjects(ctx context.Context, arg AddProfileSubjectsParams) error
@@ -77,6 +81,10 @@ type Querier interface {
 	GetAttemptByClientID(ctx context.Context, arg GetAttemptByClientIDParams) (uuid.UUID, error)
 	// Practice questions served today (the Africa/Lagos calendar day), and the database clock.
 	GetDailyUsage(ctx context.Context, profileID uuid.UUID) (GetDailyUsageRow, error)
+	// Someone else's download reads as missing. Expiry is judged by the caller, because results
+	// are still taken for a set that has expired but its questions are not sent again.
+	GetDownload(ctx context.Context, arg GetDownloadParams) (GetDownloadRow, error)
+	GetDownloadByAttempt(ctx context.Context, attemptID uuid.UUID) (uuid.UUID, error)
 	GetExamSubjectBySlug(ctx context.Context, arg GetExamSubjectBySlugParams) (GetExamSubjectBySlugRow, error)
 	GetGuestSessionByTokenHash(ctx context.Context, tokenHash []byte) (GetGuestSessionByTokenHashRow, error)
 	GetImportBatch(ctx context.Context, id uuid.UUID) (GetImportBatchRow, error)
@@ -115,12 +123,15 @@ type Querier interface {
 	GetWalletEntryByRequest(ctx context.Context, arg GetWalletEntryByRequestParams) (GetWalletEntryByRequestRow, error)
 	// Reports whether the role was newly granted, so the caller audits a grant exactly once.
 	GrantRole(ctx context.Context, arg GrantRoleParams) (int64, error)
+	// Offline practice is for students who have paid at least once.
+	HasToppedUp(ctx context.Context, profileID uuid.UUID) (bool, error)
 	InsertAttemptAnswers(ctx context.Context, arg InsertAttemptAnswersParams) error
 	InsertAttemptSubject(ctx context.Context, arg InsertAttemptSubjectParams) error
 	// Staff tooling. Every query here is reached only through service.Admin, which checks the
 	// caller's role first.
 	// The audit log is append-only: this insert and the list below are the only queries for it.
 	InsertAuditEntry(ctx context.Context, arg InsertAuditEntryParams) error
+	InsertDownload(ctx context.Context, arg InsertDownloadParams) error
 	InsertImportBatch(ctx context.Context, arg InsertImportBatchParams) (uuid.UUID, error)
 	// All the rows of a batch in one statement. `rows` is a JSON array of
 	// {row_number, raw, parsed, errors, duplicate_of, duplicate_similarity}.
@@ -155,6 +166,10 @@ type Querier interface {
 	// The subjects the student picked at setup that have something to practise, in syllabus order.
 	ListChosenSubjects(ctx context.Context, profileID uuid.UUID) ([]ListChosenSubjectsRow, error)
 	ListCompulsorySubjectSlugs(ctx context.Context, examID uuid.UUID) ([]string, error)
+	// What the student's own subjects offer: each subject whole, then each past-paper year. The
+	// size is worked out from the text and pictures, so it is close but not exact.
+	ListDownloadOptions(ctx context.Context, profileID uuid.UUID) ([]ListDownloadOptionsRow, error)
+	ListDownloads(ctx context.Context, arg ListDownloadsParams) ([]ListDownloadsRow, error)
 	// Which exams offer which subjects, for checking a question's exam against its subject.
 	ListExamSubjectPairs(ctx context.Context, subjectIds []uuid.UUID) ([]ListExamSubjectPairsRow, error)
 	ListExamSubjects(ctx context.Context, examID uuid.UUID) ([]ListExamSubjectsRow, error)
@@ -234,6 +249,8 @@ type Querier interface {
 	PutBookmark(ctx context.Context, arg PutBookmarkParams) error
 	QuestionExists(ctx context.Context, id uuid.UUID) (bool, error)
 	ReassignGuestAttempts(ctx context.Context, arg ReassignGuestAttemptsParams) error
+	// As RecordPracticeAnswer, dated when the student answered. The first answer stands.
+	RecordOfflineAnswer(ctx context.Context, arg RecordOfflineAnswerParams) (int64, error)
 	// A practice answer is final once given, because the key is shown straight after it.
 	RecordPracticeAnswer(ctx context.Context, arg RecordPracticeAnswerParams) (int64, error)
 	ResolvePaymentReview(ctx context.Context, arg ResolvePaymentReviewParams) (int64, error)

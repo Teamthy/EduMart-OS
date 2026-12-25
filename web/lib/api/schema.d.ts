@@ -358,6 +358,64 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/downloads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The student's downloads that have not expired, newest first, and whether they may make more. */
+        get: operations["listDownloads"];
+        put?: never;
+        /**
+         * Build a practice set to use without a connection. Counted and charged like a set built online.
+         * @description For students who have topped up at least once; others are answered forbidden. The reply includes the answers, so it is refused with conflict while a mock exam is running. Repeating clientRequestId returns the same download and charges nothing more.
+         */
+        post: operations["createDownload"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/downloads/{downloadId}/content": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A download's questions and answers again, until it expires. */
+        get: operations["getDownloadContent"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/sync/attempts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Send in practice done without a connection.
+         * @description Answers are marked here, not on the phone. The same results may be sent any number of times, in any parts: the first answer to a question stands and repeats change nothing.
+         */
+        post: operations["syncOfflineAttempts"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/mock-exams/plan": {
         parameters: {
             query?: never;
@@ -1415,6 +1473,101 @@ export interface components {
          * @enum {string}
          */
         PracticeSource: "bank" | "missed" | "bookmarks";
+        Download: {
+            /** Format: uuid */
+            id: string;
+            examCode: string;
+            subjectSlug: string;
+            subjectName: string;
+            year?: number;
+            questionCount: number;
+            /** Format: int64 */
+            byteSize: number;
+            status: components["schemas"]["PracticeSetStatus"];
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            expiresAt: string;
+        };
+        DownloadOption: {
+            examCode: string;
+            subjectSlug: string;
+            subjectName: string;
+            /** @description Set for one year's paper. Absent for the whole subject. */
+            year?: number;
+            questionCount: number;
+            /**
+             * Format: int64
+             * @description Close, not exact, for all the questions.
+             */
+            estimatedBytes: number;
+        };
+        DownloadList: {
+            /** @description False until the student has topped up once. */
+            allowed: boolean;
+            lifetimeDays: number;
+            /** @description The most questions one download can hold. */
+            maxQuestions: number;
+            data: components["schemas"]["Download"][];
+            /** @description The student's own subjects, each whole and then by year. */
+            options: components["schemas"]["DownloadOption"][];
+        };
+        DownloadCreate: {
+            examCode: string;
+            subjectSlug: string;
+            year?: number;
+            count: number;
+            /** Format: uuid */
+            clientRequestId: string;
+            /** @description As for a practice set. */
+            usePoints?: boolean;
+            /**
+             * Format: int64
+             * @description As for a practice set.
+             */
+            maxPoints?: number;
+        };
+        DownloadKey: {
+            /** Format: uuid */
+            questionId: string;
+            /** Format: uuid */
+            correctOptionId: string;
+            explanation: string;
+        };
+        /** @description The only reply that holds answers to questions the student has not answered yet. */
+        DownloadContent: {
+            download: components["schemas"]["Download"];
+            set: components["schemas"]["PracticeSet"];
+            keys: components["schemas"]["DownloadKey"][];
+        };
+        OfflineAttempt: {
+            /** Format: uuid */
+            downloadId: string;
+            /** @description True with the last part. No more answers are taken after it. */
+            finished: boolean;
+            answers: {
+                /** Format: uuid */
+                questionId: string;
+                /** Format: uuid */
+                optionId: string;
+                timeSpentMs?: number;
+                /** Format: date-time */
+                answeredAt: string;
+            }[];
+        };
+        SyncOutcome: {
+            /** Format: uuid */
+            downloadId: string;
+            /**
+             * @description not_found means it is not this student's or no longer exists.
+             * @enum {string}
+             */
+            outcome: "saved" | "not_found";
+            status?: components["schemas"]["PracticeSetStatus"];
+            questionCount?: number;
+            answeredCount?: number;
+            correctCount?: number;
+        };
         PracticeSetCreate: {
             examCode: string;
             subjectSlug: string;
@@ -2093,6 +2246,7 @@ export interface components {
     parameters: {
         ExamCode: string;
         SetId: string;
+        DownloadId: string;
         MockId: string;
         QuestionId: string;
         PaymentId: string;
@@ -2661,6 +2815,104 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PracticeSet"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    listDownloads: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The downloads, and what else could be downloaded. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DownloadList"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    createDownload: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DownloadCreate"];
+            };
+        };
+        responses: {
+            /** @description The download with its questions and answers. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DownloadContent"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    getDownloadContent: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                downloadId: components["parameters"]["DownloadId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The download with its questions and answers. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DownloadContent"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    syncOfflineAttempts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    attempts: components["schemas"]["OfflineAttempt"][];
+                };
+            };
+        };
+        responses: {
+            /** @description What became of each one, in the order sent. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SyncOutcome"][];
+                    };
                 };
             };
             default: components["responses"]["Error"];

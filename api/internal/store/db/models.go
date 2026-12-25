@@ -109,6 +109,7 @@ type Download struct {
 	ExpiresAt     time.Time
 	RevokedAt     *time.Time
 	CreatedAt     time.Time
+	AttemptID     uuid.UUID
 }
 
 type Exam struct {
