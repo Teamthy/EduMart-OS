@@ -349,7 +349,7 @@ original numbering; this table is the current one.
     Paystack, is credited points, and spends them on what goes beyond the free allowance.
     There are no plans to buy and no subscriptions. The `plans` and `subscriptions` tables
     from migration 5 are left in place, unused; `payments.plan_id` is now optional.
-91. **Every number is a placeholder for the owner to confirm, and is data.** ₦1 = 1 point;
+91. **Every number is data, and was confirmed by the owner on 25 December 2026.** ₦1 = 1 point;
     top-ups of any whole naira from ₦200 to ₦20,000, with ₦200/₦500/₦1,000/₦2,000 offered
     as buttons; 20 free practice questions per Africa/Lagos day and one free mock exam ever;
     then 1 point per extra practice question, 20 points for a single-subject mock and 50 for
