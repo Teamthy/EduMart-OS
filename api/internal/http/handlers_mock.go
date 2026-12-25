@@ -42,6 +42,7 @@ func (h *handlers) PlanMockExam(ctx context.Context, req api.PlanMockExamRequest
 		DurationSeconds: p.DurationSeconds, FullDurationSeconds: p.FullDurationSeconds, MaxScore: f32(p.MaxScore), Shortened: p.Shortened,
 		Subjects: make([]api.MockPlanSubject, 0, len(p.Subjects)),
 	}
+	out.CostPoints, out.BalancePoints, out.FreeMocksLeft = &p.CostPoints, &p.BalancePoints, &p.FreeMocksLeft
 	for _, s := range p.Subjects {
 		out.Subjects = append(out.Subjects, api.MockPlanSubject{Slug: s.Slug, Name: s.Name, QuestionCount: s.QuestionCount,
 			FullQuestionCount: s.FullQuestionCount, MaxScore: f32(s.MaxScore)})
@@ -55,6 +56,7 @@ func (h *handlers) StartMockExam(ctx context.Context, req api.StartMockExamReque
 	}
 	m, err := h.mock.Start(ctx, caller(ctx), service.NewMockExam{
 		ExamCode: req.Body.ExamCode, SubjectSlugs: req.Body.SubjectSlugs, ClientRequestID: req.Body.ClientRequestId,
+		UsePoints: req.Body.UsePoints != nil && *req.Body.UsePoints,
 	})
 	if err != nil {
 		return nil, err
@@ -139,6 +141,9 @@ func toMockExam(m service.MockExam) api.MockExam {
 		Questions: make([]api.MockQuestion, 0, len(m.Questions)),
 		Passages:  make([]api.Passage, 0, len(m.Passages)),
 		Topics:    make([]api.TopicScore, 0, len(m.Topics)),
+	}
+	if m.PointsCharged > 0 {
+		out.PointsCharged = &m.PointsCharged
 	}
 	for _, s := range m.Subjects {
 		out.Subjects = append(out.Subjects, api.MockSubject{

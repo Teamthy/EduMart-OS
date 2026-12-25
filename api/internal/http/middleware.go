@@ -218,6 +218,32 @@ func rateLimitCaller(l Limiter, log *slog.Logger, perMinute int) func(http.Handl
 	}
 }
 
+// rateLimitSource limits one route per sending address, on a counter of its own.
+func rateLimitSource(l Limiter, log *slog.Logger, prefix string, perMinute int, trustProxy bool) func(http.Handler) http.Handler {
+	return func(next http.Handler) http.Handler {
+		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			if allow(l, log, w, r, prefix+":"+clientIP(r, trustProxy), perMinute) {
+				next.ServeHTTP(w, r)
+			}
+		})
+	}
+}
+
+// rateLimitRoute gives one route a tighter limit per signed-in student, on top of the
+// general one. It runs after authentication; other routes pass straight through.
+func rateLimitRoute(l Limiter, log *slog.Logger, route, prefix string, perMinute int) func(http.Handler) http.Handler {
+	return func(next http.Handler) http.Handler {
+		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			if r.Method+" "+chi.RouteContext(r.Context()).RoutePattern() == route {
+				if id, ok := auth.FromContext(r.Context()); ok && !allow(l, log, w, r, prefix+":"+id.UserID.String(), perMinute) {
+					return
+				}
+			}
+			next.ServeHTTP(w, r)
+		})
+	}
+}
+
 // allow counts the request and writes the refusal itself when the caller is over the limit.
 // If the limiter fails the request is let through: an outage of Redis must not take the API
 // down with it.

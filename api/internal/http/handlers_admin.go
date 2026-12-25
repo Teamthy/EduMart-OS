@@ -14,6 +14,11 @@ import (
 // pass on who is asking.
 type AdminService interface {
 	Overview(ctx context.Context, who auth.Identity) (service.AdminOverview, error)
+	ListPayments(ctx context.Context, who auth.Identity, f service.PaymentFilter) ([]service.Payment, string, error)
+	GetPayment(ctx context.Context, who auth.Identity, id uuid.UUID) (service.AdminPayment, error)
+	ReconcilePayment(ctx context.Context, who auth.Identity, id uuid.UUID) (service.AdminPayment, error)
+	GetWallet(ctx context.Context, who auth.Identity, profileID uuid.UUID, limit int, cursor string) (service.AdminWallet, error)
+	AdjustWallet(ctx context.Context, who auth.Identity, profileID uuid.UUID, delta int64, note string) (service.AdminWallet, error)
 	Questions(ctx context.Context, who auth.Identity, f service.QuestionFilter) ([]service.AdminQuestionSummary, string, error)
 	Question(ctx context.Context, who auth.Identity, id uuid.UUID) (service.AdminQuestion, error)
 	CreateQuestion(ctx context.Context, who auth.Identity, in service.QuestionInput) (service.AdminQuestion, error)
@@ -79,6 +84,9 @@ func (h *handlers) GetAdminOverview(ctx context.Context, _ api.GetAdminOverviewR
 	out := api.GetAdminOverview200JSONResponse{
 		Questions:      api.QuestionCounts{Draft: o.Questions.Draft, InReview: o.Questions.InReview, Published: o.Questions.Published, Retired: o.Questions.Retired},
 		ReviewableByMe: o.ReviewableByMe, OpenReports: o.OpenReports, Coverage: make([]api.SubjectCoverage, 0, len(o.Coverage)),
+	}
+	if o.Payments != nil {
+		out.Payments = &api.PaymentCounts{Pending: o.Payments.Pending, NeedsReview: o.Payments.NeedsReview}
 	}
 	for _, c := range o.Coverage {
 		out.Coverage = append(out.Coverage, api.SubjectCoverage{
