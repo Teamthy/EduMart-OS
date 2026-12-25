@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Icon } from "@/components/icons";
+import { InstallRow } from "@/components/install-prompt";
 import { formatPoints } from "@/lib/format";
 import { storedUserId } from "@/lib/auth";
 import { useSession } from "@/lib/session";
@@ -154,6 +155,7 @@ export default function ProfilePage() {
         <span className="text-15 font-semibold">Offline practice</span>
         <Icon name="chevron" size={18} className="text-muted" />
       </Link>
+      <InstallRow />
       {unsent > 0 ? (
         <p role="alert" className="alert-error">
           {unsent === 1 ? "1 offline answer has" : `${unsent} offline answers have`} not been sent and will be lost if you sign out now. Connect to the internet first to keep {unsent === 1 ? "it" : "them"}.

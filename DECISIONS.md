@@ -487,6 +487,13 @@ original numbering; this table is the current one.
     warns if it cannot; the student can still sign out.
 128. **Offline practice is opened from Practice and Profile, not from its own tab.** The design
     drawing has an Offline tab; the five tabs already in use were kept.
+129. **The service worker saves only the offline page**, its files and the maths fonts, never an
+    API reply. It is installed with the first downloaded set or when Edumart runs from the home
+    screen, so other students spend no data on it. The build fails if it grows past 900 kB. It
+    uses Workbox's precaching and routing modules, bundled by a small script, because Workbox's
+    own build tool brings several hundred packages.
+130. **The install invitation is shown once the student has answered questions, on the home
+    screen only, and not again for 30 days after "Not now".** Profile always has the way to add it.
 
 ### Not yet decided / deferred
 - Sitting a whole past paper as a timed mock (today a year can be practised, not sat).
@@ -499,7 +506,6 @@ original numbering; this table is the current one.
 - Payments follow-ups: confirming every assumption about Paystack against a real test key
   (listed in `docs/v1/PAYMENTS.md`), a screen for changing prices, an automatic refund flow,
   receipts by e-mail, and removing the legacy `plan` from `/v1/me`.
-- Service worker and offline: Phase 7. Phase 1 ships the installable shell (manifest, icons) only.
 - Brotli (the API gzips today), Sentry/OpenTelemetry endpoints (wired, off until configured).
 - The wider roadmap in the "Full Project Conversation Record" (native Expo app, NECO, Post-UTME,
   classrooms, institutions, publications, rewards) is **not** in scope for v1 under the current

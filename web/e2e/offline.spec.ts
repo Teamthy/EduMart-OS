@@ -93,3 +93,33 @@ test("removing a set keeps the student's right to it, and signing out clears the
   await expect(page).toHaveURL(/\/$/);
   expect(await page.evaluate(async () => (await indexedDB.databases()).map((d) => d.name))).not.toContain("edumart-offline");
 });
+
+test("with no connection the app still opens, at the saved sets", async ({ page, context }) => {
+  await signUpStudent(page, "offline-cold");
+  expect(await page.evaluate(() => navigator.serviceWorker.getRegistrations().then((r) => r.length))).toBe(0);
+  await topUp(page);
+  await download(page);
+
+  // Closed, and opened again with no connection.
+  await page.close();
+  await context.setOffline(true);
+  const again = await context.newPage();
+  await again.goto("/home");
+  await expect(again.getByRole("heading", { name: "You are offline" })).toBeVisible();
+  await saved(again).getByRole("button").click();
+  await expect(again).toHaveURL(/\/offline\?set=/);
+  await answer(again, "A");
+  await again.getByRole("button", { name: /Leave practice/ }).click();
+  await expect(again.getByTestId("waiting")).toHaveText("1 result waiting to sync");
+
+  // No reply of the API, and so no answer, is in the service worker's cache.
+  const cached = await again.evaluate(async () => (await Promise.all((await caches.keys()).map(async (k) => (await (await caches.open(k)).keys()).map((r) => new URL(r.url).pathname)))).flat());
+  expect(cached.length).toBeGreaterThan(5);
+  expect(cached.filter((path) => path !== "/offline" && !path.startsWith("/_next/static/"))).toEqual([]);
+
+  // A page that could not be reached comes back by itself with the connection.
+  await again.goto("/progress");
+  await expect(again.getByRole("heading", { name: "You are offline" })).toBeVisible();
+  await context.setOffline(false);
+  await expect(again.getByRole("heading", { name: "Progress", level: 1 })).toBeVisible();
+});

@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { storedUserId } from "@/lib/auth";
+import { saveApp } from "@/lib/offline/worker";
 
 /**
  * Sends offline answers from anywhere in the app, on opening it and when the connection
@@ -12,6 +13,7 @@ export function BackgroundSync() {
     const run = () => {
       const userId = storedUserId();
       if (!userId || !window.localStorage.getItem("edumart-offline")) return;
+      void saveApp();
       void import("@/lib/offline/sync").then((m) => m.syncNow(userId)).catch(() => undefined);
     };
     run();

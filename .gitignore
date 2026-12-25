@@ -2,6 +2,7 @@ node_modules/
 .next/
 out/
 dist/
+web/public/sw.js
 *.tsbuildinfo
 .env
 .env.local

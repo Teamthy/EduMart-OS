@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { BottomNav } from "@/components/bottom-nav";
+import { InstallPrompt } from "@/components/install-prompt";
 import { BackgroundSync } from "@/components/offline/background-sync";
 import { RequireSession } from "@/components/require-session";
 import { SessionProvider } from "@/lib/session";
@@ -20,6 +21,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
         </div>
         <BottomNav />
         <BackgroundSync />
+        <InstallPrompt />
       </RequireSession>
     </SessionProvider>
   );

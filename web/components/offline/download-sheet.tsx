@@ -6,6 +6,7 @@ import { formatPoints } from "@/lib/format";
 import { keep } from "@/lib/offline/download";
 import { countChoices, estimateFor, formatBytes, titleOf, type DownloadOption } from "@/lib/offline/record";
 import { canStore } from "@/lib/offline/store";
+import { APP_BYTES, appSaved, saveApp } from "@/lib/offline/worker";
 import { api } from "@/lib/session";
 import { askBeforeSet } from "@/lib/wallet/cost";
 import { requestIds } from "@/lib/wallet/request-id";
@@ -74,6 +75,7 @@ export function DownloadSheet({ option, maxQuestions, lifetimeDays, userId, onCl
   // A year's paper is taken whole; from a whole subject, a day's worth unless more is chosen.
   const [count, setCount] = useState(option.year || !choices.includes(20) ? choices[choices.length - 1]! : 20);
   const [room, setRoom] = useState<number | null>(null);
+  const [needsApp, setNeedsApp] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const { allowance, refresh } = useAllowance();
@@ -81,6 +83,7 @@ export function DownloadSheet({ option, maxQuestions, lifetimeDays, userId, onCl
   const ids = useRef(requestIds());
 
   useEffect(() => {
+    void appSaved().then((saved) => setNeedsApp(!saved));
     void navigator.storage?.estimate?.().then((e) => e.quota !== undefined && setRoom(e.quota - (e.usage ?? 0)), () => undefined);
   }, []);
 
@@ -89,6 +92,7 @@ export function DownloadSheet({ option, maxQuestions, lifetimeDays, userId, onCl
   const extra = allowance && !allowance.wallet.staff ? Math.max(0, count - allowance.wallet.freeQuestionsLeftToday) : 0;
   const cost = allowance ? extra * allowance.pricing.pointsPerExtraQuestion : null;
   const facts: [string, string][] = [["Download size", `About ${formatBytes(size)}`]];
+  if (needsApp) facts.push(["Edumart itself, first time only", `Up to ${formatBytes(APP_BYTES)}`]);
   if (cost !== null) facts.push(["Cost", cost === 0 ? "Free" : formatPoints(cost)]);
   if (connection) facts.push(["Connection", connection]);
   if (room !== null) facts.push(["Space for Edumart", formatBytes(room)]);
@@ -115,6 +119,12 @@ export function DownloadSheet({ option, maxQuestions, lifetimeDays, userId, onCl
         made = true;
         await keep(userId, content);
         window.localStorage.setItem("edumart-offline", "1");
+        // Without the app saved too, the set could not be opened offline.
+        if (!(await saveApp())) {
+          setError("The set is saved, but Edumart itself could not be, so it will not open without a connection yet. Open this page again later to finish.");
+          setBusy(false);
+          return;
+        }
         onDone();
         return;
       }
