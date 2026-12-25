@@ -11,6 +11,7 @@ import { getAgain } from "@/lib/offline/download";
 import { daysLeft, formatBytes, hasUnsent, titleOf, waiting, type DownloadInfo, type DownloadList, type DownloadOption, type SetRecord } from "@/lib/offline/record";
 import { dropContent, listFor } from "@/lib/offline/store";
 import { syncNow } from "@/lib/offline/sync";
+import { saveApp } from "@/lib/offline/worker";
 import { api, useSession } from "@/lib/session";
 import { ConfirmDialog, DownloadSheet } from "./download-sheet";
 import { OfflinePlayer } from "./offline-player";
@@ -38,6 +39,7 @@ export function OfflineScreen() {
   const [removing, setRemoving] = useState<SetRecord | null>(null);
   const [fetching, setFetching] = useState<string | null>(null);
   const first = useRef(true);
+  const leaving = useRef(false);
 
   const readPhone = useCallback(async (user: string) => {
     try {
@@ -93,11 +95,24 @@ export function OfflineScreen() {
     void refresh();
   }, [open, refresh]);
   useEffect(() => {
-    const back = () => void refresh();
-    const lost = () => setServer({ status: "offline" });
+    if (window.localStorage.getItem("edumart-offline")) void saveApp();
+    let settled: number | undefined;
+    const back = () => {
+      if (window.location.pathname === "/offline") return void refresh();
+      // Shown in place of another page, it gives way to that page once there is a connection. A
+      // weak signal comes and goes, so it waits a moment, and never pulls the page from under a
+      // student who has just opened a set.
+      window.clearTimeout(settled);
+      settled = window.setTimeout(() => navigator.onLine && !leaving.current && window.location.reload(), 1500);
+    };
+    const lost = () => {
+      window.clearTimeout(settled);
+      setServer({ status: "offline" });
+    };
     window.addEventListener("online", back);
     window.addEventListener("offline", lost);
     return () => {
+      window.clearTimeout(settled);
       window.removeEventListener("online", back);
       window.removeEventListener("offline", lost);
     };
@@ -119,7 +134,11 @@ export function OfflineScreen() {
   // Shown in place of a page that could not be reached, the address is still that page's, so a
   // full load is what brings the set up under its own.
   const standIn = pathname !== "/offline";
-  const openSet = (id: string) => (standIn ? window.location.assign(`/offline?set=${id}`) : window.history.pushState(null, "", `/offline?set=${id}`));
+  const openSet = (id: string) => {
+    if (!standIn) return window.history.pushState(null, "", `/offline?set=${id}`);
+    leaving.current = true;
+    window.location.assign(`/offline?set=${id}`);
+  };
 
   if (open && !standIn) {
     return <OfflinePlayer key={open} id={open} userId={userId} onExit={() => window.history.pushState(null, "", "/offline")} />;

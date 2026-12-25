@@ -6,7 +6,9 @@ installable web app backed by a Go API.
 **Status:** Built so far: the foundation, practice mode, the staging copy and the owner's design,
 mock exams, the admin panel, the dashboard (Progress and "Practise next"), question
 reporting and practice by past-paper year (shown once dated questions are published; the
-seed has none). Payments and offline are later phases. The phase order is in `DECISIONS.md`; the original plan is
+seed has none). Payments work against a stand-in until a Paystack account is connected
+([docs/v1/PAYMENTS.md](docs/v1/PAYMENTS.md)). Offline practice needs the built web app (`npm run build && npm run start`): the
+service worker is not used by `npm run dev`. The phase order is in `DECISIONS.md`; the original plan is
 [docs/v1/PHASE_0_PLAN.md](docs/v1/PHASE_0_PLAN.md).
 
 A hosted staging copy is described in [docs/v1/STAGING.md](docs/v1/STAGING.md).
