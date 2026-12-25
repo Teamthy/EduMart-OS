@@ -104,7 +104,7 @@ test("an admin writes a question with a formula, publishes it, a student is give
   await page.goto("/profile");
   await page.getByRole("link", { name: "Admin" }).click();
   await expect(page.getByRole("heading", { name: "Overview" })).toBeVisible();
-  await expect(adminNav(page).getByRole("link")).toHaveText(["Back to the app", "Overview", "Questions", "Review queue", "Reports", "Imports", "Staff", "Audit log"]);
+  await expect(adminNav(page).getByRole("link")).toHaveText(["Back to the app", "Overview", "Questions", "Review queue", "Reports", "Imports", "Payments", "Staff", "Audit log"]);
   await expect(page.getByTestId("staff-identity-phone")).toContainText("Ada · Admin");
   await expect(page.getByTestId("counts")).toContainText("Waiting for review");
   await expect(page.getByTestId("coverage").getByRole("row").nth(1)).toContainText(/\d+%/);
