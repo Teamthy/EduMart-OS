@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import { signIn, signInWithGoogle, signUp } from "@/lib/auth";
+import { resendConfirmation, signIn, signInWithGoogle, signUp } from "@/lib/auth";
 import { publicConfig } from "@/lib/config";
 
 export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
@@ -12,6 +12,8 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
   const [notice, setNotice] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  // Set when sign-in is refused because the address was never confirmed: offer the email again.
+  const [unconfirmed, setUnconfirmed] = useState<string | null>(null);
   const isSignUp = mode === "sign-up";
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -31,13 +33,29 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
     setBusy(false);
     if (!result.ok) {
       setError(result.message);
+      setUnconfirmed(result.message.startsWith("Confirm your email") ? email : null);
       return;
     }
+    setUnconfirmed(null);
     if (!result.session) {
       setNotice("Check your email and tap the link we sent to finish creating your account.");
       return;
     }
     router.replace("/home");
+  }
+
+  async function onResend() {
+    if (!unconfirmed) return;
+    setBusy(true);
+    const result = await resendConfirmation(unconfirmed);
+    setBusy(false);
+    if (!result.ok) {
+      setError(result.message);
+      return;
+    }
+    setError(null);
+    setUnconfirmed(null);
+    setNotice("We sent the email again. Check your inbox, and your spam folder.");
   }
 
   async function onGoogle() {
@@ -99,10 +117,22 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
             </p>
           ) : null}
         </div>
+        {!isSignUp ? (
+          <p className="-mt-1.5 text-end">
+            <Link href="/forgot-password" className="inline-flex min-h-11 items-center text-13 font-semibold text-violet">
+              Forgot your password?
+            </Link>
+          </p>
+        ) : null}
         {error ? (
           <p role="alert" className="alert-error">
             {error}
           </p>
+        ) : null}
+        {unconfirmed ? (
+          <button type="button" className="btn-secondary w-full" disabled={busy} onClick={() => void onResend()}>
+            Send the email again
+          </button>
         ) : null}
         {notice ? (
           <p role="status" className="alert-info">

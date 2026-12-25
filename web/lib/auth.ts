@@ -32,6 +32,8 @@ function friendly(message: string | undefined, status?: number): string {
   const m = (message ?? "").toLowerCase();
   if (m.includes("invalid login credentials")) return "That email or password is not correct.";
   if (m.includes("already registered") || m.includes("already been registered")) return "An account with that email already exists. Sign in instead.";
+  if (m.includes("different from the old")) return "That is your current password. Choose a different one.";
+  if (m.includes("session missing") || m.includes("not authenticated")) return "This link has expired. Ask for a new one.";
   if (m.includes("password")) return "Choose a password of at least 8 characters.";
   if (m.includes("email not confirmed")) return "Confirm your email address first. Check your inbox for our message.";
   if (status === 429 || m.includes("rate limit")) return "Too many attempts. Wait a minute and try again.";
@@ -53,6 +55,37 @@ export async function signIn(email: string, password: string): Promise<AuthResul
   const { data, error } = await authClient().signInWithPassword({ email, password });
   if (error) return { ok: false, message: friendly(error.message, error.status) };
   return { ok: true, session: data.session };
+}
+
+/**
+ * Sends the email for choosing a new password. It succeeds whether or not the address has an
+ * account, so nobody can use it to find out who is registered.
+ */
+export async function requestPasswordReset(email: string): Promise<AuthResult> {
+  const { error } = await authClient().resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/reset-password` });
+  if (error) return { ok: false, message: friendly(error.message, error.status) };
+  return { ok: true, session: null };
+}
+
+/** Whether the link in the reset email signed this browser in, which is what allows a new password. */
+export async function hasSession(): Promise<boolean> {
+  const { data } = await authClient().getSession();
+  return data.session !== null;
+}
+
+/** Sets a new password for the signed-in person (the reset link signs them in). */
+export async function setNewPassword(password: string): Promise<AuthResult> {
+  const { error } = await authClient().updateUser({ password });
+  if (error) return { ok: false, message: friendly(error.message, error.status) };
+  const { data } = await authClient().getSession();
+  return { ok: true, session: data.session };
+}
+
+/** Sends the "confirm your email" message again. */
+export async function resendConfirmation(email: string): Promise<AuthResult> {
+  const { error } = await authClient().resend({ type: "signup", email, options: { emailRedirectTo: `${window.location.origin}/welcome` } });
+  if (error) return { ok: false, message: friendly(error.message, error.status) };
+  return { ok: true, session: null };
 }
 
 export async function signInWithGoogle(): Promise<AuthResult> {

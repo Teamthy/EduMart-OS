@@ -439,7 +439,20 @@ original numbering; this table is the current one.
 112. **A whole number of naira only.** Kobo amounts would add nothing for a student and
     invite rounding questions against the points rate.
 
+## Account basics
+
+113. **A forgotten password is reset by an emailed link.** Sign-in links to "Forgot your
+     password?"; the link in the email signs the browser in and lands on a page for the new
+     password. The request answers the same whether or not the address has an account. The
+     link works only in the browser that asked for it (the sign-in flow is PKCE), and the
+     pages say so. Password fields have a Show / Hide button, and a sign-in refused for an
+     unconfirmed address offers to send the confirmation email again.
+
 ### Not yet decided / deferred
+- A typed code in the reset email, so the link need not be opened in the same browser. It
+  needs the hosted email template changed to include the code.
+- Changing name, exam, subjects or password from Profile, and deleting an account from the
+  app (the privacy policy says a student can ask for deletion; today that is by request).
 - Sitting a whole past paper as a timed mock (today a year can be practised, not sat).
 - Notifying a student when their report is answered (in-app inbox or e-mail).
 - Hosting region (proposal: Frankfurt) — decided when the first cloud resource is requested.
