@@ -29,11 +29,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<SessionState>({ status: "loading" });
 
   const reload = useCallback(async () => {
-    if (!(await accessToken())) {
-      setState({ status: "signed-out" });
-      return;
-    }
     try {
+      if (!(await accessToken())) {
+        setState({ status: "signed-out" });
+        return;
+      }
       const profile = await unwrap(api.GET("/v1/me"));
       // A practice set done as a guest in this browser session moves into the account.
       const trial = guestToken();

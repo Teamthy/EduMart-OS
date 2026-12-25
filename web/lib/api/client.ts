@@ -10,6 +10,7 @@ export type ProfileUpdate = components["schemas"]["ProfileUpdate"];
 export type PracticeSet = components["schemas"]["PracticeSet"];
 export type PracticeSetSummary = components["schemas"]["PracticeSetSummary"];
 export type PracticeQuestion = components["schemas"]["PracticeQuestion"];
+export type PracticeAnswerResult = components["schemas"]["PracticeAnswerResult"];
 export type PracticeOption = components["schemas"]["PracticeOption"];
 export type QuestionResult = components["schemas"]["QuestionResult"];
 export type Passage = components["schemas"]["Passage"];

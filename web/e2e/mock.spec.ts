@@ -258,7 +258,8 @@ test("answers given while the connection is down are kept on the device and sent
   await expect(saved(page)).toBeVisible();
 
   // Saves stop getting through.
-  await page.route("**/v1/mock-exams/*/answers", (route) => route.abort());
+  let down = true;
+  await page.route("**/v1/mock-exams/*/answers", (route) => (down ? route.abort() : route.continue()));
   await page.getByRole("button", { name: "Next", exact: true }).click();
   await choose(page, "B");
   await expect(page.getByTestId("save-status")).toHaveText("Offline — answers will be sent when you are back online");
@@ -272,11 +273,13 @@ test("answers given while the connection is down are kept on the device and sent
 
   // Leaving with an unsent answer warns; after the reload the answer is still there and goes out.
   let warned = false;
+  // The connection returns while the page is held by the warning. Any sooner, and the page's own
+  // retry could send the answer before the reload.
   page.once("dialog", (d) => {
     warned = d.type() === "beforeunload";
+    down = false;
     void d.accept();
   });
-  await page.unroute("**/v1/mock-exams/*/answers");
   const sent = page.waitForResponse((r) => r.url().endsWith("/answers") && r.request().method() === "PUT" && r.ok());
   await page.reload();
   await sent;

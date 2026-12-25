@@ -5,18 +5,39 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "@/components/icons";
 import { ReportProblem } from "@/components/report-problem";
 import { RichText } from "@/components/rich-text";
-import { ApiError, unwrap, type PracticeQuestion, type PracticeSet } from "@/lib/api/client";
+import { ApiError, unwrap, type PracticeAnswerResult, type PracticeQuestion, type PracticeSet } from "@/lib/api/client";
 import { publicConfig } from "@/lib/config";
 import { api } from "@/lib/session";
 
-type Props = { initial: PracticeSet; signedIn: boolean };
+/** Where answers go. Online that is the API; a downloaded set marks them on the phone. */
+export type AnswerSource = {
+  answer: (questionId: string, optionId: string, timeSpentMs: number) => Promise<PracticeAnswerResult>;
+  finish: () => Promise<PracticeSet>;
+};
+
+type Props = {
+  initial: PracticeSet;
+  signedIn: boolean;
+  /** Set for a downloaded set. Saving and reporting questions need a connection, so they are left out. */
+  offline?: AnswerSource & { onExit: () => void };
+};
+
+function online(setId: string): AnswerSource {
+  const params = { path: { setId } };
+  return {
+    answer: (questionId, optionId, timeSpentMs) => unwrap(api.POST("/v1/practice-sets/{setId}/answers", { params, body: { questionId, optionId, timeSpentMs } })),
+    finish: () => unwrap(api.POST("/v1/practice-sets/{setId}/finish", { params })),
+  };
+}
 
 function firstUnanswered(set: PracticeSet): number {
   const i = set.questions.findIndex((q) => !q.result);
   return i === -1 ? set.questions.length - 1 : i;
 }
 
-export function PracticePlayer({ initial, signedIn }: Props) {
+export function PracticePlayer({ initial, signedIn, offline }: Props) {
+  const source = offline ?? online(initial.id);
+  const connected = signedIn && !offline;
   const [set, setSet] = useState(initial);
   const [index, setIndex] = useState(() => firstUnanswered(initial));
   const [choice, setChoice] = useState<string | null>(null);
@@ -50,12 +71,7 @@ export function PracticePlayer({ initial, signedIn }: Props) {
     setBusy(true);
     setError(null);
     try {
-      const res = await unwrap(
-        api.POST("/v1/practice-sets/{setId}/answers", {
-          params: { path: { setId: set.id } },
-          body: { questionId: question.id, optionId: choice, timeSpentMs: Math.min(Date.now() - shownAt.current, 3_600_000) },
-        }),
-      );
+      const res = await source.answer(question.id, choice, Math.max(0, Math.min(Date.now() - shownAt.current, 3_600_000)));
       patchQuestion(question.id, { result: res.result });
       setSet((s) => ({ ...s, answeredCount: res.answeredCount, correctCount: res.correctCount }));
     } catch (err) {
@@ -69,7 +85,7 @@ export function PracticePlayer({ initial, signedIn }: Props) {
     setBusy(true);
     setError(null);
     try {
-      setSet(await unwrap(api.POST("/v1/practice-sets/{setId}/finish", { params: { path: { setId: set.id } } })));
+      setSet(await source.finish());
       window.scrollTo({ top: 0 });
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Something went wrong.");
@@ -95,6 +111,7 @@ export function PracticePlayer({ initial, signedIn }: Props) {
       <Summary
         set={set}
         signedIn={signedIn}
+        onExit={offline?.onExit}
         onReview={() => {
           setReviewing(true);
           goTo(0);
@@ -111,9 +128,15 @@ export function PracticePlayer({ initial, signedIn }: Props) {
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="flex flex-wrap items-center gap-x-2 px-3 pt-1 lg:min-h-16 lg:gap-x-4 lg:bg-white lg:px-6 lg:py-2.5">
-        <Link href={exitHref} aria-label="Leave practice. Your answers are saved." className={`${circle} bg-white lg:bg-ground`}>
-          <Icon name="close" size={22} />
-        </Link>
+        {offline ? (
+          <button type="button" onClick={offline.onExit} aria-label="Leave practice. Your answers are saved." className={`${circle} bg-white lg:bg-ground`}>
+            <Icon name="close" size={22} />
+          </button>
+        ) : (
+          <Link href={exitHref} aria-label="Leave practice. Your answers are saved." className={`${circle} bg-white lg:bg-ground`}>
+            <Icon name="close" size={22} />
+          </Link>
+        )}
         <p className="min-w-0 flex-1 truncate pl-1 text-15 font-semibold lg:flex-none">
           {set.subjectName}
           <span className="hidden lg:inline"> · {question.topicName}</span>
@@ -132,7 +155,7 @@ export function PracticePlayer({ initial, signedIn }: Props) {
           <span className="sr-only lg:not-sr-only">Question </span>
           {question.position} of {set.questionCount}
         </h1>
-        {signedIn ? (
+        {connected ? (
           <button
             type="button"
             onClick={() => void toggleBookmark()}
@@ -171,7 +194,7 @@ export function PracticePlayer({ initial, signedIn }: Props) {
               {/* The size is reserved up front so the page does not jump when the image arrives. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={publicConfig.apiUrl + question.image.url}
+                src={question.image.url.startsWith("data:") ? question.image.url : publicConfig.apiUrl + question.image.url}
                 alt={question.image.alt}
                 width={question.image.width}
                 height={question.image.height}
@@ -235,7 +258,7 @@ export function PracticePlayer({ initial, signedIn }: Props) {
                   {result.isCorrect ? "Correct" : "Not quite"}
                 </h2>
                 <RichText source={result.explanation} lang={question.lang === "ar" ? "en" : question.lang} className="text-sm leading-[1.55] text-ink-soft" />
-                {signedIn ? <ReportProblem key={question.id} questionId={question.id} /> : null}
+                {connected ? <ReportProblem key={question.id} questionId={question.id} /> : null}
               </section>
             ) : null}
             {finished && !result ? <p className="card text-sm font-semibold">You did not answer this question.</p> : null}
@@ -309,7 +332,7 @@ function SetNote({ set }: { set: PracticeSet }) {
   return null;
 }
 
-function Summary({ set, signedIn, onReview }: { set: PracticeSet; signedIn: boolean; onReview: () => void }) {
+function Summary({ set, signedIn, onReview, onExit }: { set: PracticeSet; signedIn: boolean; onReview: () => void; onExit?: () => void }) {
   const percent = set.questionCount ? Math.round((set.correctCount / set.questionCount) * 100) : 0;
   const skipped = set.questionCount - set.answeredCount;
   return (
@@ -355,7 +378,11 @@ function Summary({ set, signedIn, onReview }: { set: PracticeSet; signedIn: bool
       ) : null}
 
       <div className="mt-auto flex flex-col gap-2 pt-2">
-        {signedIn ? (
+        {onExit ? (
+          <button type="button" className="btn-primary" onClick={onExit}>
+            Back to offline practice
+          </button>
+        ) : signedIn ? (
           <Link href={`/practice?subject=${set.subjectSlug}`} className="btn-primary">
             Practise again
           </Link>
@@ -363,7 +390,7 @@ function Summary({ set, signedIn, onReview }: { set: PracticeSet; signedIn: bool
         <button type="button" className="btn-secondary" onClick={onReview}>
           Review the questions
         </button>
-        {signedIn ? (
+        {signedIn && !onExit ? (
           <Link href="/home" className="btn-ghost">
             Home
           </Link>
