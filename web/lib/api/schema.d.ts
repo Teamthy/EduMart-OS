@@ -1509,7 +1509,7 @@ export interface components {
             /** @description The most questions one download can hold. */
             maxQuestions: number;
             data: components["schemas"]["Download"][];
-            /** @description The student's own subjects, each whole and then by year. */
+            /** @description The student's own subjects, or all of their exam's if none are chosen, each whole and then by year. */
             options: components["schemas"]["DownloadOption"][];
         };
         DownloadCreate: {

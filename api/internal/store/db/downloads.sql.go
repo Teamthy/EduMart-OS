@@ -133,13 +133,16 @@ WITH q AS (
          length(q.stem) + length(q.explanation) + 900
            + coalesce((SELECT sum(octet_length(o.body)) FROM options o WHERE o.question_id = q.id), 0)
            + coalesce((SELECT m.byte_size * 4 / 3 FROM media_assets m WHERE m.id = q.media_id), 0) AS bytes
-  FROM profile_subjects ps
-  JOIN exam_subjects es ON es.id = ps.exam_subject_id
+  FROM profiles p
+  JOIN exam_subjects es ON CASE
+    WHEN EXISTS (SELECT 1 FROM profile_subjects ps WHERE ps.profile_id = p.id)
+      THEN EXISTS (SELECT 1 FROM profile_subjects ps WHERE ps.profile_id = p.id AND ps.exam_subject_id = es.id)
+    ELSE es.exam_id = p.target_exam_id END
   JOIN exams e ON e.id = es.exam_id
   JOIN subjects s ON s.id = es.subject_id
   JOIN questions q ON q.subject_id = s.id AND q.status = 'published' AND q.type = 'objective'
     AND (q.exam_id IS NULL OR q.exam_id = es.exam_id)
-  WHERE ps.profile_id = $1::uuid AND es.is_listed AND e.is_active
+  WHERE p.id = $1::uuid AND es.is_listed AND e.is_active
 )
 SELECT exam_code, subject_slug, subject_name, year, count(*)::int AS question_count, sum(bytes)::bigint AS estimated_bytes
 FROM q
@@ -157,7 +160,8 @@ type ListDownloadOptionsRow struct {
 	EstimatedBytes int64
 }
 
-// What the student's own subjects offer: each subject whole, then each past-paper year. The
+// What the student's own subjects offer: each subject whole, then each past-paper year. One who
+// has not chosen subjects is offered every subject of their exam, as on the home screen. The
 // size is worked out from the text and pictures, so it is close but not exact.
 func (q *Queries) ListDownloadOptions(ctx context.Context, profileID uuid.UUID) ([]ListDownloadOptionsRow, error) {
 	rows, err := q.db.Query(ctx, listDownloadOptions, profileID)

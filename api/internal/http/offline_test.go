@@ -311,7 +311,11 @@ func TestOffline(t *testing.T) {
 	scenario("the options are the student's own subjects with a size, whole and by year", func(t *testing.T) {
 		id, me := payer()
 		if got := e.downloads(me); len(got.Options) != 0 || got.LifetimeDays != 30 {
-			t.Fatalf("no subjects chosen: %+v", got)
+			t.Fatalf("no exam or subjects chosen: %+v", got)
+		}
+		e.exec(`UPDATE profiles SET target_exam_id = (SELECT id FROM exams WHERE code = 'utme') WHERE id = $1`, id)
+		if got := e.downloads(me).Options; len(got) < 3 || got[0].ExamCode != "utme" {
+			t.Fatalf("no subjects chosen, so all of the exam's: %+v", got)
 		}
 		e.exec(`INSERT INTO profile_subjects (profile_id, exam_subject_id)
 			SELECT $1, es.id FROM exam_subjects es JOIN exams x ON x.id = es.exam_id JOIN subjects s ON s.id = es.subject_id

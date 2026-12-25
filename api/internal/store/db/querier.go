@@ -166,7 +166,8 @@ type Querier interface {
 	// The subjects the student picked at setup that have something to practise, in syllabus order.
 	ListChosenSubjects(ctx context.Context, profileID uuid.UUID) ([]ListChosenSubjectsRow, error)
 	ListCompulsorySubjectSlugs(ctx context.Context, examID uuid.UUID) ([]string, error)
-	// What the student's own subjects offer: each subject whole, then each past-paper year. The
+	// What the student's own subjects offer: each subject whole, then each past-paper year. One who
+	// has not chosen subjects is offered every subject of their exam, as on the home screen. The
 	// size is worked out from the text and pictures, so it is close but not exact.
 	ListDownloadOptions(ctx context.Context, profileID uuid.UUID) ([]ListDownloadOptionsRow, error)
 	ListDownloads(ctx context.Context, arg ListDownloadsParams) ([]ListDownloadsRow, error)
