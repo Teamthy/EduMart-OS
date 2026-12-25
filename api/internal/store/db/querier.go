@@ -7,6 +7,7 @@ package db
 import (
 	"context"
 	"encoding/json"
+	"time"
 
 	"github.com/google/uuid"
 )
@@ -23,16 +24,26 @@ type Querier interface {
 	AdminCoverage(ctx context.Context) ([]AdminCoverageRow, error)
 	// The staff view: everything, the answer key included. Never used to answer a student.
 	AdminGetQuestion(ctx context.Context, id uuid.UUID) (AdminGetQuestionRow, error)
+	// ---- Admin ----
+	AdminListPayments(ctx context.Context, arg AdminListPaymentsParams) ([]Payment, error)
 	AdminListQuestions(ctx context.Context, arg AdminListQuestionsParams) ([]AdminListQuestionsRow, error)
 	// The reviewers' queue: open reports oldest first, answered ones newest first.
 	AdminListReports(ctx context.Context, arg AdminListReportsParams) ([]AdminListReportsRow, error)
+	AdminPaymentCounts(ctx context.Context) (AdminPaymentCountsRow, error)
 	AdminQuestionCounts(ctx context.Context) ([]AdminQuestionCountsRow, error)
+	// One caller in any ten seconds wins the right to ask the provider about a pending payment.
+	ClaimPaymentCheck(ctx context.Context, arg ClaimPaymentCheckParams) (int64, error)
 	// Run before re-seeding a question's options so the one-correct-option index never sees two.
 	ClearCorrectOption(ctx context.Context, questionID uuid.UUID) error
+	ClearPaymentReview(ctx context.Context, id uuid.UUID) error
 	CountAttemptsForGuest(ctx context.Context, guestSessionID *uuid.UUID) (int32, error)
 	CountListedExamSubjects(ctx context.Context, ids []uuid.UUID) (int32, error)
+	CountMockAttempts(ctx context.Context, profileID uuid.UUID) (int32, error)
 	CountOpenReports(ctx context.Context) (int32, error)
 	CountOpenReportsByReporter(ctx context.Context, reporterID uuid.UUID) (int32, error)
+	// Unfinished payments that are recent enough to matter. Older ones are abandoned by the
+	// reconciliation job, and must not lock a student out where that job is not running.
+	CountPendingPayments(ctx context.Context, arg CountPendingPaymentsParams) (int32, error)
 	// Questions in review that this person may publish: not their own, unless they are an admin.
 	CountReviewQueue(ctx context.Context, arg CountReviewQueueParams) (int32, error)
 	CountSampleQuestions(ctx context.Context) (int32, error)
@@ -44,6 +55,8 @@ type Querier interface {
 	// Fails with a foreign key violation if a student's answer points at one of them.
 	DeleteOptionsNotIn(ctx context.Context, arg DeleteOptionsNotInParams) error
 	DeleteProfileSubjects(ctx context.Context, profileID uuid.UUID) error
+	// A payment the provider never accepted has no transaction behind it and nothing to keep.
+	DeleteUnstartedPayment(ctx context.Context, id uuid.UUID) (int64, error)
 	// The same passage text in the same subject is stored once, however many imports carry it.
 	// The no-op update is there so the existing row's id is returned.
 	EnsureImportedPassage(ctx context.Context, arg EnsureImportedPassageParams) (uuid.UUID, error)
@@ -55,11 +68,15 @@ type Querier interface {
 	// array of {n, subject_id, norm, hash (hex)}.
 	FindImportDuplicates(ctx context.Context, arg FindImportDuplicatesParams) ([]FindImportDuplicatesRow, error)
 	FinishAttempt(ctx context.Context, id uuid.UUID) error
+	FlagPaymentForReview(ctx context.Context, arg FlagPaymentForReviewParams) error
+	FlagPaymentForReviewByReference(ctx context.Context, arg FlagPaymentForReviewByReferenceParams) (int64, error)
 	GetActiveExamByCode(ctx context.Context, code string) (GetActiveExamByCodeRow, error)
 	// The subject's own format if it has one, otherwise the exam-wide default.
 	GetActiveExamConfig(ctx context.Context, arg GetActiveExamConfigParams) (GetActiveExamConfigRow, error)
 	GetAttempt(ctx context.Context, id uuid.UUID) (GetAttemptRow, error)
 	GetAttemptByClientID(ctx context.Context, arg GetAttemptByClientIDParams) (uuid.UUID, error)
+	// Practice questions served today (the Africa/Lagos calendar day), and the database clock.
+	GetDailyUsage(ctx context.Context, profileID uuid.UUID) (GetDailyUsageRow, error)
 	GetExamSubjectBySlug(ctx context.Context, arg GetExamSubjectBySlugParams) (GetExamSubjectBySlugRow, error)
 	GetGuestSessionByTokenHash(ctx context.Context, tokenHash []byte) (GetGuestSessionByTokenHashRow, error)
 	GetImportBatch(ctx context.Context, id uuid.UUID) (GetImportBatchRow, error)
@@ -74,6 +91,12 @@ type Querier interface {
 	GetOptionsWithKeys(ctx context.Context, ids []uuid.UUID) ([]GetOptionsWithKeysRow, error)
 	GetPassageSubject(ctx context.Context, id uuid.UUID) (uuid.UUID, error)
 	GetPassagesByIDs(ctx context.Context, ids []uuid.UUID) ([]GetPassagesByIDsRow, error)
+	GetPaymentEvent(ctx context.Context, arg GetPaymentEventParams) (GetPaymentEventRow, error)
+	GetPaymentIDByClientRequest(ctx context.Context, arg GetPaymentIDByClientRequestParams) (uuid.UUID, error)
+	GetPaymentIDByReference(ctx context.Context, reference string) (uuid.UUID, error)
+	GetPaymentView(ctx context.Context, id uuid.UUID) (GetPaymentViewRow, error)
+	// ---- Pricing and allowance ----
+	GetPricing(ctx context.Context) (Pricing, error)
 	GetProfile(ctx context.Context, id uuid.UUID) (GetProfileRow, error)
 	GetProfileName(ctx context.Context, id uuid.UUID) (string, error)
 	// The student's dashboard. Everything here reads the running totals kept when answers are
@@ -83,6 +106,12 @@ type Querier interface {
 	// The full record, answer key and explanation included. Only the attempt snapshot is built
 	// from this; nothing reads it to answer a client directly.
 	GetQuestionsWithKeys(ctx context.Context, ids []uuid.UUID) ([]GetQuestionsWithKeysRow, error)
+	// An unfinished checkout for the same amount and the same points that is still fresh: the
+	// student is sent back to it instead of being given a second transaction.
+	GetReusablePendingPaymentID(ctx context.Context, arg GetReusablePendingPaymentIDParams) (uuid.UUID, error)
+	GetTopupEntryIDForPayment(ctx context.Context, paymentID uuid.UUID) (int64, error)
+	// ---- Wallet ----
+	GetWalletBalance(ctx context.Context, profileID uuid.UUID) (int64, error)
 	// Reports whether the role was newly granted, so the caller audits a grant exactly once.
 	GrantRole(ctx context.Context, arg GrantRoleParams) (int64, error)
 	InsertAttemptAnswers(ctx context.Context, arg InsertAttemptAnswersParams) error
@@ -103,10 +132,16 @@ type Querier interface {
 	InsertMockAttempt(ctx context.Context, arg InsertMockAttemptParams) (uuid.UUID, error)
 	InsertMockAttemptAnswers(ctx context.Context, arg InsertMockAttemptAnswersParams) error
 	InsertMockAttemptSubject(ctx context.Context, arg InsertMockAttemptSubjectParams) error
+	// ---- Payments ----
+	InsertPayment(ctx context.Context, arg InsertPaymentParams) (uuid.UUID, error)
+	// ---- Provider events ----
+	// Returns nothing when the event is already recorded.
+	InsertPaymentEvent(ctx context.Context, arg InsertPaymentEventParams) (int64, error)
 	InsertPracticeAttempt(ctx context.Context, arg InsertPracticeAttemptParams) (InsertPracticeAttemptRow, error)
 	InsertQuestion(ctx context.Context, arg InsertQuestionParams) (uuid.UUID, error)
 	InsertQuestionReport(ctx context.Context, arg InsertQuestionReportParams) (uuid.UUID, error)
 	InsertQuestionRevision(ctx context.Context, arg InsertQuestionRevisionParams) error
+	InsertWalletEntry(ctx context.Context, arg InsertWalletEntryParams) (int64, error)
 	LinkImportRows(ctx context.Context, arg LinkImportRowsParams) error
 	// Until the syllabuses are confirmed, a seeded topic counts for every exam its subject is in.
 	LinkTopicToExamSubjects(ctx context.Context, arg LinkTopicToExamSubjectsParams) error
@@ -134,6 +169,11 @@ type Querier interface {
 	// The years this subject has published past-paper questions for, newest first. The filter
 	// matches PickBankQuestionIDs, so a year listed here always has that many to practise.
 	ListPaperYears(ctx context.Context, arg ListPaperYearsParams) ([]ListPaperYearsRow, error)
+	ListPaymentEventsByReference(ctx context.Context, reference string) ([]ListPaymentEventsByReferenceRow, error)
+	ListPaymentsForProfile(ctx context.Context, arg ListPaymentsForProfileParams) ([]Payment, error)
+	// Pending payments old enough that their webhook is overdue. Least recently checked first, so
+	// one that keeps failing cannot hold the others up.
+	ListPaymentsToReconcile(ctx context.Context, arg ListPaymentsToReconcileParams) ([]ListPaymentsToReconcileRow, error)
 	ListPracticeSets(ctx context.Context, arg ListPracticeSetsParams) ([]ListPracticeSetsRow, error)
 	ListProfileSubjectIDs(ctx context.Context, profileID uuid.UUID) ([]uuid.UUID, error)
 	ListQuestionRevisions(ctx context.Context, arg ListQuestionRevisionsParams) ([]ListQuestionRevisionsRow, error)
@@ -149,23 +189,38 @@ type Querier interface {
 	ListSubjectsBySlugs(ctx context.Context, slugs []string) ([]ListSubjectsBySlugsRow, error)
 	ListTopicsForExamSubject(ctx context.Context, examSubjectID uuid.UUID) ([]ListTopicsForExamSubjectRow, error)
 	ListTopicsForSubjects(ctx context.Context, subjectIds []uuid.UUID) ([]ListTopicsForSubjectsRow, error)
+	ListWalletEntries(ctx context.Context, arg ListWalletEntriesParams) ([]WalletEntry, error)
 	// Topics answered often enough to judge, where fewer than the given share were right, weakest
 	// first. Only topics that still have questions to practise.
 	ListWeakTopics(ctx context.Context, arg ListWeakTopicsParams) ([]ListWeakTopicsRow, error)
 	// Taken before any change to roles, so two admins cannot remove each other at the same time.
 	LockAdminIDs(ctx context.Context) ([]uuid.UUID, error)
 	LockAttempt(ctx context.Context, id uuid.UUID) (LockAttemptRow, error)
+	// Creates today's row if need be and locks it until the transaction ends, so two sets started
+	// together are counted one after the other.
+	LockDailyUsage(ctx context.Context, profileID uuid.UUID) (LockDailyUsageRow, error)
 	LockGuestSessionByID(ctx context.Context, id uuid.UUID) (uuid.UUID, error)
 	LockGuestSessionByTokenHash(ctx context.Context, tokenHash []byte) (LockGuestSessionByTokenHashRow, error)
 	LockImportBatch(ctx context.Context, id uuid.UUID) (LockImportBatchRow, error)
 	LockMockAttempt(ctx context.Context, id uuid.UUID) (LockMockAttemptRow, error)
+	LockPaymentByReference(ctx context.Context, reference string) (Payment, error)
+	// Serialises one person's open payments and mock allowance. NO KEY UPDATE does not block rows
+	// that merely refer to the profile.
+	LockProfile(ctx context.Context, id uuid.UUID) (time.Time, error)
 	// Serialises one student's reports, so two taps cannot both pass the checks below.
 	LockProfileForReport(ctx context.Context, id uuid.UUID) error
 	// Every change to a question starts here, so two edits or transitions cannot interleave.
 	LockQuestion(ctx context.Context, id uuid.UUID) (LockQuestionRow, error)
 	LockQuestionReport(ctx context.Context, id uuid.UUID) (LockQuestionReportRow, error)
+	// Creates the wallet if need be and locks it until the transaction ends. Every change to a
+	// balance starts here, so changes to one wallet happen one after the other.
+	LockWallet(ctx context.Context, profileID uuid.UUID) (int64, error)
 	MarkGuestSessionClaimed(ctx context.Context, arg MarkGuestSessionClaimedParams) error
 	MarkMockAnswers(ctx context.Context, arg MarkMockAnswersParams) error
+	MarkPaymentAbandoned(ctx context.Context, arg MarkPaymentAbandonedParams) (int64, error)
+	MarkPaymentEventProcessed(ctx context.Context, id int64) error
+	MarkPaymentFailed(ctx context.Context, arg MarkPaymentFailedParams) error
+	MarkPaymentSucceeded(ctx context.Context, arg MarkPaymentSucceededParams) error
 	MarkQuestionMissed(ctx context.Context, arg MarkQuestionMissedParams) error
 	// When a guest trial is claimed, its days of activity become the student's, so the first
 	// day of their streak is the day they actually started.
@@ -189,11 +244,14 @@ type Querier interface {
 	SetAttemptSubjectScore(ctx context.Context, attemptID uuid.UUID) error
 	SetImportBatchStatus(ctx context.Context, arg SetImportBatchStatusParams) error
 	SetMockSubjectScore(ctx context.Context, arg SetMockSubjectScoreParams) error
+	SetPaymentAuthorization(ctx context.Context, arg SetPaymentAuthorizationParams) (int64, error)
 	SetQuestionStatus(ctx context.Context, arg SetQuestionStatusParams) error
+	SetWalletBalance(ctx context.Context, arg SetWalletBalanceParams) error
 	// Students report a problem with a question; reviewers answer. The student sees the answer.
 	// Whether the question was ever put in front of this student, in practice or in a mock exam.
 	StudentWasServedQuestion(ctx context.Context, arg StudentWasServedQuestionParams) (bool, error)
 	SubmitMockAttempt(ctx context.Context, arg SubmitMockAttemptParams) (int64, error)
+	TouchPaymentChecked(ctx context.Context, id uuid.UUID) error
 	UpdateProfile(ctx context.Context, arg UpdateProfileParams) error
 	UpdateQuestion(ctx context.Context, arg UpdateQuestionParams) error
 	UpsertExam(ctx context.Context, arg UpsertExamParams) (uuid.UUID, error)
