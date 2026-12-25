@@ -133,6 +133,14 @@ function PracticeBuilder() {
       <h1 className="title-page">Practice</h1>
       <p className="mt-1 text-sm text-muted">Instant feedback and a worked explanation after every answer.</p>
 
+      <Link href="/offline" className="row mt-4 justify-between">
+        <span className="flex items-center gap-3 text-15 font-semibold">
+          <Icon name="download" size={20} />
+          Offline practice
+        </span>
+        <Icon name="chevron" size={18} className="text-muted" />
+      </Link>
+
       {open.length > 0 ? (
         <section className="mt-4" aria-labelledby="resume-heading">
           <h2 id="resume-heading" className="title-section">

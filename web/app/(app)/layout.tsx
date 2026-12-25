@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { BottomNav } from "@/components/bottom-nav";
+import { BackgroundSync } from "@/components/offline/background-sync";
 import { RequireSession } from "@/components/require-session";
 import { SessionProvider } from "@/lib/session";
 
@@ -18,6 +19,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
           </main>
         </div>
         <BottomNav />
+        <BackgroundSync />
       </RequireSession>
     </SessionProvider>
   );

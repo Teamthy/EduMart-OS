@@ -1,6 +1,7 @@
 "use client";
 
-import { GoTrueClient, type Session } from "@supabase/auth-js";
+import { GoTrueClient, isAuthRetryableFetchError, type Session } from "@supabase/auth-js";
+import { ApiError } from "@/lib/api/client";
 import { publicConfig } from "@/lib/config";
 
 // The browser talks to Supabase Auth for one thing only: signing in. All data comes from the
@@ -20,10 +21,26 @@ export function authClient(): GoTrueClient {
   return client;
 }
 
-/** The current access token, refreshed if it was about to expire. Null when signed out. */
+/**
+ * The current access token, refreshed if it was about to expire. Null when signed out. Throws
+ * when it could not be refreshed for lack of a connection: the student is still signed in, and
+ * must not be sent to the sign-in page.
+ */
 export async function accessToken(): Promise<string | null> {
-  const { data } = await authClient().getSession();
+  const { data, error } = await authClient().getSession();
+  if (!data.session && error && isAuthRetryableFetchError(error)) throw new ApiError(0, undefined);
   return data.session?.access_token ?? null;
+}
+
+/** Who is signed in on this device, read without the network. Null when nobody is. */
+export function storedUserId(): string | null {
+  try {
+    const stored: unknown = JSON.parse(window.localStorage.getItem("edumart-auth") ?? "null");
+    const id = (stored as { user?: { id?: unknown } } | null)?.user?.id;
+    return typeof id === "string" ? id : null;
+  } catch {
+    return null;
+  }
 }
 
 export type AuthResult = { ok: true; session: Session | null } | { ok: false; message: string };
@@ -73,4 +90,5 @@ export async function signOut(): Promise<void> {
   for (const key of Object.keys(window.localStorage)) {
     if (key.startsWith("edumart-")) window.localStorage.removeItem(key);
   }
+  await import("@/lib/offline/store").then((store) => store.clearAll()).catch(() => undefined);
 }

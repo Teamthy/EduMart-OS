@@ -476,6 +476,17 @@ original numbering; this table is the current one.
 124. **Results from a phone are marked on the server.** The phone sends the options chosen and
     when, never whether they were right. First answer stands, repeats change nothing, times are
     held between the download and now, and results are still taken after a download expires.
+125. **Downloaded questions are encrypted on the phone with a key the browser will not reveal**
+    (AES-GCM, one non-extractable key per set, in IndexedDB). This stops casual copying of the
+    question bank from a phone's storage. It cannot stop a determined person who can already see
+    the questions on screen. Answers given offline are stored beside it, unencrypted.
+126. **Unsent answers outlive the questions.** When a set expires or is removed, its questions go
+    at once and its unsent answers stay until the server has them. Expiry uses the latest time
+    the phone has seen, so setting the clock back does not extend a download.
+127. **Signing out clears offline sets from the phone.** It tries to send unsent answers first and
+    warns if it cannot; the student can still sign out.
+128. **Offline practice is opened from Practice and Profile, not from its own tab.** The design
+    drawing has an Offline tab; the five tabs already in use were kept.
 
 ### Not yet decided / deferred
 - Sitting a whole past paper as a timed mock (today a year can be practised, not sat).

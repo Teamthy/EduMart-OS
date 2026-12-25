@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Icon } from "@/components/icons";
 import { formatPoints } from "@/lib/format";
+import { storedUserId } from "@/lib/auth";
 import { useSession } from "@/lib/session";
 
 // Any of these roles opens the admin area. The API decides what the person can do there.
@@ -22,6 +23,7 @@ export default function ProfilePage() {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [unsent, setUnsent] = useState(0);
   if (session.status !== "ready") return null;
   const { profile } = session;
 
@@ -32,6 +34,23 @@ export default function ProfilePage() {
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong.");
     }
+  }
+
+  // Signing out clears this phone, so offline answers are sent first. If they cannot be, the
+  // student decides.
+  async function leave(anyway: boolean) {
+    const userId = storedUserId();
+    if (!anyway && userId && window.localStorage.getItem("edumart-offline")) {
+      const sync = await import("@/lib/offline/sync").catch(() => null);
+      await sync?.syncNow(userId).catch(() => undefined);
+      const left = await sync?.waitingCount(userId).catch(() => 0);
+      if (left) {
+        setUnsent(left);
+        return;
+      }
+    }
+    await session.signOut();
+    router.replace("/");
   }
 
   async function copyId() {
@@ -131,15 +150,17 @@ export default function ProfilePage() {
         <span className="text-15 font-semibold">Privacy policy</span>
         <Icon name="chevron" size={18} className="text-muted" />
       </Link>
-      <button
-        type="button"
-        className="btn-ghost w-full"
-        onClick={async () => {
-          await session.signOut();
-          router.replace("/");
-        }}
-      >
-        Sign out
+      <Link href="/offline" className="row min-h-13.5 justify-between">
+        <span className="text-15 font-semibold">Offline practice</span>
+        <Icon name="chevron" size={18} className="text-muted" />
+      </Link>
+      {unsent > 0 ? (
+        <p role="alert" className="alert-error">
+          {unsent === 1 ? "1 offline answer has" : `${unsent} offline answers have`} not been sent and will be lost if you sign out now. Connect to the internet first to keep {unsent === 1 ? "it" : "them"}.
+        </p>
+      ) : null}
+      <button type="button" className="btn-ghost w-full" onClick={() => void leave(unsent > 0)}>
+        {unsent > 0 ? "Sign out anyway" : "Sign out"}
       </button>
     </div>
   );
