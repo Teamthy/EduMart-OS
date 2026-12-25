@@ -18,6 +18,8 @@ type SessionState =
 type SessionValue = SessionState & {
   reload: () => Promise<void>;
   update: (changes: ProfileUpdate) => Promise<Profile>;
+  /** Shows a balance the API has just given everywhere the session's balance is shown. */
+  noteBalance: (balance: number) => void;
   signOut: () => Promise<void>;
 };
 
@@ -64,10 +66,15 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     if (fontScale !== undefined) applyFontScale(fontScale);
   }, [fontScale]);
 
+  const noteBalance = useCallback((balance: number) => {
+    setState((s) => (s.status === "ready" && s.profile.wallet?.balance !== balance ? { status: "ready", profile: { ...s.profile, wallet: { balance } } } : s));
+  }, []);
+
   const value = useMemo<SessionValue>(
     () => ({
       ...state,
       reload,
+      noteBalance,
       update: async (changes) => {
         const profile = await unwrap(api.PATCH("/v1/me", { body: changes }));
         setState({ status: "ready", profile });
@@ -79,7 +86,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         setState({ status: "signed-out" });
       },
     }),
-    [state, reload],
+    [state, reload, noteBalance],
   );
 
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;

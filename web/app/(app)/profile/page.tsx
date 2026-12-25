@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Icon } from "@/components/icons";
+import { formatPoints } from "@/lib/format";
 import { useSession } from "@/lib/session";
 
 // Any of these roles opens the admin area. The API decides what the person can do there.
@@ -57,9 +58,15 @@ export default function ProfilePage() {
           <dt className="text-muted">Name</dt>
           <dd className="text-right font-bold">{profile.firstName}</dd>
         </div>
-        <div className="flex min-h-11.5 items-center justify-between gap-3">
-          <dt className="text-muted">Plan</dt>
-          <dd className="text-right font-bold">{profile.plan.name}</dd>
+        <div className="flex min-h-12 items-center justify-between gap-3">
+          <dt className="text-muted">Points</dt>
+          <dd className="text-right font-bold">
+            <Link href="/wallet" className="inline-flex min-h-12 items-center gap-1 text-ink no-underline" data-testid="points-link">
+              {formatPoints(profile.wallet?.balance ?? 0)}
+              <span className="sr-only">. Open your points</span>
+              <Icon name="chevron" size={18} className="text-muted" />
+            </Link>
+          </dd>
         </div>
       </dl>
 
