@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import { signIn, signInWithGoogle, signUp } from "@/lib/auth";
+import { resendConfirmation, signIn, signInWithGoogle, signUp } from "@/lib/auth";
 import { publicConfig } from "@/lib/config";
 import { nextPath } from "@/lib/next-path";
 
@@ -12,6 +12,9 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  // Set when sign-in is refused because the address was never confirmed: offer the email again.
+  const [unconfirmed, setUnconfirmed] = useState<string | null>(null);
   const isSignUp = mode === "sign-up";
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -31,13 +34,29 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
     setBusy(false);
     if (!result.ok) {
       setError(result.message);
+      setUnconfirmed(result.message.startsWith("Confirm your email") ? email : null);
       return;
     }
+    setUnconfirmed(null);
     if (!result.session) {
       setNotice("Check your email and tap the link we sent to finish creating your account.");
       return;
     }
     router.replace(nextPath(window.location.search, window.location.origin));
+  }
+
+  async function onResend() {
+    if (!unconfirmed) return;
+    setBusy(true);
+    const result = await resendConfirmation(unconfirmed);
+    setBusy(false);
+    if (!result.ok) {
+      setError(result.message);
+      return;
+    }
+    setError(null);
+    setUnconfirmed(null);
+    setNotice("We sent the email again. Check your inbox, and your spam folder.");
   }
 
   async function onGoogle() {
@@ -67,26 +86,54 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
           <label htmlFor="password" className="label">
             Password
           </label>
-          <input
-            id="password"
-            name="password"
-            type="password"
-            className="field"
-            autoComplete={isSignUp ? "new-password" : "current-password"}
-            required
-            minLength={isSignUp ? 8 : undefined}
-            aria-describedby={isSignUp ? "password-hint" : undefined}
-          />
+          <div className="relative">
+            <input
+              id="password"
+              name="password"
+              type={showPassword ? "text" : "password"}
+              className="field pe-18"
+              autoComplete={isSignUp ? "new-password" : "current-password"}
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
+              required
+              minLength={isSignUp ? 8 : undefined}
+              aria-describedby={isSignUp ? "password-hint" : undefined}
+            />
+            {/* The name comes from the button's own text, so "Password" still names only the field. */}
+            <button
+              type="button"
+              aria-pressed={showPassword}
+              aria-controls="password"
+              onClick={() => setShowPassword((v) => !v)}
+              className="absolute inset-y-0 end-0 flex min-w-16 items-center justify-center rounded-e-field px-3 text-13 font-semibold text-violet"
+            >
+              {showPassword ? "Hide" : "Show"}
+              <span className="sr-only"> password</span>
+            </button>
+          </div>
           {isSignUp ? (
             <p id="password-hint" className="mt-1.5 text-xs text-muted">
               At least 8 characters.
             </p>
           ) : null}
         </div>
+        {!isSignUp ? (
+          <p className="-mt-1.5 text-end">
+            <Link href="/forgot-password" className="inline-flex min-h-11 items-center text-13 font-semibold text-violet">
+              Forgot your password?
+            </Link>
+          </p>
+        ) : null}
         {error ? (
           <p role="alert" className="alert-error">
             {error}
           </p>
+        ) : null}
+        {unconfirmed ? (
+          <button type="button" className="btn-secondary w-full" disabled={busy} onClick={() => void onResend()}>
+            Send the email again
+          </button>
         ) : null}
         {notice ? (
           <p role="status" className="alert-info">
