@@ -3,12 +3,17 @@
 Exam practice for Nigerian students preparing for JAMB (UTME) and WAEC (WASSCE). A mobile-first,
 installable web app backed by a Go API.
 
-**Status:** Built so far: the foundation, practice mode, the staging copy and the owner's design,
-mock exams, the admin panel, the dashboard (Progress and "Practise next"), question
-reporting and practice by past-paper year (shown once dated questions are published; the
-seed has none). Payments work against a stand-in until a Paystack account is connected
-([docs/v1/PAYMENTS.md](docs/v1/PAYMENTS.md)). Offline practice needs the built web app (`npm run build && npm run start`): the
-service worker is not used by `npm run dev`. The phase order is in `DECISIONS.md`; the original plan is
+**Status:** Phases 1 to 9 are built: practice, mock exams, the admin panel, progress and
+"Practise next", question reports, points and top-ups, offline practice, and hardening (load,
+security, accessibility and speed). Next is production launch.
+
+- Payments have only been tried against a stand-in, not a real Paystack account
+  ([docs/v1/PAYMENTS.md](docs/v1/PAYMENTS.md)).
+- Practice by past-paper year appears once dated questions are published; the seed has none.
+- Offline practice needs the built web app (`npm run build && npm run start`), not `npm run dev`.
+- The load test and its results are in [load/README.md](load/README.md).
+
+The phase order is in `DECISIONS.md`; the original plan is
 [docs/v1/PHASE_0_PLAN.md](docs/v1/PHASE_0_PLAN.md).
 
 A hosted staging copy is described in [docs/v1/STAGING.md](docs/v1/STAGING.md).
@@ -73,6 +78,9 @@ Go integration tests start their own Postgres and Redis containers, so Docker mu
 All configuration is environment variables: [api/.env.example](api/.env.example) and
 [web/.env.example](web/.env.example). Anything prefixed `NEXT_PUBLIC_` ships to the browser and
 must never be a secret.
+
+Students can delete their accounts only where the API has `AUTH_ADMIN_KEY`, the Supabase
+project's secret key. Production will not start without it; the local stack does not need it.
 
 Payments are off until the API and the worker are given a Paystack key
 ([docs/v1/PAYMENTS.md](docs/v1/PAYMENTS.md)):

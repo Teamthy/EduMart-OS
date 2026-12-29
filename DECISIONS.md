@@ -553,7 +553,8 @@ original numbering; this table is the current one.
 - Admin follow-ups: question images and stand-alone passage editing (imports create passages; the
   editor can only pick an existing one by ID), theory and practical questions, a streaming upload
   for files beyond 2 MB, and whether re-running the seed should leave an edited sample question alone.
-- Mock exam follow-ups for hardening: time left in the history list, a light clock re-sync call, and exposing the sitting size in the catalogue.
+- Mock exams: showing the size of a sitting before it is planned.
+- A limit on how long one database statement may run.
 - Payments follow-ups: confirming every assumption about Paystack against a real test key
   (listed in `docs/v1/PAYMENTS.md`), a screen for changing prices, an automatic refund flow,
   receipts by e-mail, and removing the legacy `plan` from `/v1/me`.
