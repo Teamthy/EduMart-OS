@@ -19,6 +19,7 @@ const (
 	CodeAccountSuspended Code = "account_suspended"
 	CodeNotFound         Code = "not_found"
 	CodeConflict         Code = "conflict"
+	CodeMockRunning      Code = "mock_running"
 	CodeRateLimited      Code = "rate_limited"
 	CodeInternal         Code = "internal"
 	// CodeDailyLimit: today's free questions are used up. The error says when more come.

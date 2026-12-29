@@ -49,8 +49,8 @@ export default function TryPage() {
     );
   }
   return (
-    <main id="main" className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-5 pb-5" role="alert">
-      <div className="flex flex-1 flex-col justify-center gap-4 py-10">
+    <main id="main" className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-5 pb-5">
+      <div role="alert" className="flex flex-1 flex-col justify-center gap-4 py-10">
         {error.used ? (
           <div className="flex flex-col gap-2 rounded-hero bg-orange p-4.5">
             <h1 className="font-display text-26 leading-tight font-bold">You have used your free set</h1>

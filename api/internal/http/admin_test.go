@@ -651,13 +651,6 @@ func TestAdmin(t *testing.T) {
 			t.Fatal("a retired question was drawn into a new set")
 		}
 		right, _ := e.keyOf(review.Id)
-		got := e.answer(holder, held.Id, review.Id, right)
-		if !got.Result.IsCorrect || got.Result.Explanation != "Because it is." {
-			t.Fatalf("answering a retired question in an existing set: %+v", got)
-		}
-		if r := e.call("POST", "/v1/practice-sets/"+held.Id.String()+"/finish", nil, holder); r.status != 200 {
-			t.Fatalf("finishing a set that holds a retired question: %d %s", r.status, r.body)
-		}
 		if r := e.saveMock(holder, heldMock.Id, map[string]any{"questionId": review.Id, "optionId": right, "version": 1}); r.status != 200 {
 			t.Fatalf("answering a retired question in a running mock: %d %s", r.status, r.body)
 		}
@@ -666,6 +659,13 @@ func TestAdmin(t *testing.T) {
 		r.decode(t, &done)
 		if r.status != 200 || done.CorrectCount == nil || *done.CorrectCount != 1 {
 			t.Fatalf("submitting a mock that holds a retired question: %d %s", r.status, r.body)
+		}
+		got := e.answer(holder, held.Id, review.Id, right)
+		if !got.Result.IsCorrect || got.Result.Explanation != "Because it is." {
+			t.Fatalf("answering a retired question in an existing set: %+v", got)
+		}
+		if r := e.call("POST", "/v1/practice-sets/"+held.Id.String()+"/finish", nil, holder); r.status != 200 {
+			t.Fatalf("finishing a set that holds a retired question: %d %s", r.status, r.body)
 		}
 	})
 

@@ -52,8 +52,8 @@ export default function MockExamPage() {
   }
   if (state.status === "error") {
     return (
-      <main id="main" className="mx-auto w-full max-w-md px-5 py-10" role="alert">
-        <p className="text-15 font-semibold">{state.message}</p>
+      <main id="main" className="mx-auto w-full max-w-md px-5 py-10">
+        <p role="alert" className="text-15 font-semibold">{state.message}</p>
         <Link href="/mocks" className="btn-primary mt-4">
           Back to mock exams
         </Link>

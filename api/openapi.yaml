@@ -1221,6 +1221,7 @@ components:
                 - account_suspended
                 - not_found
                 - conflict
+                - mock_running
                 - rate_limited
                 - internal
                 - daily_limit_reached

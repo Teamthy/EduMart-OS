@@ -8,7 +8,7 @@ import { ApiError, unwrap, type PracticeSet } from "@/lib/api/client";
 import { accessToken } from "@/lib/auth";
 import { api } from "@/lib/session";
 
-type State = { status: "loading" } | { status: "error"; message: string } | { status: "ready"; set: PracticeSet; signedIn: boolean };
+type State = { status: "loading" } | { status: "error"; message: string; mockRunning: boolean } | { status: "ready"; set: PracticeSet; signedIn: boolean };
 
 // The practice screen fills the display with no tab bar, for students and trial guests alike.
 export default function PracticeSetPage() {
@@ -29,7 +29,7 @@ export default function PracticeSetPage() {
           router.replace("/sign-in");
           return;
         }
-        setState({ status: "error", message: err instanceof Error ? err.message : "Something went wrong." });
+        setState({ status: "error", message: err instanceof Error ? err.message : "Something went wrong.", mockRunning: err instanceof ApiError && err.code === "mock_running" });
       }
     })();
     return () => {
@@ -47,10 +47,10 @@ export default function PracticeSetPage() {
   }
   if (state.status === "error") {
     return (
-      <main id="main" className="mx-auto w-full max-w-md px-5 py-10" role="alert">
-        <p className="text-15 font-semibold">{state.message}</p>
-        <Link href="/" className="btn-primary mt-4">
-          Go to the home page
+      <main id="main" className="mx-auto w-full max-w-md px-5 py-10">
+        <p role="alert" className="text-15 font-semibold">{state.message}</p>
+        <Link href={state.mockRunning ? "/mocks" : "/"} className="btn-primary mt-4">
+          {state.mockRunning ? "Go to your mock exams" : "Go to the home page"}
         </Link>
       </main>
     );
