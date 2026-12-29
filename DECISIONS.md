@@ -520,6 +520,12 @@ original numbering; this table is the current one.
     This covers new sets, sets already open, earlier results and downloads, until the last
     moment a save is accepted. Submitting the exam opens them again. A second account or a
     guest trial can still be used to look questions up; that cannot be fully prevented.
+136. **The load target is 10 new full mocks a second on one 4-core machine**, 36,000 an hour, with
+    every step under 200 ms at the 95th percentile. `load/` holds the test and its results. It
+    is run by hand before an exam season, not in CI, where shared machines give no steady answer.
+137. **Work that grows with the number of questions goes to the database in one statement.** Saving
+    and marking a 180-question exam used to be hundreds of round trips, which a database in
+    another building makes far slower than any local test shows.
 
 ### Not yet decided / deferred
 - A typed code in the reset email, so the link need not be opened in the same browser. It

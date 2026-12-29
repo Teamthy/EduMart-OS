@@ -74,21 +74,24 @@ func (q *Queries) AddDailyUsageForProfile(ctx context.Context, arg AddDailyUsage
 	return err
 }
 
-const addTopicStat = `-- name: AddTopicStat :exec
+const addTopicStats = `-- name: AddTopicStats :exec
 INSERT INTO topic_stats (profile_id, topic_id, attempted, correct, last_practised_at)
-VALUES ($1, $2, 1, $3, now())
+SELECT $1::uuid, u.topic_id, count(*), count(*) FILTER (WHERE u.correct), now()
+FROM (SELECT unnest($2::uuid[]) AS topic_id, unnest($3::bool[]) AS correct) u
+GROUP BY u.topic_id
 ON CONFLICT (profile_id, topic_id) DO UPDATE
-SET attempted = topic_stats.attempted + 1, correct = topic_stats.correct + excluded.correct, last_practised_at = now()
+SET attempted = topic_stats.attempted + excluded.attempted, correct = topic_stats.correct + excluded.correct, last_practised_at = now()
 `
 
-type AddTopicStatParams struct {
+type AddTopicStatsParams struct {
 	ProfileID uuid.UUID
-	TopicID   uuid.UUID
-	Correct   int32
+	TopicIds  []uuid.UUID
+	Correct   []bool
 }
 
-func (q *Queries) AddTopicStat(ctx context.Context, arg AddTopicStatParams) error {
-	_, err := q.db.Exec(ctx, addTopicStat, arg.ProfileID, arg.TopicID, arg.Correct)
+// Adds a batch of marked answers to the running totals, one row per topic.
+func (q *Queries) AddTopicStats(ctx context.Context, arg AddTopicStatsParams) error {
+	_, err := q.db.Exec(ctx, addTopicStats, arg.ProfileID, arg.TopicIds, arg.Correct)
 	return err
 }
 
@@ -146,21 +149,21 @@ func (q *Queries) CreateGuestSession(ctx context.Context, arg CreateGuestSession
 	return id, err
 }
 
-const creditMissedQuestion = `-- name: CreditMissedQuestion :exec
+const creditMissedQuestions = `-- name: CreditMissedQuestions :exec
 UPDATE missed_questions
 SET correct_streak = least(correct_streak + 1, 2), last_seen_at = now(),
     cleared_at = CASE WHEN correct_streak + 1 >= 2 THEN now() ELSE NULL END
-WHERE profile_id = $1 AND question_id = $2 AND cleared_at IS NULL
+WHERE profile_id = $1 AND question_id = ANY ($2::uuid[]) AND cleared_at IS NULL
 `
 
-type CreditMissedQuestionParams struct {
-	ProfileID  uuid.UUID
-	QuestionID uuid.UUID
+type CreditMissedQuestionsParams struct {
+	ProfileID   uuid.UUID
+	QuestionIds []uuid.UUID
 }
 
-// A right answer to a question in the missed bank; the second in a row clears it.
-func (q *Queries) CreditMissedQuestion(ctx context.Context, arg CreditMissedQuestionParams) error {
-	_, err := q.db.Exec(ctx, creditMissedQuestion, arg.ProfileID, arg.QuestionID)
+// Right answers to questions in the missed bank; the second in a row clears one.
+func (q *Queries) CreditMissedQuestions(ctx context.Context, arg CreditMissedQuestionsParams) error {
+	_, err := q.db.Exec(ctx, creditMissedQuestions, arg.ProfileID, arg.QuestionIds)
 	return err
 }
 
@@ -755,19 +758,20 @@ func (q *Queries) MarkGuestSessionClaimed(ctx context.Context, arg MarkGuestSess
 	return err
 }
 
-const markQuestionMissed = `-- name: MarkQuestionMissed :exec
-INSERT INTO missed_questions (profile_id, question_id) VALUES ($1, $2)
+const markQuestionsMissed = `-- name: MarkQuestionsMissed :exec
+INSERT INTO missed_questions (profile_id, question_id)
+SELECT $1::uuid, unnest($2::uuid[])
 ON CONFLICT (profile_id, question_id) DO UPDATE
 SET correct_streak = 0, times_missed = missed_questions.times_missed + 1, last_seen_at = now(), cleared_at = NULL
 `
 
-type MarkQuestionMissedParams struct {
-	ProfileID  uuid.UUID
-	QuestionID uuid.UUID
+type MarkQuestionsMissedParams struct {
+	ProfileID   uuid.UUID
+	QuestionIds []uuid.UUID
 }
 
-func (q *Queries) MarkQuestionMissed(ctx context.Context, arg MarkQuestionMissedParams) error {
-	_, err := q.db.Exec(ctx, markQuestionMissed, arg.ProfileID, arg.QuestionID)
+func (q *Queries) MarkQuestionsMissed(ctx context.Context, arg MarkQuestionsMissedParams) error {
+	_, err := q.db.Exec(ctx, markQuestionsMissed, arg.ProfileID, arg.QuestionIds)
 	return err
 }
 
@@ -796,20 +800,23 @@ func (q *Queries) MoveGuestUsageToProfile(ctx context.Context, arg MoveGuestUsag
 }
 
 const pickBankQuestionIDs = `-- name: PickBankQuestionIDs :many
+WITH seen AS MATERIALIZED (
+  SELECT aa.question_id, count(*) AS times
+  FROM attempts a
+  JOIN attempt_answers aa ON aa.attempt_id = a.id
+  WHERE a.profile_id = $6::uuid AND aa.answered_at IS NOT NULL
+  GROUP BY aa.question_id
+)
 SELECT q.id
 FROM questions q
+LEFT JOIN seen ON seen.question_id = q.id
 WHERE q.subject_id = $1
   AND q.status = 'published' AND q.type = 'objective'
   AND (q.exam_id IS NULL OR q.exam_id = $2)
   AND (cardinality($3::uuid[]) = 0 OR q.topic_id = ANY ($3::uuid[]))
   AND ($4::int IS NULL OR q.year = $4::int)
-ORDER BY (
-    SELECT count(*) FROM attempt_answers aa
-    JOIN attempts a ON a.id = aa.attempt_id
-    WHERE aa.question_id = q.id AND aa.answered_at IS NOT NULL
-      AND a.profile_id = $5::uuid
-  ), random()
-LIMIT $6
+ORDER BY coalesce(seen.times, 0), random()
+LIMIT $5
 `
 
 type PickBankQuestionIDsParams struct {
@@ -817,19 +824,21 @@ type PickBankQuestionIDsParams struct {
 	ExamID    *uuid.UUID
 	TopicIds  []uuid.UUID
 	Year      *int32
-	ProfileID *uuid.UUID
 	MaxRows   int32
+	ProfileID *uuid.UUID
 }
 
 // Published objective questions for a subject, least-seen by this student first, then random.
+// What the student has seen is gathered once from their own attempts. MATERIALIZED keeps it
+// that way: counted per question instead, one draw costs a lookup for every question in the bank.
 func (q *Queries) PickBankQuestionIDs(ctx context.Context, arg PickBankQuestionIDsParams) ([]uuid.UUID, error) {
 	rows, err := q.db.Query(ctx, pickBankQuestionIDs,
 		arg.SubjectID,
 		arg.ExamID,
 		arg.TopicIds,
 		arg.Year,
-		arg.ProfileID,
 		arg.MaxRows,
+		arg.ProfileID,
 	)
 	if err != nil {
 		return nil, err

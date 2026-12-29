@@ -283,6 +283,7 @@ func (p *Practice) syncOne(ctx context.Context, profileID uuid.UUID, r OfflineRe
 				questions[sq.ID] = sq
 			}
 			perDay := map[string]int32{}
+			var learned []marked
 			for _, ans := range r.Answers {
 				sq, ok := questions[ans.QuestionID]
 				if !ok || !hasOption(sq, ans.OptionID) {
@@ -309,9 +310,10 @@ func (p *Practice) syncOne(ctx context.Context, profileID uuid.UUID, r OfflineRe
 					continue // sent before
 				}
 				perDay[at.In(lagos).Format(time.DateOnly)]++
-				if err := learn(ctx, q, profileID, sq.TopicID, sq.ID, correct); err != nil {
-					return err
-				}
+				learned = append(learned, marked{sq.TopicID, sq.ID, correct})
+			}
+			if err := learn(ctx, q, profileID, learned); err != nil {
+				return err
 			}
 			for day, n := range perDay {
 				if err := q.AddAnsweredOn(ctx, db.AddAnsweredOnParams{ProfileID: profileID, Day: day, Answered: n}); err != nil {
