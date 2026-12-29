@@ -40,9 +40,12 @@ export default function HomePage() {
 
       {data ? <NextStepCard progress={data} /> : null}
       {progress.status === "loading" ? (
-        // Holds the card's place so the page does not jump, and offers nothing to tap that is
-        // about to change.
-        <div className="min-h-41 rounded-hero bg-lavender lg:min-h-52 lg:rounded-[1.75rem]" role="status" aria-label="Loading your next step" />
+        // These hold the places of the next step, the week and the two tiles, so the page does not
+        // jump, and offer nothing to tap that is about to change.
+        <>
+          <div className="min-h-56 rounded-hero bg-lavender min-[400px]:min-h-45 lg:min-h-53 lg:rounded-[1.75rem]" role="status" aria-label="Loading your next step" />
+          <div aria-hidden className="min-h-51 lg:min-h-25" />
+        </>
       ) : null}
       {progress.status === "error" ? (
         // The suggestion could not be loaded. Practice never waits on it.

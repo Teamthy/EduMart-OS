@@ -526,6 +526,11 @@ original numbering; this table is the current one.
 137. **Work that grows with the number of questions goes to the database in one statement.** Saving
     and marking a 180-question exam used to be hundreds of round trips, which a database in
     another building makes far slower than any local test shows.
+138. **Accessibility is checked by machine on every screen, in CI**, against WCAG 2.2 A and AA.
+    What a machine cannot judge (whether the wording helps, how it feels with TalkBack) still
+    needs a person with a phone.
+139. **The build fails if an exam screen needs over 150 KB of JavaScript.** Formula typesetting is
+    left out of the count: it loads only when a question has a formula.
 
 ### Not yet decided / deferred
 - A typed code in the reset email, so the link need not be opened in the same browser. It

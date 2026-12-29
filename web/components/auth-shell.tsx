@@ -22,9 +22,9 @@ export function AuthShell({ children }: { children: ReactNode }) {
       </aside>
       <div className="mx-auto w-full max-w-md px-5 pt-6 pb-8 lg:flex lg:max-w-none lg:flex-1 lg:items-center lg:justify-center lg:p-6">
         <div className="w-full lg:max-w-[23.75rem]">
-          <div className="lg:hidden">
+          <header className="lg:hidden">
             <Logo />
-          </div>
+          </header>
           <main id="main" className="mt-3 lg:mt-0">
             {children}
           </main>

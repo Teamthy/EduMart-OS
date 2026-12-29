@@ -270,7 +270,7 @@ export function PracticePlayer({ initial, signedIn, offline }: Props) {
           </div>
 
           <footer className="sticky bottom-0 -mx-5 mt-auto flex gap-2 bg-ground/95 px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] backdrop-blur lg:static lg:mx-0 lg:mt-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
-            <button type="button" className="btn-secondary px-4.5" disabled={index === 0 || busy} onClick={() => goTo(index - 1)} aria-label="Previous question">
+            <button type="button" className="btn-secondary px-4.5" disabled={index === 0 || busy} onClick={() => goTo(index - 1)} aria-label="Back: previous question">
               Back
             </button>
             {finished ? (
