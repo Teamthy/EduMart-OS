@@ -1,0 +1,32 @@
+name: Audit
+
+# Known security holes in the packages we ship. Weekly as well as on every change, because a
+# hole is usually found long after the package was added.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 5 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: api/go.mod
+          cache-dependency-path: api/go.sum
+      - name: Go packages, where our code calls the affected part
+        working-directory: api
+        run: go tool govulncheck ./...
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Web packages that reach students
+        working-directory: web
+        run: npm audit --omit=dev --audit-level=moderate
