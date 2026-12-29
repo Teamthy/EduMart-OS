@@ -146,6 +146,7 @@ func run() error {
 		Limiter:         limiter,
 		AllowedOrigins:  cfg.AllowedOrigins,
 		TrustProxy:      cfg.TrustProxy,
+		ClientIPHeader:  cfg.ClientIPHeader,
 		RateLimitPerMin: cfg.RateLimitPerMin,
 		HSTS:            cfg.IsProduction(),
 		Readiness:       readiness,

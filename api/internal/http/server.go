@@ -7,6 +7,7 @@ import (
 	"log/slog"
 	"net/http"
 	"strings"
+	"time"
 
 	"github.com/getkin/kin-openapi/openapi3"
 	"github.com/getkin/kin-openapi/openapi3filter"
@@ -38,6 +39,7 @@ type Deps struct {
 	Readiness       []ReadinessCheck
 	AllowedOrigins  []string
 	TrustProxy      bool
+	ClientIPHeader  string
 	RateLimitPerMin int
 	// WebhookPerMin and CheckoutPerMin are the two routes with limits of their own. Zero
 	// means the default.
@@ -49,12 +51,17 @@ type Deps struct {
 // maxBodyBytes bounds every request body but one. maxImportBodyBytes is for the question
 // import, whose JSON body carries the text of a file of up to 2 MB: escaping line breaks and
 // quotation marks can double that, so the body is allowed 5 MB and the schema's maxLength
-// holds the file itself to 2 MB. The route is refused without a staff token before the body
-// is read.
+// holds the file itself to 2 MB. Any signed-in person can make the API read such a body before
+// their role is checked, so the route has a low limit of its own.
 const (
 	maxBodyBytes       = 1 << 20
 	maxImportBodyBytes = 5 << 20
 	importPath         = "/v1/admin/imports"
+	importsPerMinute   = 20
+
+	guestSessionRoute      = "POST /v1/guest-sessions"
+	guestSessionsPerMinute = 40
+	guestSessionsPerDay    = 300
 )
 
 // NewRouter builds the whole HTTP surface from the OpenAPI document: routes come from the
@@ -136,11 +143,17 @@ func NewRouter(d Deps) (http.Handler, error) {
 		validator,
 		captureRawBody,
 		rateLimitRoute(d.Limiter, d.Log, checkoutRoute, "pay", d.CheckoutPerMin),
+		rateLimitRoute(d.Limiter, d.Log, "POST "+importPath, "import", importsPerMinute),
 		rateLimitCaller(d.Limiter, d.Log, d.RateLimitPerMin),
 		authenticate(d.Verifier, secured, d.Log),
 		func(next http.Handler) http.Handler {
-			limited := rateLimitAddress(d.Limiter, d.Log, d.RateLimitPerMin, d.TrustProxy)(next)
-			webhook := rateLimitSource(d.Limiter, d.Log, "wh", d.WebhookPerMin, d.TrustProxy)(next)
+			from := addressSource{trustProxy: d.TrustProxy, header: d.ClientIPHeader}
+			limited := rateLimitAddress(d.Limiter, d.Log, secured, d.RateLimitPerMin, from)(next)
+			webhook := rateLimitSource(d.Limiter, d.Log, "wh", d.WebhookPerMin, time.Minute, from)(next)
+			// Each guest session is a free set with its answers, so opening them is held well
+			// below the general limit. Both numbers leave room for a class on one connection.
+			guest := rateLimitSource(d.Limiter, d.Log, "guest-minute", guestSessionsPerMinute, time.Minute, from)(
+				rateLimitSource(d.Limiter, d.Log, "guest-day", guestSessionsPerDay, 24*time.Hour, from)(limited))
 			return http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
 				switch {
 				case !strings.HasPrefix(req.URL.Path, "/v1/"):
@@ -150,6 +163,8 @@ func NewRouter(d Deps) (http.Handler, error) {
 					// The provider's events have their own allowance, counted per sending
 					// address and apart from everyone else's requests.
 					webhook.ServeHTTP(w, req)
+				case req.Method+" "+chi.RouteContext(req.Context()).RoutePattern() == guestSessionRoute:
+					guest.ServeHTTP(w, req)
 				default:
 					limited.ServeHTTP(w, req)
 				}

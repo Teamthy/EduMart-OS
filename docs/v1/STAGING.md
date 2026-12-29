@@ -21,7 +21,8 @@ A hosted copy for trying the app on a real phone. Everything is on free plans.
 
 **Render environment variables**: `EDUMART_ENV=staging`, `DATABASE_URL` (secret, set in the
 dashboard only), `AUTH_JWKS_URL`, `AUTH_ISSUER`, `AUTH_AUDIENCE=authenticated`,
-`ALLOWED_ORIGINS=https://edumart-os.vercel.app`, `TRUST_PROXY=true`, `PREPARE_ON_START=true`,
+`ALLOWED_ORIGINS=https://edumart-os.vercel.app`, `TRUST_PROXY=true`,
+`CLIENT_IP_HEADER=CF-Connecting-IP`, `PREPARE_ON_START=true`,
 `DB_MAX_CONNS=8`. There is no `REDIS_URL`: staging counts requests in memory.
 
 `ADMIN_USER_IDS` (optional, set by the owner) names the first admins: a comma-separated list

@@ -36,6 +36,10 @@ type Config struct {
 	// TrustProxy makes rate limiting key on X-Forwarded-For. Only correct behind a proxy that
 	// sets it; otherwise the caller chooses their own key.
 	TrustProxy bool
+	// ClientIPHeader names a header in which the platform's edge always writes the visitor's
+	// address, replacing anything the visitor sent. It wins over X-Forwarded-For. Render needs
+	// CF-Connecting-IP: its own proxies are the last entries of X-Forwarded-For there.
+	ClientIPHeader string
 	// PrepareOnStart makes the API apply migrations and the seed data before it listens. It is
 	// for a single-instance staging copy on a host with no release step; production runs the
 	// migrate command as its own step instead.
@@ -78,6 +82,7 @@ func Load() (Config, error) {
 		PaystackBaseURL:    get("PAYSTACK_BASE_URL", "https://api.paystack.co"),
 		PaymentCallbackURL: os.Getenv("PAYMENT_CALLBACK_URL"),
 		SentryDSN:          os.Getenv("SENTRY_DSN"),
+		ClientIPHeader:     strings.TrimSpace(os.Getenv("CLIENT_IP_HEADER")),
 		OTLPEndpoint:       os.Getenv("OTEL_EXPORTER_OTLP_ENDPOINT"),
 	}
 	if c.WorkerDatabaseURL == "" {
@@ -174,6 +179,10 @@ func (c Config) ValidateAuth() error {
 	}
 	if c.AuthJWTSecret != "" && len(c.AuthJWTSecret) < 32 {
 		errs = append(errs, errors.New("AUTH_JWT_SECRET must be at least 32 characters"))
+	}
+	// The secret in .env.example is public: with it anyone could sign themselves in as anyone.
+	if c.Env != "development" && strings.HasPrefix(c.AuthJWTSecret, "local-only") {
+		errs = append(errs, errors.New("AUTH_JWT_SECRET is the example from .env.example; it may only be used in development"))
 	}
 	if c.Env != "development" && c.AuthIssuer == "" {
 		errs = append(errs, errors.New("AUTH_ISSUER is required outside development"))
