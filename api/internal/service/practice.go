@@ -813,7 +813,7 @@ func (p *Practice) Answer(ctx context.Context, c Caller, setID, questionID, opti
 				return err
 			}
 			if o.profileID != nil {
-				if err := learn(ctx, q, *o.profileID, sq.TopicID, questionID, correct); err != nil {
+				if err := learn(ctx, q, *o.profileID, []marked{{sq.TopicID, questionID, correct}}); err != nil {
 					return err
 				}
 			}
@@ -834,24 +834,44 @@ func (p *Practice) Answer(ctx context.Context, c Caller, setID, questionID, opti
 	return out, err
 }
 
-// learn updates what the student's history says about one answered question: the running
-// score for its topic, and the missed-questions bank.
-func learn(ctx context.Context, q db.Querier, profileID, topicID, questionID uuid.UUID, correct bool) error {
-	var c int32
-	if correct {
-		c = 1
-	}
-	if err := q.AddTopicStat(ctx, db.AddTopicStatParams{ProfileID: profileID, TopicID: topicID, Correct: c}); err != nil {
-		return fmt.Errorf("update topic score: %w", err)
-	}
-	if correct {
-		if err := q.CreditMissedQuestion(ctx, db.CreditMissedQuestionParams{ProfileID: profileID, QuestionID: questionID}); err != nil {
-			return fmt.Errorf("update missed bank: %w", err)
-		}
+// marked is one answered question, as the student's history remembers it.
+type marked struct {
+	topicID, questionID uuid.UUID
+	correct             bool
+}
+
+// learn updates what the student's history says about the questions of one set that were just
+// marked: the running score for each topic, and the missed-questions bank. A full exam has 180
+// of them, so they go to the database together.
+func learn(ctx context.Context, q db.Querier, profileID uuid.UUID, answers []marked) error {
+	if len(answers) == 0 {
 		return nil
 	}
-	if err := q.MarkQuestionMissed(ctx, db.MarkQuestionMissedParams{ProfileID: profileID, QuestionID: questionID}); err != nil {
-		return fmt.Errorf("add to missed bank: %w", err)
+	var (
+		topics       = make([]uuid.UUID, len(answers))
+		correct      = make([]bool, len(answers))
+		right, wrong []uuid.UUID
+	)
+	for i, a := range answers {
+		topics[i], correct[i] = a.topicID, a.correct
+		if a.correct {
+			right = append(right, a.questionID)
+		} else {
+			wrong = append(wrong, a.questionID)
+		}
+	}
+	if err := q.AddTopicStats(ctx, db.AddTopicStatsParams{ProfileID: profileID, TopicIds: topics, Correct: correct}); err != nil {
+		return fmt.Errorf("update topic scores: %w", err)
+	}
+	if len(right) > 0 {
+		if err := q.CreditMissedQuestions(ctx, db.CreditMissedQuestionsParams{ProfileID: profileID, QuestionIds: right}); err != nil {
+			return fmt.Errorf("update missed bank: %w", err)
+		}
+	}
+	if len(wrong) > 0 {
+		if err := q.MarkQuestionsMissed(ctx, db.MarkQuestionsMissedParams{ProfileID: profileID, QuestionIds: wrong}); err != nil {
+			return fmt.Errorf("add to missed bank: %w", err)
+		}
 	}
 	return nil
 }
@@ -986,13 +1006,15 @@ func (p *Practice) ClaimGuest(ctx context.Context, c Caller, token string) (int,
 			for _, sq := range snap.Questions {
 				topics[sq.ID] = sq.TopicID
 			}
+			var learned []marked
 			for _, ans := range answers {
 				if ans.AnsweredAt == nil || ans.IsCorrect == nil {
 					continue
 				}
-				if err := learn(ctx, q, profileID, topics[ans.QuestionID], ans.QuestionID, *ans.IsCorrect); err != nil {
-					return err
-				}
+				learned = append(learned, marked{topics[ans.QuestionID], ans.QuestionID, *ans.IsCorrect})
+			}
+			if err := learn(ctx, q, profileID, learned); err != nil {
+				return err
 			}
 		}
 		if err := q.ReassignGuestAttempts(ctx, db.ReassignGuestAttemptsParams{GuestSessionID: &g.ID, ProfileID: &profileID}); err != nil {

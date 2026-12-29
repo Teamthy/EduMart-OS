@@ -477,7 +477,7 @@ func (m *Mock) Start(ctx context.Context, c Caller, n NewMockExam) (MockExam, er
 		total += len(s.Questions)
 	}
 
-	var id uuid.UUID
+	var row db.InsertMockAttemptRow
 	err = m.store.InTx(ctx, func(q db.Querier) error {
 		// The free mock exam, or the charge for another, is decided here under a lock, and
 		// the charge is made in this transaction: if the exam is not created nothing is paid.
@@ -490,7 +490,7 @@ func (m *Mock) Start(ctx context.Context, c Caller, n NewMockExam) (MockExam, er
 		if err != nil {
 			return fmt.Errorf("encode snapshot: %w", err)
 		}
-		id, err = q.InsertMockAttempt(ctx, db.InsertMockAttemptParams{
+		row, err = q.InsertMockAttempt(ctx, db.InsertMockAttemptParams{
 			ProfileID: &profileID, ExamID: p.examID, Snapshot: raw, ClientAttemptID: n.ClientRequestID,
 			QuestionCount:   int32(total),                //nolint:gosec // bounded by the formats
 			DurationSeconds: int32(snap.DurationSeconds), //nolint:gosec // bounded by the formats
@@ -498,7 +498,7 @@ func (m *Mock) Start(ctx context.Context, c Caller, n NewMockExam) (MockExam, er
 		if err != nil {
 			return fmt.Errorf("insert mock exam: %w", err)
 		}
-		if err := spendPoints(ctx, q, profileID, id, cost); err != nil {
+		if err := spendPoints(ctx, q, profileID, row.ID, cost); err != nil {
 			return err
 		}
 		offset := 0
@@ -508,13 +508,13 @@ func (m *Mock) Start(ctx context.Context, c Caller, n NewMockExam) (MockExam, er
 				ids[j] = sq.ID
 			}
 			if err := q.InsertMockAttemptSubject(ctx, db.InsertMockAttemptSubjectParams{
-				AttemptID: id, ExamSubjectID: s.ExamSubjectID, Position: int32(i + 1), QuestionCount: int32(len(ids)), //nolint:gosec // small
+				AttemptID: row.ID, ExamSubjectID: s.ExamSubjectID, Position: int32(i + 1), QuestionCount: int32(len(ids)), //nolint:gosec // small
 			}); err != nil {
 				return fmt.Errorf("insert mock subject: %w", err)
 			}
 			esID := s.ExamSubjectID
 			if err := q.InsertMockAttemptAnswers(ctx, db.InsertMockAttemptAnswersParams{
-				AttemptID: id, ExamSubjectID: &esID, PositionOffset: int32(offset), QuestionIds: ids, //nolint:gosec // small
+				AttemptID: row.ID, ExamSubjectID: &esID, PositionOffset: int32(offset), QuestionIds: ids, //nolint:gosec // small
 			}); err != nil {
 				return fmt.Errorf("insert mock questions: %w", err)
 			}
@@ -541,7 +541,10 @@ func (m *Mock) Start(ctx context.Context, c Caller, n NewMockExam) (MockExam, er
 		}
 		return MockExam{}, err
 	}
-	return m.Get(ctx, c, id)
+	// Nothing is answered yet, so the exam just written is shown without reading it back.
+	return mockView(mockRow{snap: snap, GetMockAttemptRow: db.GetMockAttemptRow{
+		ID: row.ID, Status: row.Status, StartedAt: row.StartedAt, DeadlineAt: row.DeadlineAt, ServerTime: row.ServerTime,
+	}}, nil), nil
 }
 
 type mockRow struct {
@@ -577,8 +580,10 @@ func openMock(ctx context.Context, q db.Querier, profileID, id uuid.UUID, lock b
 	return row, nil
 }
 
-func (r mockRow) overdue() bool {
-	return r.Status == "in_progress" && r.ServerTime.After(r.DeadlineAt.Add(mockGrace))
+func (r mockRow) overdue() bool { return mockOverdue(r.Status, *r.DeadlineAt, r.ServerTime) }
+
+func mockOverdue(status string, deadline, now time.Time) bool {
+	return status == "in_progress" && now.After(deadline.Add(mockGrace))
 }
 
 // finalize scores an open exam in Go, from the keys in its snapshot, and closes it. The
@@ -600,6 +605,7 @@ func finalize(ctx context.Context, q db.Querier, r mockRow, status string, at ti
 		totalScore    float64
 		totalMax      float64
 		answeredCount int32
+		learned       []marked
 	)
 	for _, s := range r.snap.Subjects {
 		correct := 0
@@ -614,9 +620,7 @@ func finalize(ctx context.Context, q db.Querier, r mockRow, status string, at ti
 				correct++
 				correctIDs = append(correctIDs, sq.ID)
 			}
-			if err := learn(ctx, q, *r.ProfileID, sq.TopicID, sq.ID, right); err != nil {
-				return err
-			}
+			learned = append(learned, marked{sq.TopicID, sq.ID, right})
 		}
 		score := 0.0
 		if len(s.Questions) > 0 {
@@ -631,6 +635,9 @@ func finalize(ctx context.Context, q db.Querier, r mockRow, status string, at ti
 		totalCorrect += correct
 		totalScore += score
 		totalMax += s.MaxScore
+	}
+	if err := learn(ctx, q, *r.ProfileID, learned); err != nil {
+		return err
 	}
 	if err := q.MarkMockAnswers(ctx, db.MarkMockAnswersParams{AttemptID: r.ID, CorrectIds: correctIDs}); err != nil {
 		return fmt.Errorf("mark answers: %w", err)
@@ -804,52 +811,51 @@ func (m *Mock) Save(ctx context.Context, c Caller, id uuid.UUID, answers []MockA
 		already bool
 	)
 	err = m.store.InTx(ctx, func(q db.Querier) error {
-		r, err := openMock(ctx, q, profileID, id, true)
+		r, err := q.LockMockForSave(ctx, id)
+		if store.NotFound(err) {
+			return errMockNotFound
+		}
 		if err != nil {
-			return err
+			return fmt.Errorf("lock mock exam: %w", err)
+		}
+		if r.Kind != "mock" || r.ProfileID == nil || *r.ProfileID != profileID || r.DeadlineAt == nil {
+			return errMockNotFound
 		}
 		if r.Status != "in_progress" {
 			already = true
 			return nil
 		}
-		if timeUp, err = settle(ctx, q, r); err != nil || timeUp {
+		if mockOverdue(r.Status, *r.DeadlineAt, r.ServerTime) {
+			whole, err := openMock(ctx, q, profileID, id, true)
+			if err != nil {
+				return err
+			}
+			timeUp, err = settle(ctx, q, whole)
 			return err
 		}
-		options := map[uuid.UUID]map[uuid.UUID]bool{}
-		for _, s := range r.snap.Subjects {
-			for _, sq := range s.Questions {
-				set := make(map[uuid.UUID]bool, len(sq.Options))
-				for _, o := range sq.Options {
-					set[o.ID] = true
-				}
-				options[sq.ID] = set
-			}
-		}
-		for i, a := range answers {
-			opts, ok := options[a.QuestionID]
-			if !ok {
-				return Invalid(FieldError{Field: fmt.Sprintf("answers[%d].questionId", i), Message: "That question is not part of this exam."})
-			}
-			if a.OptionID != nil && !opts[*a.OptionID] {
-				return Invalid(FieldError{Field: fmt.Sprintf("answers[%d].optionId", i), Message: "That is not one of this question's options."})
-			}
-			if _, err := q.SaveMockAnswer(ctx, db.SaveMockAnswerParams{
-				AttemptID: id, QuestionID: a.QuestionID, SelectedOptionID: a.OptionID,
-				Version:     int32(a.Version),     //nolint:gosec // bounded by the request schema
-				TimeSpentMs: int32(a.TimeSpentMs), //nolint:gosec // bounded by the request schema
-			}); err != nil {
-				return fmt.Errorf("save answer: %w", err)
-			}
-		}
-		stored, err := q.ListMockAnswers(ctx, id)
+		batch := latestPerQuestion(answers)
+		found, err := q.CheckMockAnswers(ctx, db.CheckMockAnswersParams{AttemptID: id, QuestionIds: batch.questions, OptionIds: batch.options})
 		if err != nil {
-			return fmt.Errorf("list answers: %w", err)
+			return fmt.Errorf("check answers: %w", err)
 		}
-		for _, s := range stored {
-			if s.SelectedOptionID != nil {
-				out.AnsweredCount++
+		for i, f := range found {
+			if !f.Asked {
+				return Invalid(FieldError{Field: fmt.Sprintf("answers[%d].questionId", batch.from[i]), Message: "That question is not part of this exam."})
+			}
+			if !f.Offered {
+				return Invalid(FieldError{Field: fmt.Sprintf("answers[%d].optionId", batch.from[i]), Message: "That is not one of this question's options."})
 			}
 		}
+		if err := q.SaveMockAnswers(ctx, db.SaveMockAnswersParams{
+			AttemptID: id, QuestionIds: batch.questions, OptionIds: batch.options, Versions: batch.versions, TimesSpentMs: batch.times,
+		}); err != nil {
+			return fmt.Errorf("save answers: %w", err)
+		}
+		answered, err := q.CountMockAnswers(ctx, id)
+		if err != nil {
+			return fmt.Errorf("count answers: %w", err)
+		}
+		out.AnsweredCount = int(answered)
 		out.ServerTime = r.ServerTime
 		out.RemainingSeconds = max(0, int(math.Ceil(r.DeadlineAt.Sub(r.ServerTime).Seconds())))
 		return nil
@@ -865,12 +871,47 @@ func (m *Mock) Save(ctx context.Context, c Caller, id uuid.UUID, answers []MockA
 	return out, nil
 }
 
+// answerBatch is a save laid out as the columns the database takes. from holds each answer's
+// place in the request, for error messages.
+type answerBatch struct {
+	questions, options []uuid.UUID
+	versions, times    []int32
+	from               []int
+}
+
+// latestPerQuestion keeps the newest answer where one save carries a question more than once.
+func latestPerQuestion(answers []MockAnswer) answerBatch {
+	newest := make(map[uuid.UUID]int, len(answers))
+	for i, a := range answers {
+		if j, ok := newest[a.QuestionID]; !ok || a.Version > answers[j].Version {
+			newest[a.QuestionID] = i
+		}
+	}
+	var b answerBatch
+	for i, a := range answers {
+		if newest[a.QuestionID] != i {
+			continue
+		}
+		option := uuid.Nil
+		if a.OptionID != nil {
+			option = *a.OptionID
+		}
+		b.questions = append(b.questions, a.QuestionID)
+		b.options = append(b.options, option)
+		b.versions = append(b.versions, int32(a.Version)) //nolint:gosec // bounded by the request schema
+		b.times = append(b.times, int32(a.TimeSpentMs))   //nolint:gosec // bounded by the request schema
+		b.from = append(b.from, i)
+	}
+	return b
+}
+
 // Submit scores the exam and returns the result. Submitting again returns the same result.
 func (m *Mock) Submit(ctx context.Context, c Caller, id uuid.UUID) (MockExam, error) {
 	profileID, err := m.student(ctx, c)
 	if err != nil {
 		return MockExam{}, err
 	}
+	var result *MockExam
 	err = m.store.InTx(ctx, func(q db.Querier) error {
 		r, err := openMock(ctx, q, profileID, id, true)
 		if err != nil {
@@ -879,17 +920,39 @@ func (m *Mock) Submit(ctx context.Context, c Caller, id uuid.UUID) (MockExam, er
 		if r.Status != "in_progress" {
 			return nil
 		}
-		if done, err := settle(ctx, q, r); err != nil || done {
+		done, err := settle(ctx, q, r)
+		if err != nil {
 			return err
 		}
-		at := r.ServerTime
-		if at.After(*r.DeadlineAt) {
-			at = *r.DeadlineAt
+		if !done {
+			at := r.ServerTime
+			if at.After(*r.DeadlineAt) {
+				at = *r.DeadlineAt
+			}
+			if err := finalize(ctx, q, r, "submitted", at); err != nil {
+				return err
+			}
 		}
-		return finalize(ctx, q, r, "submitted", at)
+		// The questions are already in hand; only the outcome is new.
+		o, err := q.GetMockOutcome(ctx, id)
+		if err != nil {
+			return fmt.Errorf("get outcome: %w", err)
+		}
+		r.Status, r.SubmittedAt, r.CorrectCount, r.Score = o.Status, o.SubmittedAt, o.CorrectCount, o.Score
+		r.MaxScore, r.TimeUsedSeconds, r.ServerTime = o.MaxScore, o.TimeUsedSeconds, o.ServerTime
+		answers, err := q.ListMockAnswers(ctx, id)
+		if err != nil {
+			return fmt.Errorf("list answers: %w", err)
+		}
+		v := mockView(r, answers)
+		result = &v
+		return nil
 	})
 	if err != nil {
 		return MockExam{}, err
+	}
+	if result != nil {
+		return *result, nil
 	}
 	return loadMock(ctx, m.store, profileID, id)
 }

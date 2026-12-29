@@ -14,6 +14,62 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
+const checkMockAnswers = `-- name: CheckMockAnswers :many
+SELECT (aa.question_id IS NOT NULL)::bool AS asked,
+       (u.option_id = '00000000-0000-0000-0000-000000000000' OR o.id IS NOT NULL)::bool AS offered
+FROM (SELECT unnest($1::uuid[]) AS question_id, unnest($2::uuid[]) AS option_id,
+             generate_subscripts($1::uuid[], 1) AS n) u
+LEFT JOIN attempt_answers aa ON aa.attempt_id = $3 AND aa.question_id = u.question_id
+LEFT JOIN options o ON o.id = ANY ($2::uuid[]) AND o.id = u.option_id AND o.question_id = u.question_id
+ORDER BY u.n
+`
+
+type CheckMockAnswersParams struct {
+	QuestionIds []uuid.UUID
+	OptionIds   []uuid.UUID
+	AttemptID   uuid.UUID
+}
+
+type CheckMockAnswersRow struct {
+	Asked   bool
+	Offered bool
+}
+
+// For each answer of a save, in order: does the exam ask this question, and does the option
+// belong to it? The nil UUID stands for a cleared answer.
+// Joined, with the options named up front: asked one by one with EXISTS, the planner reads every
+// option in the bank for each save.
+func (q *Queries) CheckMockAnswers(ctx context.Context, arg CheckMockAnswersParams) ([]CheckMockAnswersRow, error) {
+	rows, err := q.db.Query(ctx, checkMockAnswers, arg.QuestionIds, arg.OptionIds, arg.AttemptID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []CheckMockAnswersRow{}
+	for rows.Next() {
+		var i CheckMockAnswersRow
+		if err := rows.Scan(&i.Asked, &i.Offered); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const countMockAnswers = `-- name: CountMockAnswers :one
+SELECT count(*)::int FROM attempt_answers WHERE attempt_id = $1 AND selected_option_id IS NOT NULL
+`
+
+func (q *Queries) CountMockAnswers(ctx context.Context, attemptID uuid.UUID) (int32, error) {
+	row := q.db.QueryRow(ctx, countMockAnswers, attemptID)
+	var column_1 int32
+	err := row.Scan(&column_1)
+	return column_1, err
+}
+
 const getMockAttempt = `-- name: GetMockAttempt :one
 SELECT id, profile_id, kind, snapshot, started_at, deadline_at, submitted_at, status,
        correct_count, score, max_score, time_used_seconds, now()::timestamptz AS server_time
@@ -57,6 +113,36 @@ func (q *Queries) GetMockAttempt(ctx context.Context, id uuid.UUID) (GetMockAtte
 	return i, err
 }
 
+const getMockOutcome = `-- name: GetMockOutcome :one
+SELECT status, submitted_at, correct_count, score, max_score, time_used_seconds, now()::timestamptz AS server_time
+FROM attempts WHERE id = $1
+`
+
+type GetMockOutcomeRow struct {
+	Status          string
+	SubmittedAt     *time.Time
+	CorrectCount    *int32
+	Score           pgtype.Numeric
+	MaxScore        pgtype.Numeric
+	TimeUsedSeconds *int32
+	ServerTime      time.Time
+}
+
+func (q *Queries) GetMockOutcome(ctx context.Context, id uuid.UUID) (GetMockOutcomeRow, error) {
+	row := q.db.QueryRow(ctx, getMockOutcome, id)
+	var i GetMockOutcomeRow
+	err := row.Scan(
+		&i.Status,
+		&i.SubmittedAt,
+		&i.CorrectCount,
+		&i.Score,
+		&i.MaxScore,
+		&i.TimeUsedSeconds,
+		&i.ServerTime,
+	)
+	return i, err
+}
+
 const getOpenMockForProfile = `-- name: GetOpenMockForProfile :one
 SELECT id, deadline_at FROM attempts
 WHERE profile_id = $1 AND kind = 'mock' AND status = 'in_progress'
@@ -78,7 +164,7 @@ const insertMockAttempt = `-- name: InsertMockAttempt :one
 INSERT INTO attempts (profile_id, kind, is_timed, exam_id, snapshot, question_count, deadline_at, client_attempt_id)
 VALUES ($1, 'mock', true, $2, $3, $4,
         now() + make_interval(secs => $5::int), $6)
-RETURNING id
+RETURNING id, status, started_at, deadline_at, now()::timestamptz AS server_time
 `
 
 type InsertMockAttemptParams struct {
@@ -90,8 +176,16 @@ type InsertMockAttemptParams struct {
 	ClientAttemptID *uuid.UUID
 }
 
+type InsertMockAttemptRow struct {
+	ID         uuid.UUID
+	Status     string
+	StartedAt  time.Time
+	DeadlineAt *time.Time
+	ServerTime time.Time
+}
+
 // The deadline is fixed here, from the database clock, and never moved.
-func (q *Queries) InsertMockAttempt(ctx context.Context, arg InsertMockAttemptParams) (uuid.UUID, error) {
+func (q *Queries) InsertMockAttempt(ctx context.Context, arg InsertMockAttemptParams) (InsertMockAttemptRow, error) {
 	row := q.db.QueryRow(ctx, insertMockAttempt,
 		arg.ProfileID,
 		arg.ExamID,
@@ -100,9 +194,15 @@ func (q *Queries) InsertMockAttempt(ctx context.Context, arg InsertMockAttemptPa
 		arg.DurationSeconds,
 		arg.ClientAttemptID,
 	)
-	var id uuid.UUID
-	err := row.Scan(&id)
-	return id, err
+	var i InsertMockAttemptRow
+	err := row.Scan(
+		&i.ID,
+		&i.Status,
+		&i.StartedAt,
+		&i.DeadlineAt,
+		&i.ServerTime,
+	)
+	return i, err
 }
 
 const insertMockAttemptAnswers = `-- name: InsertMockAttemptAnswers :exec
@@ -365,10 +465,38 @@ func (q *Queries) LockMockAttempt(ctx context.Context, id uuid.UUID) (LockMockAt
 	return i, err
 }
 
+const lockMockForSave = `-- name: LockMockForSave :one
+SELECT profile_id, kind, status, deadline_at, now()::timestamptz AS server_time
+FROM attempts WHERE id = $1 FOR UPDATE
+`
+
+type LockMockForSaveRow struct {
+	ProfileID  *uuid.UUID
+	Kind       string
+	Status     string
+	DeadlineAt *time.Time
+	ServerTime time.Time
+}
+
+// Everything a save needs. The snapshot is left out on purpose: it is a hundred times larger
+// than the rest of the row, and saves are by far the most frequent request.
+func (q *Queries) LockMockForSave(ctx context.Context, id uuid.UUID) (LockMockForSaveRow, error) {
+	row := q.db.QueryRow(ctx, lockMockForSave, id)
+	var i LockMockForSaveRow
+	err := row.Scan(
+		&i.ProfileID,
+		&i.Kind,
+		&i.Status,
+		&i.DeadlineAt,
+		&i.ServerTime,
+	)
+	return i, err
+}
+
 const markMockAnswers = `-- name: MarkMockAnswers :exec
 UPDATE attempt_answers aa
 SET is_correct = (aa.question_id = ANY ($1::uuid[]))
-WHERE aa.attempt_id = $2
+WHERE aa.attempt_id = $2 AND aa.selected_option_id IS NOT NULL
 `
 
 type MarkMockAnswersParams struct {
@@ -376,41 +504,41 @@ type MarkMockAnswersParams struct {
 	AttemptID  uuid.UUID
 }
 
+// Questions left unanswered stay unmarked.
 func (q *Queries) MarkMockAnswers(ctx context.Context, arg MarkMockAnswersParams) error {
 	_, err := q.db.Exec(ctx, markMockAnswers, arg.CorrectIds, arg.AttemptID)
 	return err
 }
 
-const saveMockAnswer = `-- name: SaveMockAnswer :execrows
-UPDATE attempt_answers
-SET selected_option_id = $1, version = $2,
-    time_spent_ms = greatest(time_spent_ms, $3),
-    answered_at = CASE WHEN $1::uuid IS NULL THEN NULL ELSE now() END
-WHERE attempt_id = $4 AND question_id = $5 AND version < $2
+const saveMockAnswers = `-- name: SaveMockAnswers :exec
+UPDATE attempt_answers aa
+SET selected_option_id = nullif(u.option_id, '00000000-0000-0000-0000-000000000000'), version = u.version,
+    time_spent_ms = greatest(aa.time_spent_ms, u.time_spent_ms),
+    answered_at = CASE WHEN u.option_id = '00000000-0000-0000-0000-000000000000' THEN NULL ELSE now() END
+FROM (SELECT unnest($2::uuid[]) AS question_id, unnest($3::uuid[]) AS option_id,
+             unnest($4::int[]) AS version, unnest($5::int[]) AS time_spent_ms) u
+WHERE aa.attempt_id = $1 AND aa.question_id = u.question_id AND aa.version < u.version
 `
 
-type SaveMockAnswerParams struct {
-	SelectedOptionID *uuid.UUID
-	Version          int32
-	TimeSpentMs      int32
-	AttemptID        uuid.UUID
-	QuestionID       uuid.UUID
+type SaveMockAnswersParams struct {
+	AttemptID    uuid.UUID
+	QuestionIds  []uuid.UUID
+	OptionIds    []uuid.UUID
+	Versions     []int32
+	TimesSpentMs []int32
 }
 
 // A save carrying a version no newer than the stored one changes nothing, so retried and
-// reordered requests are harmless.
-func (q *Queries) SaveMockAnswer(ctx context.Context, arg SaveMockAnswerParams) (int64, error) {
-	result, err := q.db.Exec(ctx, saveMockAnswer,
-		arg.SelectedOptionID,
-		arg.Version,
-		arg.TimeSpentMs,
+// reordered requests are harmless. The nil UUID clears an answer. Each question comes once.
+func (q *Queries) SaveMockAnswers(ctx context.Context, arg SaveMockAnswersParams) error {
+	_, err := q.db.Exec(ctx, saveMockAnswers,
 		arg.AttemptID,
-		arg.QuestionID,
+		arg.QuestionIds,
+		arg.OptionIds,
+		arg.Versions,
+		arg.TimesSpentMs,
 	)
-	if err != nil {
-		return 0, err
-	}
-	return result.RowsAffected(), nil
+	return err
 }
 
 const setMockSubjectScore = `-- name: SetMockSubjectScore :exec

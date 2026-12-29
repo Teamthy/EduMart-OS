@@ -22,7 +22,8 @@ type Querier interface {
 	AddDailyUsageForGuest(ctx context.Context, arg AddDailyUsageForGuestParams) error
 	AddDailyUsageForProfile(ctx context.Context, arg AddDailyUsageForProfileParams) error
 	AddProfileSubjects(ctx context.Context, arg AddProfileSubjectsParams) error
-	AddTopicStat(ctx context.Context, arg AddTopicStatParams) error
+	// Adds a batch of marked answers to the running totals, one row per topic.
+	AddTopicStats(ctx context.Context, arg AddTopicStatsParams) error
 	// For every listed subject of every active exam: how many published objective questions a mock
 	// can draw on, against the number the exam's format asks for.
 	AdminCoverage(ctx context.Context) ([]AdminCoverageRow, error)
@@ -35,6 +36,11 @@ type Querier interface {
 	AdminListReports(ctx context.Context, arg AdminListReportsParams) ([]AdminListReportsRow, error)
 	AdminPaymentCounts(ctx context.Context) (AdminPaymentCountsRow, error)
 	AdminQuestionCounts(ctx context.Context) ([]AdminQuestionCountsRow, error)
+	// For each answer of a save, in order: does the exam ask this question, and does the option
+	// belong to it? The nil UUID stands for a cleared answer.
+	// Joined, with the options named up front: asked one by one with EXISTS, the planner reads every
+	// option in the bank for each save.
+	CheckMockAnswers(ctx context.Context, arg CheckMockAnswersParams) ([]CheckMockAnswersRow, error)
 	// One caller in any ten seconds wins the right to ask the provider about a pending payment.
 	ClaimPaymentCheck(ctx context.Context, arg ClaimPaymentCheckParams) (int64, error)
 	// Run before re-seeding a question's options so the one-correct-option index never sees two.
@@ -42,6 +48,7 @@ type Querier interface {
 	ClearPaymentReview(ctx context.Context, id uuid.UUID) error
 	CountAttemptsForGuest(ctx context.Context, guestSessionID *uuid.UUID) (int32, error)
 	CountListedExamSubjects(ctx context.Context, ids []uuid.UUID) (int32, error)
+	CountMockAnswers(ctx context.Context, attemptID uuid.UUID) (int32, error)
 	CountMockAttempts(ctx context.Context, profileID uuid.UUID) (int32, error)
 	CountOpenReports(ctx context.Context) (int32, error)
 	CountOpenReportsByReporter(ctx context.Context, reporterID uuid.UUID) (int32, error)
@@ -53,8 +60,8 @@ type Querier interface {
 	CountSampleQuestions(ctx context.Context) (int32, error)
 	CountStudyBank(ctx context.Context, arg CountStudyBankParams) (CountStudyBankRow, error)
 	CreateGuestSession(ctx context.Context, arg CreateGuestSessionParams) (uuid.UUID, error)
-	// A right answer to a question in the missed bank; the second in a row clears it.
-	CreditMissedQuestion(ctx context.Context, arg CreditMissedQuestionParams) error
+	// Right answers to questions in the missed bank; the second in a row clears one.
+	CreditMissedQuestions(ctx context.Context, arg CreditMissedQuestionsParams) error
 	DeleteBookmark(ctx context.Context, arg DeleteBookmarkParams) error
 	// Fails with a foreign key violation if a student's answer points at one of them.
 	DeleteOptionsNotIn(ctx context.Context, arg DeleteOptionsNotInParams) error
@@ -94,6 +101,7 @@ type Querier interface {
 	GetLatestSendBack(ctx context.Context, questionID string) (GetLatestSendBackRow, error)
 	GetMediaAsset(ctx context.Context, id uuid.UUID) (GetMediaAssetRow, error)
 	GetMockAttempt(ctx context.Context, id uuid.UUID) (GetMockAttemptRow, error)
+	GetMockOutcome(ctx context.Context, id uuid.UUID) (GetMockOutcomeRow, error)
 	GetOpenMockForProfile(ctx context.Context, profileID *uuid.UUID) (GetOpenMockForProfileRow, error)
 	GetOpenReportByReporter(ctx context.Context, arg GetOpenReportByReporterParams) (uuid.UUID, error)
 	GetOptionsWithKeys(ctx context.Context, ids []uuid.UUID) ([]GetOptionsWithKeysRow, error)
@@ -141,7 +149,7 @@ type Querier interface {
 	// service so the options can point at them. external_key makes a repeat impossible.
 	InsertImportedQuestions(ctx context.Context, arg InsertImportedQuestionsParams) (int64, error)
 	// The deadline is fixed here, from the database clock, and never moved.
-	InsertMockAttempt(ctx context.Context, arg InsertMockAttemptParams) (uuid.UUID, error)
+	InsertMockAttempt(ctx context.Context, arg InsertMockAttemptParams) (InsertMockAttemptRow, error)
 	InsertMockAttemptAnswers(ctx context.Context, arg InsertMockAttemptAnswersParams) error
 	InsertMockAttemptSubject(ctx context.Context, arg InsertMockAttemptSubjectParams) error
 	// ---- Payments ----
@@ -221,6 +229,9 @@ type Querier interface {
 	LockGuestSessionByTokenHash(ctx context.Context, tokenHash []byte) (LockGuestSessionByTokenHashRow, error)
 	LockImportBatch(ctx context.Context, id uuid.UUID) (LockImportBatchRow, error)
 	LockMockAttempt(ctx context.Context, id uuid.UUID) (LockMockAttemptRow, error)
+	// Everything a save needs. The snapshot is left out on purpose: it is a hundred times larger
+	// than the rest of the row, and saves are by far the most frequent request.
+	LockMockForSave(ctx context.Context, id uuid.UUID) (LockMockForSaveRow, error)
 	LockPaymentByReference(ctx context.Context, reference string) (Payment, error)
 	// Serialises one person's open payments and mock allowance. NO KEY UPDATE does not block rows
 	// that merely refer to the profile.
@@ -234,16 +245,19 @@ type Querier interface {
 	// balance starts here, so changes to one wallet happen one after the other.
 	LockWallet(ctx context.Context, profileID uuid.UUID) (int64, error)
 	MarkGuestSessionClaimed(ctx context.Context, arg MarkGuestSessionClaimedParams) error
+	// Questions left unanswered stay unmarked.
 	MarkMockAnswers(ctx context.Context, arg MarkMockAnswersParams) error
 	MarkPaymentAbandoned(ctx context.Context, arg MarkPaymentAbandonedParams) (int64, error)
 	MarkPaymentEventProcessed(ctx context.Context, id int64) error
 	MarkPaymentFailed(ctx context.Context, arg MarkPaymentFailedParams) error
 	MarkPaymentSucceeded(ctx context.Context, arg MarkPaymentSucceededParams) error
-	MarkQuestionMissed(ctx context.Context, arg MarkQuestionMissedParams) error
+	MarkQuestionsMissed(ctx context.Context, arg MarkQuestionsMissedParams) error
 	// When a guest trial is claimed, its days of activity become the student's, so the first
 	// day of their streak is the day they actually started.
 	MoveGuestUsageToProfile(ctx context.Context, arg MoveGuestUsageToProfileParams) error
 	// Published objective questions for a subject, least-seen by this student first, then random.
+	// What the student has seen is gathered once from their own attempts. MATERIALIZED keeps it
+	// that way: counted per question instead, one draw costs a lookup for every question in the bank.
 	PickBankQuestionIDs(ctx context.Context, arg PickBankQuestionIDsParams) ([]uuid.UUID, error)
 	PickBookmarkedQuestionIDs(ctx context.Context, arg PickBookmarkedQuestionIDsParams) ([]uuid.UUID, error)
 	PickMissedQuestionIDs(ctx context.Context, arg PickMissedQuestionIDsParams) ([]uuid.UUID, error)
@@ -258,8 +272,8 @@ type Querier interface {
 	ResolveQuestionReport(ctx context.Context, arg ResolveQuestionReportParams) (int64, error)
 	RevokeRole(ctx context.Context, arg RevokeRoleParams) (int64, error)
 	// A save carrying a version no newer than the stored one changes nothing, so retried and
-	// reordered requests are harmless.
-	SaveMockAnswer(ctx context.Context, arg SaveMockAnswerParams) (int64, error)
+	// reordered requests are harmless. The nil UUID clears an answer. Each question comes once.
+	SaveMockAnswers(ctx context.Context, arg SaveMockAnswersParams) error
 	// Inserts version 1 only. A format an admin has since changed is never overwritten by the seed.
 	SeedExamConfig(ctx context.Context, arg SeedExamConfigParams) error
 	SetAttemptSubjectScore(ctx context.Context, attemptID uuid.UUID) error

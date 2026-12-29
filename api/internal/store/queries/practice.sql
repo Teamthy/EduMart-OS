@@ -21,19 +21,24 @@ UPDATE attempts SET profile_id = $2, guest_session_id = NULL WHERE guest_session
 
 -- name: PickBankQuestionIDs :many
 -- Published objective questions for a subject, least-seen by this student first, then random.
+-- What the student has seen is gathered once from their own attempts. MATERIALIZED keeps it
+-- that way: counted per question instead, one draw costs a lookup for every question in the bank.
+WITH seen AS MATERIALIZED (
+  SELECT aa.question_id, count(*) AS times
+  FROM attempts a
+  JOIN attempt_answers aa ON aa.attempt_id = a.id
+  WHERE a.profile_id = sqlc.narg('profile_id')::uuid AND aa.answered_at IS NOT NULL
+  GROUP BY aa.question_id
+)
 SELECT q.id
 FROM questions q
+LEFT JOIN seen ON seen.question_id = q.id
 WHERE q.subject_id = sqlc.arg('subject_id')
   AND q.status = 'published' AND q.type = 'objective'
   AND (q.exam_id IS NULL OR q.exam_id = sqlc.arg('exam_id'))
   AND (cardinality(sqlc.arg('topic_ids')::uuid[]) = 0 OR q.topic_id = ANY (sqlc.arg('topic_ids')::uuid[]))
   AND (sqlc.narg('year')::int IS NULL OR q.year = sqlc.narg('year')::int)
-ORDER BY (
-    SELECT count(*) FROM attempt_answers aa
-    JOIN attempts a ON a.id = aa.attempt_id
-    WHERE aa.question_id = q.id AND aa.answered_at IS NOT NULL
-      AND a.profile_id = sqlc.narg('profile_id')::uuid
-  ), random()
+ORDER BY coalesce(seen.times, 0), random()
 LIMIT sqlc.arg('max_rows');
 
 -- name: PickMissedQuestionIDs :many
@@ -167,23 +172,27 @@ WHERE a.profile_id = sqlc.arg('profile_id') AND a.kind = 'practice'
 ORDER BY a.started_at DESC, a.id DESC
 LIMIT sqlc.arg('max_rows');
 
--- name: AddTopicStat :exec
+-- name: AddTopicStats :exec
+-- Adds a batch of marked answers to the running totals, one row per topic.
 INSERT INTO topic_stats (profile_id, topic_id, attempted, correct, last_practised_at)
-VALUES ($1, $2, 1, $3, now())
+SELECT sqlc.arg('profile_id')::uuid, u.topic_id, count(*), count(*) FILTER (WHERE u.correct), now()
+FROM (SELECT unnest(sqlc.arg('topic_ids')::uuid[]) AS topic_id, unnest(sqlc.arg('correct')::bool[]) AS correct) u
+GROUP BY u.topic_id
 ON CONFLICT (profile_id, topic_id) DO UPDATE
-SET attempted = topic_stats.attempted + 1, correct = topic_stats.correct + excluded.correct, last_practised_at = now();
+SET attempted = topic_stats.attempted + excluded.attempted, correct = topic_stats.correct + excluded.correct, last_practised_at = now();
 
--- name: MarkQuestionMissed :exec
-INSERT INTO missed_questions (profile_id, question_id) VALUES ($1, $2)
+-- name: MarkQuestionsMissed :exec
+INSERT INTO missed_questions (profile_id, question_id)
+SELECT sqlc.arg('profile_id')::uuid, unnest(sqlc.arg('question_ids')::uuid[])
 ON CONFLICT (profile_id, question_id) DO UPDATE
 SET correct_streak = 0, times_missed = missed_questions.times_missed + 1, last_seen_at = now(), cleared_at = NULL;
 
--- name: CreditMissedQuestion :exec
--- A right answer to a question in the missed bank; the second in a row clears it.
+-- name: CreditMissedQuestions :exec
+-- Right answers to questions in the missed bank; the second in a row clears one.
 UPDATE missed_questions
 SET correct_streak = least(correct_streak + 1, 2), last_seen_at = now(),
     cleared_at = CASE WHEN correct_streak + 1 >= 2 THEN now() ELSE NULL END
-WHERE profile_id = $1 AND question_id = $2 AND cleared_at IS NULL;
+WHERE profile_id = sqlc.arg('profile_id') AND question_id = ANY (sqlc.arg('question_ids')::uuid[]) AND cleared_at IS NULL;
 
 -- name: AddDailyUsageForProfile :exec
 INSERT INTO daily_usage (profile_id, day, questions_served, questions_answered)
