@@ -115,7 +115,13 @@ func run() error {
 	if len(cfg.AdminUserIDs) > 0 {
 		log.Info("bootstrap admins configured", "count", len(cfg.AdminUserIDs))
 	}
-	profiles := service.NewProfiles(st, service.WithBootstrapAdmins(cfg.AdminUserIDs))
+	profileOpts := []service.ProfileOption{service.WithBootstrapAdmins(cfg.AdminUserIDs)}
+	if cfg.DeletionEnabled() {
+		profileOpts = append(profileOpts, service.WithSignInRemover(auth.NewAdmin(cfg.AuthAdminURL, cfg.AuthAdminKey, cfg.AuthJWTSecret)))
+	} else {
+		log.Warn("AUTH_ADMIN_KEY is not set: students cannot delete their accounts")
+	}
+	profiles := service.NewProfiles(st, profileOpts...)
 	paymentsCfg := service.PaymentsConfig{}
 	if cfg.PaymentsEnabled() {
 		client, err := paystack.New(cfg.PaystackSecretKey, cfg.PaystackBaseURL)

@@ -85,8 +85,9 @@ type ProfileStore interface {
 
 // Profiles manages the signed-in student's own record.
 type Profiles struct {
-	store  ProfileStore
-	admins map[uuid.UUID]bool
+	store   ProfileStore
+	admins  map[uuid.UUID]bool
+	signIns SignInRemover
 }
 
 // ProfileOption adjusts the profile service.
@@ -132,10 +133,25 @@ func (s *Profiles) current(ctx context.Context, who auth.Identity) (Profile, err
 	if !store.NotFound(err) {
 		return Profile{}, err
 	}
-	if err := s.store.EnsureProfile(ctx, db.EnsureProfileParams{ID: who.UserID, FirstName: who.FirstName}); err != nil {
-		return Profile{}, fmt.Errorf("create profile: %w", err)
-	}
-	return s.load(ctx, s.store, who.UserID)
+	err = s.store.InTx(ctx, func(q db.Querier) error {
+		if err := q.LockAccount(ctx, who.UserID); err != nil {
+			return fmt.Errorf("lock account: %w", err)
+		}
+		// Asked after taking the lock, so a deletion that has just finished is seen.
+		gone, err := q.IsAccountDeleted(ctx, who.UserID)
+		if err != nil {
+			return fmt.Errorf("check deleted accounts: %w", err)
+		}
+		if gone {
+			return errAccountDeleted
+		}
+		if err := q.EnsureProfile(ctx, db.EnsureProfileParams{ID: who.UserID, FirstName: who.FirstName}); err != nil {
+			return fmt.Errorf("create profile: %w", err)
+		}
+		p, err = s.load(ctx, q, who.UserID)
+		return err
+	})
+	return p, err
 }
 
 // bootstrapAdmin grants the admin role to an account named in the configuration and records

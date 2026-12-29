@@ -164,6 +164,9 @@ export default function ProfilePage() {
       <button type="button" className="btn-ghost w-full" onClick={() => void leave(unsent > 0)}>
         {unsent > 0 ? "Sign out anyway" : "Sign out"}
       </button>
+      <Link href="/account/delete" className="mx-auto inline-flex min-h-11 items-center px-3 text-13 font-semibold text-muted underline">
+        Delete your account
+      </Link>
     </div>
   );
 }

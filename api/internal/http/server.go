@@ -85,6 +85,9 @@ func NewRouter(d Deps) (http.Handler, error) {
 			var se *service.Error
 			if !errors.As(err, &se) {
 				d.Log.ErrorContext(r.Context(), "request failed", "request_id", RequestID(r.Context()), "error", err.Error())
+			} else if se.Code == service.CodeDeletionUnavailable {
+				// The student is told to try again; the reason is only here.
+				d.Log.ErrorContext(r.Context(), "account deletion failed", "request_id", RequestID(r.Context()), "error", err.Error())
 			}
 			writeError(w, r, err)
 		},

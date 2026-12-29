@@ -25,6 +25,7 @@ var statusByCode = map[service.Code]int{
 	service.CodePointsRequired:      http.StatusForbidden,
 	service.CodeInsufficientPoints:  http.StatusForbidden,
 	service.CodePaymentsUnavailable: http.StatusServiceUnavailable,
+	service.CodeDeletionUnavailable: http.StatusServiceUnavailable,
 	service.CodePaymentProvider:     http.StatusBadGateway,
 }
 

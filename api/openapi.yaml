@@ -138,6 +138,36 @@ paths:
             application/json:
               schema: { $ref: "#/components/schemas/Profile" }
         default: { $ref: "#/components/responses/Error" }
+  /v1/me/deletion:
+    post:
+      tags: [profile]
+      operationId: deleteMe
+      summary: Delete the signed-in student's account, at once and for good.
+      description: >
+        Removes the profile, every answer, score and saved question, the points, and the sign-in
+        itself. Payment records stay without any link to the student. It cannot be undone. Staff
+        must give up their roles first (403). When it cannot be done now (503,
+        deletion_unavailable) nothing has been removed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [pointsLost]
+              additionalProperties: false
+              properties:
+                pointsLost:
+                  type: integer
+                  format: int64
+                  minimum: 0
+                  description: >
+                    The points the student was told they would lose. If the balance has changed
+                    since, nothing is deleted (409).
+      responses:
+        "204":
+          description: The account is gone.
+        default: { $ref: "#/components/responses/Error" }
   /v1/pricing:
     get:
       tags: [payments]
@@ -1228,6 +1258,7 @@ components:
                 - points_required
                 - insufficient_points
                 - payments_unavailable
+                - deletion_unavailable
                 - payment_provider_error
             message: { type: string }
             requestId: { type: string }

@@ -107,6 +107,26 @@ export interface paths {
         patch: operations["updateMe"];
         trace?: never;
     };
+    "/v1/me/deletion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Delete the signed-in student's account, at once and for good.
+         * @description Removes the profile, every answer, score and saved question, the points, and the sign-in itself. Payment records stay without any link to the student. It cannot be undone. Staff must give up their roles first (403). When it cannot be done now (503, deletion_unavailable) nothing has been removed.
+         */
+        post: operations["deleteMe"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/pricing": {
         parameters: {
             query?: never;
@@ -996,7 +1016,7 @@ export interface components {
         ErrorResponse: {
             error: {
                 /** @enum {string} */
-                code: "bad_request" | "validation_failed" | "unauthenticated" | "forbidden" | "account_suspended" | "not_found" | "conflict" | "mock_running" | "rate_limited" | "internal" | "daily_limit_reached" | "points_required" | "insufficient_points" | "payments_unavailable" | "payment_provider_error";
+                code: "bad_request" | "validation_failed" | "unauthenticated" | "forbidden" | "account_suspended" | "not_found" | "conflict" | "mock_running" | "rate_limited" | "internal" | "daily_limit_reached" | "points_required" | "insufficient_points" | "payments_unavailable" | "deletion_unavailable" | "payment_provider_error";
                 message: string;
                 requestId: string;
                 /**
@@ -2433,6 +2453,35 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["Profile"];
                 };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    deleteMe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /**
+                     * Format: int64
+                     * @description The points the student was told they would lose. If the balance has changed since, nothing is deleted (409).
+                     */
+                    pointsLost: number;
+                };
+            };
+        };
+        responses: {
+            /** @description The account is gone. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             default: components["responses"]["Error"];
         };

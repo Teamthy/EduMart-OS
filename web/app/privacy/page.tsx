@@ -48,8 +48,19 @@ export default function PrivacyPage() {
       <ul>
         <li>You can see and change your details in the app.</li>
         <li>You can ask for a copy of your information.</li>
-        <li>You can ask us to delete your account and the personal information attached to it.</li>
+        <li>You can delete your account in the app, from Profile. If you cannot sign in, you can ask us to do it.</li>
         <li>You can complain to the Nigeria Data Protection Commission if you think we have handled your information wrongly.</li>
+      </ul>
+
+      <h2>When you delete your account</h2>
+      <p>
+        Your account is deleted at once: your email address, name, answers, scores, saved questions and points. It cannot be undone.
+        These stay, with nothing in Edumart that connects them to you:
+      </p>
+      <ul>
+        <li>The amount, date and reference of each payment, which we need for our accounts. Paystack, who took the payment, keeps its own records.</li>
+        <li>What you wrote when you reported a problem with a question.</li>
+        <li>Your account number, which is random, with the date it was deleted and any correction our staff made to your points.</li>
       </ul>
 
       <h2>Shared phones</h2>

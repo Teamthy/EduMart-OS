@@ -30,6 +30,11 @@ of auth user IDs (Supabase → Authentication → Users → the user's UID), not
 user becomes an admin the next time they sign in and can then give roles to others in the
 admin panel.
 
+`AUTH_ADMIN_KEY` (secret, set by the owner in the dashboard only) lets students delete their
+accounts: the project's **secret** key, `sb_secret_…` (Supabase → Project Settings → API keys).
+It can do anything to the project's users, so it goes nowhere but Render. Until it is set,
+deleting an account answers 503 and removes nothing. Production will not start without it.
+
 **Payments** are off on staging until the owner has a Paystack account: with no
 `PAYSTACK_SECRET_KEY` the app runs, `GET /v1/pricing` says `purchasable: false`, a top-up
 answers 503 and so does the webhook. To switch them on, set on Render (dashboard only, they
