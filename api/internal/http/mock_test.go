@@ -279,3 +279,75 @@ func TestMockExam(t *testing.T) {
 		}
 	})
 }
+
+// Practice marks one answer at a time and shows the key. A mock exam draws on the same
+// questions, so while one runs every way to a key has to be shut, whatever was open before it.
+func TestNoAnswersAreShownWhileAMockRuns(t *testing.T) {
+	e := newEnv(t, 5000)
+	me := bearer(token(t, uuid.New(), nil))
+	physics := map[string]any{"examCode": "utme", "subjectSlug": "physics", "count": 3}
+	paper := map[string]any{"examCode": "utme", "subjectSlugs": []string{"physics"}}
+
+	before := e.newSet(me, physics)
+	right, _ := e.correctOption(before.Questions[0])
+	e.answer(me, before.Id, before.Questions[0].Id, right)
+	first := e.startMock(me, paper)
+	if r := e.call("POST", "/v1/mock-exams/"+first.Id.String()+"/submit", nil, me); r.status != 200 {
+		t.Fatalf("submit: %d %s", r.status, r.body)
+	}
+	running := e.startMock(me, paper)
+
+	set := "/v1/practice-sets/" + before.Id.String()
+	q := before.Questions[1]
+	attempts := map[string]func() response{
+		"a new set": func() response { return e.call("POST", "/v1/practice-sets", physics, me) },
+		"a set from saved": func() response {
+			return e.call("POST", "/v1/practice-sets", map[string]any{"examCode": "utme", "subjectSlug": "physics", "count": 3, "source": "bookmarks"}, me)
+		},
+		"answering an open set": func() response {
+			return e.call("POST", set+"/answers", map[string]any{"questionId": q.Id, "optionId": q.Options[0].Id}, me)
+		},
+		"reading an open set":   func() response { return e.call("GET", set, nil, me) },
+		"finishing an open set": func() response { return e.call("POST", set+"/finish", nil, me) },
+		"an earlier mock":       func() response { return e.call("GET", "/v1/mock-exams/"+first.Id.String(), nil, me) },
+		"submitting it again":   func() response { return e.call("POST", "/v1/mock-exams/"+first.Id.String()+"/submit", nil, me) },
+	}
+	refused := func(when string) {
+		t.Helper()
+		for name, try := range attempts {
+			r := try()
+			if r.status != 409 || !bytes.Contains(r.body, []byte("mock_running")) {
+				t.Errorf("%s, %s: %d %s", when, name, r.status, r.body)
+			}
+			assertNoKeys(t, r.body)
+		}
+	}
+	refused("while the clock runs")
+
+	// A save is still accepted for a few seconds after the bell, so the answers stay shut too.
+	if _, err := e.st.Pool().Exec(t.Context(), `UPDATE attempts SET deadline_at = now() - interval '1 second' WHERE id = $1`, running.Id); err != nil {
+		t.Fatal(err)
+	}
+	refused("just after the bell")
+	if r := e.call("GET", "/v1/mock-exams/"+running.Id.String(), nil, me); r.status != 200 {
+		t.Fatalf("the running exam itself: %d %s", r.status, r.body)
+	}
+
+	if r := e.call("POST", "/v1/mock-exams/"+running.Id.String()+"/submit", nil, me); r.status != 200 {
+		t.Fatalf("submit: %d %s", r.status, r.body)
+	}
+	for _, name := range []string{"reading an open set", "answering an open set", "an earlier mock"} {
+		if r := attempts[name](); r.status != 200 {
+			t.Errorf("once it is over, %s: %d %s", name, r.status, r.body)
+		}
+	}
+}
+
+func TestOnlyAQuestionTheStudentHasMetCanBeSaved(t *testing.T) {
+	e := newEnv(t, 5000)
+	set := e.newSet(bearer(token(t, uuid.New(), nil)), map[string]any{"examCode": "utme", "subjectSlug": "physics", "count": 1})
+	stranger := bearer(token(t, uuid.New(), nil))
+	if r := e.call("PUT", "/v1/bookmarks/"+set.Questions[0].Id.String(), nil, stranger); r.status != 404 {
+		t.Fatalf("saved a question never served: %d", r.status)
+	}
+}

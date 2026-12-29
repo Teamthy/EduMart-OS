@@ -345,6 +345,9 @@ func (p *Practice) Create(ctx context.Context, c Caller, n NewPracticeSet) (Prac
 	if err != nil {
 		return PracticeSet{}, err
 	}
+	if err := refuseDuringMock(ctx, p.store, o.profileID, p.now()); err != nil {
+		return PracticeSet{}, err
+	}
 	if n.Source == "" {
 		n.Source = SourceBank
 	}
@@ -740,6 +743,9 @@ func (p *Practice) Get(ctx context.Context, c Caller, id uuid.UUID) (PracticeSet
 	if err != nil {
 		return PracticeSet{}, err
 	}
+	if err := refuseDuringMock(ctx, p.store, o.profileID, p.now()); err != nil {
+		return PracticeSet{}, err
+	}
 	return p.load(ctx, p.store, o, id)
 }
 
@@ -748,6 +754,9 @@ func (p *Practice) Get(ctx context.Context, c Caller, id uuid.UUID) (PracticeSet
 func (p *Practice) Answer(ctx context.Context, c Caller, setID, questionID, optionID uuid.UUID, timeSpentMs int) (AnswerResult, error) {
 	o, err := p.resolve(ctx, c)
 	if err != nil {
+		return AnswerResult{}, err
+	}
+	if err := refuseDuringMock(ctx, p.store, o.profileID, p.now()); err != nil {
 		return AnswerResult{}, err
 	}
 	var out AnswerResult
@@ -851,6 +860,9 @@ func learn(ctx context.Context, q db.Querier, profileID, topicID, questionID uui
 func (p *Practice) Finish(ctx context.Context, c Caller, id uuid.UUID) (PracticeSet, error) {
 	o, err := p.resolve(ctx, c)
 	if err != nil {
+		return PracticeSet{}, err
+	}
+	if err := refuseDuringMock(ctx, p.store, o.profileID, p.now()); err != nil {
 		return PracticeSet{}, err
 	}
 	var out PracticeSet
@@ -1031,7 +1043,12 @@ func (p *Practice) SetBookmark(ctx context.Context, c Caller, questionID uuid.UU
 	if err != nil {
 		return fmt.Errorf("check question: %w", err)
 	}
-	if !exists {
+	// Only a question the student has met can be saved, so saving is no way to pick one out.
+	served, err := p.store.StudentWasServedQuestion(ctx, db.StudentWasServedQuestionParams{ProfileID: profileID, QuestionID: questionID})
+	if err != nil {
+		return fmt.Errorf("check question was served: %w", err)
+	}
+	if !exists || !served {
 		return NotFound("That question")
 	}
 	if err := p.store.PutBookmark(ctx, db.PutBookmarkParams{ProfileID: profileID, QuestionID: questionID}); err != nil {

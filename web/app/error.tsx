@@ -4,8 +4,8 @@ import { Icon } from "@/components/icons";
 
 export default function ErrorPage({ reset }: { error: Error; reset: () => void }) {
   return (
-    <main id="main" className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-5 pb-5" role="alert">
-      <div className="flex flex-1 flex-col items-center justify-center gap-3.5 text-center">
+    <main id="main" className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-5 pb-5">
+      <div role="alert" className="flex flex-1 flex-col items-center justify-center gap-3.5 text-center">
         <span className="grid size-18 place-items-center rounded-full bg-wrong-tint text-wrong">
           <Icon name="warning" size={36} />
         </span>

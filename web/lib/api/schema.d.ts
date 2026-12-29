@@ -996,7 +996,7 @@ export interface components {
         ErrorResponse: {
             error: {
                 /** @enum {string} */
-                code: "bad_request" | "validation_failed" | "unauthenticated" | "forbidden" | "account_suspended" | "not_found" | "conflict" | "rate_limited" | "internal" | "daily_limit_reached" | "points_required" | "insufficient_points" | "payments_unavailable" | "payment_provider_error";
+                code: "bad_request" | "validation_failed" | "unauthenticated" | "forbidden" | "account_suspended" | "not_found" | "conflict" | "mock_running" | "rate_limited" | "internal" | "daily_limit_reached" | "points_required" | "insufficient_points" | "payments_unavailable" | "payment_provider_error";
                 message: string;
                 requestId: string;
                 /**

@@ -26,7 +26,7 @@ const (
 var (
 	errNeedsTopup       = &Error{Code: CodeForbidden, Message: "Offline practice opens after your first top-up."}
 	errDownloadNotFound = NotFound("That download")
-	errMockRunning      = &Error{Code: CodeConflict, Message: "Finish your mock exam first. Downloads come with their answers, so they wait until it is over."}
+	errMockRunning      = &Error{Code: CodeMockRunning, Message: "Your mock exam is still running. Submit it first, then practice, downloads and past results open again."}
 )
 
 // DownloadOption is something a student could download.
@@ -100,19 +100,6 @@ func offlineAllowed(ctx context.Context, q db.Querier, profileID uuid.UUID) (boo
 	return isStaff(ctx, q, profileID)
 }
 
-func (p *Practice) refuseDuringMock(ctx context.Context, profileID uuid.UUID) error {
-	open, err := p.store.GetOpenMockForProfile(ctx, &profileID)
-	switch {
-	case store.NotFound(err):
-		return nil
-	case err != nil:
-		return fmt.Errorf("look up open mock: %w", err)
-	case open.DeadlineAt != nil && open.DeadlineAt.After(p.now()):
-		return errMockRunning
-	}
-	return nil
-}
-
 // DownloadOptions lists what the student could download, and whether they may.
 func (p *Practice) DownloadOptions(ctx context.Context, c Caller) (allowed bool, options []DownloadOption, err error) {
 	profileID, err := p.student(ctx, c)
@@ -167,7 +154,7 @@ func (p *Practice) CreateDownload(ctx context.Context, c Caller, n NewPracticeSe
 		return DownloadContent{}, Invalid(FieldError{Field: "clientRequestId", Message: "Send an id for this request."})
 	}
 	n.Source = SourceBank
-	if err := p.refuseDuringMock(ctx, profileID); err != nil {
+	if err := refuseDuringMock(ctx, p.store, &profileID, p.now()); err != nil {
 		return DownloadContent{}, err
 	}
 	attemptID, err := p.store.GetAttemptByClientID(ctx, db.GetAttemptByClientIDParams{ProfileID: &profileID, ClientAttemptID: n.ClientRequestID})
@@ -223,7 +210,7 @@ func (p *Practice) DownloadContent(ctx context.Context, c Caller, id uuid.UUID) 
 	if err != nil {
 		return DownloadContent{}, err
 	}
-	if err := p.refuseDuringMock(ctx, profileID); err != nil {
+	if err := refuseDuringMock(ctx, p.store, &profileID, p.now()); err != nil {
 		return DownloadContent{}, err
 	}
 	return p.downloadContent(ctx, profileID, id)

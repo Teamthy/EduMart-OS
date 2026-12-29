@@ -17,6 +17,7 @@ var statusByCode = map[service.Code]int{
 	service.CodeAccountSuspended: http.StatusForbidden,
 	service.CodeNotFound:         http.StatusNotFound,
 	service.CodeConflict:         http.StatusConflict,
+	service.CodeMockRunning:      http.StatusConflict,
 	service.CodeRateLimited:      http.StatusTooManyRequests,
 	service.CodeInternal:         http.StatusInternalServerError,
 

@@ -280,9 +280,8 @@ test("answers given while the connection is down are kept on the device and sent
     down = false;
     void d.accept();
   });
-  const sent = page.waitForResponse((r) => r.url().endsWith("/answers") && r.request().method() === "PUT" && r.ok());
+  // The answer goes out either as the page is left or right after it loads again.
   await page.reload();
-  await sent;
   expect(warned).toBe(true);
   await expect(saved(page)).toBeVisible();
   await page.getByRole("button", { name: "All questions" }).click();
@@ -297,6 +296,27 @@ test("answers given while the connection is down are kept on the device and sent
 test("someone else's mock exam, or one that does not exist, is not found", async ({ page }, info) => {
   await signUpStudent(page, `missing-${info.project.name}`);
   await page.goto("/mock/00000000-0000-4000-8000-000000000000");
-  await expect(page.locator("main[role=alert]")).toContainText(/mock exam/i);
+  await expect(page.getByRole("main").getByRole("alert")).toContainText(/mock exam/i);
   await expect(page.getByRole("link", { name: "Back to mock exams" })).toBeVisible();
+});
+
+test("practice waits while a mock exam runs, and shows the way back to it", async ({ page }, info) => {
+  await signUpStudent(page, `mock-guard-${info.project.name}`);
+  await page.goto("/practice?subject=physics");
+  await expect(page.getByText("Loading topics…")).toHaveCount(0);
+  await page.getByRole("button", { name: "Start practice" }).click();
+  await expect(page).toHaveURL(/\/practice\/[0-9a-f-]{36}$/);
+  const openSet = page.url();
+
+  await startOneSubject(page, "physics");
+  await page.goto(openSet);
+  await expect(page.getByRole("main")).toContainText("Your mock exam is still running.");
+  await noSidewaysScroll(page);
+  await page.getByRole("link", { name: "Go to your mock exams" }).click();
+  await expect(page).toHaveURL(/\/mocks$/);
+
+  await page.goto("/practice?subject=physics");
+  await expect(page.getByText("Loading topics…")).toHaveCount(0);
+  await page.getByRole("button", { name: "Start practice" }).click();
+  await expect(page.getByRole("alert").filter({ hasText: "Your mock exam is still running." })).toBeVisible();
 });

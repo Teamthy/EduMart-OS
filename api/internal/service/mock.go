@@ -750,6 +750,12 @@ func loadMock(ctx context.Context, q db.Querier, profileID, id uuid.UUID) (MockE
 	if err != nil {
 		return MockExam{}, err
 	}
+	if r.Status != "in_progress" {
+		// A finished exam comes with its answers, and may share questions with a running one.
+		if err := refuseDuringMock(ctx, q, &profileID, r.ServerTime); err != nil {
+			return MockExam{}, err
+		}
+	}
 	answers, err := q.ListMockAnswers(ctx, id)
 	if err != nil {
 		return MockExam{}, fmt.Errorf("list answers: %w", err)

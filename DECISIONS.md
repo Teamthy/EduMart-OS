@@ -515,6 +515,11 @@ original numbering; this table is the current one.
     would pay for. Everything else is limited to our own site, API and sign-in service.
 134. **A container with no `EDUMART_ENV` behaves as production**, and the example JWT secret is
     refused anywhere but development.
+135. **While a student's mock exam runs, practice and past results are closed to them.** Practice
+    marks one answer at a time from the same bank, so it would answer the exam's own questions.
+    This covers new sets, sets already open, earlier results and downloads, until the last
+    moment a save is accepted. Submitting the exam opens them again. A second account or a
+    guest trial can still be used to look questions up; that cannot be fully prevented.
 
 ### Not yet decided / deferred
 - A typed code in the reset email, so the link need not be opened in the same browser. It

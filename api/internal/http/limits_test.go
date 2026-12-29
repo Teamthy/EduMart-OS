@@ -609,7 +609,10 @@ func TestFreeAllowanceAndPoints(t *testing.T) {
 		if n := e.count(`SELECT count(*) FROM wallet_entries WHERE profile_id = $1 AND kind = 'spend' AND attempt_id IN ($2, $3)`, id, subject.Id, whole.Id); n != 2 {
 			t.Fatalf("%d charges for the two exams, want 2", n)
 		}
-		// Practice is untouched by any of it.
+		// Practice is untouched by any of it, once the exam is over.
+		if r := e.call("POST", "/v1/mock-exams/"+whole.Id.String()+"/submit", nil, me); r.status != 200 {
+			t.Fatalf("submit: %d %s", r.status, r.body)
+		}
 		if s := e.newSet(me, setOf("mathematics", 10)); s.QuestionCount != 10 || s.PointsCharged != nil {
 			t.Fatalf("practice after the mocks: %d questions", s.QuestionCount)
 		}
