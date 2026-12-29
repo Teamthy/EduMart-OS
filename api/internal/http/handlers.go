@@ -8,6 +8,8 @@ import (
 	"errors"
 	"fmt"
 	"strings"
+	"sync"
+	"time"
 
 	openapi_types "github.com/oapi-codegen/runtime/types"
 
@@ -47,6 +49,10 @@ type handlers struct {
 	payments  PaymentService
 	media     MediaService
 	checks    []ReadinessCheck
+
+	readyMu sync.Mutex
+	ready   api.Readiness
+	readyAt time.Time
 }
 
 var _ api.StrictServerInterface = (*handlers)(nil)
@@ -58,7 +64,24 @@ func (h *handlers) GetHealth(context.Context, api.GetHealthRequestObject) (api.G
 	return api.GetHealth200JSONResponse{Status: api.HealthStatusOk, Version: h.version}, nil
 }
 
+// readyFor is how long one look at the dependencies answers for. The probe is public and not
+// rate limited, so however often it is called it may not keep the database busy.
+const readyFor = 2 * time.Second
+
 func (h *handlers) GetReady(ctx context.Context, _ api.GetReadyRequestObject) (api.GetReadyResponseObject, error) {
+	h.readyMu.Lock()
+	defer h.readyMu.Unlock()
+	if h.readyAt.IsZero() || time.Since(h.readyAt) > readyFor {
+		// The answer is shared, so one caller hanging up must not make it a failure.
+		h.ready, h.readyAt = h.readiness(context.WithoutCancel(ctx)), time.Now()
+	}
+	if h.ready.Status != api.ReadinessStatusOk {
+		return api.GetReady503JSONResponse(h.ready), nil
+	}
+	return api.GetReady200JSONResponse(h.ready), nil
+}
+
+func (h *handlers) readiness(ctx context.Context) api.Readiness {
 	out := api.Readiness{Status: api.ReadinessStatusOk}
 	for _, c := range h.checks {
 		entry := struct {
@@ -78,10 +101,7 @@ func (h *handlers) GetReady(ctx context.Context, _ api.GetReadyRequestObject) (a
 		}
 		out.Checks = append(out.Checks, entry)
 	}
-	if out.Status != api.ReadinessStatusOk {
-		return api.GetReady503JSONResponse(out), nil
-	}
-	return api.GetReady200JSONResponse(out), nil
+	return out
 }
 
 // ReadinessError carries a detail that is safe to show in /readyz.

@@ -168,6 +168,7 @@ func TestValidateAuth(t *testing.T) {
 		{"short secret", Config{Env: "development", AuthJWTSecret: "short", RedisURL: "redis://x"}, "at least 32"},
 		{"issuer needed in production", Config{Env: "production", AuthJWKSURL: "https://x/jwks", RedisURL: "redis://x"}, "AUTH_ISSUER"},
 		{"redis needed in production", Config{Env: "production", AuthJWKSURL: "https://x/jwks", AuthIssuer: "https://x"}, "REDIS_URL"},
+		{"the example secret outside development", Config{Env: "staging", AuthJWTSecret: "local-only-jwt-secret-at-least-32-characters", AuthIssuer: "https://x"}, "example"},
 		{"redis optional on staging", Config{Env: "staging", AuthJWKSURL: "https://x/jwks", AuthIssuer: "https://x"}, ""},
 	}
 	for _, tt := range tests {

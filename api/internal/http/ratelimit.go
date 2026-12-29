@@ -72,7 +72,7 @@ func (l *MemoryLimiter) Allow(_ context.Context, key string, limit int, window t
 				delete(l.windows, k)
 			}
 		}
-		l.sweepAt = now.Add(window)
+		l.sweepAt = now.Add(time.Minute)
 	}
 	w, ok := l.windows[key]
 	if !ok || !now.Before(w.ends) {

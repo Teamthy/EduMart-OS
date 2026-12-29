@@ -151,11 +151,22 @@ func secureHeaders(hsts bool) func(http.Handler) http.Handler {
 	}
 }
 
-// clientIP is the address rate limits are keyed on. X-Forwarded-For is believed only when the
-// service is configured as running behind a proxy, and then only its last entry, which is the
-// one the proxy itself appended.
-func clientIP(r *http.Request, trustProxy bool) string {
-	if trustProxy {
+// addressSource says where a visitor's address may be read from.
+type addressSource struct {
+	trustProxy bool
+	header     string
+}
+
+// clientIP is the address rate limits are keyed on. A header is believed only when the service
+// is configured to: either one the platform's edge always writes itself, or X-Forwarded-For,
+// and of that only the last entry, which is the one the proxy itself appended.
+func clientIP(r *http.Request, from addressSource) string {
+	if from.header != "" {
+		if ip := net.ParseIP(strings.TrimSpace(r.Header.Get(from.header))); ip != nil {
+			return ip.String()
+		}
+	}
+	if from.trustProxy {
 		if xff := r.Header.Get("X-Forwarded-For"); xff != "" {
 			parts := strings.Split(xff, ",")
 			if ip := net.ParseIP(strings.TrimSpace(parts[len(parts)-1])); ip != nil {
@@ -183,15 +194,17 @@ const addressCeiling = 20
 
 // rateLimitAddress runs before authentication. A request with no credentials is limited per
 // client address. A request that carries credentials gets the much higher address ceiling
-// here and its real limit from rateLimitCaller.
-func rateLimitAddress(l Limiter, log *slog.Logger, perMinute int, trustProxy bool) func(http.Handler) http.Handler {
+// here and its real limit from rateLimitCaller. That holds only where the credentials are
+// checked: on a public route the header means nothing and must not buy a higher limit.
+func rateLimitAddress(l Limiter, log *slog.Logger, secured map[string]access, perMinute int, from addressSource) func(http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			key, limit := "ip:"+clientIP(r, trustProxy), perMinute
-			if r.Header.Get("Authorization") != "" || r.Header.Get("X-Guest-Token") != "" {
-				key, limit = "ipc:"+clientIP(r, trustProxy), perMinute*addressCeiling
+			key, limit := "ip:"+clientIP(r, from), perMinute
+			_, checked := secured[r.Method+" "+chi.RouteContext(r.Context()).RoutePattern()]
+			if checked && (r.Header.Get("Authorization") != "" || r.Header.Get("X-Guest-Token") != "") {
+				key, limit = "ipc:"+clientIP(r, from), perMinute*addressCeiling
 			}
-			if allow(l, log, w, r, key, limit) {
+			if allow(l, log, w, r, key, limit, time.Minute) {
 				next.ServeHTTP(w, r)
 			}
 		})
@@ -211,7 +224,7 @@ func rateLimitCaller(l Limiter, log *slog.Logger, perMinute int) func(http.Handl
 				sum := sha256.Sum256([]byte(guest))
 				key = "guest:" + hex.EncodeToString(sum[:16])
 			}
-			if key == "" || allow(l, log, w, r, key, perMinute) {
+			if key == "" || allow(l, log, w, r, key, perMinute, time.Minute) {
 				next.ServeHTTP(w, r)
 			}
 		})
@@ -219,10 +232,10 @@ func rateLimitCaller(l Limiter, log *slog.Logger, perMinute int) func(http.Handl
 }
 
 // rateLimitSource limits one route per sending address, on a counter of its own.
-func rateLimitSource(l Limiter, log *slog.Logger, prefix string, perMinute int, trustProxy bool) func(http.Handler) http.Handler {
+func rateLimitSource(l Limiter, log *slog.Logger, prefix string, limit int, window time.Duration, from addressSource) func(http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			if allow(l, log, w, r, prefix+":"+clientIP(r, trustProxy), perMinute) {
+			if allow(l, log, w, r, prefix+":"+clientIP(r, from), limit, window) {
 				next.ServeHTTP(w, r)
 			}
 		})
@@ -235,7 +248,7 @@ func rateLimitRoute(l Limiter, log *slog.Logger, route, prefix string, perMinute
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			if r.Method+" "+chi.RouteContext(r.Context()).RoutePattern() == route {
-				if id, ok := auth.FromContext(r.Context()); ok && !allow(l, log, w, r, prefix+":"+id.UserID.String(), perMinute) {
+				if id, ok := auth.FromContext(r.Context()); ok && !allow(l, log, w, r, prefix+":"+id.UserID.String(), perMinute, time.Minute) {
 					return
 				}
 			}
@@ -247,13 +260,18 @@ func rateLimitRoute(l Limiter, log *slog.Logger, route, prefix string, perMinute
 // allow counts the request and writes the refusal itself when the caller is over the limit.
 // If the limiter fails the request is let through: an outage of Redis must not take the API
 // down with it.
-func allow(l Limiter, log *slog.Logger, w http.ResponseWriter, r *http.Request, key string, limit int) bool {
-	ok, retry, err := l.Allow(r.Context(), key, limit, time.Minute)
+func allow(l Limiter, log *slog.Logger, w http.ResponseWriter, r *http.Request, key string, limit int, window time.Duration) bool {
+	ok, retry, err := l.Allow(r.Context(), key, limit, window)
 	if err != nil {
 		log.WarnContext(r.Context(), "rate limiter unavailable; allowing request", "error", err)
 		return true
 	}
 	if !ok {
+		// Enough to tell one busy source from many when reading the logs. Neither an address nor a
+		// student's ID is written down.
+		sum := sha256.Sum256([]byte(key))
+		kind, _, _ := strings.Cut(key, ":")
+		log.InfoContext(r.Context(), "rate limited", "request_id", RequestID(r.Context()), "kind", kind, "source", hex.EncodeToString(sum[:4]))
 		w.Header().Set("Retry-After", itoa(int(retry.Seconds())+1))
 		writeError(w, r, &service.Error{Code: service.CodeRateLimited, Message: "Too many requests. Wait a moment and try again."})
 	}

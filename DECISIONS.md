@@ -503,6 +503,18 @@ original numbering; this table is the current one.
      link works only in the browser that asked for it (the sign-in flow is PKCE), and the
      pages say so. Password fields have a Show / Hide button, and a sign-in refused for an
      unconfirmed address offers to send the confirmation email again.
+131. **Rate limits follow the visitor's real address.** On Render the last entries of
+    `X-Forwarded-For` are its own proxies, so `CLIENT_IP_HEADER=CF-Connecting-IP` names the
+    header its edge always writes. A header with credentials raises the limit only on routes
+    that check them.
+132. **One address can open 40 guest trials a minute and 300 a day.** Each trial is a free set
+    with answers, so this is what stops the bank being copied without an account. A class or a
+    mobile network sharing one address should stay under it; signing up is never limited by it.
+133. **The web app has a content security policy that allows inline scripts.** Next.js puts page
+    data in them; the alternative makes every page render per request, which slow connections
+    would pay for. Everything else is limited to our own site, API and sign-in service.
+134. **A container with no `EDUMART_ENV` behaves as production**, and the example JWT secret is
+    refused anywhere but development.
 
 ### Not yet decided / deferred
 - A typed code in the reset email, so the link need not be opened in the same browser. It

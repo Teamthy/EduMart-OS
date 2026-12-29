@@ -14,7 +14,8 @@ RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache
 # Distroless static: no shell, no package manager, CA certificates and tzdata included.
 FROM gcr.io/distroless/static-debian12:nonroot
 COPY --from=build /out/ /usr/local/bin/
-ENV EDUMART_VERSION=${VERSION}
+# A host that forgets to set EDUMART_ENV gets the strict settings, not the relaxed ones.
+ENV EDUMART_VERSION=${VERSION} EDUMART_ENV=production
 USER nonroot:nonroot
 EXPOSE 8080
 ENTRYPOINT ["/usr/local/bin/api"]
