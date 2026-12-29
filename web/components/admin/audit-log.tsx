@@ -221,21 +221,21 @@ export function AuditLog() {
                         </td>
                         <td className={`${TD} ${expanded ? "border-b-0" : ""}`}>
                           {e.entityType === "question" ? (
-                            <Link href={`/admin/questions/${e.entityId}`} className="text-ink underline">
+                            <Link href={`/admin/questions/${e.entityId}`} className="inline-flex min-h-6 items-center text-ink underline">
                               question
                             </Link>
                           ) : e.entityType === "import" ? (
-                            <Link href={`/admin/imports/${e.entityId}`} className="text-ink underline">
+                            <Link href={`/admin/imports/${e.entityId}`} className="inline-flex min-h-6 items-center text-ink underline">
                               import
                             </Link>
                           ) : e.entityType === "payment" || e.entityType === "wallet" ? (
-                            <Link href={`/admin/${e.entityType}s/${e.entityId}`} className="text-ink underline">
+                            <Link href={`/admin/${e.entityType}s/${e.entityId}`} className="inline-flex min-h-6 items-center text-ink underline">
                               {e.entityType}
                             </Link>
                           ) : (
                             e.entityType
                           )}
-                          <button type="button" className="block font-mono text-xs text-muted underline" title="Show only entries about this" onClick={() => filterBy({ entityType: e.entityType, entityId: e.entityId })}>
+                          <button type="button" className="flex min-h-6 items-center font-mono text-xs text-muted underline" title="Show only entries about this" onClick={() => filterBy({ entityType: e.entityType, entityId: e.entityId })}>
                             {e.entityId.slice(0, 8)}
                             <span className="sr-only">: show only entries about this</span>
                           </button>

@@ -147,7 +147,7 @@ export function Staff() {
         {state.status === "loading" ? <Loading /> : null}
         {state.status === "error" ? <ErrorNote message={state.message} onRetry={() => void reload()} /> : null}
         {state.status === "ready" ? (
-          <TableBox label="Current staff">
+          <TableBox label="Staff and their roles">
             <table className="w-full min-w-[40rem] border-collapse" data-testid="staff">
               <thead>
                 <tr>

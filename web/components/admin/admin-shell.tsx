@@ -131,9 +131,9 @@ export function AdminShell({ children }: { children: ReactNode }) {
             </div>
           </div>
         </nav>
-        <p className="px-5 pt-3 text-xs text-muted lg:hidden" data-testid="staff-identity-phone">
+        <header className="px-5 pt-3 text-xs text-muted lg:hidden" data-testid="staff-identity-phone">
           Signed in as <span className="font-semibold text-ink">{staff.profile.firstName}</span> · {roleNames}
-        </p>
+        </header>
         {canOpen(staff.roles, pathname) ? (
           <main id="main" className="mx-auto w-full max-w-[76rem] px-5 pt-4 pb-16 lg:px-8 lg:pt-8">
             {children}
