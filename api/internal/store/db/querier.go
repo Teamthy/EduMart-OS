@@ -63,8 +63,12 @@ type Querier interface {
 	// Right answers to questions in the missed bank; the second in a row clears one.
 	CreditMissedQuestions(ctx context.Context, arg CreditMissedQuestionsParams) error
 	DeleteBookmark(ctx context.Context, arg DeleteBookmarkParams) error
+	DeleteClaimedGuestSessions(ctx context.Context, profileID uuid.UUID) error
 	// Fails with a foreign key violation if a student's answer points at one of them.
 	DeleteOptionsNotIn(ctx context.Context, arg DeleteOptionsNotInParams) error
+	// Takes everything that belongs to the student with it. Payments, reports, subject requests and
+	// questions stay, with their link to the student cleared by the foreign keys.
+	DeleteProfile(ctx context.Context, id uuid.UUID) (int64, error)
 	DeleteProfileSubjects(ctx context.Context, profileID uuid.UUID) error
 	// A payment the provider never accepted has no transaction behind it and nothing to keep.
 	DeleteUnstartedPayment(ctx context.Context, id uuid.UUID) (int64, error)
@@ -162,6 +166,7 @@ type Querier interface {
 	InsertQuestionReport(ctx context.Context, arg InsertQuestionReportParams) (uuid.UUID, error)
 	InsertQuestionRevision(ctx context.Context, arg InsertQuestionRevisionParams) error
 	InsertWalletEntry(ctx context.Context, arg InsertWalletEntryParams) (int64, error)
+	IsAccountDeleted(ctx context.Context, profileID uuid.UUID) (bool, error)
 	LinkImportRows(ctx context.Context, arg LinkImportRowsParams) error
 	// Until the syllabuses are confirmed, a seeded topic counts for every exam its subject is in.
 	LinkTopicToExamSubjects(ctx context.Context, arg LinkTopicToExamSubjectsParams) error
@@ -219,6 +224,8 @@ type Querier interface {
 	// Topics answered often enough to judge, where fewer than the given share were right, weakest
 	// first. Only topics that still have questions to practise.
 	ListWeakTopics(ctx context.Context, arg ListWeakTopicsParams) ([]ListWeakTopicsRow, error)
+	// Held while an account is made or deleted, so that one cannot slip in beside the other.
+	LockAccount(ctx context.Context, profileID uuid.UUID) error
 	// Taken before any change to roles, so two admins cannot remove each other at the same time.
 	LockAdminIDs(ctx context.Context) ([]uuid.UUID, error)
 	LockAttempt(ctx context.Context, id uuid.UUID) (LockAttemptRow, error)
@@ -264,6 +271,7 @@ type Querier interface {
 	PutBookmark(ctx context.Context, arg PutBookmarkParams) error
 	QuestionExists(ctx context.Context, id uuid.UUID) (bool, error)
 	ReassignGuestAttempts(ctx context.Context, arg ReassignGuestAttemptsParams) error
+	RecordAccountDeleted(ctx context.Context, profileID uuid.UUID) error
 	// As RecordPracticeAnswer, dated when the student answered. The first answer stands.
 	RecordOfflineAnswer(ctx context.Context, arg RecordOfflineAnswerParams) (int64, error)
 	// A practice answer is final once given, because the key is shown straight after it.

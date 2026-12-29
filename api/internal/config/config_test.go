@@ -169,6 +169,10 @@ func TestValidateAuth(t *testing.T) {
 		{"issuer needed in production", Config{Env: "production", AuthJWKSURL: "https://x/jwks", RedisURL: "redis://x"}, "AUTH_ISSUER"},
 		{"redis needed in production", Config{Env: "production", AuthJWKSURL: "https://x/jwks", AuthIssuer: "https://x"}, "REDIS_URL"},
 		{"the example secret outside development", Config{Env: "staging", AuthJWTSecret: "local-only-jwt-secret-at-least-32-characters", AuthIssuer: "https://x"}, "example"},
+		{"deletion needed in production", Config{Env: "production", AuthJWKSURL: "https://x/jwks", AuthIssuer: "https://x", AuthAdminURL: "https://x", RedisURL: "redis://x"}, "AUTH_ADMIN_KEY is required"},
+		{"publishable key as the admin key", Config{Env: "staging", AuthJWKSURL: "https://x/jwks", AuthIssuer: "https://x", AuthAdminURL: "https://x", AuthAdminKey: "sb_publishable_x"}, "publishable"},
+		{"admin key over plain http", Config{Env: "staging", AuthJWKSURL: "https://x/jwks", AuthIssuer: "https://x", AuthAdminURL: "http://x", AuthAdminKey: "sb_secret_x"}, "https"},
+		{"complete production", Config{Env: "production", AuthJWKSURL: "https://x/jwks", AuthIssuer: "https://x", AuthAdminURL: "https://x", AuthAdminKey: "sb_secret_x", RedisURL: "redis://x"}, ""},
 		{"redis optional on staging", Config{Env: "staging", AuthJWKSURL: "https://x/jwks", AuthIssuer: "https://x"}, ""},
 	}
 	for _, tt := range tests {

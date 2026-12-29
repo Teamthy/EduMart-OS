@@ -31,6 +31,12 @@ type Config struct {
 	AuthJWTSecret string
 	AuthIssuer    string
 	AuthAudience  string
+	// Deleting an account also deletes its sign-in, which only the auth service's admin API can
+	// do. AuthAdminKey is the project's secret key (never the publishable one); with only
+	// AuthJWTSecret, as on the local stack, the API signs its own short-lived admin token.
+	// AuthAdminURL is where the auth service answers this server; it defaults to AuthIssuer.
+	AuthAdminKey string
+	AuthAdminURL string
 
 	AllowedOrigins []string
 	// TrustProxy makes rate limiting key on X-Forwarded-For. Only correct behind a proxy that
@@ -65,6 +71,11 @@ type Config struct {
 // PaymentsEnabled reports whether a payment provider is configured.
 func (c Config) PaymentsEnabled() bool { return c.PaystackSecretKey != "" }
 
+// DeletionEnabled reports whether students can delete their accounts here.
+func (c Config) DeletionEnabled() bool {
+	return c.AuthAdminURL != "" && (c.AuthAdminKey != "" || c.AuthJWTSecret != "")
+}
+
 // Load reads and validates the environment.
 func Load() (Config, error) {
 	c := Config{
@@ -78,6 +89,8 @@ func Load() (Config, error) {
 		AuthJWTSecret:      os.Getenv("AUTH_JWT_SECRET"),
 		AuthIssuer:         os.Getenv("AUTH_ISSUER"),
 		AuthAudience:       get("AUTH_AUDIENCE", "authenticated"),
+		AuthAdminKey:       strings.TrimSpace(os.Getenv("AUTH_ADMIN_KEY")),
+		AuthAdminURL:       get("AUTH_ADMIN_URL", os.Getenv("AUTH_ISSUER")),
 		PaystackSecretKey:  strings.TrimSpace(os.Getenv("PAYSTACK_SECRET_KEY")),
 		PaystackBaseURL:    get("PAYSTACK_BASE_URL", "https://api.paystack.co"),
 		PaymentCallbackURL: os.Getenv("PAYMENT_CALLBACK_URL"),
@@ -186,6 +199,16 @@ func (c Config) ValidateAuth() error {
 	}
 	if c.Env != "development" && c.AuthIssuer == "" {
 		errs = append(errs, errors.New("AUTH_ISSUER is required outside development"))
+	}
+	if strings.HasPrefix(c.AuthAdminKey, "sb_publishable_") {
+		errs = append(errs, errors.New("AUTH_ADMIN_KEY is the publishable key; it must be the secret one (sb_secret_...)"))
+	}
+	if u, err := url.Parse(c.AuthAdminURL); c.AuthAdminKey != "" && (err != nil || u.Host == "" || (u.Scheme != "https" && c.Env != "development")) {
+		errs = append(errs, errors.New("AUTH_ADMIN_URL must be an https address"))
+	}
+	// Students are promised that they can delete their account.
+	if c.IsProduction() && !c.DeletionEnabled() {
+		errs = append(errs, errors.New("AUTH_ADMIN_KEY is required in production: without it nobody can delete their account"))
 	}
 	// Without Redis the API counts requests in its own memory, which is only right for a
 	// single instance. Production may run several, so it must have Redis.

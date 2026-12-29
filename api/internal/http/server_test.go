@@ -51,6 +51,8 @@ type env struct {
 	payments  *service.Payments
 	// checkoutPerMin is the per-student limit on opening top-ups; zero is the default of 10.
 	checkoutPerMin int
+	// signIns stands for the auth service's admin API; nil is a deployment without its key.
+	signIns service.SignInRemover
 }
 
 func newEnv(t *testing.T, rateLimit int) *env {
@@ -125,7 +127,11 @@ func (e *env) handler(v edhttp.TokenVerifier, rateLimit int) http.Handler {
 // PaymentsConfig is a deployment with no payment key.
 func (e *env) handlerWith(v edhttp.TokenVerifier, rateLimit int, log *slog.Logger, pay service.PaymentsConfig) http.Handler {
 	admins := []uuid.UUID{bootstrapAdminID}
-	profiles := service.NewProfiles(e.st, service.WithBootstrapAdmins(admins))
+	opts := []service.ProfileOption{service.WithBootstrapAdmins(admins)}
+	if e.signIns != nil {
+		opts = append(opts, service.WithSignInRemover(e.signIns))
+	}
+	profiles := service.NewProfiles(e.st, opts...)
 	payments := service.NewPayments(e.st, profiles, log, pay)
 	admin := service.NewAdmin(e.st, profiles, admins)
 	admin.UsePayments(payments)

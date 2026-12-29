@@ -8,6 +8,9 @@ test.skip(({ viewport }) => viewport?.width !== 360, "One screen size is enough"
 
 const found: string[] = [];
 async function check(page: Page, where: string) {
+  // The page has to have finished drawing: a heading and a title are the last things to arrive.
+  await expect(page.locator("h1").first()).toBeAttached();
+  await expect(page).toHaveTitle(/\S/);
   await expect(page.locator(".spinner")).toHaveCount(0);
   const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"]).analyze();
   for (const v of violations) for (const n of v.nodes) found.push(`${where}: ${v.id} at ${n.target.join(" ")} (${n.failureSummary?.split("\n")[1]?.trim()})`);
@@ -28,7 +31,7 @@ test("public pages", async ({ page }) => {
 test("student pages", async ({ page }) => {
   test.slow();
   await signUpStudent(page, "axe");
-  for (const path of ["/home", "/practice", "/mocks", "/progress", "/wallet", "/profile", "/profile/reports"]) {
+  for (const path of ["/home", "/practice", "/mocks", "/progress", "/wallet", "/profile", "/profile/reports", "/account/delete"]) {
     await page.goto(path);
     await check(page, path);
   }

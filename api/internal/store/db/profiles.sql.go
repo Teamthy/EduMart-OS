@@ -28,6 +28,29 @@ func (q *Queries) AddProfileSubjects(ctx context.Context, arg AddProfileSubjects
 	return err
 }
 
+const deleteClaimedGuestSessions = `-- name: DeleteClaimedGuestSessions :exec
+DELETE FROM guest_sessions WHERE claimed_by = $1::uuid
+`
+
+func (q *Queries) DeleteClaimedGuestSessions(ctx context.Context, profileID uuid.UUID) error {
+	_, err := q.db.Exec(ctx, deleteClaimedGuestSessions, profileID)
+	return err
+}
+
+const deleteProfile = `-- name: DeleteProfile :execrows
+DELETE FROM profiles WHERE id = $1
+`
+
+// Takes everything that belongs to the student with it. Payments, reports, subject requests and
+// questions stay, with their link to the student cleared by the foreign keys.
+func (q *Queries) DeleteProfile(ctx context.Context, id uuid.UUID) (int64, error) {
+	result, err := q.db.Exec(ctx, deleteProfile, id)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
 const deleteProfileSubjects = `-- name: DeleteProfileSubjects :exec
 DELETE FROM profile_subjects WHERE profile_id = $1
 `
@@ -113,6 +136,17 @@ func (q *Queries) GrantRole(ctx context.Context, arg GrantRoleParams) (int64, er
 	return result.RowsAffected(), nil
 }
 
+const isAccountDeleted = `-- name: IsAccountDeleted :one
+SELECT EXISTS (SELECT 1 FROM deleted_accounts WHERE profile_id = $1)
+`
+
+func (q *Queries) IsAccountDeleted(ctx context.Context, profileID uuid.UUID) (bool, error) {
+	row := q.db.QueryRow(ctx, isAccountDeleted, profileID)
+	var exists bool
+	err := row.Scan(&exists)
+	return exists, err
+}
+
 const listProfileSubjectIDs = `-- name: ListProfileSubjectIDs :many
 SELECT ps.exam_subject_id
 FROM profile_subjects ps
@@ -163,6 +197,25 @@ func (q *Queries) ListRoles(ctx context.Context, profileID uuid.UUID) ([]string,
 		return nil, err
 	}
 	return items, nil
+}
+
+const lockAccount = `-- name: LockAccount :exec
+SELECT pg_advisory_xact_lock(hashtextextended($1::uuid::text, 0))
+`
+
+// Held while an account is made or deleted, so that one cannot slip in beside the other.
+func (q *Queries) LockAccount(ctx context.Context, profileID uuid.UUID) error {
+	_, err := q.db.Exec(ctx, lockAccount, profileID)
+	return err
+}
+
+const recordAccountDeleted = `-- name: RecordAccountDeleted :exec
+INSERT INTO deleted_accounts (profile_id) VALUES ($1) ON CONFLICT DO NOTHING
+`
+
+func (q *Queries) RecordAccountDeleted(ctx context.Context, profileID uuid.UUID) error {
+	_, err := q.db.Exec(ctx, recordAccountDeleted, profileID)
+	return err
 }
 
 const updateProfile = `-- name: UpdateProfile :exec

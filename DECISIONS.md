@@ -531,12 +531,22 @@ original numbering; this table is the current one.
     needs a person with a phone.
 139. **The build fails if an exam screen needs over 150 KB of JavaScript.** Formula typesetting is
     left out of the count: it loads only when a question has a formula.
+140. **A student deletes their own account in the app, at once and for good** (owner's choice). Unused
+    points are lost; the screen says how many, and the server refuses if the number has changed.
+    Payment records stay without their owner. So do reports about questions. Deleting is off
+    where the server has no `AUTH_ADMIN_KEY`, because an account whose email address stayed
+    behind would not be deleted; production will not start without it.
+141. **The sign-in is deleted inside the same database transaction, last.** Either everything goes or
+    nothing does, with no background job to finish a half-deleted account. A list of deleted
+    account IDs stops a sign-in token that is still valid from bringing the account back.
+142. **Staff cannot delete their own account while they hold a role.** An admin removes the role first,
+    so the content team never loses someone unnoticed.
 
 ### Not yet decided / deferred
 - A typed code in the reset email, so the link need not be opened in the same browser. It
   needs the hosted email template changed to include the code.
-- Changing name, exam, subjects or password from Profile, and deleting an account from the
-  app (the privacy policy says a student can ask for deletion; today that is by request).
+- Changing name, exam, subjects or password from Profile.
+- Deleting a suspended account in the app (it has to be asked for).
 - Sitting a whole past paper as a timed mock (today a year can be practised, not sat).
 - Notifying a student when their report is answered (in-app inbox or e-mail).
 - Hosting region (proposal: Frankfurt) — decided when the first cloud resource is requested.

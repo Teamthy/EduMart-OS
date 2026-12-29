@@ -29,6 +29,7 @@ type CatalogueService interface {
 type ProfileService interface {
 	Current(ctx context.Context, who auth.Identity) (service.Profile, error)
 	Update(ctx context.Context, who auth.Identity, u service.ProfileUpdate) (service.Profile, error)
+	Delete(ctx context.Context, who auth.Identity, pointsLost int64) error
 }
 
 // ReadinessCheck is one dependency probe.
@@ -235,6 +236,20 @@ func (h *handlers) UpdateMe(ctx context.Context, req api.UpdateMeRequestObject) 
 		return nil, err
 	}
 	return api.UpdateMe200JSONResponse(toProfile(p)), nil
+}
+
+func (h *handlers) DeleteMe(ctx context.Context, req api.DeleteMeRequestObject) (api.DeleteMeResponseObject, error) {
+	who, ok := auth.FromContext(ctx)
+	if !ok {
+		return nil, errUnauthenticated
+	}
+	if req.Body == nil {
+		return nil, &service.Error{Code: service.CodeBadRequest, Message: "A request body is required."}
+	}
+	if err := h.profiles.Delete(ctx, who, req.Body.PointsLost); err != nil {
+		return nil, err
+	}
+	return api.DeleteMe204Response{}, nil
 }
 
 func toExam(e service.Exam) api.Exam { return api.Exam{Code: e.Code, Name: e.Name, Body: e.Body} }

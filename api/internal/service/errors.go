@@ -32,6 +32,8 @@ const (
 	CodePaymentsUnavailable Code = "payments_unavailable"
 	// CodePaymentProvider: the provider answered and refused.
 	CodePaymentProvider Code = "payment_provider_error"
+	// CodeDeletionUnavailable: the account could not be deleted here or just now. Nothing was removed.
+	CodeDeletionUnavailable Code = "deletion_unavailable"
 )
 
 // FieldError says what is wrong with one input field.

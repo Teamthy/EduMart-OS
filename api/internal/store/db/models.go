@@ -87,6 +87,11 @@ type DailyUsage struct {
 	QuestionsAnswered int32
 }
 
+type DeletedAccount struct {
+	ProfileID uuid.UUID
+	DeletedAt time.Time
+}
+
 type Device struct {
 	ID         uuid.UUID
 	ProfileID  uuid.UUID

@@ -203,9 +203,9 @@ func TestNew(t *testing.T) {
 }
 
 func TestRedact(t *testing.T) {
-	in := `{"event":"charge.success","data":{"id":1,"reference":"edm_a","authorization":{"authorization_code":"AUTH_x"},"customer":{"email":"a@b.c"}}}`
+	in := `{"event":"charge.success","data":{"id":1,"ip_address":"197.210.1.2","log":{"history":[]},"reference":"edm_a","authorization":{"authorization_code":"AUTH_x"},"customer":{"email":"a@b.c"}}}`
 	out := string(Redact([]byte(in)))
-	if strings.Contains(out, "AUTH_x") || strings.Contains(out, "a@b.c") || !strings.Contains(out, `"reference":"edm_a"`) {
+	if strings.Contains(out, "AUTH_x") || strings.Contains(out, "a@b.c") || strings.Contains(out, "197.210") || strings.Contains(out, "history") || !strings.Contains(out, `"reference":"edm_a"`) {
 		t.Fatalf("redacted: %s", out)
 	}
 	if got := string(Redact([]byte(`not json`))); got != `{}` {

@@ -305,8 +305,9 @@ func clip(s string) string {
 	return s
 }
 
-// Redact removes the card authorisation and the customer record from a transaction or event
-// payload before it is stored. What is left is still valid JSON; input that is not a JSON
+// Redact removes the card authorisation, the customer record, their address on the internet
+// and the log of what they did on the checkout page from a transaction or event payload before
+// it is stored. What is left is still valid JSON; input that is not a JSON
 // object comes back as an empty object.
 func Redact(payload []byte) json.RawMessage {
 	var doc map[string]json.RawMessage
@@ -331,8 +332,9 @@ func Redact(payload []byte) json.RawMessage {
 }
 
 func strip(doc map[string]json.RawMessage) {
-	delete(doc, "authorization")
-	delete(doc, "customer")
+	for _, key := range []string{"authorization", "customer", "ip_address", "log"} {
+		delete(doc, key)
+	}
 }
 
 // Sign returns the signature Paystack puts on a webhook body: HMAC-SHA512 with the secret
