@@ -5,7 +5,7 @@ const SECTION_LINKS = [
   { href: "#features", label: "Features" },
   { href: "#subjects", label: "Subjects" },
   { href: "#for-classes", label: "For schools" },
-  { href: "#plans", label: "Plans" },
+  { href: "#plans", label: "Prices" },
 ];
 
 const NAV_LINK = "inline-flex min-h-11 items-center rounded-full px-3 text-sm font-semibold whitespace-nowrap text-ink";
@@ -40,7 +40,7 @@ export function LandingHeader() {
 }
 
 const FOOTER_LINKS = [
-  { href: "#plans", label: "Plans" },
+  { href: "#plans", label: "Prices" },
   { href: "#for-classes", label: "For schools" },
   { href: "#questions", label: "Questions" },
   { href: "/privacy", label: "Privacy" },

@@ -1,10 +1,10 @@
 import { LandingFooter, LandingHeader } from "@/components/landing/chrome";
-import { ForClasses, Plans } from "@/components/landing/classes-plans";
+import { FALLBACK_PRICES, ForClasses, Plans, type Prices } from "@/components/landing/classes-plans";
 import { ClosingCall, Questions } from "@/components/landing/faq-cta";
 import { Hero } from "@/components/landing/hero";
 import { Exams, Features, HowItWorks, Reasons } from "@/components/landing/product";
 import { FALLBACK_UTME_SUBJECTS, Subjects, type SubjectChip } from "@/components/landing/subjects";
-import { listExamSubjects } from "@/lib/api/server";
+import { getPricing, listExamSubjects } from "@/lib/api/server";
 
 // Rendered on request so that building the site does not need the API to be running.
 export const dynamic = "force-dynamic";
@@ -28,8 +28,17 @@ async function loadSubjects(): Promise<{ subjects: SubjectChip[]; trySubject: st
   return { subjects: FALLBACK_UTME_SUBJECTS, trySubject: DEFAULT_TRY_SUBJECT };
 }
 
+async function loadPrices(): Promise<Prices> {
+  try {
+    return await getPricing();
+  } catch (err) {
+    console.error("Home page: prices unavailable, showing the built-in ones.", err);
+    return FALLBACK_PRICES;
+  }
+}
+
 export default async function LandingPage() {
-  const { subjects, trySubject } = await loadSubjects();
+  const [{ subjects, trySubject }, prices] = await Promise.all([loadSubjects(), loadPrices()]);
   const tryHref = `/try/${EXAM}/${trySubject}`;
   return (
     <>
@@ -42,8 +51,8 @@ export default async function LandingPage() {
         <HowItWorks />
         <Subjects subjects={subjects} />
         <ForClasses />
-        <Plans />
-        <Questions />
+        <Plans prices={prices} />
+        <Questions prices={prices} />
         <ClosingCall tryHref={tryHref} />
       </main>
       <LandingFooter />
