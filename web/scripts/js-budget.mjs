@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 
 const BUDGET_KB = 150;
-const SCREENS = ["/practice/[id]/page", "/mock/[id]/page"];
+const SCREENS = ["/practice/[id]/page", "/mock/[id]/page", "/offline/page"];
 
 const read = (file) => JSON.parse(readFileSync(new URL(`../.next/${file}`, import.meta.url), "utf8"));
 const pages = read("app-build-manifest.json").pages;

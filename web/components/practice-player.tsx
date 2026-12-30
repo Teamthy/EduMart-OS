@@ -1,13 +1,22 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "@/components/icons";
-import { ReportProblem } from "@/components/report-problem";
 import { RichText } from "@/components/rich-text";
 import { ApiError, unwrap, type PracticeAnswerResult, type PracticeQuestion, type PracticeSet } from "@/lib/api/client";
 import { publicConfig } from "@/lib/config";
 import { api } from "@/lib/session";
+
+// Needed only after an answer, and only with a connection. If it cannot be fetched the set goes on
+// without it.
+const ReportProblem = dynamic(() =>
+  import("@/components/report-problem").then(
+    (m) => m.ReportProblem,
+    () => () => null,
+  ),
+);
 
 /** Where answers go. Online that is the API; a downloaded set marks them on the phone. */
 export type AnswerSource = {
