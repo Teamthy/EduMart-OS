@@ -13,8 +13,9 @@ import { dropContent, listFor } from "@/lib/offline/store";
 import { syncNow } from "@/lib/offline/sync";
 import { saveApp } from "@/lib/offline/worker";
 import { api, useSession } from "@/lib/session";
-import { ConfirmDialog, DownloadSheet } from "./download-sheet";
+import type { DownloadSheet as Sheet } from "./download-sheet";
 import { OfflinePlayer } from "./offline-player";
+import { ConfirmDialog } from "./sheet";
 
 type Server = { status: "loading" } | { status: "ready"; list: DownloadList } | { status: "offline" } | { status: "error"; message: string };
 
@@ -36,6 +37,7 @@ export function OfflineScreen() {
   const [error, setError] = useState<string | null>(null);
   const [syncing, setSyncing] = useState(false);
   const [sheet, setSheet] = useState<DownloadOption | null>(null);
+  const [DownloadSheet, setDownloadSheet] = useState<typeof Sheet | null>(null);
   const [removing, setRemoving] = useState<SetRecord | null>(null);
   const [fetching, setFetching] = useState<string | null>(null);
   const first = useRef(true);
@@ -117,6 +119,21 @@ export function OfflineScreen() {
       window.removeEventListener("offline", lost);
     };
   }, [refresh]);
+
+  // Downloading needs a connection, so its sheet is fetched only once the server has answered. A
+  // fetch that failed is tried again when a set is chosen.
+  const online = server.status === "ready";
+  useEffect(() => {
+    if (!online || DownloadSheet) return;
+    import("./download-sheet").then(
+      (m) => setDownloadSheet(() => m.DownloadSheet),
+      () => {
+        if (!sheet) return;
+        setSheet(null);
+        setError("The download could not be opened. Check your connection and try again.");
+      },
+    );
+  }, [online, DownloadSheet, sheet]);
 
   if (userId === undefined || (userId && sets === null)) return <Shell><Loading /></Shell>;
   if (userId === null) {
@@ -268,7 +285,7 @@ export function OfflineScreen() {
           </>
         )}
       </div>
-      {sheet && list ? (
+      {sheet && list && DownloadSheet ? (
         <DownloadSheet
           option={sheet}
           maxQuestions={list.maxQuestions}

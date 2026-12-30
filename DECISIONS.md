@@ -529,7 +529,7 @@ original numbering; this table is the current one.
 138. **Accessibility is checked by machine on every screen, in CI**, against WCAG 2.2 A and AA.
     What a machine cannot judge (whether the wording helps, how it feels with TalkBack) still
     needs a person with a phone.
-139. **The build fails if an exam screen needs over 150 KB of JavaScript.** Formula typesetting is
+139. **The build fails if an exam screen, online or offline, needs over 150 KB of JavaScript.** Formula typesetting is
     left out of the count: it loads only when a question has a formula.
 140. **A student deletes their own account in the app, at once and for good** (owner's choice). Unused
     points are lost; the screen says how many, and the server refuses if the number has changed.
