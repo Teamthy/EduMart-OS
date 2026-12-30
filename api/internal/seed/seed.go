@@ -87,10 +87,19 @@ type Tx interface {
 
 // Run loads everything in files, in one transaction.
 func Run(ctx context.Context, tx Tx, files fs.FS) (Result, error) {
+	return run(ctx, tx, files, true)
+}
+
+// RunCatalogue loads the exams, subjects and topics without the sample questions.
+func RunCatalogue(ctx context.Context, tx Tx, files fs.FS) (Result, error) {
+	return run(ctx, tx, files, false)
+}
+
+func run(ctx context.Context, tx Tx, files fs.FS, samples bool) (Result, error) {
 	var res Result
 	err := tx.InTx(ctx, func(q db.Querier) error {
 		var err error
-		res, err = load(ctx, q, files)
+		res, err = load(ctx, q, files, samples)
 		return err
 	})
 	return res, err
@@ -131,7 +140,7 @@ func orDefault(s, d string) string {
 	return s
 }
 
-func load(ctx context.Context, q db.Querier, files fs.FS) (Result, error) {
+func load(ctx context.Context, q db.Querier, files fs.FS, samples bool) (Result, error) {
 	var res Result
 	raw, err := fs.ReadFile(files, "catalogue.json")
 	if err != nil {
@@ -226,6 +235,9 @@ func load(ctx context.Context, q db.Querier, files fs.FS) (Result, error) {
 			}
 			topics[t.Slug] = id
 			res.Topics++
+		}
+		if !samples {
+			continue
 		}
 		passages := map[string]uuid.UUID{}
 		for _, p := range sf.Passages {

@@ -1,9 +1,13 @@
 package jobs_test
 
 import (
+	"bytes"
 	"context"
+	"errors"
 	"io"
 	"log/slog"
+	"strings"
+	"sync"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -72,4 +76,58 @@ func TestWorkerPurgesExpiredGuestSessions(t *testing.T) {
 		}
 		time.Sleep(200 * time.Millisecond)
 	}
+}
+
+// A job that fails is an error in the log, which is what raises an alert.
+func TestFailedJobIsReportedAsAnError(t *testing.T) {
+	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
+	defer cancel()
+	st, err := store.Open(ctx, testutil.Postgres(t), 8)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+	if _, err := st.Migrate(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if err := jobs.MigrateQueue(ctx, st.Pool()); err != nil {
+		t.Fatal(err)
+	}
+	var out lockedBuffer
+	client, err := jobs.NewClient(st.Pool(), func(context.Context, int) (int, error) { panic("broken") },
+		func(context.Context) ([]any, bool, error) { return nil, false, errors.New("provider is down") },
+		slog.New(slog.NewTextHandler(&out, &slog.HandlerOptions{Level: slog.LevelError})))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := client.Start(ctx); err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = client.StopAndCancel(context.WithoutCancel(ctx)) }()
+	for deadline := time.Now().Add(30 * time.Second); ; time.Sleep(200 * time.Millisecond) {
+		log := out.String()
+		if strings.Contains(log, "background job failed") && strings.Contains(log, "provider is down") && strings.Contains(log, "background job panicked") {
+			return
+		}
+		if time.Now().After(deadline) {
+			t.Fatalf("errors logged: %s", log)
+		}
+	}
+}
+
+type lockedBuffer struct {
+	mu sync.Mutex
+	b  bytes.Buffer
+}
+
+func (l *lockedBuffer) Write(p []byte) (int, error) {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	return l.b.Write(p)
+}
+
+func (l *lockedBuffer) String() string {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	return l.b.String()
 }

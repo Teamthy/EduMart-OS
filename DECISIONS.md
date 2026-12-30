@@ -562,3 +562,11 @@ original numbering; this table is the current one.
 - The wider roadmap in the "Full Project Conversation Record" (native Expo app, NECO, Post-UTME,
   classrooms, institutions, publications, rewards) is **not** in scope for v1 under the current
   brief. Nothing in the schema blocks it.
+143. **Whatever is logged as an error raises an alert.** With `SENTRY_DSN` set, the log handler
+    itself sends errors to Sentry, at most one for each message every five minutes, and leaves out
+    who the student was. Before this only a crash in the API did; a background job that failed,
+    payment checks included, was reported by the queue library as ordinary information. A payment
+    put on the admins' list is now an error too, because money is waiting for a person.
+144. **The live database starts with no sample questions.** `seed` loads the exams, subjects and
+    topics there and nothing else; `SEED_SAMPLE_QUESTIONS=true` overrides that. Students who pay
+    should not meet test questions.

@@ -49,7 +49,10 @@ type Config struct {
 	// PrepareOnStart makes the API apply migrations and the seed data before it listens. It is
 	// for a single-instance staging copy on a host with no release step; production runs the
 	// migrate command as its own step instead.
-	PrepareOnStart  bool
+	PrepareOnStart bool
+	// SeedSamples makes the seed command load the sample questions as well as the exams, subjects
+	// and topics. On by default everywhere but production.
+	SeedSamples     bool
 	RateLimitPerMin int
 
 	// AdminUserIDs are the accounts made admins when they are first seen: auth user IDs (the
@@ -120,6 +123,8 @@ func Load() (Config, error) {
 	c.TrustProxy, err = getBool("TRUST_PROXY", false)
 	errs = append(errs, err)
 	c.PrepareOnStart, err = getBool("PREPARE_ON_START", false)
+	errs = append(errs, err)
+	c.SeedSamples, err = getBool("SEED_SAMPLE_QUESTIONS", !c.IsProduction())
 	errs = append(errs, err)
 	c.ShutdownTimeout, err = getDuration("SHUTDOWN_TIMEOUT", 20*time.Second)
 	errs = append(errs, err)

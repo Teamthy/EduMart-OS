@@ -27,6 +27,9 @@ func NewLogger(cfg config.Config, service string) *slog.Logger {
 	} else {
 		h = slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{Level: slog.LevelInfo})
 	}
+	if cfg.SentryDSN != "" {
+		h = newAlerter(h)
+	}
 	return slog.New(h).With("service", service, "env", cfg.Env, "version", cfg.Version)
 }
 
