@@ -1,6 +1,6 @@
 import "server-only";
 import { serverApiUrl } from "@/lib/config";
-import { ApiError, createApi, unwrap, type Exam, type ExamSubject, type ExamSubjectDetail } from "./client";
+import { ApiError, createApi, unwrap, type Exam, type ExamSubject, type ExamSubjectDetail, type Pricing } from "./client";
 
 // Public catalogue pages are rendered on the server and cached briefly, so a student on a slow
 // connection receives finished HTML and search engines can index it.
@@ -24,6 +24,10 @@ export async function getExamSubject(examCode: string, subjectSlug: string): Pro
   return orNull(() =>
     unwrap(api().GET("/v1/exams/{examCode}/subjects/{subjectSlug}", { params: { path: { examCode, subjectSlug } } })),
   );
+}
+
+export async function getPricing(): Promise<Pricing> {
+  return unwrap(api().GET("/v1/pricing"));
 }
 
 // "Not found" and "not a valid address" both mean the page does not exist.

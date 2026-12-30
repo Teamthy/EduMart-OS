@@ -158,7 +158,7 @@ export function Features() {
               ]}
             />
           </FeatureCard>
-          <FeatureCard colour="bg-pink" label="Offline" later title="No data? Keep going." text="Download a subject on Wi-Fi. You see the file size first, and results sync later.">
+          <FeatureCard colour="bg-pink" label="Offline" title="No data? Keep going." text="Download practice sets on Wi-Fi after your first top-up. Your answers sync when you are back online.">
             <ExampleRows
               describe="Example of the downloads list: Physics JAMB 2024 can be downloaded at 1.4 megabytes, and Mathematics JAMB 2023 is already on this phone."
               rows={[
