@@ -36,7 +36,12 @@ func run() error {
 	}
 	defer st.Close()
 
-	res, err := seed.Run(ctx, st, seeddata.FS)
+	// Students of the live app get real questions only, unless the owner says otherwise.
+	load := seed.RunCatalogue
+	if cfg.SeedSamples {
+		load = seed.Run
+	}
+	res, err := load(ctx, st, seeddata.FS)
 	if err != nil {
 		return err
 	}

@@ -12,6 +12,7 @@ import (
 	"github.com/riverqueue/river"
 	"github.com/riverqueue/river/riverdriver/riverpgxv5"
 	"github.com/riverqueue/river/rivermigrate"
+	"github.com/riverqueue/river/rivertype"
 )
 
 // PurgeGuestSessionsArgs removes guest trial sessions that expired unclaimed, together with
@@ -94,6 +95,19 @@ func (w *reconcilePaymentsWorker) Work(ctx context.Context, _ *river.Job[Reconci
 	return nil
 }
 
+// errorHandler reports a failed job as an error. The job is still retried as usual.
+type errorHandler struct{ log *slog.Logger }
+
+func (h errorHandler) HandleError(ctx context.Context, job *rivertype.JobRow, err error) *river.ErrorHandlerResult {
+	h.log.ErrorContext(ctx, "background job failed", "job", job.Kind, "attempt", job.Attempt, "error", err.Error())
+	return nil
+}
+
+func (h errorHandler) HandlePanic(ctx context.Context, job *rivertype.JobRow, panicked any, trace string) *river.ErrorHandlerResult {
+	h.log.ErrorContext(ctx, "background job panicked", "job", job.Kind, "attempt", job.Attempt, "panic", panicked, "stack", trace)
+	return nil
+}
+
 // MigrateQueue creates or upgrades River's own tables.
 func MigrateQueue(ctx context.Context, pool *pgxpool.Pool) error {
 	m, err := rivermigrate.New(riverpgxv5.New(pool), nil)
@@ -122,6 +136,8 @@ func NewClient(pool *pgxpool.Pool, submitOverdue OverdueSubmitter, reconcile Pay
 		Logger:  log,
 		Queues:  map[string]river.QueueConfig{river.QueueDefault: {MaxWorkers: 10}},
 		Workers: workers,
+		// River itself reports a failed job as ordinary information.
+		ErrorHandler: errorHandler{log: log},
 		PeriodicJobs: []*river.PeriodicJob{
 			river.NewPeriodicJob(
 				river.PeriodicInterval(time.Hour),

@@ -451,6 +451,8 @@ type settlement struct {
 	Status string // the payment's status afterwards, as the table spells it
 	// Granted is true when this call, and no earlier one, credited the points.
 	Granted bool
+	// Flagged is why this call put the payment on an admin's list, or empty.
+	Flagged string
 }
 
 // verifyAndSettle asks the provider about a reference and applies the answer.
@@ -480,6 +482,9 @@ func (p *Payments) settle(ctx context.Context, reference string, verified paysta
 }
 
 func (p *Payments) logSettlement(ctx context.Context, reference string, s settlement) {
+	if s.Flagged != "" {
+		p.log.ErrorContext(ctx, "payment flagged for an admin", "reference", reference, "reason", s.Flagged)
+	}
 	if s.Granted {
 		p.log.InfoContext(ctx, "payment settled and points credited", "reference", reference)
 	} else if s.Known && s.Status == PaymentFailed {
@@ -552,6 +557,7 @@ func settleTx(ctx context.Context, q db.Querier, reference string, v paystack.Tr
 			if err := q.FlagPaymentForReview(ctx, db.FlagPaymentForReviewParams{ID: pay.ID, ReviewReason: reason}); err != nil {
 				return out, fmt.Errorf("flag payment: %w", err)
 			}
+			out.Flagged = reason
 		}
 		out.Status = PaymentFailed
 		return out, nil
@@ -580,6 +586,7 @@ func settleTx(ctx context.Context, q db.Querier, reference string, v paystack.Tr
 			if err := q.FlagPaymentForReview(ctx, db.FlagPaymentForReviewParams{ID: pay.ID, ReviewReason: flag}); err != nil {
 				return out, fmt.Errorf("flag payment: %w", err)
 			}
+			out.Flagged = flag
 		} else if pay.NeedsReview && (pay.ReviewReason == reasonAmountMismatch || pay.ReviewReason == reasonCurrencyMismatch) {
 			// An earlier answer did not match and this one does; the flag no longer applies.
 			if err := q.ClearPaymentReview(ctx, pay.ID); err != nil {
@@ -734,7 +741,7 @@ func (p *Payments) HandleWebhook(ctx context.Context, raw []byte, signature stri
 				return fmt.Errorf("flag payment: %w", err)
 			}
 			if n > 0 {
-				p.log.WarnContext(ctx, "payment flagged for an admin", "reference", reference, "event", eventType)
+				p.log.ErrorContext(ctx, "payment flagged for an admin", "reference", reference, "event", eventType)
 			}
 		}
 	}

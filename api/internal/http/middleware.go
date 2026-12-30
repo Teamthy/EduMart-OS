@@ -14,7 +14,6 @@ import (
 	"strings"
 	"time"
 
-	"github.com/getsentry/sentry-go"
 	"github.com/go-chi/chi/v5"
 
 	"github.com/teamthy/edumart/api/internal/auth"
@@ -123,9 +122,6 @@ func recoverer(log *slog.Logger) func(http.Handler) http.Handler {
 				}
 				log.ErrorContext(r.Context(), "panic", "request_id", RequestID(r.Context()),
 					"panic", rec, "stack", string(debug.Stack()))
-				if hub := sentry.CurrentHub(); hub.Client() != nil {
-					hub.RecoverWithContext(r.Context(), rec)
-				}
 				writeError(w, r, &service.Error{Code: service.CodeInternal, Message: "Something went wrong on our side."})
 			}()
 			next.ServeHTTP(w, r)
@@ -263,7 +259,7 @@ func rateLimitRoute(l Limiter, log *slog.Logger, route, prefix string, perMinute
 func allow(l Limiter, log *slog.Logger, w http.ResponseWriter, r *http.Request, key string, limit int, window time.Duration) bool {
 	ok, retry, err := l.Allow(r.Context(), key, limit, window)
 	if err != nil {
-		log.WarnContext(r.Context(), "rate limiter unavailable; allowing request", "error", err)
+		log.ErrorContext(r.Context(), "rate limiter unavailable; allowing request", "error", err)
 		return true
 	}
 	if !ok {

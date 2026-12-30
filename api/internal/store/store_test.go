@@ -79,6 +79,20 @@ func TestMigrationsAndSeed(t *testing.T) {
 		}
 	})
 
+	t.Run("the live app's seed has subjects and topics but no questions", func(t *testing.T) {
+		res, err := seed.RunCatalogue(ctx, st, seeddata.FS)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var questions int
+		if err := st.Pool().QueryRow(ctx, `SELECT count(*) FROM questions`).Scan(&questions); err != nil {
+			t.Fatal(err)
+		}
+		if res.Topics < 100 || res.Subjects < 70 || res.Questions != 0 || questions != 0 {
+			t.Fatalf("loaded %+v, %d questions in the database", res, questions)
+		}
+	})
+
 	t.Run("seed loads and is repeatable", func(t *testing.T) {
 		first, err := seed.Run(ctx, st, seeddata.FS)
 		if err != nil {
