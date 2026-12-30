@@ -98,7 +98,8 @@ func run() error {
 		rdb := redis.NewClient(redisOpts)
 		defer func() { _ = rdb.Close() }()
 		limiter = edhttp.NewRedisLimiter(rdb)
-		readiness = append(readiness, edhttp.ReadinessCheck{Name: "redis", Check: func(ctx context.Context) error {
+		// Without Redis requests are let through uncounted, with an alert; students can carry on.
+		readiness = append(readiness, edhttp.ReadinessCheck{Name: "redis", Optional: true, Check: func(ctx context.Context) error {
 			ctx, cancel := context.WithTimeout(ctx, time.Second)
 			defer cancel()
 			return rdb.Ping(ctx).Err()

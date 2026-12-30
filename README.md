@@ -16,7 +16,8 @@ security, accessibility and speed). Next is production launch.
 The phase order is in `DECISIONS.md`; the original plan is
 [docs/v1/PHASE_0_PLAN.md](docs/v1/PHASE_0_PLAN.md).
 
-A hosted staging copy is described in [docs/v1/STAGING.md](docs/v1/STAGING.md).
+A hosted staging copy is described in [docs/v1/STAGING.md](docs/v1/STAGING.md); going live, in
+[docs/v1/PRODUCTION.md](docs/v1/PRODUCTION.md).
 
 The admin area (writing, reviewing and importing questions; staff roles; the audit log) is
 described in [docs/v1/ADMIN.md](docs/v1/ADMIN.md).

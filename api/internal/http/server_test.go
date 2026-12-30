@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"io"
 	"log/slog"
 	"net/http"
@@ -644,5 +645,28 @@ func TestRateLimitIsPerStudent(t *testing.T) {
 	}
 	if !limited {
 		t.Fatal("a flood of bad tokens from one address was never limited")
+	}
+}
+
+// Redis only counts requests, so losing it is reported without taking the API out of service.
+func TestReadyWithoutAnOptionalDependency(t *testing.T) {
+	down := func(context.Context) error { return errors.New("refused") }
+	for _, tc := range []struct {
+		optional bool
+		status   int
+		word     string
+	}{{true, http.StatusOK, `"status":"ok"`}, {false, http.StatusServiceUnavailable, `"status":"unavailable"`}} {
+		h, err := edhttp.NewRouter(edhttp.Deps{
+			Log: slog.New(slog.DiscardHandler), Version: "test", Limiter: edhttp.NewMemoryLimiter(), RateLimitPerMin: 100,
+			Readiness: []edhttp.ReadinessCheck{{Name: "redis", Optional: tc.optional, Check: down}},
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+		rec := httptest.NewRecorder()
+		h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/readyz", nil))
+		if rec.Code != tc.status || !strings.Contains(rec.Body.String(), tc.word) || !strings.Contains(rec.Body.String(), `"failed"`) {
+			t.Errorf("optional %v: %d %s", tc.optional, rec.Code, rec.Body)
+		}
 	}
 }

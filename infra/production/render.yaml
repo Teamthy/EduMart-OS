@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
+# The live API, its background worker and Redis. How to use it: docs/v1/PRODUCTION.md.
+# Nothing here is created or changed until the owner approves it on Render, and no secret is
+# written here: "sync: false" means Render asks for the value once and keeps it.
+previews:
+  generation: "off"
+
+services:
+  - type: web
+    name: edumart-api
+    runtime: docker
+    region: frankfurt
+    plan: starter
+    branch: main
+    # Releases are started by hand, after staging has been looked at.
+    autoDeployTrigger: "off"
+    dockerfilePath: ./api/Dockerfile
+    dockerContext: ./api
+    # Runs before the new version takes over. If it fails, the old version stays up.
+    preDeployCommand: /usr/local/bin/migrate
+    healthCheckPath: /readyz
+    envVars:
+      - key: EDUMART_ENV
+        value: production
+      - key: DATABASE_URL # Supabase, session pooler, role edumart_api
+        sync: false
+      - key: DB_MAX_CONNS
+        value: "8"
+      - key: REDIS_URL
+        fromService: { type: keyvalue, name: edumart-redis, property: connectionString }
+      - key: AUTH_JWKS_URL
+        sync: false
+      - key: AUTH_ISSUER
+        sync: false
+      - key: AUTH_ADMIN_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: TRUST_PROXY
+        value: "true"
+      - key: CLIENT_IP_HEADER
+        value: CF-Connecting-IP
+      - key: SENTRY_DSN
+        sync: false
+      - key: ADMIN_USER_IDS
+        sync: false
+      # PAYSTACK_SECRET_KEY and PAYMENT_CALLBACK_URL are added when payments are switched on.
+
+  - type: worker
+    name: edumart-worker
+    runtime: docker
+    region: frankfurt
+    plan: starter
+    branch: main
+    autoDeployTrigger: "off"
+    dockerfilePath: ./api/Dockerfile
+    dockerContext: ./api
+    dockerCommand: /usr/local/bin/worker
+    envVars:
+      - key: EDUMART_ENV
+        value: production
+      - key: DATABASE_URL
+        fromService: { type: web, name: edumart-api, envVarKey: DATABASE_URL }
+      - key: DB_MAX_CONNS
+        value: "5"
+      - key: SENTRY_DSN
+        fromService: { type: web, name: edumart-api, envVarKey: SENTRY_DSN }
+
+  - type: keyvalue
+    name: edumart-redis
+    region: frankfurt
+    plan: 256mb
+    # It holds only request counts, which expire by themselves.
+    maxmemoryPolicy: volatile-ttl
+    ipAllowList: [] # reachable from the API and worker only

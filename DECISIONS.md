@@ -542,6 +542,21 @@ original numbering; this table is the current one.
 142. **Staff cannot delete their own account while they hold a role.** An admin removes the role first,
     so the content team never loses someone unnoticed.
 
+143. **Whatever is logged as an error raises an alert.** With `SENTRY_DSN` set, the log handler
+    itself sends errors to Sentry, at most one for each message every five minutes, and leaves out
+    who the student was. Before this only a crash in the API did; a background job that failed,
+    payment checks included, was reported by the queue library as ordinary information. A payment
+    put on the admins' list is now an error too, because money is waiting for a person.
+144. **The live database starts with no sample questions.** `seed` loads the exams, subjects and
+    topics there and nothing else; `SEED_SAMPLE_QUESTIONS=true` overrides that. Students who pay
+    should not meet test questions.
+145. **The API stays ready without Redis.** Redis only counts requests. While it is away requests
+    are let through, an alert is raised, and `/readyz` reports the failed check but answers 200.
+    The live host restarts what does not answer 200, which would make a Redis restart an outage.
+146. **The live app is released by hand.** Staging follows `main`; `infra/production/render.yaml`
+    does not. A release is started after staging has been looked at, applies migrations first, and
+    stops there if they fail.
+
 ### Not yet decided / deferred
 - A typed code in the reset email, so the link need not be opened in the same browser. It
   needs the hosted email template changed to include the code.
@@ -558,15 +573,7 @@ original numbering; this table is the current one.
 - Payments follow-ups: confirming every assumption about Paystack against a real test key
   (listed in `docs/v1/PAYMENTS.md`), a screen for changing prices, an automatic refund flow,
   receipts by e-mail, and removing the legacy `plan` from `/v1/me`.
-- Brotli (the API gzips today), Sentry/OpenTelemetry endpoints (wired, off until configured).
+- Brotli (the API gzips today), an OpenTelemetry endpoint (wired, off until configured).
 - The wider roadmap in the "Full Project Conversation Record" (native Expo app, NECO, Post-UTME,
   classrooms, institutions, publications, rewards) is **not** in scope for v1 under the current
   brief. Nothing in the schema blocks it.
-143. **Whatever is logged as an error raises an alert.** With `SENTRY_DSN` set, the log handler
-    itself sends errors to Sentry, at most one for each message every five minutes, and leaves out
-    who the student was. Before this only a crash in the API did; a background job that failed,
-    payment checks included, was reported by the queue library as ordinary information. A payment
-    put on the admins' list is now an error too, because money is waiting for a person.
-144. **The live database starts with no sample questions.** `seed` loads the exams, subjects and
-    topics there and nothing else; `SEED_SAMPLE_QUESTIONS=true` overrides that. Students who pay
-    should not meet test questions.

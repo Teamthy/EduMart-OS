@@ -36,6 +36,9 @@ type ProfileService interface {
 type ReadinessCheck struct {
 	Name  string
 	Check func(ctx context.Context) error
+	// Optional marks a dependency the API works without. Its failure is reported, but the API
+	// stays ready: a host that acts on this probe would otherwise turn a small loss into an outage.
+	Optional bool
 }
 
 type handlers struct {
@@ -98,7 +101,9 @@ func (h *handlers) readiness(ctx context.Context) api.Readiness {
 				detail = re.Detail
 			}
 			entry.Status, entry.Detail = api.ReadinessChecksStatusFailed, &detail
-			out.Status = api.ReadinessStatusUnavailable
+			if !c.Optional {
+				out.Status = api.ReadinessStatusUnavailable
+			}
 		}
 		out.Checks = append(out.Checks, entry)
 	}
