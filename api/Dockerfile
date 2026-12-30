@@ -18,4 +18,5 @@ COPY --from=build /out/ /usr/local/bin/
 ENV EDUMART_VERSION=${VERSION} EDUMART_ENV=production
 USER nonroot:nonroot
 EXPOSE 8080
-ENTRYPOINT ["/usr/local/bin/api"]
+# A command and not an entrypoint, so a host can run the worker or migrate from the same image.
+CMD ["/usr/local/bin/api"]

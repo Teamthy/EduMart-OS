@@ -37,7 +37,7 @@ paths:
     get:
       tags: [system]
       operationId: getReady
-      summary: Readiness. Checks the database, its schema version and Redis.
+      summary: Readiness. Checks the database, its schema version and Redis. The API stays ready without Redis, which only counts requests.
       security: []
       responses:
         "200":

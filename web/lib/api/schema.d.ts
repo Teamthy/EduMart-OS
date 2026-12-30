@@ -28,7 +28,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Readiness. Checks the database, its schema version and Redis. */
+        /** Readiness. Checks the database, its schema version and Redis. The API stays ready without Redis, which only counts requests. */
         get: operations["getReady"];
         put?: never;
         post?: never;
